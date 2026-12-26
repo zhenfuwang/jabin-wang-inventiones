@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Extended.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Compact.lean)
 uses both negative Sobolev assumptions on the kernel and a bounded
 distributional divergence for the external field. It proves the estimate
 under the paper's finite-exponent Sobolev hypothesis. The [weak
@@ -36,7 +36,7 @@ are grouped by topic for parallel builds.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1Extended.lean) compares the
+[Theorem 1 on the torus](JabinWang/Theorem1Compact.lean) compares the
 joint density $\rho_N$ to the product of the one-particle density $r$.
 Here $k=\|K\|_{\dot W^{-1,\infty}}+\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$
 uses the infima of the componentwise essential bounds in Definition 1.
@@ -53,18 +53,48 @@ $$
 
 ### Theorem 1 from Definition 2
 
-The entry point [`JabinWang.theorem1_extended`](JabinWang/Theorem1Extended.lean)
-uses the two distributional equations, inequality (8) and the
-finite-exponent Sobolev assumption of the paper. It gives representatives
-solving the same equations and satisfying the estimate at **every** time
-in $[0,T]$. The statement `FirstOrder.ExtendedConclusion.inequality`
-gives the displayed formula for the input densities almost everywhere.
-[`theorem1_extended_continuous`](JabinWang/Theorem1Extended.lean) applies
-to the input laws at every time if the reference is continuous and the
-joint law is continuous against smooth tests. The degenerate case $T=0$
-is [`theorem1_extended_zero`](JabinWang/Theorem1Extended.lean).
+The main entry point is [`JabinWang.theorem1_compact`](JabinWang/Theorem1Compact.lean).
+It takes the original field, kernel, and densities. The assumptions on
+the two solutions are [`TorusReference`](JabinWang/TorusRegularity.lean),
+[`CompactFluxEquation`](JabinWang/CompactFlux.lean) and
+[`EntropySolution`](JabinWang/CompactEntropy.lean).
+The conclusion [`Theorem1`](JabinWang/Theorem1Compact.lean) gives
+representatives solving the same equations with the same bound at
+**every** time in $[0,T]$. For the original densities, `Theorem1.inequality`
+gives the displayed estimate almost everywhere. `Theorem1.continuous`
+gives it at every time if the reference is continuous and the joint law
+is continuous against smooth tests. For $T=0$ see
+[`theorem1_extended_zero`](JabinWang/Theorem1Extended.lean).
 
-- [`ExtendedEntropySolution`](JabinWang/ExtendedDefinition2.lean) requires
+Both equations act on one smooth space-time test periodic in space with
+[compact time support](JabinWang/CompactTime.lean) in $(-\infty,T)$.
+In [equation (6)](JabinWang/CompactParticle.lean) the regular term is
+the integral of
+
+$$
+\partial_t\varphi + \sigma_N \Delta_X\varphi
+  + \sum_i F(x_i)\cdot\nabla_i\varphi
+$$
+
+against the time-position law. Its integrability on these tests implies
+the local current condition. The interaction uses a single space-time
+regularization limit per particle and component. The
+[relative-coordinate identities](JabinWang/MovingRelative.lean)
+apply to tests coupling all the positions and time.
+[Disintegration](JabinWang/MovingDrift.lean) up to a good time after
+the test support and [extension to the full interval](JabinWang/CompactDrift.lean)
+identify the interaction with the integral of the slice actions.
+The [product rule](JabinWang/RateProduct.lean) and
+[cutoff argument](JabinWang/CompactBalance.lean) recover the initial
+pairing. For finite initial entropy,
+[`CompactEntropySolution.limits`](JabinWang/CompactLimits.lean) proves
+convergence of the regularizations in (6) and (8). The
+[shear example](Checks/Compact.lean) checks the complete implication
+for an unbounded external field.
+
+#### Extended integrals
+
+- [`EntropySolution`](JabinWang/CompactEntropy.lean) requires
   no separate finiteness assumptions on entropy or Fisher information.
   [Inequality (8)](JabinWang/ExtendedDissipation.lean) uses the extended
   reals for the signed divergence terms. Its [Fisher integral](JabinWang/ExtendedFisher.lean)
@@ -89,8 +119,10 @@ is [`theorem1_extended_zero`](JabinWang/Theorem1Extended.lean).
 
 [`JabinWang.theorem1_definition2`](JabinWang/Theorem1Definition2.lean)
 is the real-valued theorem. The equivalence
-[`extendedEntropySolution_finite_iff`](JabinWang/ExtendedDefinition2.lean)
-recovers its particle assumptions from (8) and finite initial entropy.
+[`compactEntropySolution_finite_iff`](JabinWang/CompactEntropy.lean)
+recovers its particle assumptions from Definition 2 and finite initial entropy.
+[`theorem1_extended`](JabinWang/Theorem1Extended.lean) uses the same
+time-slice equations with extended integrals.
 `FirstOrder.Conclusion.inequality` gives the displayed formula.
 The `ae` field also proves integrability of the log ratio. The
 `traces` field constructs representatives solving the same equations

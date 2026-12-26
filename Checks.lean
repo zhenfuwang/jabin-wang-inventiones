@@ -8,6 +8,7 @@ import Checks.FirstOrder
 import Checks.Interior
 import Checks.Definition2
 import Checks.Extended
+import Checks.Compact
 import Checks.InfiniteKL
 import Checks.ExceptionalTime
 import Checks.EntropyLimits
@@ -38,6 +39,7 @@ import Checks.Axioms.LocalEstimate
 import Checks.Axioms.Versions
 import Checks.Axioms.Definition2
 import Checks.Axioms.Extended
+import Checks.Axioms.Compact
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
 

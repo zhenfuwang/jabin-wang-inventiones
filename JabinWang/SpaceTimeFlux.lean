@@ -15,14 +15,19 @@ open scoped ContDiff
 
 variable {d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- Equation (2) for one space-time test, with the initial pairing. -/
+def FluxTestIdentity (κ : KernelDistribution d) (F : Cell d → E)
+    (r : ℝ → Cell d → ℝ) (e : Fin d → E) (σ t : ℝ) (φ : ℝ × Cell d → ℝ) : Prop :=
+    (∫ s in (0 : ℝ)..t, ∫ x, r s x * deriv (fun q => φ (q, x)) s ∂torusVolume d) +
+      (∫ x, r 0 x * φ (0, x) ∂torusVolume d) =
+      -(∫ s in (0 : ℝ)..t, cellFluxAction (r s) (torusVelocity κ F r e s) σ (fun x => φ (s, x)))
+
 /-- Equation (2) tested against smooth functions of time and position
 that are periodic in space and vanish at the terminal time. -/
 def SpaceTimeFluxEquation (κ : KernelDistribution d) (F : Cell d → E)
     (r : ℝ → Cell d → ℝ) (e : Fin d → E) (σ t : ℝ) : Prop :=
   ∀ φ : ℝ × Cell d → ℝ, ContDiff ℝ ∞ φ → SpacePeriodic φ → (∀ x, φ (t, x) = 0) →
-    (∫ s in (0 : ℝ)..t, ∫ x, r s x * deriv (fun q => φ (q, x)) s ∂torusVolume d) +
-      (∫ x, r 0 x * φ (0, x) ∂torusVolume d) =
-      -(∫ s in (0 : ℝ)..t, cellFluxAction (r s) (torusVelocity κ F r e s) σ (fun x => φ (s, x)))
+    FluxTestIdentity κ F r e σ t φ
 
 private theorem cellPartial_mul_const {ψ : Cell d → ℝ} (hψ : PeriodicTest ψ)
     (a : ℝ) (j : Fin d) :
@@ -44,18 +49,20 @@ private theorem cellFluxAction_mul_const {ψ : Cell d → ℝ} (hψ : PeriodicTe
 variable {κ : KernelDistribution d} {F : Cell d → E} {r : ℝ → Cell d → ℝ}
   {e : Fin d → E} {σ t c : ℝ}
 
-/-- Product tests recover the formulation with the initial pairing
-subtracted inside the time integral. -/
-theorem SpaceTimeFluxEquation.toProducts (h : SpaceTimeFluxEquation κ F r e σ t)
-    (ht : 0 ≤ t) (hr : TorusReferenceData r t c) : TorusFluxEquation κ F r e σ t := by
-  intro ψ hψ η hη hend
+/-- Move the initial pairing into the time integral for a product test. -/
+theorem FluxTestIdentity.product {ψ : Cell d → ℝ} {η : ℝ → ℝ}
+    (he : FluxTestIdentity κ F r e σ t (fun z => ψ z.2 * η z.1))
+    (ht : 0 ≤ t) (hr : TorusReferenceData r t c) (hψ : PeriodicTest ψ)
+    (hη : ContDiff ℝ ∞ η) (hend : η t = 0) :
+    let p := fun s => ∫ x, r s x * ψ x ∂torusVolume d
+    (∫ s in (0 : ℝ)..t, (p s - p 0) * deriv η s) =
+      -(∫ s in (0 : ℝ)..t, cellFluxAction (r s) (torusVelocity κ F r e s) σ ψ * η s) := by
+  intro p
+  unfold FluxTestIdentity at he
   obtain ⟨M, _, hs⟩ := hr.spatial
   have hi := hψ.density_pairing ht hr.measurable (hs.mono fun _ hq => hq.1)
   have hc := hη.continuous_deriv (by simp)
   have hd := hc.intervalIntegrable (μ := volume) 0 t
-  have he := h (fun z => ψ z.2 * η z.1) ((hψ.1.comp contDiff_snd).mul (hη.comp contDiff_fst))
-    (fun b z => by simp only [Prod.snd_add, Prod.fst_add, add_zero, hψ.2 b z.2])
-    (fun _ => by simp only [hend, mul_zero])
   simp only [deriv_const_mul_field, ← mul_assoc, integral_mul_const,
     cellFluxAction_mul_const hψ] at he
   simp only [sub_mul]
@@ -64,5 +71,15 @@ theorem SpaceTimeFluxEquation.toProducts (h : SpaceTimeFluxEquation κ F r e σ 
     intervalIntegral.integral_deriv_eq_sub (fun x _ => hη.differentiable (by simp) x) hd,
     hend, zero_sub, mul_neg, sub_neg_eq_add]
   exact he
+
+/-- Product tests recover the formulation with the initial pairing
+subtracted inside the time integral. -/
+theorem SpaceTimeFluxEquation.toProducts (h : SpaceTimeFluxEquation κ F r e σ t)
+    (ht : 0 ≤ t) (hr : TorusReferenceData r t c) : TorusFluxEquation κ F r e σ t := by
+  intro ψ hψ η hη hend
+  have he := h (fun z => ψ z.2 * η z.1) ((hψ.1.comp contDiff_snd).mul (hη.comp contDiff_fst))
+    (fun b z => by simp only [Prod.snd_add, Prod.fst_add, add_zero, hψ.2 b z.2])
+    (fun _ => by simp only [hend, mul_zero])
+  exact FluxTestIdentity.product he ht hr hψ hη hend
 
 end JabinWang

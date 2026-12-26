@@ -28,6 +28,7 @@ theorem torusFlux_iff_spaceTime (ht : 0 < t) (hr : TorusReferenceData r t c)
   obtain ⟨M, v, Q, hs, hv, ha, hl⟩ := h.representative ht hr hk he hF
   have hpath := hv.ae_paths ht hr.measurable hl
   have hi := integrable_of_integral_eq_one hr.initial
+  unfold FluxTestIdentity
   rw [timePath_test ht.le hi hr.integrable ha hpath hφ hend]
   apply congrArg Neg.neg
   refine intervalIntegral.integral_congr_ae_restrict ?_
