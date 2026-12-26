@@ -106,6 +106,25 @@ in $N$ when the input bounds are uniform. The
 equal-diffusivity simplification in Remark 2 and the endpoint estimate
 for an unbounded shear.
 
+### Compactly supported time tests
+
+[Theorem 1 with local tests](JabinWang/InteriorEstimate.lean) gives the
+same estimate almost everywhere using only smooth time cutoffs with
+compact support in $(-\infty,T)$. Tests may be nonzero at the initial
+time. On the particle side, [Definition 2](JabinWang/InteriorParticle.lean)
+requires finiteness of the regular current on these tests and the
+inequality (8) for almost every time. Integrability of the scalar
+interaction through $T$ is unnecessary.
+
+The [scalar time argument](JabinWang/InteriorTime.lean) uses a smooth
+cutoff times a backward primitive. On each shorter interval the Fisher
+integral at one later good time controls the [moving drift](JabinWang/ConfigurationTime.lean).
+In the [reference equation](JabinWang/InteriorFlux.lean), mass conservation
+and the spatial estimates give integrability through $T$ and recover
+arbitrary moving tests. The essential first-order size is monotone in
+the length of the interval. A countable exhaustion therefore gives
+one bound with the same full-interval coefficient.
+
 ### First-order interaction estimate
 
 The proof uses a different integration by parts for the matrix term.
@@ -985,9 +1004,9 @@ constant is the bound on $\operatorname{div} F$.
   The singular products in (6) and (8) use the off-diagonal limit
   [specified above](#particle-interactions-in-equations-6-and-8).
   Independence of the bounded split is proved for the test families
-  used in the estimate. Equivalence with other conventions for singular
-  products or with a formulation requiring only local integrability
-  before $T$ is outside the present result.
+  used in the estimate. The [local version](#compactly-supported-time-tests)
+  uses the same convention for singular products and requires the
+  regular current only on tests supported before $T$.
 
 For a [uniform reference](Examples/UniformReference.lean) and zero
 divergences, the proof gives $H_N(t)\le H_N(0)$ at every time without
