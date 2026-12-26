@@ -103,6 +103,31 @@ interval, even for moving tests without a cutoff at the last time. The
 for an unbounded external field. The [line interaction](#a-singular-line-interaction)
 also tests it with a nonzero singular distribution.
 
+#### Ordinary integrals for unbounded kernels
+
+When $K$ and its distributional divergence $D$ are periodic $L^1$
+functions, [`theorem1_functions`](JabinWang/Theorem1Functions.lean)
+takes the equations with ordinary Lebesgue integrals. The two negative
+Sobolev assumptions are unchanged. The proofs cover the following steps.
+
+- [Equation (2)](JabinWang/IntegrableFlux.lean) uses
+  $\int K(y)r(s,x-y)\,dy$. The convolution exists at every position on
+  each Sobolev slice and equals the distributional convolution there.
+- [Equation (6)](JabinWang/FunctionEquation.lean) uses the individual
+  off-diagonal products $K_a(x_i-x_\ell)\partial_{i,a}\varphi$.
+  [Inequality (8)](JabinWang/FunctionDissipation.lean) uses
+  $D(x_i-x_\ell)$. Each product must be integrable against the
+  time-position law on the interval where it is used. Neither equation
+  assumes convergence of any mollification.
+- [`FunctionEstimate`](JabinWang/FunctionEstimate.lean) provides a
+  common choice of representatives. The relative entropy estimate holds
+  on $[0,T]$. The ordinary dissipation inequality holds for $s<T$ and
+  at $T$ if its divergence terms are integrable there. The distinction
+  at $T$ concerns the ordinary integrals in (8) only.
+  `FunctionEstimate.inequality` gives the estimate for the input densities
+  almost everywhere, and `FunctionEstimate.continuous` gives it at
+  every time for continuous traces.
+
 #### Extended integrals
 
 - [`EntropySolution`](JabinWang/CompactEntropy.lean) requires

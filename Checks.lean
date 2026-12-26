@@ -44,6 +44,7 @@ import Checks.Axioms.ClosedDissipation
 import Checks.Axioms.TerminalSlice
 import Checks.Axioms.SingularTheorem
 import Checks.Axioms.IntegrableKernel
+import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
 
