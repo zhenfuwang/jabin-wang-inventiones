@@ -29,6 +29,7 @@ import Checks.Axioms.Transposition
 import Checks.Axioms.PowerEstimate
 import Checks.Axioms.FirstOrder
 import Checks.Axioms.Interior
+import Checks.Axioms.ClosedTraces
 import Checks.Axioms.Uniform
 
 /-!

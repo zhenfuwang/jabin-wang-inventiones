@@ -20,6 +20,7 @@ import JabinWang.Theorem1Flux
 import JabinWang.Theorem1Particle
 import JabinWang.Theorem1Traces
 import JabinWang.InteriorEstimate
+import JabinWang.EssentialCluster
 import JabinWang.ParticleSquare
 import JabinWang.PowerReflection
 import JabinWang.FirstOrderReduction
