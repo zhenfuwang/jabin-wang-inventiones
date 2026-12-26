@@ -6,9 +6,10 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
-The project covers Lemmas 6–9 and a version of Theorem 3 with explicit
-control of the kernel on the diagonal. The numbering follows the preprint.
-Theorem 4 and the main propagation of chaos theorem are still open here.
+The project covers Lemmas 6–11 and the exponential estimates in
+[Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
+The statements specify how self-interactions are controlled. The numbering
+follows the preprint. The main propagation of chaos theorem remains open here.
 
 ## Build
 
@@ -103,12 +104,43 @@ verifies this example and explains why a choice of representative matters.
 
 ## Theorem 4 and Section 5
 
+### Exponential bound
+
+[`JabinWang.theorem4`](JabinWang/Theorem4.lean) proves (25) for independent
+particles with any common probability law $\mu$. Write
+
+$$
+g(x)=\sup_z|\varphi(x,z)|,\qquad
+B=\sup_{q\ge1}\frac{\|g\|_{L^q(\mu)}}{q},\qquad
+S_N=\frac1N\sum_{i,j=1}^N\varphi(X_i,X_j).
+$$
+
+The kernel is jointly measurable and satisfies both identities in (24).
+For every fixed second argument the first-variable mean is zero, and for
+every fixed first argument the second-variable mean is zero. The Lean
+statement makes the following conventions explicit.
+
+- The supremum defining $g$ is over **all** second arguments. For almost every
+  $x$, the row is bounded, so this supremum also controls $\varphi(x,x)$.
+  A product-almost-everywhere bound alone need not control the diagonal.
+- The row supremum is almost everywhere strongly measurable. The supremum
+  defining $B$ ranges over real exponents and is finite. Lean checks finiteness
+  in the extended nonnegative reals before converting the rate to a real number.
+
+With the constant from page 45, for every $N\ge1$,
+
+$$
+\gamma=(1600^2+36e^4)B^2<1
+\quad\Longrightarrow\quad
+\mathbb E\left[\exp(S_N)\right]\le \frac{2}{1-\gamma}.
+$$
+
 ### Cancellation and counting
 
 A term in the expansion of order $p$ is indexed by two words $I,J$ of length
-$p$. For each particle $b$, write $a_b$ and $b_b$ for its left and right
+$p$. For each particle $\ell$, write $a_\ell$ and $b_\ell$ for its left and right
 multiplicities. The pair is [compatible](JabinWang/PairIndex.lean) when
-$a_b+b_b\ne 1$ for every label. A self-interaction uses the same label twice.
+$a_\ell+b_\ell\ne 1$ for every label. A self-interaction uses the same label twice.
 
 - [Lemma 10](JabinWang/DoubleCancellation.lean) uses the two identities in (55)
   to integrate out a particle that appears once. It works before any relabeling.
@@ -121,7 +153,7 @@ $a_b+b_b\ne 1$ for every label. A self-interaction uses the same label twice.
 - [Small examples](Checks/PairIndex.lean) test both cancellation directions,
   loops, reversed edges, zero-length words and exact counts.
 
-For the moment bound, [count both words together](JabinWang/WeightedPairs.lean).
+For the moment bound, we [count both words together](JabinWang/WeightedPairs.lean).
 Their union uses at most $p$ labels since every used label occurs at least
 twice among the $2p$ positions. Cover this union by a set of size
 $r=\min(N,p)$. On each such set there are at most $r^p$ right words. The
@@ -129,6 +161,29 @@ $r=\min(N,p)$. On each such set there are at most $r^p$ right words. The
 Lemma 8 bounds the total weight of each signature by $p!$. Consequently
 
 $$
-\sum_{(I,J)\,\mathrm{compatible}} \prod_b a_b!
+\sum_{(I,J)\,\mathrm{compatible}} \prod_\ell a_\ell!
 \le \binom{N}{r} r^p p!\,4^p \le N^p p!\,(4e)^p .
 $$
+
+### From the count to the exponential integral
+
+[Expand the power](JabinWang/PairExpansion.lean) and remove the incompatible
+pairs. For a fixed surviving pair, the [product-law estimate](JabinWang/PairEnvelope.lean)
+in (62) bounds its absolute integral by the product of the moments of $g$
+at the left multiplicities. The [one-particle bound](JabinWang/EnvelopeMoments.lean)
+is $\int g^n\,d\mu\le(eB)^n n!$. Summing the resulting weights gives
+
+$$
+\frac{\mathbb{E}[S_N^p]}{p!}\le (4e^2 B)^p.
+$$
+
+This one count covers both ranges in the paper. The Lean result
+[`propositions4_5`](JabinWang/Theorem4.lean) recovers both stated constants.
+The [even-moment argument](JabinWang/EvenExponential.lean) proves (56) by
+integrating the series for $\cosh$ and using $\exp(t)\le2\cosh(t)$.
+
+For applications, [`theorem4_of_envelope`](JabinWang/Theorem4.lean) allows
+any nonnegative envelope satisfying the row bound and the integer moment
+hypotheses. It proves exponential integrability and the same upper bound for
+any $(4e^2 B)^2\le\gamma<1$. The [rank-one kernel test](Checks/Theorem4.lean)
+applies this version with a constant envelope and two different centered factors.

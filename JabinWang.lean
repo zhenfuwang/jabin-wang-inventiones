@@ -2,9 +2,8 @@ import JabinWang.Compositions
 import JabinWang.Multinomial
 import JabinWang.EffectiveBound
 import JabinWang.Theorem3AE
-import JabinWang.DoubleCancellation
 import JabinWang.RightWordEstimate
-import JabinWang.WeightedPairs
+import JabinWang.Theorem4
 
 /-!
 # Quantitative propagation of chaos
