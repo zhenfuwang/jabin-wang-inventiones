@@ -1,4 +1,8 @@
-import JabinWang
+import JabinWang.Compositions
+import JabinWang.EffectiveBound
+import JabinWang.RightWordEstimate
+import JabinWang.Theorem1Fields
+import JabinWang.Theorem3AE
 
 /-!
 # Combinatorics, exponential bounds and the relative entropy estimate

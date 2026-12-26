@@ -50,6 +50,8 @@ import Checks.Axioms.Gibbs
 import Checks.Axioms.GibbsMarginal
 import Checks.Axioms.SobolevAction
 import Checks.Axioms.Approximation
+import Checks.Axioms.EntropyFamily
+import Checks.Axioms.Repulsive
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform

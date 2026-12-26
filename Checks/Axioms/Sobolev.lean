@@ -1,4 +1,5 @@
-import JabinWang
+import JabinWang.ReferenceFlux
+import JabinWang.Theorem1Sobolev
 
 /-!
 # Periodic Sobolev bounds and continuous representatives

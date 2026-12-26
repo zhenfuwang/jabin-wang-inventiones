@@ -324,6 +324,45 @@ in $N$ when the input bounds are uniform. The
 equal-diffusivity simplification in Remark 2 and the endpoint estimate
 for an unbounded shear.
 
+### Uniformity in the particle count
+
+[`theorem1_uniform`](JabinWang/Theorem1Uniform.lean) selects the
+continuous reference once for all particle counts, initial laws and
+particle diffusivities. The joint traces satisfy (8) and the entropy
+estimate on the whole interval. The [same traces](JabinWang/UniformEstimate.lean)
+work for all common bounds on the inputs.
+
+The [comparison of initial entropies](JabinWang/UniformCoefficient.lean)
+gives $E_0\le H_N(0)+\log\max(1,G)$ at finite initial entropy. It
+uses the essential first-order size on the time interval to bound the
+initial trace. Thus if $H_N(0)\le H$, one can take the same $M$ in
+Theorem 1 for every $N$ by substituting $H+\log\max(1,G)$ for $E_0$.
+The right side retains the actual $H_N(0)$ and $|\sigma-\sigma_N|$.
+
+[`UniformTheorem1.family`](JabinWang/EntropyFamily.lean) applies this
+to a sequence of entropy solutions. The entropy conclusion of Corollary 1
+follows without a symmetry assumption.
+
+- `EntropyFamily.tendsto` proves uniform convergence of the selected
+  entropies to zero on $[0,T]$ if $H_N(0)\to 0$ and $\sigma_N\to\sigma$.
+  For the given densities the conclusion uses the essential supremum in
+  time. Initial relative entropy may be infinite at finitely many indices.
+- `EntropyFamily.rate` proves the [explicit bound](JabinWang/EntropyRate.lean)
+  below when $H_N(0)\le H/N$ and $|\sigma-\sigma_N|\le S/N$.
+
+$$
+\sup_{0\le s\le T} H_N(s)
+\le \frac{e^{M(k+k^2)T}}{N}
+  \left(H+1+M(1+T(1+k^2))S\right).
+$$
+
+The [repulsive cosine example](Checks/RepulsiveFamily.lean) checks
+both conclusions on correlated Gibbs laws. The negative cosine potential
+makes the [energy](Checks/RepulsiveCosine.lean) nonpositive. Its mean
+under the uniform product law is $-1$, from the diagonal alone. The
+[partition function](Checks/GibbsEntropy.lean) is at least $e^{-1}$ by
+Jensen's inequality. Thus $0<H_N(0)\le 1/N$ for every $N\ge 2$.
+
 ### Compactly supported time tests
 
 [Theorem 1 with local tests](JabinWang/Theorem1Interior.lean) uses only

@@ -1,4 +1,4 @@
-import JabinWang
+import JabinWang.Theorem1NegativeSobolev
 
 /-!
 # Negative Sobolev kernels, the two PDEs and the entropy estimate

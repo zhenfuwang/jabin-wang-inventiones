@@ -1,5 +1,5 @@
-import JabinWang
 import Checks.Drift.Shear
+import JabinWang.Theorem1PDE
 
 /-!
 # Distributional drift, two-stage approximation and Theorem 1

@@ -1,4 +1,8 @@
-import JabinWang
+import JabinWang.Definition2
+import JabinWang.DoubleDivergence
+import JabinWang.EntropyTimeIntegrable
+import JabinWang.PeriodicJump
+import JabinWang.TorusLogTest
 
 /-!
 # Weak testing, integration by parts and the particle equation

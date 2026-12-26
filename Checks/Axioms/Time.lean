@@ -1,4 +1,6 @@
-import JabinWang
+import JabinWang.Theorem1Reference
+import JabinWang.Theorem1Slab
+import JabinWang.WeakReferenceExtension
 
 /-!
 # Entropy at exceptional times and extension from the time slab
