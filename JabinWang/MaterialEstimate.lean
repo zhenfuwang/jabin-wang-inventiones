@@ -61,7 +61,7 @@ theorem theorem1_material_slab
   let S := averagedTests r' e h
   have hadm : ∀ n m, (torusTests N e).admissible ((S n m).lift N) :=
     fun n => (hreg.averaged (hh n).1).admissible e N
-  obtain ⟨hiρ, hiE⟩ := hsol.spaceTime (R := materialEquation P e R) hσ hσN hD he hP hdiv hdata
+  obtain ⟨hiρ, hiE⟩ := hsol.spaceTime (R := materialEquation P e R) hσ hσN hD he (fun s hs => (hP s hs).firstOrder) hdiv hdata
   have hpos : ∀ q ∈ Icc 0 t, ∀ x, 0 < r' q x := by
     intro q hq
     rw [hr' hq]
@@ -83,7 +83,7 @@ theorem theorem1_material_slab
     unfold ReferenceEquation.lift at ha
     rw [hv] at hc' ha
     exact ⟨hc', ha⟩
-  have hent := hsol.uniformParticleEntropy (R := materialEquation P e R) hσ hσN hD he hP hdiv hdata
+  have hent := hsol.uniformParticleEntropy (R := materialEquation P e R) hσ hσN hD he (fun s hs => (hP s hs).firstOrder) hdiv hdata
   have hw := hjoint.balance ht hsol.measurable hsol.nonneg hsol.mass
   have hlog : ContinuousOn (fun z : ℝ × Cell d => Real.log (r z.1 z.2)) (Icc 0 t ×ˢ univ) :=
     hslab.continuous.log (fun z hz => (hr z.1 hz.1 z.2).ne')
@@ -93,7 +93,7 @@ theorem theorem1_material_slab
     exact hM (s, x)
   have hH := particleEntropy_intervalIntegrable (R := materialEquation P e R)
     ht.le hσ hσN hD he hsol.measurable hsol.nonneg hsol.mass hr hslab.measurable.log
-    hb hP hdiv hweak
+    hb (fun s hs => (hP s hs).firstOrder) hdiv hweak
   have hae := theorem1_ae_with_cost (R := materialEquation P e R)
     hN ht.le hσ hσN hK hE hD hc hA he hsol.measurable hsol.nonneg hsol.mass
     (fun s hs => ⟨(href s hs).1, hslab.measurable.of_uncurry_left, (href s hs).2⟩)

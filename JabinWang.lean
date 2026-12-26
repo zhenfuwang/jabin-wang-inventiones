@@ -20,6 +20,7 @@ import JabinWang.Theorem1Flux
 import JabinWang.Theorem1Particle
 import JabinWang.ParticleSquare
 import JabinWang.PowerReflection
+import JabinWang.FirstOrderReduction
 import JabinWang.FunctionKernel
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension

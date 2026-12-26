@@ -58,7 +58,7 @@ theorem theorem1_slab
   have hae := theorem1_torus_extension_ae hN ht.le hσ hσN hK hE hD hc hA he
     (fun s hs => ⟨(href s hs).1, hslab.measurable.of_uncurry_left, (href s hs).2⟩)
     h₀ hP hdiv hsol (hreg.log he) hr' hP' hd hslab.measurable hdata
-  have hent := hsol.uniformParticleEntropy hσ hσN hD he hP hdiv hdata
+  have hent := hsol.uniformParticleEntropy hσ hσN hD he (fun s hs => (hP s hs).firstOrder) hdiv hdata
   have hw := hjoint.balance ht hsol.measurable hsol.nonneg hsol.mass
   have hlog : ContinuousOn (fun z : ℝ × Cell d => Real.log (r z.1 z.2)) (Icc 0 t ×ˢ univ) :=
     hslab.continuous.log (fun z hz => (hr z.1 hz.1 z.2).ne')

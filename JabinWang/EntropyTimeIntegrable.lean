@@ -17,14 +17,14 @@ variable {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [InnerProductS
   {ρ : ℝ → (Fin N → X) → ℝ} {r : ℝ → X → ℝ} {u : Fin N → ℝ × (Fin N → X) → E}
   {e : Fin d → E} {P : ℝ → InteractionFields X d}
   {R : ReferenceEquation X E} {T : LiouvilleTests X E N d}
-  {t β σ σN K D G A B : ℝ}
+  {t β σ σN K D G B : ℝ}
 
 /-- At a good time the diffusion absorbs the score in the empirical divergence. -/
 theorem entropy_bound_of_dissipation {s δ : ℝ}
     (hs : s ∈ Icc 0 t) (hβ : 0 < β) (hσ : β ≤ σN) (hD : 0 ≤ D) (he : Orthonormal ℝ e)
     (hm : Measurable (Function.uncurry ρ)) (hρ : ∀ q x, 0 ≤ ρ q x)
     (hmass : ∀ q ∈ Icc 0 t, (∫ x, ρ q x ∂(Measure.pi fun _ => ν)) = 1)
-    (hP : ∀ q ∈ Icc 0 t, (P q).Bounds ν K G A)
+    (hP : ∀ q ∈ Icc 0 t, (P q).FirstOrderBounds K G)
     (hent : Integrable (fun x => ρ s x * Real.log (ρ s x)) (Measure.pi fun _ => ν))
     (hu : ∀ i, MemLp (u i) 2 (particleLaw (Measure.pi fun _ => ν) ρ s))
     (hemp : ∀ i, MemLp (empiricalPotential e P i) 2 (particleLaw (Measure.pi fun _ => ν) ρ s))
@@ -62,7 +62,7 @@ theorem WeakLiouvilleStep.entropy_bound {s δ : ℝ}
     (hs : s ∈ Icc 0 t) (hβ : 0 < β) (hσ : β ≤ σN) (hD : 0 ≤ D) (he : Orthonormal ℝ e)
     (hm : Measurable (Function.uncurry ρ)) (hρ : ∀ q x, 0 ≤ ρ q x)
     (hmass : ∀ q ∈ Icc 0 t, (∫ x, ρ q x ∂(Measure.pi fun _ => ν)) = 1)
-    (hP : ∀ q ∈ Icc 0 t, (P q).Bounds ν K G A)
+    (hP : ∀ q ∈ Icc 0 t, (P q).FirstOrderBounds K G)
     (hdiv : ∀ q ∈ Icc 0 t, ∀ x, |R.divF q x| ≤ D) :
     ‖logPairing (Measure.pi fun _ => ν) (ρ s) (ρ s)‖ ≤
       logPairing (Measure.pi fun _ => ν) (ρ 0) (ρ 0) + N * t * ((d * K) ^ 2 / (2 * β) + D) :=
@@ -78,7 +78,7 @@ theorem particleEntropy_intervalIntegrable {δ : ℝ → ℝ}
     (href : ∀ s ∈ Icc 0 t, ∀ x, 0 < r s x)
     (hlog : Measurable (fun z : ℝ × X => Real.log (r z.1 z.2)))
     (hb : ∀ q ∈ Icc 0 t, ∀ x, ‖Real.log (r q x)‖ ≤ B)
-    (hP : ∀ s ∈ Icc 0 t, (P s).Bounds ν K G A)
+    (hP : ∀ s ∈ Icc 0 t, (P s).FirstOrderBounds K G)
     (hdiv : ∀ q ∈ Icc 0 t, ∀ x, |R.divF q x| ≤ D)
     (hweak : ∀ᵐ s ∂volume.restrict (Icc 0 t), WeakLiouvilleStep ν ρ r u e P R T σ σN s (δ s)) :
     IntervalIntegrable (fun s => particleEntropy ν (ρ s) (r s)) volume 0 t := by

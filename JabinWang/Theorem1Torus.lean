@@ -44,7 +44,7 @@ theorem theorem1_torus_of_closure_ae
   have hw := hsol.weakSteps ht hadm hcl hdata
   obtain ⟨B, hb⟩ := hbounded
   have hH := particleEntropy_intervalIntegrable ht hβ hσ hD he hsol.measurable hsol.nonneg
-    hsol.mass hr hlog (fun q _ x => hb (q, x)) hP hdiv hw
+    hsol.mass hr hlog (fun q _ x => hb (q, x)) (fun s hs => (hP s hs).firstOrder) hdiv hw
   exact theorem1_of_ae_weak_testing hN ht hβ hσ hK hE hD hc hA he hsol.measurable
     hsol.nonneg hsol.mass href hsol.initial h₀ hP hH hdiv hw
 

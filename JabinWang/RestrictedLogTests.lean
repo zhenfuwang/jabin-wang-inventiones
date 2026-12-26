@@ -81,7 +81,7 @@ theorem theorem1_torus_extension_ae
     rw [hr hq]
     exact hp q hq
   have hlim : LogDerivativeLimits ρ r' P' e R' t := by
-    obtain ⟨hi, hent⟩ := hsol.spaceTime hβ hσ hD he hP hdiv hdata
+    obtain ⟨hi, hent⟩ := hsol.spaceTime hβ hσ hD he (fun s hs => (hP s hs).firstOrder) hdiv hdata
     intro i
     exact ⟨smoothSeq_weighted i hreg.derivatives.time_integrable hreg.time hsol.nonneg hi hent,
       fun k => smoothSeq_weighted i (hreg.derivatives.hess_integrable k) (hreg.hessian k)
@@ -97,7 +97,7 @@ theorem theorem1_torus_extension_ae
     rw [← hr hq]
     exact hb (q, x)
   have hH := particleEntropy_intervalIntegrable ht hβ hσ hD he hsol.measurable hsol.nonneg
-    hsol.mass hp hm.log hb' hP hdiv hw
+    hsol.mass hp hm.log hb' (fun s hs => (hP s hs).firstOrder) hdiv hw
   exact theorem1_of_ae_weak_testing hN ht hβ hσ hK hE hD hc hA he hsol.measurable
     hsol.nonneg hsol.mass href hsol.initial h₀ hP hH hdiv hw
 

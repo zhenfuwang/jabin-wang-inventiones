@@ -55,7 +55,7 @@ theorem TorusLogMoments.limits (h : TorusLogMoments r P e R)
     (hdata : ∀ᵐ s ∂volume.restrict (Icc 0 t),
       ReferenceAndKernel (torusVolume d) ρ r u e P R σ s (δ s)) :
     LogDerivativeLimits ρ r P e R t := by
-  obtain ⟨hi, hent⟩ := hsol.spaceTime hβ hσ hD he hP hdiv hdata
+  obtain ⟨hi, hent⟩ := hsol.spaceTime hβ hσ hD he (fun s hs => (hP s hs).firstOrder) hdiv hdata
   intro i
   exact ⟨smoothSeq_weighted i h.derivatives.time_integrable h.time hsol.nonneg hi hent,
     fun k => smoothSeq_weighted i (h.derivatives.hess_integrable k) (h.hessian k)

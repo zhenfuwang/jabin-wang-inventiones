@@ -37,7 +37,20 @@ private theorem norm_coordinate_sum (he : Orthonormal ℝ e) {a : Fin d → ℝ}
 variable [MeasurableSpace X] {ν : Measure X} {P : ℝ → InteractionFields X d}
   {r : ℝ → X → ℝ} {s : ℝ}
 
-theorem referenceScore_bound (he : Orthonormal ℝ e) (h : (P s).Bounds ν K G A)
+/-- The weak identities and the entropy budget use only these bounds.
+Control of the Hessian is handled separately by the interaction estimate. -/
+structure FirstOrderBounds (D : InteractionFields X d) (K G : ℝ) : Prop where
+  matrix_meas : ∀ k, Measurable (Function.uncurry (D.V k))
+  matrix_bound : ∀ k z y, |D.V k z y| ≤ K
+  vector_meas : ∀ k, Measurable (Function.uncurry (D.U k))
+  vector_bound : ∀ k z y, |D.U k z y| ≤ K
+  gradient_bound : ∀ j x, |D.grad j x| ≤ G
+
+theorem Bounds.firstOrder {D : InteractionFields X d} (h : D.Bounds ν K G A) :
+    D.FirstOrderBounds K G :=
+  ⟨h.matrix_meas, h.matrix_bound, h.vector_meas, h.vector_bound, h.gradient_bound⟩
+
+theorem referenceScore_bound (he : Orthonormal ℝ e) (h : (P s).FirstOrderBounds K G)
     (hc : 0 < c) (hr : ∀ z, c ≤ r s z) (i : Fin N) (x : Fin N → X) :
     ‖referenceScore e r P i (s, x)‖ ≤ d * (G / c) := by
   apply norm_coordinate_sum he
@@ -46,7 +59,7 @@ theorem referenceScore_bound (he : Orthonormal ℝ e) (h : (P s).Bounds ν K G A
   exact (div_le_div_of_nonneg_left (abs_nonneg _) hc (hr _)).trans
     (div_le_div_of_nonneg_right (h.gradient_bound k _) hc.le)
 
-theorem empiricalPotential_bound (he : Orthonormal ℝ e) (h : (P s).Bounds ν K G A)
+theorem empiricalPotential_bound (he : Orthonormal ℝ e) (h : (P s).FirstOrderBounds K G)
     (i : Fin N) (x : Fin N → X) :
     ‖empiricalPotential e P i (s, x)‖ ≤ d * K := by
   apply norm_coordinate_sum he

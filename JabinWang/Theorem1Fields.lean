@@ -73,8 +73,8 @@ theorem theorem1_of_field_identities {ν : Measure X} [IsProbabilityMeasure ν]
     have hsub : Icc 0 s ⊆ Icc 0 t := Icc_subset_Icc_right hs.2
     refine (hweak s hs).toEntropyStep hN hs.1 hβ hσ hE hD hMc hm hρ
       (fun q hq => hmass q (hsub hq)) h₀ ?_ ?_
-    · exact fun i q hq => referenceScore_bound he (hP q (hsub hq)) hc (href q (hsub hq)).1 i
-    · exact fun i q hq => empiricalPotential_bound he (hP q (hsub hq)) i
+    · exact fun i q hq => referenceScore_bound he (hP q (hsub hq)).firstOrder hc (href q (hsub hq)).1 i
+    · exact fun i q hq => empiricalPotential_bound he (hP q (hsub hq)).firstOrder i
   · have hu := ae_integrable_spatial_score (u := u - v) hm hρ
       (fun i => (hend.particle i).sub (hend.reference i))
     filter_upwards [hu, ae_restrict_mem measurableSet_Icc] with s hscores hs

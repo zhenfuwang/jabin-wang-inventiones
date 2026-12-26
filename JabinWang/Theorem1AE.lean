@@ -69,7 +69,7 @@ theorem theorem1_ae_with_cost {ν : Measure X} [IsProbabilityMeasure ν]
       obtain ⟨hr0, hrm, hr1⟩ := href q (hsub hq)
       exact ⟨fun z => hc.trans_le (hr0 z), hrm, hr1⟩
     exact hw.toWeakFieldStep hN hs.1 he hK hm hρ
-      (fun q hq => hmass q (hsub hq)) hr (fun q hq => hP q (hsub hq))
+      (fun q hq => hmass q (hsub hq)) hr (fun q hq => (hP q (hsub hq)).firstOrder)
       (fun q hq => hdiv q (hsub hq))
   have hint : ∀ᵐ s ∂volume.restrict (Icc 0 t),
       H s ≤ H 0 + M * (1 + s * (1 + K ^ 2)) * |σ - σN| +
@@ -82,8 +82,8 @@ theorem theorem1_ae_with_cost {ν : Measure X} [IsProbabilityMeasure ν]
       (scoreEnergy_sub_eq_integral_spatialFisher hs.1 hm hρ hend.particle hend.reference).2
     have hbudget := hend.toEntropyStep hN hs.1 hβ hσ hE hD hMc hm hρ
       (fun q hq => hmass q (hsub hq)) h₀
-      (fun i q hq => referenceScore_bound he (hP q (hsub hq)) hc (href q (hsub hq)).1 i)
-      (fun i q hq => empiricalPotential_bound he (hP q (hsub hq)) i)
+      (fun i q hq => referenceScore_bound he (hP q (hsub hq)).firstOrder hc (href q (hsub hq)).1 i)
+      (fun i q hq => empiricalPotential_bound he (hP q (hsub hq)).firstOrder i)
     have hinitial : EntropyEndpoint (Measure.pi fun _ => ν) (ρ 0) (productDensity N (r 0)) := by
       have hp (x : Fin N → X) : 0 < productDensity N (r 0) x :=
         Finset.prod_pos fun i _ => hc.trans_le ((href 0 (left_mem_Icc.mpr ht)).1 (x i))

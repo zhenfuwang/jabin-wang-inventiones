@@ -17,7 +17,7 @@ open scoped RealInnerProductSpace ENNReal
 variable {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {N d : ℕ} {ν : Measure X} {ρ : ℝ → (Fin N → X) → ℝ} {r : ℝ → X → ℝ}
   {e : Fin d → E} {P : ℝ → InteractionFields X d} {R : ReferenceEquation X E}
-  {u : Fin N → ℝ × (Fin N → X) → E} {s σ σN D K G A δ : ℝ} {T : LiouvilleTests X E N d}
+  {u : Fin N → ℝ × (Fin N → X) → E} {s σ σN D K G δ : ℝ} {T : LiouvilleTests X E N d}
 
 /-- The time component of a sample from the space-time law lies in the
 integration interval, even for a density that vanishes on a large set. -/
@@ -101,7 +101,7 @@ bounds needed for the limit of the weak tests. -/
 theorem WeakLiouvilleStep.bounded_matrix
     (h : WeakLiouvilleStep ν ρ r u e P R T σ σN s δ) (hK : 0 ≤ K)
     (hr : ∀ q ∈ Icc 0 s, (∀ x, 0 < r q x) ∧ Measurable (r q) ∧ (∫ x, r q x ∂ν) = 1)
-    (hP : ∀ q ∈ Icc 0 s, (P q).Bounds ν K G A) (i : Fin N) (k : Fin (d * d)) :
+    (hP : ∀ q ∈ Icc 0 s, (P q).FirstOrderBounds K G) (i : Fin N) (k : Fin (d * d)) :
     MemLp (matrixFluctuation ν r P i k) ∞ (particleLaw (Measure.pi fun _ => ν) ρ s) := by
   refine memLp_top_of_bound (h.matrix i k) (2 * K) ?_
   filter_upwards [particleLaw_time (Measure.pi fun _ => ν) ρ s] with z hz
@@ -128,7 +128,7 @@ theorem WeakLiouvilleStep.toWeakFieldStep
     (hm : Measurable (Function.uncurry ρ)) (hp : ∀ q x, 0 ≤ ρ q x)
     (hmass : ∀ q ∈ Icc 0 s, (∫ x, ρ q x ∂(Measure.pi fun _ => ν)) = 1)
     (hr : ∀ q ∈ Icc 0 s, (∀ x, 0 < r q x) ∧ Measurable (r q) ∧ (∫ x, r q x ∂ν) = 1)
-    (hP : ∀ q ∈ Icc 0 s, (P q).Bounds ν K G A)
+    (hP : ∀ q ∈ Icc 0 s, (P q).FirstOrderBounds K G)
     (hD : ∀ q ∈ Icc 0 s, ∀ x, |R.divF q x| ≤ D) :
     WeakFieldStep (Measure.pi fun _ => ν) ρ (fun q => productDensity N (r q))
       u (referenceScore e r P) (empiricalPotential e P) (reducedInteraction ν ρ r u e P)

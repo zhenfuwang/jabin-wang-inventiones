@@ -22,14 +22,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {e : Fin d → E} {P : ℝ → InteractionFields (Cell d) d}
   {R : ReferenceEquation (Cell d) E} {T : LiouvilleTests (Cell d) E N d}
   {drift : ℝ → TestData (Fin N → Cell d) E N → ℝ} {δ : ℝ → ℝ}
-  {β σ σN K D G A : ℝ}
+  {β σ σN K D G : ℝ}
 
 /-- Dissipation and the empirical divergence estimate give a single
 entropy bound for all good time slices. -/
 theorem EntropySolutionOnTests.uniformParticleEntropy
     (h : EntropySolutionOnTests (torusVolume d) ρ u σN t T drift R.divF δ)
     (hβ : 0 < β) (hσ : β ≤ σN) (hD : 0 ≤ D) (he : Orthonormal ℝ e)
-    (hP : ∀ s ∈ Icc 0 t, (P s).Bounds (torusVolume d) K G A)
+    (hP : ∀ s ∈ Icc 0 t, (P s).FirstOrderBounds K G)
     (hdiv : ∀ q ∈ Icc 0 t, ∀ x, |R.divF q x| ≤ D)
     (hdata : ∀ᵐ s ∂volume.restrict (Icc 0 t),
       ReferenceAndKernel (torusVolume d) ρ r u e P R σ s (δ s)) :

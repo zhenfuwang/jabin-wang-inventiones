@@ -32,14 +32,14 @@ variable {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [InnerProductS
   {e : Fin d → E} {P : ℝ → InteractionFields X d}
   {R : ReferenceEquation X E} {T : LiouvilleTests X E N d}
   {drift : ℝ → TestData (Fin N → X) E N → ℝ} {δ : ℝ → ℝ}
-  {t β σ σN K D G A : ℝ}
+  {t β σ σN K D G : ℝ}
 
 /-- Mass conservation and entropy dissipation imply absolute integrability
 in time and space, without any regularity assumption at exceptional times. -/
 theorem EntropySolutionOnTests.spaceTime
     (h : EntropySolutionOnTests ν ρ u σN t T drift R.divF δ)
     (hβ : 0 < β) (hσ : β ≤ σN) (hD : 0 ≤ D) (he : Orthonormal ℝ e)
-    (hP : ∀ s ∈ Icc 0 t, (P s).Bounds ν K G A)
+    (hP : ∀ s ∈ Icc 0 t, (P s).FirstOrderBounds K G)
     (hdiv : ∀ q ∈ Icc 0 t, ∀ x, |R.divF q x| ≤ D)
     (hdata : ∀ᵐ s ∂volume.restrict (Icc 0 t), ReferenceAndKernel ν ρ r u e P R σ s (δ s)) :
     let m := Measure.pi (fun _ : Fin N => ν)

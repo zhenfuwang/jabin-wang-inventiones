@@ -43,7 +43,7 @@ theorem theorem1_of_weak_testing {ν : Measure X} [IsProbabilityMeasure ν]
       obtain ⟨hr0, hrm, hr1⟩ := href q (hsub hq)
       exact ⟨fun z => hc.trans_le (hr0 z), hrm, hr1⟩
     exact (hweak s hs).toWeakFieldStep hN hs.1 he hK hm hρ
-      (fun q hq => hmass q (hsub hq)) hr (fun q hq => hP q (hsub hq))
+      (fun q hq => hmass q (hsub hq)) hr (fun q hq => (hP q (hsub hq)).firstOrder)
       (fun q hq => hdiv q (hsub hq))
   exact theorem1_of_field_identities (ν := ν) (ρ := ρ) (r := r) (P := P) (u := u)
     (σ := σ) (σN := σN) (J := J) hN ht hβ hσ hK hE hD hc hA he hm hρ hmass href h₀ hP hH
