@@ -1,6 +1,7 @@
 import JabinWang.Compositions
 import JabinWang.Multinomial
 import JabinWang.EffectiveBound
+import JabinWang.Theorem3
 
 /-!
 # Quantitative propagation of chaos

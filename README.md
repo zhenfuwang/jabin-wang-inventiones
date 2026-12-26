@@ -6,9 +6,9 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
-The first goal is the combinatorial argument in Section 3 and its use in the
-proof of Theorem 3. The numbering below follows the preprint. The main
-propagation of chaos theorem is still open in this project.
+The project covers Lemmas 6–9 and a version of Theorem 3 with explicit
+control of the kernel on the diagonal. The numbering follows the preprint.
+Theorem 4 and the main propagation of chaos theorem are still open here.
 
 ## Build
 
@@ -40,3 +40,37 @@ function `Fin p → Fin q`. A label is a singleton when its fiber has cardinalit
 one. Each label used by an effective word occupies at least two positions,
 so the support has size at most $\lfloor p/2\rfloor$. The final bound in
 (49) uses real powers and also covers odd lengths.
+
+## Theorem 3 and Section 4
+
+Let $X_1,\ldots,X_N$ be independent with common probability law $\mu$.
+Fix a particle $a$ and set
+
+$$
+Z_a = \frac{1}{N}\left(\sum_{i=1}^N \psi(X_a,X_i)\right)^2.
+$$
+
+For a jointly measurable kernel with $|\psi|\leq B$ everywhere and
+$\int\psi(z,y)\,d\mu(y)=0$ for every $z$, the Lean theorem
+[`interactionEnergy_exp_bound`](JabinWang/Theorem3.lean) proves integrability
+and the uniform estimate
+
+$$
+\mathbb{E}\exp(Z_a) \leq \frac{1}{1-(eB)^2} \qquad (eB<1).
+$$
+
+At $B<1/(2e)$, [`theorem3_pointwise`](JabinWang/Theorem3.lean) gives
+$4/3$ as an upper bound for the exponential integral in (22). The result
+works on any probability space. The argument uses a different count from (53)–(54).
+
+1. [Expand the moment](JabinWang/Expansion.lean) of order $k$ into words of
+   length $2k$. Each product has absolute value at most $B^{2k}$.
+2. [Integrate out a singleton](JabinWang/Cancellation.lean) using Fubini.
+   Only the distinguished label $a$ may occur exactly once.
+3. [Count supports](JabinWang/Distinguished.lean). If $s$ labels occur, then
+   $2s\le 2k+1$, so $s\le k$. When $k\le N$, extend each support to a set of
+   size $k$. This covers all surviving words by at most $\binom Nk k^{2k}$
+   choices. For $k>N$, use the count $N^{2k}$ of all words.
+4. [Normalize both counts](JabinWang/MomentBound.lean) to get
+   $\mathbb E[Z_a^k]/k!\le ((eB)^2)^k$. [Integrate the exponential series](JabinWang/ExponentialMoment.lean)
+   using this summable majorant.
