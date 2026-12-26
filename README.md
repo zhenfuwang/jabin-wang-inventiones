@@ -108,10 +108,9 @@ for an unbounded shear.
 
 ### Compactly supported time tests
 
-[Theorem 1 with local tests](JabinWang/InteriorEstimate.lean) gives the
-same estimate almost everywhere using only smooth time cutoffs with
-compact support in $(-\infty,T)$. Tests may be nonzero at the initial
-time. On the particle side, [Definition 2](JabinWang/InteriorParticle.lean)
+[Theorem 1 with local tests](JabinWang/Theorem1Interior.lean) uses only
+smooth time cutoffs with compact support in $(-\infty,T)$. Tests may
+be nonzero at the initial time. On the particle side, [Definition 2](JabinWang/InteriorParticle.lean)
 requires finiteness of the regular current on these tests and the
 inequality (8) for almost every time. Integrability of the scalar
 interaction through $T$ is unnecessary.
@@ -123,7 +122,29 @@ In the [reference equation](JabinWang/InteriorFlux.lean), mass conservation
 and the spatial estimates give integrability through $T$ and recover
 arbitrary moving tests. The essential first-order size is monotone in
 the length of the interval. A countable exhaustion therefore gives
-one bound with the same full-interval coefficient.
+[one bound](JabinWang/InteriorEstimate.lean) with the same full-interval
+coefficient.
+
+The conclusion of `theorem1_interior` holds almost everywhere for the
+input densities and at **every** time for selected representatives.
+
+- [Overlapping intervals](JabinWang/InteriorJoint.lean) determine a single
+  weakly continuous joint law on $[0,T)$. Every interior slice and the
+  initial law are uniquely determined up to spatial null sets.
+- [Entropy compactness](JabinWang/EntropyCompactness.lean) gives a terminal
+  density along times when the entropy approaches its lower limit.
+  [Selecting this law](JabinWang/ClosedTraces.lean) makes the entropy
+  lower semicontinuous on $[0,T]$. Its [cluster property](JabinWang/EssentialCluster.lean)
+  refers to the original densities and ignores any null set of times.
+- The [dual test argument](JabinWang/TraceEstimate.lean) proves finiteness
+  and the estimate for **every** such cluster law. The local formulation
+  alone does not assert uniqueness of the terminal cluster. If the
+  original densities have continuous traces, `theorem1_interior_continuous`
+  applies to them directly, including at $T$.
+
+The [checks](Checks/Interior.lean) apply this construction to an
+unbounded shear and show that changing a terminal value alone cannot
+alter the limiting uniform law.
 
 ### First-order interaction estimate
 
