@@ -23,6 +23,7 @@ import Checks.Axioms.SpaceTime
 import Checks.Axioms.PairAction
 import Checks.Axioms.Particles
 import Checks.Axioms.Marginals
+import Checks.Axioms.FinitePower
 import Checks.Axioms.Uniform
 
 /-!
