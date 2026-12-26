@@ -1,0 +1,11 @@
+name = "JabinWang"
+version = "0.1.0"
+defaultTargets = ["JabinWang"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "JabinWang"
