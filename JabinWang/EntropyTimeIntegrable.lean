@@ -20,6 +20,43 @@ variable {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [InnerProductS
   {t β σ σN K D G A B : ℝ}
 
 /-- At a good time the diffusion absorbs the score in the empirical divergence. -/
+theorem entropy_bound_of_dissipation {s δ : ℝ}
+    (hs : s ∈ Icc 0 t) (hβ : 0 < β) (hσ : β ≤ σN) (hD : 0 ≤ D) (he : Orthonormal ℝ e)
+    (hm : Measurable (Function.uncurry ρ)) (hρ : ∀ q x, 0 ≤ ρ q x)
+    (hmass : ∀ q ∈ Icc 0 t, (∫ x, ρ q x ∂(Measure.pi fun _ => ν)) = 1)
+    (hP : ∀ q ∈ Icc 0 t, (P q).Bounds ν K G A)
+    (hent : Integrable (fun x => ρ s x * Real.log (ρ s x)) (Measure.pi fun _ => ν))
+    (hu : ∀ i, MemLp (u i) 2 (particleLaw (Measure.pi fun _ => ν) ρ s))
+    (hemp : ∀ i, MemLp (empiricalPotential e P i) 2 (particleLaw (Measure.pi fun _ => ν) ρ s))
+    (hpair : DensityDivergencePairing (Measure.pi fun _ => ν) ρ s u (empiricalPotential e P) δ)
+    (hext : Integrable (liftSum N R.divF) (particleLaw (Measure.pi fun _ => ν) ρ s))
+    (hdiss : logPairing (Measure.pi fun _ => ν) (ρ s) (ρ s) +
+      σN * scoreEnergy (particleLaw (Measure.pi fun _ => ν) ρ s) u ≤
+        logPairing (Measure.pi fun _ => ν) (ρ 0) (ρ 0) -
+          (∫ z, liftSum N R.divF z ∂particleLaw (Measure.pi fun _ => ν) ρ s) - δ)
+    (hdiv : ∀ q ∈ Icc 0 t, ∀ x, |R.divF q x| ≤ D) :
+    ‖logPairing (Measure.pi fun _ => ν) (ρ s) (ρ s)‖ ≤
+      logPairing (Measure.pi fun _ => ν) (ρ 0) (ρ 0) + N * t * ((d * K) ^ 2 / (2 * β) + D) := by
+  have hp : FiniteEntropyDensity (Measure.pi fun _ => ν) (ρ s) :=
+    ⟨ae_of_all _ (hρ s), hmass s hs, hent⟩
+  have hpos : 0 ≤ logPairing (Measure.pi fun _ => ν) (ρ s) (ρ s) := by
+    simpa [normalizedEntropy, logPairing] using hp.normalizedEntropy_nonneg 1
+  rw [Real.norm_eq_abs, abs_of_nonneg hpos]
+  have hsub : Icc 0 s ⊆ Icc 0 t := Icc_subset_Icc_right hs.2
+  have hmass' := fun q hq => hmass q (hsub hq)
+  have hF := external_divergence_le hs.1 hm hρ hmass'
+    (fun q hq => hdiv q (hsub hq)) hext
+  have hw := scoreEnergy_le_of_bound hs.1 hm hρ hmass' hemp
+    (fun i q hq => empiricalPotential_bound he (hP q (hsub hq)) i)
+  have hW := div_le_div_of_nonneg_right hw (by positivity : 0 ≤ 2 * β)
+  rw [mul_div_assoc] at hW
+  have htime := mul_le_mul_of_nonneg_left hs.2 (Nat.cast_nonneg N : (0 : ℝ) ≤ N)
+  have hdiff := mul_le_mul_of_nonneg_right (show β / 2 ≤ σN by linarith)
+    (scoreEnergy_nonneg (particleLaw (Measure.pi fun _ => ν) ρ s) u)
+  linarith only [hdiss, hpair.score hm hρ, hF, hW, hdiff,
+    scoreCross_young hβ hu hemp,
+    mul_le_mul_of_nonneg_right htime (by positivity : 0 ≤ (d * K) ^ 2 / (2 * β) + D)]
+
 theorem WeakLiouvilleStep.entropy_bound {s δ : ℝ}
     (h : WeakLiouvilleStep ν ρ r u e P R T σ σN s δ)
     (hs : s ∈ Icc 0 t) (hβ : 0 < β) (hσ : β ≤ σN) (hD : 0 ≤ D) (he : Orthonormal ℝ e)
@@ -28,26 +65,9 @@ theorem WeakLiouvilleStep.entropy_bound {s δ : ℝ}
     (hP : ∀ q ∈ Icc 0 t, (P q).Bounds ν K G A)
     (hdiv : ∀ q ∈ Icc 0 t, ∀ x, |R.divF q x| ≤ D) :
     ‖logPairing (Measure.pi fun _ => ν) (ρ s) (ρ s)‖ ≤
-      logPairing (Measure.pi fun _ => ν) (ρ 0) (ρ 0) + N * t * ((d * K) ^ 2 / (2 * β) + D) := by
-  have hp : FiniteEntropyDensity (Measure.pi fun _ => ν) (ρ s) :=
-    ⟨ae_of_all _ (hρ s), hmass s hs, h.entropy⟩
-  have hpos : 0 ≤ logPairing (Measure.pi fun _ => ν) (ρ s) (ρ s) := by
-    simpa [normalizedEntropy, logPairing] using hp.normalizedEntropy_nonneg 1
-  rw [Real.norm_eq_abs, abs_of_nonneg hpos]
-  have hsub : Icc 0 s ⊆ Icc 0 t := Icc_subset_Icc_right hs.2
-  have hmass' := fun q hq => hmass q (hsub hq)
-  have hF := external_divergence_le hs.1 hm hρ hmass'
-    (fun q hq => hdiv q (hsub hq)) h.external
-  have hw := scoreEnergy_le_of_bound hs.1 hm hρ hmass' h.empirical
-    (fun i q hq => empiricalPotential_bound he (hP q (hsub hq)) i)
-  have hW := div_le_div_of_nonneg_right hw (by positivity : 0 ≤ 2 * β)
-  rw [mul_div_assoc] at hW
-  have htime := mul_le_mul_of_nonneg_left hs.2 (Nat.cast_nonneg N : (0 : ℝ) ≤ N)
-  have hdiff := mul_le_mul_of_nonneg_right (show β / 2 ≤ σN by linarith)
-    (scoreEnergy_nonneg (particleLaw (Measure.pi fun _ => ν) ρ s) u)
-  linarith only [h.dissipation, h.empirical_div.score hm hρ, hF, hW, hdiff,
-    scoreCross_young hβ h.particle h.empirical,
-    mul_le_mul_of_nonneg_right htime (by positivity : 0 ≤ (d * K) ^ 2 / (2 * β) + D)]
+      logPairing (Measure.pi fun _ => ν) (ρ 0) (ρ 0) + N * t * ((d * K) ^ 2 / (2 * β) + D) :=
+  entropy_bound_of_dissipation hs hβ hσ hD he hm hρ hmass hP h.entropy h.particle
+    h.empirical h.empirical_div h.external h.dissipation hdiv
 
 /-- The weak entropy inequality at almost every time suffices for the
 time-integrability input of the Gronwall argument. -/

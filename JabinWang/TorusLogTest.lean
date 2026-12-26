@@ -65,8 +65,25 @@ noncomputable def torusLogSequence (N : ℕ) (r : ℝ → Cell d → ℝ) (e : F
     TestData (Fin N → Cell d) E N :=
   (classicalTest e (smoothSeq (cellTimeVolume d) (fun z => Real.log (r z.1 z.2)) n)).lift N
 
-/-- Closure for any restriction of the test class containing this sequence. -/
-theorem TorusLogRegularity.closure_for (h : TorusLogRegularity ρ r P e R t)
+/-- Weighted convergence of the unbounded derivatives at one endpoint.
+The same mollifier is used for the logarithm and all its derivatives. -/
+def LogDerivativeLimits (ρ : ℝ → (Fin N → Cell d) → ℝ) (r : ℝ → Cell d → ℝ)
+    (P : ℝ → InteractionFields (Cell d) d) (e : Fin d → E) (R : ReferenceEquation (Cell d) E)
+    (s : ℝ) : Prop :=
+  ∀ i : Fin N,
+    let μ := (particleLaw (Measure.pi fun _ => torusVolume d) ρ s).map (timePosition i)
+    let approx := fun a => LpApproximation μ 1 (smoothSeq (cellTimeVolume d) a) a
+    approx (ParticleTest.logData r P e R).dt ∧
+      ∀ k, approx ((ParticleTest.logData r P e R).hessian k)
+
+/-- The trace and gradient estimates are independent of the method
+used to control the time derivative and the Hessian. -/
+theorem torus_closure_of_limits
+    (hd : PeriodicDerivatives (fun z => Real.log (r z.1 z.2))
+      (ParticleTest.logData r P e R).dt (logComponent r P) (ParticleTest.logData r P e R).hessian)
+    (hbounded : ∃ C, ∀ z : ℝ × Cell d, ‖Real.log (r z.1 z.2)‖ ≤ C)
+    (hgradient : ∃ B, ∀ j z, ‖logComponent r P j z‖ ≤ B)
+    (hlimits : LogDerivativeLimits ρ r P e R s)
     {T : LiouvilleTests (Cell d) E N d}
     (hadm : ∀ n, T.admissible (torusLogSequence N r e n))
     (hblock : T.hessian = (torusTests N e).hessian)
@@ -81,12 +98,11 @@ theorem TorusLogRegularity.closure_for (h : TorusLogRegularity ρ r P e R t)
   have ht : ({0, s} : Set ℝ) ⊆ Icc 0 t := by
     simp only [insert_subset_iff, singleton_subset_iff]
     exact ⟨left_mem_Icc.mpr (hs.1.trans hs.2), hs⟩
-  have hd := h.derivatives
   refine LogTestClosure.of_marginals S (fun q _ => ⟨hm.of_uncurry_left, hp q⟩)
     (fun q hq => hr q (ht hq)) hadm
     (fun n i k => by rw [hblock]; exact torusTests_hessian he _ i k) ?_ ?_
   · intro q hq i
-    obtain ⟨C, hb⟩ := h.bounded
+    obtain ⟨C, hb⟩ := hbounded
     haveI : IsProbabilityMeasure (m.withDensity (fun x => ENNReal.ofReal (ρ q x))) :=
       isProbabilityMeasure_withDensity_of_mass (hp q) (hmass q (ht hq))
     exact smoothSeq_trace (μ := cellTimeVolume d) (ι := fun x => (q, x))
@@ -96,23 +112,44 @@ theorem TorusLogRegularity.closure_for (h : TorusLogRegularity ρ r P e R t)
     haveI : IsFiniteMeasure (particleLaw m ρ s) :=
       particleLaw_finite hm hp (fun q hq => hmass q (Icc_subset_Icc_right hs.2 hq))
     have hac : μ ≪ cellTimeVolume d := timePosition_ac ρ s i
-    have hle : μ ≤ (particleLaw m ρ t).map (timePosition i) :=
-      Measure.map_mono (particleLaw_mono m ρ hs.2)
-        (measurable_fst.prodMk ((measurable_pi_apply i).comp measurable_snd))
-    have henv := h.envelopes i
     refine ⟨?_, ?_, ?_⟩
-    · obtain ⟨b, hb, hbound⟩ := henv.1.mono hle
-      simp only [S, f, hd.time_eq]
-      exact smoothSeq_lp hac one_ne_zero ENNReal.one_ne_top hd.time_integrable hb hbound
-    · obtain ⟨B, hb⟩ := h.gradient
+    · simp only [S, f, hd.time_eq]
+      exact (hlimits i).1
+    · obtain ⟨B, hb⟩ := hgradient
       simp only [S, f, hd.grad_eq]
       exact LpApproximation.sum_smul (g := fun j => smoothSeq (cellTimeVolume d) (logComponent r P j))
         (f := logComponent r P) e (fun j => smoothSeq_lp_bounded hac (by norm_num) (by norm_num)
           (hd.grad_integrable j) (hb j))
     · intro k
-      obtain ⟨b, hb, hbound⟩ := (henv.2 k).mono hle
       simp only [S, f, hd.hessian_eq]
-      exact smoothSeq_lp hac one_ne_zero ENNReal.one_ne_top (hd.hess_integrable k) hb hbound
+      exact (hlimits i).2 k
+
+/-- Closure for any restriction of the test class containing this sequence. -/
+theorem TorusLogRegularity.closure_for (h : TorusLogRegularity ρ r P e R t)
+    {T : LiouvilleTests (Cell d) E N d}
+    (hadm : ∀ n, T.admissible (torusLogSequence N r e n))
+    (hblock : T.hessian = (torusTests N e).hessian)
+    (he : Orthonormal ℝ e) (hs : s ∈ Icc 0 t)
+    (hm : Measurable (Function.uncurry ρ)) (hp : ∀ q x, 0 ≤ ρ q x)
+    (hmass : ∀ q ∈ Icc 0 t, (∫ x, ρ q x ∂(Measure.pi fun _ => torusVolume d)) = 1)
+    (hr : ∀ q ∈ Icc 0 t, ∀ x, 0 < r q x) :
+    LogTestClosure (torusVolume d) ρ r P e R T s := by
+  refine torus_closure_of_limits h.derivatives h.bounded h.gradient ?_
+    hadm hblock he hs hm hp hmass hr
+  intro i
+  let m := Measure.pi (fun _ : Fin N => torusVolume d)
+  let μ := (particleLaw m ρ s).map (timePosition i)
+  have hac : μ ≪ cellTimeVolume d := timePosition_ac ρ s i
+  have hle : μ ≤ (particleLaw m ρ t).map (timePosition i) :=
+    Measure.map_mono (particleLaw_mono m ρ hs.2)
+      (measurable_fst.prodMk ((measurable_pi_apply i).comp measurable_snd))
+  have henv := h.envelopes i
+  constructor
+  · obtain ⟨b, hb, hbound⟩ := henv.1.mono hle
+    exact smoothSeq_lp hac one_ne_zero ENNReal.one_ne_top h.derivatives.time_integrable hb hbound
+  · intro k
+    obtain ⟨b, hb, hbound⟩ := (henv.2 k).mono hle
+    exact smoothSeq_lp hac one_ne_zero ENNReal.one_ne_top (h.derivatives.hess_integrable k) hb hbound
 
 /-- The logarithmic product belongs to the weighted closure of smooth
 periodic tests. The time derivatives and Hessians converge in L¹ and

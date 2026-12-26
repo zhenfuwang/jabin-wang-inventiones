@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Torus.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Reference.lean)
 is proved under explicit analytic hypotheses. The full PDE theorem remains open.
 
 ## Build
@@ -31,7 +31,7 @@ dependencies of the main results.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1Torus.lean) proves the following
+[Theorem 1 on the torus](JabinWang/Theorem1Reference.lean) proves the following
 conditional estimate for the joint density $\rho_N$ relative to the product
 of the one-particle density $r$. The parameter $k$ measures the size of the bounded kernel representatives.
 
@@ -45,13 +45,21 @@ H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
 $$
 
-[The torus version](JabinWang/Theorem1Torus.lean) gives two conclusions from
-the almost-everywhere entropy dissipation inequality (8).
+The [reference density formulation](JabinWang/Theorem1Reference.lean)
+starts with weak derivatives of $r$ and the almost-everywhere entropy
+dissipation inequality (8). The conclusions depend on the available
+time traces.
 
 | Lean theorem | Times covered | Additional time condition |
 | --- | --- | --- |
-| `theorem1_torus_ae` | Almost every $t\in[0,T]$ | None beyond the weak solution and field hypotheses |
-| `theorem1_torus` | Every $t\in[0,T]$ | Lower semicontinuity of the chosen relative entropy representative |
+| [`theorem1_torus_moments_ae`](JabinWang/Theorem1Moments.lean) | Almost every $t\in[0,T]$ | None beyond the solution and field hypotheses |
+| [`theorem1_torus_test_trace`](JabinWang/Theorem1Reference.lean) | Every time for the dual bound of a fixed smooth joint test, $T>0$ | Weak time balance for this test |
+| [`theorem1_torus_reference`](JabinWang/Theorem1Reference.lean) | Every $t\in[0,T]$, with finite and lower semicontinuous relative entropy | Weak continuity of the joint law against smooth periodic tests |
+
+The first result takes logarithmic derivatives as input. Apply
+[`TorusReferenceMoments.log`](JabinWang/LogReference.lean) to use the
+same reference hypotheses as in the other two results. The earlier
+[envelope formulation](JabinWang/Theorem1Torus.lean) remains available.
 
 The bound includes $k=0$ and $\sigma_N=\sigma$. At $T=0$ the pointwise
 result follows directly from the initial value. An almost-everywhere
@@ -84,11 +92,38 @@ follows from (8), the empirical divergence pairing, Young's inequality
 and the bound on $\log r$. [The entropy comparison](JabinWang/Theorem1AE.lean)
 uses Fisher information and the interaction integral up to each good time.
 [Almost-everywhere Grönwall](JabinWang/AlmostEverywhereTime.lean) bounds a
-continuous majorant. Lower semicontinuity then extends the estimate to
-every time if the interval has positive length. [Exceptional-time tests](Checks/ExceptionalTime.lean)
+continuous majorant. For $T>0$, first pass to all times for each smooth
+joint test. The [distributional trace](JabinWang/DistributionalTrace.lean)
+is the unique continuous representative of its scalar pairing on the
+closed interval, whenever the weak time balance holds for that test.
+
+For densities $p$ and $q$ of mass one, with $q>0$, consider
+
+$$
+D_\varphi(p,q)=\int p\varphi+1-\int q e^\varphi.
+$$
+
+A [uniform bound on this functional](JabinWang/EntropyDual.lean) over
+bounded measurable tests implies both integrability of $p\log(p/q)$
+and the same bound on its integral. The proof truncates the log ratio
+and uses Fatou's lemma, treating $p=0$ separately. On the joint torus,
+[periodizing and smoothing](JabinWang/PeriodicEntropyTests.lean) gives
+bounded smooth tests converging almost everywhere. The common bound
+allows [passage to the limit](JabinWang/EntropyTestContinuity.lean)
+under both densities.
+
+For a weakly continuous joint law, [this dual argument](JabinWang/EntropyTraces.lean)
+proves the all-time estimate without assuming finite relative entropy
+at exceptional times. It then proves lower semicontinuity. A representative
+for each scalar pairing alone does not identify a common density. Also,
+the one-particle marginals alone do not determine the joint entropy.
+
+[Exceptional-time tests](Checks/ExceptionalTime.lean)
 show why a single modified endpoint can violate the pointwise estimate.
 [A unit source](Checks/WeakTimeBalance.lean) checks the sign of the time
-derivative and the initial value term.
+derivative and the initial value term. [Entropy tests](Checks/EntropyLimits.lean)
+cover a density vanishing on one atom, a discontinuous joint test and
+the terminal bound for the uniform law.
 
 ### Constructing smooth torus tests
 
@@ -119,6 +154,97 @@ The abstract [weak testing theorem](JabinWang/Theorem1Weak.lean) remains
 available for other test classes when the weak data hold at every endpoint.
 Its proof uses the [field estimates](JabinWang/Theorem1Fields.lean) and
 [relative entropy balance](JabinWang/Theorem1.lean).
+
+### From reference derivatives to weighted convergence
+
+The [reference hypotheses](JabinWang/ReferenceMoments.lean) concern $r$
+on a periodic cover of space-time. They require a bounded continuous
+density bounded away from zero, a bounded spatial gradient, and weak
+derivatives with local exponential moments for $\partial_t r$ and each
+Hessian entry. The gradient and the derivatives have measurable representatives.
+
+1. [Linear growth of the spatial $L^p$ norms](JabinWang/PeriodicLpGrowth.lean)
+   for integer $p$ yields an exponential moment by the factorial bound.
+   Periodicity extends integrability from the fundamental cell to compact
+   subsets of the cover. For $H=\sum_{i,j}|\partial_{ij}r|$,
+   [`TorusReferenceMoments.of_growth`](JabinWang/ReferenceGrowth.lean)
+   uses this growth for $H$ and an almost-everywhere estimate
+   $|\partial_t r|\le C H + B$. The latter follows from the trace identity
+   and bounded $\partial_t r-\sigma\Delta r$.
+2. The [weak logarithm and quotient rules](JabinWang/WeakLogChain.lean)
+   identify the derivatives of $\log r$. Boundedness of $1/r$ and of
+   the gradient transfers the exponential moments to the log derivatives.
+3. The [space-time entropy estimate](JabinWang/SpaceTimeEntropy.lean)
+   follows from (8) before using the logarithmic test. It bounds the
+   negative part of $\rho_N\log\rho_N$ as well as its integral.
+4. [Convolution](JabinWang/SmoothedMoments.lean) gives uniform exponential
+   moments of the smoothed fields on the observation cylinder. The
+   [weighted limit](JabinWang/EntropyWeightedLimit.lean) uses entropy
+   and a cutoff to control the tails. [Projection to each particle](JabinWang/WeightedSmoothing.lean)
+   gives the required $L^1$ convergence for the time derivative and Hessian.
+   Boundedness suffices for $L^2$ convergence of the gradient.
+5. [`TorusLogMoments.limits`](JabinWang/TorusLogMoments.lean) supplies
+   this convergence on the full interval. Restriction gives all shorter
+   intervals with the same approximating sequence.
+
+<details>
+<summary>Lean example with unit reference density and zero derivative fields</summary>
+
+The example verifies the weak derivative of the constant density against
+arbitrary compactly supported tests. It then applies the growth criterion
+at $A=0$ and the chain rules in any spatial dimension.
+
+```lean
+import JabinWang
+
+/-!
+# The growth criterion for the unit reference density
+
+Check the weak derivatives on the Euclidean cover directly and recover
+the logarithmic hypotheses through the growth criterion.
+-/
+
+namespace JabinWang.Checks
+open MeasureTheory
+
+variable {d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+private theorem weak_one (v : ℝ × Cell d) :
+    WeakPartial (cellTimeVolume d) (fun _ => 1) (fun _ => 0) v := by
+  intro ψ hψ hs
+  have hdψ : Continuous (fun x => fderiv ℝ ψ x v) :=
+    (hψ.continuous_fderiv (by simp)).clm_apply continuous_const
+  have h := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
+    (f := fun _ => (1 : ℝ)) (g := ψ) (v := v) (μ := cellTimeVolume d)
+    (by simp)
+    (by simpa using hdψ.integrable_of_hasCompactSupport (μ := cellTimeVolume d) (hs.fderiv_apply ℝ v))
+    (by simpa using hψ.continuous.integrable_of_hasCompactSupport (μ := cellTimeVolume d) hs)
+    (differentiable_const _) (hψ.differentiable (by simp))
+  simpa using h
+
+example {e : Fin d → E} (he : Orthonormal ℝ e) :
+    let P : ℝ → InteractionFields (Cell d) d := fun _ => ⟨0, 0, 0, 0⟩
+    let R : ReferenceEquation (Cell d) E := ⟨0, 0, 0, 0, 0⟩
+    TorusLogMoments (fun _ _ => 1) P e R := by
+  intro P R
+  refine TorusReferenceMoments.log ?_ he
+  refine TorusReferenceMoments.of_growth (A := 0) (C := 0) (B := 0)
+    ?_ ⟨1, zero_lt_one, fun _ => le_rfl⟩ ⟨1, fun _ => le_rfl⟩
+    ⟨0, by simp [P]⟩ (fun _ => measurable_const) measurable_const
+    (fun _ => measurable_const) (fun _ _ _ => rfl) le_rfl ?_ ?_
+  · refine ⟨continuous_const, fun _ _ => rfl, continuous_const.locallyIntegrable,
+      fun _ => continuous_const.locallyIntegrable, fun _ => continuous_const.locallyIntegrable,
+      weak_one _, fun _ => weak_one _, ?_⟩
+    simp [WeakPartial, P]
+  · filter_upwards with s
+    intro n _
+    simp [P]
+  · simp [R]
+
+end JabinWang.Checks
+```
+
+</details>
 
 ### Weak tests and singular kernels
 
@@ -238,20 +364,21 @@ point mass against a uniform binary product law and a zero envelope.
 
 ### Analytic inputs still open
 
-- The torus theorem assumes [`TorusLogRegularity`](JabinWang/TorusLogTest.lean).
-  It needs a bounded continuous periodic lift of $\log r$ extended across
-  the time endpoints, a bounded spatial gradient and the indicated weak
-  derivatives. The smoothed time derivative and Hessian entries require
-  integrable majorants under each space-time marginal. Deriving these
-  hypotheses from the paper's $L^\infty_t W^{2,p}_x$ bounds and equation
-  (2) remains open.
+- The reference density needs an extension across both time endpoints
+  with the stated periodic weak derivatives, positivity and bounds.
+  The growth criterion uses spatial $L^p$ bounds on almost every time
+  slice of the extension and a bound on the lower order terms on the
+  cover. Constructing this extension from the paper's hypotheses on
+  $[0,T]$ and equation (2) remains open.
 - The [solution and field hypotheses](JabinWang/Definition2.lean) include
   the score representation of the density gradient, an integrable source
   for each time test, and the duality formula for the drift. For the PDE,
   one must justify these representations, the convergence of empirical
-  and mean divergence actions, and the required integrability. A
-  lower semicontinuous entropy representative still needs to be identified
-  to use the pointwise version.
+  and mean divergence actions, and the required integrability.
+- The all-time entropy estimate requires a joint density representing the
+  continuous traces of all smooth joint tests. The existing particle
+  equation only tests sums of one-particle functions. Constructing the
+  joint representative from the full distributional PDE remains open.
 - The kernel decomposition and its bounds must be obtained from the
   negative Sobolev norms in the paper. This includes the diagonal
   convention, the weak double divergence condition and the Hessian
