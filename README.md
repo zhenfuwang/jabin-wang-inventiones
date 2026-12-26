@@ -66,6 +66,15 @@ gives it at every time if the reference is continuous and the joint law
 is continuous against smooth tests. For $T=0$ see
 [`theorem1_extended_zero`](JabinWang/Theorem1Extended.lean).
 
+The stronger [`theorem1_closed`](JabinWang/Theorem1Closed.lean) also
+proves the full dissipation inequality (8) at every time for the **same**
+representatives, retaining the original weak gradient. The [terminal
+slice test](Checks/TerminalSlice.lean) explains why a choice of trace
+matters. Replacing just the last law of a uniform flow by a product of
+probability densities on a strip preserves Definition 2. The assigned
+value gives $H_N(T)=2>1/N$, whereas the selected law is uniform and
+satisfies both inequalities.
+
 Both equations act on one smooth space-time test periodic in space with
 [compact time support](JabinWang/CompactTime.lean) in $(-\infty,T)$.
 In [equation (6)](JabinWang/CompactParticle.lean) the regular term is
@@ -87,8 +96,9 @@ identify the interaction with the integral of the slice actions.
 The [product rule](JabinWang/RateProduct.lean) and
 [cutoff argument](JabinWang/CompactBalance.lean) recover the initial
 pairing. For finite initial entropy,
-[`CompactEntropySolution.limits`](JabinWang/CompactLimits.lean) proves
-convergence of the regularizations in (6) and (8). The
+[`CompactEntropySolution.limits_closed`](JabinWang/ClosedDissipation.lean)
+proves convergence of the regularizations in (6) and (8) on every initial
+interval, even for moving tests without a cutoff at the last time. The
 [shear example](Checks/Compact.lean) checks the complete implication
 for an unbounded external field.
 
@@ -114,6 +124,22 @@ for an unbounded external field.
   agrees with the real-valued formula and the selected laws have the
   trace properties described below. [Tests](Checks/Extended.lean) include
   the unbounded shear, a zero time interval and both vacuum conventions.
+
+#### Closing the entropy inequality
+
+Starting from (8) at almost every time and finite initial entropy,
+the [energy estimate](JabinWang/EntropyBudget.lean) absorbs half the
+diffusion to bound the cumulative Fisher information uniformly in time.
+[Exhaustion by shorter intervals](JabinWang/FisherEndpoint.lean) proves
+finiteness and measurability up to $T$. Consequently the two integrated
+divergences and the Fisher integral are [continuous functions of the
+endpoint](JabinWang/ClosedProduction.lean). Passing the **original**
+inequality to a [weak cluster law](JabinWang/TraceDissipation.lean) by
+lower semicontinuity retains the coefficient $\sigma_N$ in (8).
+The [closed entropy solution](JabinWang/ClosedDissipation.lean) records
+this inequality in extended reals, along with the finite formulas and
+convergence of the singular actions when the initial entropy is finite.
+No uniqueness of terminal traces is used.
 
 #### Finite initial entropy
 

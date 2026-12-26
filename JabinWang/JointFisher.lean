@@ -50,14 +50,13 @@ theorem FisherData.integrable_inner (h : FisherData ρ w s)
 
 /-- Joint spatial gradient testing implies the integrated gradient
 identity for every smooth periodic space-time test of one particle. -/
-theorem fisherGradient_of_joint (hm : Measurable (Function.uncurry ρ))
+theorem FisherData.gradient (hs : FisherData ρ w s) (hst : s ∈ Icc 0 t)
+    (hm : Measurable (Function.uncurry ρ))
     (hp : ∀ s x, 0 ≤ ρ s x)
     (hmass : ∀ s ∈ Icc 0 t, (∫ x, ρ s x ∂Measure.pi fun _ => torusVolume d) = 1)
     (he : Orthonormal ℝ e)
-    (hf : ∀ᵐ s ∂volume.restrict (Icc 0 t), FisherData ρ w s)
     (hj : ∀ᵐ s ∂volume.restrict (Icc 0 t), JointGradient ρ w e s) :
-    ∀ᵐ s ∂volume.restrict (Icc 0 t), FisherGradient ρ w e s := by
-  filter_upwards [hf, ae_restrict_mem measurableSet_Icc] with s hs hst
+    FisherGradient ρ w e s := by
   let m := Measure.pi (fun _ : Fin N => torusVolume d)
   let μ := (volume.restrict (Ioc 0 s)).prod m
   have hsub : Ioc 0 s ⊆ Icc 0 t := Ioc_subset_Icc_self.trans (Icc_subset_Icc_right hst.2)
@@ -100,5 +99,15 @@ theorem fisherGradient_of_joint (hm : Measurable (Function.uncurry ρ))
     rw [show fderiv ℝ (fun y : Fin N → Cell d => φ (q, y i)) x = _ from hd']
     simp [spacePartial, spaceAxis]
   simpa only [hder, timePosition] using hq i j _ (hslice.configuration i)
+
+theorem fisherGradient_of_joint (hm : Measurable (Function.uncurry ρ))
+    (hp : ∀ s x, 0 ≤ ρ s x)
+    (hmass : ∀ s ∈ Icc 0 t, (∫ x, ρ s x ∂Measure.pi fun _ => torusVolume d) = 1)
+    (he : Orthonormal ℝ e)
+    (hf : ∀ᵐ s ∂volume.restrict (Icc 0 t), FisherData ρ w s)
+    (hj : ∀ᵐ s ∂volume.restrict (Icc 0 t), JointGradient ρ w e s) :
+    ∀ᵐ s ∂volume.restrict (Icc 0 t), FisherGradient ρ w e s := by
+  filter_upwards [hf, ae_restrict_mem measurableSet_Icc] with s hs hst
+  exact hs.gradient hst hm hp hmass he hj
 
 end JabinWang

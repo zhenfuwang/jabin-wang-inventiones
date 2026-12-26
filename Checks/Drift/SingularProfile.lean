@@ -75,7 +75,7 @@ theorem singularProfile_not_memLp :
   rw [← Real.rpow_mul_natCast hx.1, show (-1 / 2 : ℝ) * ((2 : ℕ) : ℝ) = -1 by norm_num,
     Real.rpow_neg_one]
 
-private theorem shear_projection :
+theorem shear_projection :
     MeasurePreserving (fun x : Cell 2 => x 1) (torusVolume 2) (volume.restrict (Ico 0 1)) := by
   letI : IsProbabilityMeasure (volume.restrict (Ico (0 : ℝ) 1)) :=
     ⟨by rw [Measure.restrict_apply_univ, Real.volume_Ico]; simp⟩
