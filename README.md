@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Weak.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Torus.lean)
 is proved under explicit analytic hypotheses. The full PDE theorem remains open.
 
 ## Build
@@ -31,7 +31,7 @@ dependencies of the main results.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 from weak testing](JabinWang/Theorem1Weak.lean) proves the following
+[Theorem 1 on the torus](JabinWang/Theorem1Torus.lean) proves the following
 conditional estimate for the joint density $\rho_N$ relative to the product
 of the one-particle density $r$. The parameter $k$ measures the size of the bounded kernel representatives.
 
@@ -45,14 +45,80 @@ H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
 $$
 
-The main entry point is `theorem1_of_weak_testing`. It takes a weak
-Liouville equation on a specified test class, a reference equation and
-entropy dissipation at each endpoint. It derives the integrated identities
-and time integrability of the interaction used by
-[`theorem1_of_field_identities`](JabinWang/Theorem1Fields.lean). The latter
-supplies the interaction bound, score budget and Fisher identity to
-[`theorem1_of_weak_identities`](JabinWang/Theorem1.lean). All three statements
-include $t=0$, $k=0$ and $\sigma_N=\sigma$.
+[The torus version](JabinWang/Theorem1Torus.lean) gives two conclusions from
+the almost-everywhere entropy dissipation inequality (8).
+
+| Lean theorem | Times covered | Additional time condition |
+| --- | --- | --- |
+| `theorem1_torus_ae` | Almost every $t\in[0,T]$ | None beyond the weak solution and field hypotheses |
+| `theorem1_torus` | Every $t\in[0,T]$ | Lower semicontinuity of the chosen relative entropy representative |
+
+The bound includes $k=0$ and $\sigma_N=\sigma$. At $T=0$ the pointwise
+result follows directly from the initial value. An almost-everywhere
+statement alone gives no information on a singleton.
+
+### Definition 2 and exceptional times
+
+[`EntropySolutionOnTests`](JabinWang/Definition2.lean) records mass,
+nonnegativity, finite entropy and score energy, a weak gradient identity,
+the particle equation on a specified class of smooth tests, and (8).
+It uses the distributional action of the singular drift. The regularity
+and kernel inputs are separate from the entropy solution.
+
+For each fixed smooth test $\varphi$, write $p(s)=\int\rho_N(s)\varphi(s)$.
+Let $w$ be the integrable source comprising the time derivative of the
+test, drift and diffusion. [The weak time equation](JabinWang/WeakTimeBalance.lean)
+for smooth $\eta$ with $\eta(T)=0$ reads
+
+$$
+\int_0^T (p(s)-p(0))\eta'(s)\,ds=-\int_0^T w(s)\eta(s)\,ds.
+$$
+
+Taking $\eta(q)=\int_q^T g(s)\,ds$ and [exchanging the time integrals](JabinWang/TimePrimitive.lean)
+gives $p(s)-p(0)=\int_0^s w(q)\,dq$ almost everywhere. The exceptional
+set may depend on $\varphi$. The proof intersects full-measure sets
+only for the countable sequence of mollified logarithms.
+
+[Time integrability of the entropy](JabinWang/EntropyTimeIntegrable.lean)
+follows from (8), the empirical divergence pairing, Young's inequality
+and the bound on $\log r$. [The entropy comparison](JabinWang/Theorem1AE.lean)
+uses Fisher information and the interaction integral up to each good time.
+[Almost-everywhere Grönwall](JabinWang/AlmostEverywhereTime.lean) bounds a
+continuous majorant. Lower semicontinuity then extends the estimate to
+every time if the interval has positive length. [Exceptional-time tests](Checks/ExceptionalTime.lean)
+show why a single modified endpoint can violate the pointwise estimate.
+[A unit source](Checks/WeakTimeBalance.lean) checks the sign of the time
+derivative and the initial value term.
+
+### Constructing smooth torus tests
+
+The proof uses periodic lifts on $\mathbb R^d$ and Lebesgue measure on
+the [fundamental cell](JabinWang/TorusMeasure.lean) $[0,1)^d$. The test
+class consists of sums of a [smooth periodic function](JabinWang/TorusTests.lean)
+evaluated at the particle coordinates. The time derivative, gradient and
+diagonal Hessian blocks are computed from the scalar function.
+
+- [Weak differentiation](JabinWang/WeakMollification.lean) commutes with
+  convolution by a smooth normalized bump. The proof uses the reflected
+  translated bump as a compactly supported test.
+- [Space-time smoothing](JabinWang/PeriodicSmoothing.lean) preserves every
+  spatial lattice period. The outer radius is $1/(n+1)$ and the inner
+  radius is half as large. The same sequence works for every endpoint.
+- The time-position marginal of each particle is absolutely continuous
+  with respect to ambient Lebesgue measure. Lebesgue differentiation and
+  [dominated convergence](JabinWang/DominatedTests.lean) yield the weighted
+  norms in [`TorusLogRegularity.closure`](JabinWang/TorusLogTest.lean).
+  Values on the two time slices use continuity of the lifted logarithm.
+  A common integrable envelope under each full-interval marginal also works
+  on shorter intervals. Bounded derivatives give constant envelopes.
+- [Torus checks](Checks/TorusApproximation.lean) cover the unit reference
+  density for arbitrary normalized particle flows and a moving cosine
+  mode with a general finite trace measure.
+
+The abstract [weak testing theorem](JabinWang/Theorem1Weak.lean) remains
+available for other test classes when the weak data hold at every endpoint.
+Its proof uses the [field estimates](JabinWang/Theorem1Fields.lean) and
+[relative entropy balance](JabinWang/Theorem1.lean).
 
 ### Weak tests and singular kernels
 
@@ -172,22 +238,24 @@ point mass against a uniform binary product law and a zero envelope.
 
 ### Analytic inputs still open
 
-- [`WeakLiouvilleStep`](JabinWang/WeakLiouville.lean) assumes weak testing
-  with the singular drift represented by distributional duality, weak
-  differentiation on admissible gradients and the entropy inequality (8).
-  Passing from distributional solutions in Definition 2 to these endpoint
-  statements, including the almost-everywhere time qualification in (8),
-  remains open.
-- The admissible test class and its derivatives must be realized on the
-  torus. The proof needs approximations in the weighted norms above and
-  convergence of the empirical and mean divergence actions on density
-  approximations. It also needs the regularity and integrability conditions
-  stated in the theorem.
-- The kernel decomposition, the score fields and the reference derivatives
-  must be identified for the actual PDE. This includes verifying the
-  diagonal convention, constructing bounded representatives controlled by
-  the negative Sobolev norms, and supplying the double divergence condition
-  and Hessian approximation used for the column identity.
+- The torus theorem assumes [`TorusLogRegularity`](JabinWang/TorusLogTest.lean).
+  It needs a bounded continuous periodic lift of $\log r$ extended across
+  the time endpoints, a bounded spatial gradient and the indicated weak
+  derivatives. The smoothed time derivative and Hessian entries require
+  integrable majorants under each space-time marginal. Deriving these
+  hypotheses from the paper's $L^\infty_t W^{2,p}_x$ bounds and equation
+  (2) remains open.
+- The [solution and field hypotheses](JabinWang/Definition2.lean) include
+  the score representation of the density gradient, an integrable source
+  for each time test, and the duality formula for the drift. For the PDE,
+  one must justify these representations, the convergence of empirical
+  and mean divergence actions, and the required integrability. A
+  lower semicontinuous entropy representative still needs to be identified
+  to use the pointwise version.
+- The kernel decomposition and its bounds must be obtained from the
+  negative Sobolev norms in the paper. This includes the diagonal
+  convention, the weak double divergence condition and the Hessian
+  approximation used for the column identity.
 
 ## Section 3
 

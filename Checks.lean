@@ -4,6 +4,9 @@ import Checks.Theorem4
 import Checks.Theorem1
 import Checks.Theorem1Fields
 import Checks.Theorem1Weak
+import Checks.ExceptionalTime
+import Checks.TorusApproximation
+import Checks.WeakTimeBalance
 
 /-!
 # Boundary cases and proof dependencies
@@ -107,5 +110,16 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
 #print axioms JabinWang.integrated_interaction
 #print axioms JabinWang.WeakLiouvilleStep.toWeakFieldStep
 #print axioms JabinWang.theorem1_of_weak_testing
+#print axioms JabinWang.entropy_gronwall_ae
+#print axioms JabinWang.le_of_ae_le_Icc
+#print axioms JabinWang.WeakTimeBalance.endpoints
+#print axioms JabinWang.WeakPartial.mollify
+#print axioms JabinWang.smoothSeq_ae
+#print axioms JabinWang.TorusLogRegularity.closure
+#print axioms JabinWang.EntropySolutionOnTests.weakSteps
+#print axioms JabinWang.particleEntropy_intervalIntegrable
+#print axioms JabinWang.theorem1_of_ae_weak_testing
+#print axioms JabinWang.theorem1_torus_ae
+#print axioms JabinWang.theorem1_torus
 
 end JabinWang.Checks

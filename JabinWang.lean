@@ -10,6 +10,7 @@ import JabinWang.Theorem1Weak
 import JabinWang.PeriodicJump
 import JabinWang.DoubleDivergence
 import JabinWang.LiftLogTests
+import JabinWang.Theorem1Torus
 
 /-!
 # Quantitative propagation of chaos
