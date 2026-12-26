@@ -1,6 +1,7 @@
 import JabinWang
 import Checks.PairIndex
 import Checks.Theorem4
+import Checks.Theorem1
 
 /-!
 # Boundary cases and proof dependencies
@@ -66,5 +67,13 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
 #print axioms JabinWang.propositions4_5
 #print axioms JabinWang.theorem4_of_envelope
 #print axioms JabinWang.theorem4
+#print axioms JabinWang.entropy_inequality_densities_of_memLp
+#print axioms JabinWang.withDensity_productDensity
+#print axioms JabinWang.entropy_balance_of_weak_identities
+#print axioms JabinWang.score_budget_of_energy_bounds
+#print axioms JabinWang.meanSquare_rowFluctuation_le
+#print axioms JabinWang.abs_pairAverage_le_of_growth
+#print axioms JabinWang.integral_gronwall
+#print axioms JabinWang.theorem1_of_weak_identities
 
 end JabinWang.Checks

@@ -9,7 +9,8 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The main propagation of chaos theorem remains open here.
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1.lean)
+is proved under explicit analytic hypotheses. The full PDE theorem remains open.
 
 ## Build
 
@@ -27,6 +28,65 @@ The toolchain and Mathlib versions are pinned to v4.24.0. Import
 `USE_FRO_CACHE=1 lake exe cache get` to use Mathlib's alternate cache.
 The [test target](Checks.lean) checks boundary cases and prints the axiom
 dependencies of the main results.
+
+## Theorem 1 and Section 2
+
+[Theorem 1 under weak identities](JabinWang/Theorem1.lean) proves the following
+conditional estimate for the joint density $\rho_N$ relative to the product
+of the one-particle density $r$. Put $k=\|K\|$ in the notation of the paper.
+
+$$
+H_N(t)=\frac1N\int \rho_N(t,X)
+\log\frac{\rho_N(t,X)}{\prod_i r(t,x_i)}\,dX,
+$$
+
+$$
+H_N(t)\le e^{M(k+k^2)t}
+\left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
+$$
+
+The Lean entry point is `theorem1_of_weak_identities`. It takes a positive
+particle count, a positive lower bound for particle diffusivity, normalized
+densities, time integrability and two analytic inputs described below.
+The result includes $t=0$, $k=0$ and $\sigma_N=\sigma$.
+
+### Proof in Lean
+
+| Paper | Lean result | Content |
+| --- | --- | --- |
+| (11) | [`particleEntropy`](JabinWang/Theorem1.lean), [`withDensity_productDensity`](JabinWang/ProductDensity.lean) | Identify the law with product density with the product of the one-particle laws. |
+| Lemma 1 | [`entropy_inequality`](JabinWang/Entropy.lean), [`entropy_inequality_densities_of_memLp`](JabinWang/EntropyDensities.lean) | Prove the change-of-measure inequality for every positive tilt. An integrable version allows unbounded observables. |
+| (28)–(29) | [`weak_entropy_balance`](JabinWang/WeakEntropy.lean) | Subtract the weak logarithmic test identity from entropy dissipation. The external divergence cancels. |
+| (30)–(31) | [`diffusion_le`, `score_budget_of_energy_bounds`](JabinWang/Diffusion.lean) | Complete the square for the two score fields and bound the viscosity mismatch using their energies. |
+| (33), (39) | [`meanSquare_rowFluctuation_le`](JabinWang/SquareEntropy.lean) | Center each scalar component and use Theorem 3 at every particle. |
+| (35)–(37), (40) | [`doubleCentered_rowFluctuation_sub`](JabinWang/CenteredFluctuation.lean), [`abs_pairAverage_le_of_growth`](JabinWang/PairEntropy.lean) | Derive scalar cancellation given the column identity and apply Theorem 4 to both signs. |
+| (41)–(42) | [`interaction_le`](JabinWang/InteractionSplit.lean), [`entropy_integral_bound`](JabinWang/EntropyEvolution.lean) | Absorb the Fisher terms and integrate the interaction bound in time. |
+| After (42) | [`entropy_gronwall`](JabinWang/IntegralGronwall.lean) | Apply integral Grönwall to $H_N+1/N$ without differentiating the entropy. |
+
+The real-valued integrals assume finite entropy and absolute continuity
+of the particle law with respect to the reference law. The zero set of
+the reference density is handled explicitly. For a component $V$ bounded
+by $B$, subtracting its row mean gives an expected squared empirical mean
+averaged over particles of at most $(4eB)^2(H_N+1/N)$. For a doubly centered
+kernel with envelope norms bounded by $pD$, the absolute value of its
+expected average over ordered pairs is at most $8e^2D(H_N+2/N)$. Both
+bounds include the diagonal and allow zero coefficients.
+
+### Analytic inputs still open
+
+- [`EntropyStep`](JabinWang/EntropyStep.lean) records the entropy dissipation
+  inequality, the logarithmic test identity, integration by parts, and the
+  identification and bounds of the space-time score integrals up to each
+  endpoint. Deriving these from Definition 2 and the mean-field PDE remains open.
+- [`InteractionReduction`](JabinWang/Theorem1.lean) assumes the two kernel
+  decompositions after integration by parts and Young's inequality at almost
+  every time. The remaining work includes constructing these decompositions
+  for the singular kernels, proving the required cancellation and envelope
+  bounds, and controlling $M$ uniformly in $N$ using the stated Sobolev norms.
+
+[Tests](Checks/Theorem1.lean) compute the entropy of a point mass against a
+uniform binary product law, check a zero envelope, and instantiate the
+conditional theorem for a stationary product law with equal diffusivities.
 
 ## Section 3
 
