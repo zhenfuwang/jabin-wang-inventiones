@@ -48,6 +48,8 @@ import Checks.Axioms.AbsoluteInteraction
 import Checks.Axioms.UnboundedInteraction
 import Checks.Axioms.Gibbs
 import Checks.Axioms.GibbsMarginal
+import Checks.Axioms.SobolevAction
+import Checks.Axioms.Approximation
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform

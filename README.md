@@ -103,6 +103,38 @@ interval, even for moving tests without a cutoff at the last time. The
 for an unbounded external field. The [line interaction](#a-singular-line-interaction)
 also tests it with a nonzero singular distribution.
 
+#### Independence of smooth kernel approximations
+
+[`theorem1_approximation`](JabinWang/Theorem1Approximation.lean)
+allows the singular terms to be defined by scalar limits of ordinary
+integrals. Use smooth periodic kernels $K_n$ converging to $K$ on smooth
+periodic tests, with a uniform bound on $k_n$ in the two negative norms
+above. The [canonical sequence](JabinWang/CanonicalRegularization.lean)
+exists for every kernel in Theorem 1 and satisfies $k_n\le k$. The
+estimate uses $k$ even when the sequence has a larger uniform bound.
+There is no uniform pointwise bound on the kernels in the assumptions.
+
+- In [equation (2)](JabinWang/FluxByApproximation.lean), take the limit
+  after integrating the flux in both space and time. In
+  [Definition 2](JabinWang/EntropyByApproximation.lean), take one limit
+  of the residual of (6) per test and one limit of the summed divergence
+  in (8) at almost every time.
+- The proof keeps the laws fixed. It extends the
+  [distributional actions](JabinWang/SobolevAction.lean) to $W^{1,1}$,
+  constructs [weighted displacement densities](JabinWang/DisplacementTest.lean)
+  in that space, and proves [convergence](JabinWang/KernelConvergence.lean)
+  on those densities. For the reference flux, the
+  [convolution bound](JabinWang/ConvolutionStability.lean) supplies an
+  integrable majorant. This argument does not require solving an
+  approximating PDE.
+- At finite initial entropy the scalar formulation is equivalent to
+  the compact test formulation. The [same representatives](JabinWang/ApproximationEstimate.lean)
+  work for **all** admissible approximations, including the dissipation
+  inequality at $T$. The [two checks](Checks/Approximation.lean) cover
+  the line kernel with $k_n\le 1/2$ and a cosine interaction whose
+  summed divergence converges to minus the strictly positive Fisher
+  information.
+
 #### Ordinary integrals for unbounded kernels
 
 When $K$ and its distributional divergence $D$ are periodic $L^1$
