@@ -31,12 +31,14 @@ structure BoundedDivergence (F : Cell d → E) (f : Cell d → ℝ) (e : Fin d �
 
 variable {F : Cell d → E} {f : Cell d → ℝ} {e : Fin d → E}
 
-theorem periodic_ae_bound (hp : ∀ b : Fin d → ℤ, Function.Periodic f (fun j => (b j : ℝ)))
-    {D : ℝ} (hb : ∀ᵐ x ∂torusVolume d, |f x| ≤ D) :
-    ∀ᵐ x ∂volume, |f x| ≤ D := by
+/-- Lift an almost everywhere property of the values of a periodic function
+from one fundamental cell to all its integer translates. -/
+theorem periodic_ae_of_cell {p : ℝ → Prop}
+    (hp : ∀ b : Fin d → ℤ, Function.Periodic f (fun j => (b j : ℝ)))
+    (hb : ∀ᵐ x ∂torusVolume d, p (f x)) : ∀ᵐ x ∂volume, p (f x) := by
   let a := fun b : Fin d → ℤ => fun j => (b j : ℝ)
   have hall : ∀ᵐ x ∂volume, ∀ b : Fin d → ℤ,
-      x - a b ∈ univ.pi (fun _ => Ico (0 : ℝ) 1) → |f (x - a b)| ≤ D :=
+      x - a b ∈ univ.pi (fun _ => Ico (0 : ℝ) 1) → p (f (x - a b)) :=
     ae_all_iff.mpr fun b => (measurePreserving_sub_right volume (a b)).quasiMeasurePreserving.ae
       (ae_imp_of_ae_restrict hb)
   filter_upwards [hall] with x hx
@@ -44,6 +46,11 @@ theorem periodic_ae_bound (hp : ∀ b : Fin d → ℤ, Function.Periodic f (fun 
   have he : f (x - a b) = f x := (hp b).sub_eq x
   rw [← he]
   exact hx b fun j _ => ⟨Int.fract_nonneg _, Int.fract_lt_one _⟩
+
+theorem periodic_ae_bound (hp : ∀ b : Fin d → ℤ, Function.Periodic f (fun j => (b j : ℝ)))
+    {D : ℝ} (hb : ∀ᵐ x ∂torusVolume d, |f x| ≤ D) :
+    ∀ᵐ x ∂volume, |f x| ≤ D :=
+  periodic_ae_of_cell (p := fun y => |y| ≤ D) hp hb
 
 theorem BoundedDivergence.distributional (h : BoundedDivergence F f e) :
     DistributionalDivergence F f e (divergenceSize f) := by

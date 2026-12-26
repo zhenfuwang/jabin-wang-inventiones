@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1PDE.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Flux.lean)
 uses both negative Sobolev assumptions on the kernel and a bounded
 distributional divergence for the external field. The proof requires
 finite weak pairings and a finite Hessian slope. The
@@ -36,7 +36,7 @@ are grouped by topic for parallel builds.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1PDE.lean) compares the
+[Theorem 1 on the torus](JabinWang/Theorem1Flux.lean) compares the
 joint density $\rho_N$ to the product of the one-particle density $r$.
 Here $k=\|K\|_{\dot W^{-1,\infty}}+\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$
 uses the infima of the componentwise essential bounds in Definition 1.
@@ -52,14 +52,20 @@ H_N(t)\le e^{M(k+k^2)t}
 $$
 
 The main finite-interval result is
-[`theorem1_torus_pde`](JabinWang/Theorem1PDE.lean).
-Its [conclusion](JabinWang/Theorem1Divergence.lean) includes representative
-selection and the entropy estimate. For $T>0$ and
-$\sigma_N\ge\sigma>0$, the proof selects both densities on the closed interval.
+[`theorem1_spaceTime`](JabinWang/Theorem1Flux.lean). It takes equation (2)
+in divergence form on the torus with smooth space-time tests that are
+periodic in space and vanish at $T$. The particle equation uses the
+centered weak formulation of (6). For $N\ge 1$, $T>0$, a positive lower
+bound $c$ on the reference density and $\sigma_N\ge\sigma>0$, the
+estimate holds for the given densities at almost every time. The proof
+also selects representatives on $[0,T]$. The
+[product-test theorem](JabinWang/Theorem1Flux.lean) retains their weak
+equations and the spatial Lipschitz bound.
 
 - The reference $v(t,x)$ is jointly continuous, uniformly Lipschitz in
-  space and equal to $r$ almost everywhere. It preserves the initial
-  density, unit mass, periodicity and the positive lower bound.
+  space and equal to $r$ almost everywhere. It agrees with the initial
+  density almost everywhere in space. Unit mass, periodicity and the
+  positive lower bound hold throughout the interval.
 - The particle density $q(t,X)$ is jointly measurable and weakly continuous
   in $L^1$. It preserves the initial law and agrees with $\rho_N$ at almost
   every time. It satisfies the same equation on joint tests.
@@ -80,6 +86,8 @@ Related statements expose different sets of hypotheses.
 
 | Lean theorem | Inputs supplied at this stage |
 | --- | --- |
+| [`theorem1_torus_flux`](JabinWang/Theorem1Flux.lean) | Product tests for (2), with the material equation and the particle equation in the [conclusion](JabinWang/Theorem1Divergence.lean) |
+| [`theorem1_torus_pde`](JabinWang/Theorem1PDE.lean) | Measurable spatial derivatives, normalization at almost every time and the expanded source on the cover |
 | [`theorem1_divergence`](JabinWang/Theorem1Distributional.lean) | Upper bounds on the initial entropy, the weak divergence and the Hessian growth rate |
 | [`theorem1_of_external_tests`](JabinWang/Theorem1Divergence.lean) | A measurable time derivative, the expanded PDE and finite periodic drift tests |
 | [`theorem1_material_slab`](JabinWang/MaterialEstimate.lean) | Continuous reference data, a spatial envelope for the drift and the equation with the material derivative |
@@ -303,14 +311,24 @@ estimate in Theorem 1.
 ### The continuous reference from Sobolev data
 
 The paper assumes $r\in L^\infty([0,T],W^{2,p}(\mathbb T^d))$ for every
-finite $p$. [`SobolevSlab`](JabinWang/SobolevData.lean) uses just $p=d+1$.
-On almost every time slice, periodic lifts of the density and its first
-and second weak spatial partials have cell $L^{d+1}$ norms at most $B$.
-The weak derivatives are specified by testing on the cover. Their
-measurable spatial versions can be chosen separately at each time. The
-density is jointly measurable, has mass one at almost every time, and
-satisfies $r\ge c$ almost everywhere. Its initial trace is a locally
-integrable density in the weak equation.
+finite $p$. [`TorusReferenceData`](JabinWang/TorusReferenceData.lean)
+uses $p=d+1$ for the representative construction. It requires a jointly
+measurable density, a periodic initial trace of unit mass, and $r\ge c$
+almost everywhere on the cell. On almost every time slice the periodic
+density and its first and second weak spatial partials have cell $L^{d+1}$
+norms at most $B$. The derivative witnesses may be chosen independently
+on each slice.
+
+[`TorusSobolev`](JabinWang/TorusSobolev.lean) tests all these derivatives
+against smooth periodic functions. [Periodizing compactly supported
+tests](JabinWang/PeriodizedTest.lean) commutes with differentiation and
+preserves pairings with periodic coefficients. In the other direction,
+[mollification](JabinWang/PeriodicParts.lean) transfers weak derivatives
+on the cover to the cell. Differentiating spatial mollifications twice
+in succession gives [jointly measurable versions](JabinWang/CanonicalDerivatives.lean)
+from $r$ alone. On every good slice they agree almost everywhere with the
+supplied derivatives. In particular [`densityHessianSize`](JabinWang/TorusReferenceData.lean)
+is independent of those choices.
 
 The [all-exponent example](Examples/SobolevFlux.lean) starts with
 the density and total velocity. For each real $p\ge1$ it assumes the
@@ -351,6 +369,56 @@ construction for the Hessian, clips the gradient at its proven essential
 bound and chooses zero Hessian entries on discarded time slices. Each
 selected Hessian entry has cell $L^1$ norm at most $B$ at every time.
 The spatial derivative identities are asserted at almost every time.
+
+#### Equation (2) on the torus
+
+For $V=F+K*r$, [`SpaceTimeFluxEquation`](JabinWang/SpaceTimeFlux.lean)
+uses smooth spatially periodic $\varphi$ with $\varphi(T,\cdot)=0$.
+Writing $Q=[0,T]\times\mathbb T^d$, the identity is
+
+$$
+\int_Q r\,\partial_t\varphi
++\int_{\mathbb T^d} r(0,x)\varphi(0,x)\,dx
+=-\int_Q \big(r V\cdot\nabla\varphi+\sigma r\,\Delta\varphi\big).
+$$
+
+The [product-test formulation](JabinWang/TorusFlux.lean) first takes
+$\varphi(s,x)=\eta(s)\psi(x)$. Choosing $\psi=1$ gives
+[conservation of mass](JabinWang/FluxMass.lean) at almost every time.
+The proof checks [integrability of the flux action](JabinWang/FluxIntegrability.lean)
+in time, including for an external field with no uniform velocity bound.
+
+For each good slice, the following steps identify the source.
+
+1. [Move the gradient in the convolution](JabinWang/ConvolutionTest.lean)
+   onto the translated spatial test. The matrix potential then pairs
+   with a Hessian and vanishes by its zero double divergence. This gives
+   [the weak identity](JabinWang/MeanWeakDivergence.lean)
+   $\operatorname{div}(K*r)=(\operatorname{div}K)*r$.
+2. [Apply the product rule](JabinWang/TransportProduct.lean) to
+   $rV$ by mollifying the density. The uniform bounds on the mollified
+   density and its gradient permit passage to the limit against $L^1$
+   velocity components. [Two integrations by parts](JabinWang/FluxParts.lean)
+   identify the diffusion term.
+3. [Transfer the time equation](JabinWang/TorusTimeEquation.lean) between
+   the cell and the cover. A smooth bump divided by its positive lattice
+   sum lifts any periodic test to one of compact support. This gives
+   [equivalence with the expanded source](JabinWang/TorusFlux.lean) in
+   both directions.
+
+[`TorusFluxEquation.representative`](JabinWang/FluxPaths.lean) constructs
+a continuous density and an integrable time derivative using only the
+one-particle data. Along almost every spatial path, [integration by parts
+in time](JabinWang/TimePathTest.lean) then recovers arbitrary space-time
+tests. Thus [both test formulations agree](JabinWang/FluxEquivalence.lean).
+Checks cover [a singular shear outside $L^2$](Checks/Flux.lean) and
+[stationary balance between transport and diffusion](Checks/FluxBalance.lean).
+
+The [shear example](Examples/FluxShear.lean) applies
+`theorem1_spaceTime` to the uniform reference and any centered particle
+entropy solution with that shear. It proves the Hessian size is zero,
+allows nonzero interaction divergence and identifies the reference at
+every time. After `lake test`, run `lake env lean Examples/FluxShear.lean`.
 
 #### Recovering time traces from equation (2)
 
@@ -752,13 +820,12 @@ is the bound on $\operatorname{div} F$.
   $\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p$, the quantity used in
   the paper's constant. Membership for each finite $p$ alone gives no
   such growth rate. The representative construction uses just $p=d+1$.
-- **Weak formulation.** The theorem uses measurable periodic lifts with
-  weak spatial derivatives and the expanded spatial terms of (2) in a
-  distributional time equation with initial trace. For equation (6) it
-  uses the centered distributional drift on both test families and the
-  finite-integral reading of (8). Equivalence with a formulation starting
-  solely from the divergence-form equations on the quotient torus, including
-  independence of the particle drift from the chosen potentials, remains open.
+- **Particle equation.** The one-particle equation (2) and spatial Sobolev
+  identities use periodic tests on the unit cell. For (6) the proof still
+  takes the centered distributional drift on both test families and the
+  finite-integral reading of (8). Deriving those particle actions from
+  the uncentered equation for general singular kernels and proving their
+  independence of the potential decomposition remain open.
 
 For a [uniform reference](Examples/UniformReference.lean) and zero
 divergences, the proof gives $H_N(t)\le H_N(0)$ at every time without

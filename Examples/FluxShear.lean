@@ -1,0 +1,92 @@
+import JabinWang.Theorem1Flux
+import Checks.Flux
+
+/-!
+# Theorem 1 with an unbounded shear and a uniform reference
+
+The reference equation holds even when the interaction kernel has
+nonzero divergence. This example constructs the one-particle data and
+applies the space-time theorem to any centered particle entropy solution.
+-/
+
+namespace JabinWang.Examples
+open MeasureTheory Set Checks
+open scoped ENNReal
+
+private theorem uniform_slice {d : ℕ} :
+    SpatialSobolev (fun _ : Cell d => 1) ⟨0, 0, 0, 0⟩ 1 := by
+  have ho : CellLp (fun _ : Cell d => 1) 1 := by
+    refine ⟨measurable_const, fun _ _ => rfl, memLp_const _, ?_⟩
+    rw [eLpNorm_const' _ (by simp) (by simp)]
+    simp
+  have hz : CellLp (fun _ : Cell d => 0) 1 :=
+    ⟨measurable_const, fun _ _ => rfl, memLp_const _, by simp⟩
+  refine ⟨ho, fun _ => hz, fun _ => hz, ?_, by simp [WeakPartial]⟩
+  intro j
+  apply (torusPartial_iff ho hz).mp
+  intro ψ hψ
+  simp [hψ.integral_partial j]
+
+theorem uniform_data (d : ℕ) (t : ℝ) :
+    TorusReferenceData (fun _ (_ : Cell d) => 1) t 1 ∧
+    densityHessianSize (fun _ (_ : Cell d) => 1) t = 0 := by
+  refine ⟨⟨measurable_const, fun _ _ => rfl, by simp, ae_of_all _ fun _ => ae_of_all _ fun _ =>
+    le_rfl, 1, zero_le_one, ae_of_all _ fun _ =>
+      torusSobolev_iff.mpr ⟨_, uniform_slice⟩⟩, ?_⟩
+  let r := fun (_ : ℝ) (_ : Cell d) => (1 : ℝ)
+  let D := kernelFields 0 0 (canonicalGrad r) (canonicalHess r)
+  have hs : HessianSlope D t 0 := by
+    intro p _
+    filter_upwards with s k
+    have he : (D s).hess k =ᵐ[torusVolume d] 0 :=
+      ae_restrict_of_ae (uniform_slice.canonicalHess_eq (r := r) (s := s) k)
+    rw [eLpNorm_congr_ae he]
+    exact ⟨(memLp_congr_ae he).mpr MemLp.zero', by simp⟩
+  exact le_bot_iff.mp (by simpa using hs.size_le le_rfl)
+
+variable {N : ℕ} {κ : KernelDistribution 2} {t σ σN : ℝ}
+  {ρ : ℝ → (Fin N → Cell 2) → ℝ}
+  {w : Fin N → ℝ × (Fin N → Cell 2) → EuclideanSpace ℝ (Fin 2)}
+
+/-- The same uniform density is used at every time, including the
+terminal time. The only remaining solution hypothesis concerns (6) and (8). -/
+theorem theorem1_shear (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ ≤ σN)
+    (hκ : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) :
+    let r := fun (_ : ℝ) (_ : Cell 2) => (1 : ℝ)
+    let F := shearField singularProfile
+    let W := kernelMatrix hκ hd
+    let U := kernelVector hκ hd
+    let P := kernelFields W U (canonicalGrad r) (canonicalHess r)
+    let a := splitSource W U F 0 r P shearBasis σ
+    let R := singularReference F 0 (divergenceSize (0 : Cell 2 → ℝ)) W U r a P shearBasis
+    DistributionalEntropySolution ρ r w shearBasis P R σN t →
+    let E₀ := normalizedEntropy N (Measure.pi fun _ => torusVolume 2) (ρ 0)
+    let G := sobolevGradientBound 2 (referenceSize r P t 0)
+    let C := 16 * theorem1Constant 2 σ E₀ 0 1 G 0
+    ∃ q, JointLimit ρ q t ∧ ∀ s ∈ Icc 0 t,
+      particleEntropy (torusVolume 2) (q s) (fun _ => 1) ≤
+        entropyUpperBound N (particleEntropy (torusVolume 2) (ρ 0) (fun _ => 1))
+          C (kernelNorm κ) σ σN s := by
+  intro r F W U P a R hsol E₀ G C
+  obtain ⟨hr, hz⟩ := uniform_data 2 t
+  have hF := (singularShear_current N).1
+  have heq := (torusFlux_iff_spaceTime ht hr hκ hd shearBasis_orthonormal hF).mp
+    (singularShear_torusFlux hκ σ t).1
+  obtain ⟨_, v, q, hv, hq, _, _, ha, _, hb⟩ :=
+    theorem1_spaceTime hN ht hσ hσN zero_lt_one (EuclideanSpace.basisFun (Fin 2) ℝ)
+      hκ hd hF hr (by simp [hz]) heq hsol
+  have hv' (x : Cell 2) : EqOn (fun s => v s x) (fun _ => (1 : ℝ)) (Icc 0 t) := by
+    have hc : ContinuousOn (fun s => v s x) (Icc 0 t) :=
+      hv.comp (continuousOn_id.prodMk continuousOn_const) (fun _ hs => ⟨hs, trivial⟩)
+    refine Measure.eqOn_Icc_of_ae_eq volume ht.ne ?_ hc continuousOn_const
+    filter_upwards [ha, ae_restrict_mem measurableSet_Icc] with s hs hst
+    have hc' : Continuous (v s) := hv.comp_continuous
+      (continuous_const.prodMk continuous_id) (fun _ => ⟨hst, trivial⟩)
+    exact congrFun ((Continuous.ae_eq_iff_eq volume hc' continuous_const).mp hs.1) x
+  refine ⟨q, hq, fun s hs => ?_⟩
+  have he : v s = fun _ => (1 : ℝ) := funext fun x => hv' x hs
+  have hD : divergenceCost σ σN (divergenceSize (0 : Cell 2 → ℝ)) = 0 := by
+    simp [divergenceCost, divergenceSize]
+  simpa only [he, hD, hz, ENNReal.toReal_zero, mul_zero] using (hb s hs).2.2.2
+
+end JabinWang.Examples

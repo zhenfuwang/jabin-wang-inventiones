@@ -18,6 +18,8 @@ import Checks.Axioms.Time
 import Checks.Axioms.Sobolev
 import Checks.Axioms.Kernel
 import Checks.Axioms.Transport
+import Checks.Axioms.Flux
+import Checks.Axioms.SpaceTime
 
 /-!
 # Boundary cases and proof dependencies
