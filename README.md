@@ -128,6 +128,17 @@ Sobolev assumptions are unchanged. The proofs cover the following steps.
   almost everywhere, and `FunctionEstimate.continuous` gives it at
   every time for continuous traces.
 
+There is a useful sufficient condition for **automatic absolute
+convergence**. If $|k|$ minus its mean is the divergence of a bounded
+field, [`AbsolutePotential.integrable`](JabinWang/AbsolutePotential.lean)
+uses positivity of the mollifier and Fatou's lemma to control $|k|$
+under the displacement law. With finite initial entropy, applying
+this condition to $k=D$ alone gives integrability through $T$ in (8).
+Applying it also to each component of $K$ gives
+[`functionEntropySolution_iff_compact`](JabinWang/AbsoluteInteraction.lean),
+an equivalence of the two versions of Definition 2. This sufficient
+condition is separate from the hypotheses of `theorem1_functions`.
+
 #### Extended integrals
 
 - [`EntropySolution`](JabinWang/CompactEntropy.lean) requires

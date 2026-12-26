@@ -37,6 +37,7 @@ import JabinWang.TorusRegularity
 import JabinWang.PowerDivergence
 import JabinWang.FunctionKernel
 import JabinWang.IntegrableKernel
+import JabinWang.AbsoluteInteraction
 import JabinWang.DivergenceFreeKernel
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
