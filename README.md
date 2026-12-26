@@ -32,9 +32,11 @@ lake test
 The toolchain and Mathlib versions are pinned to v4.24.0. Import
 `JabinWang` to use the library. If the default cache is unavailable, run
 `USE_FRO_CACHE=1 lake exe cache get` to use Mathlib's alternate cache.
-The [test target](Checks.lean) checks boundary cases and prints the axiom
-dependencies of the main results. The [dependency checks](Checks/Axioms)
-are grouped by topic for parallel builds.
+The [test target](Checks.lean) imports the [examples](Examples.lean) together
+with the library, checks boundary cases and prints the [dependencies of
+the main results](Checks/Axioms). It audits the transitive axioms of all
+declarations in these modules, including private lemmas. Any dependency
+outside `propext`, `Classical.choice` and `Quot.sound` fails the test.
 
 ## Theorem 1 and Section 2
 
@@ -52,6 +54,11 @@ $$
 H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
 $$
+
+For a Lean statement displaying the product, integral and upper bound
+explicitly, see [`theorem1_integral`](JabinWang/Theorem1Integral.lean).
+The [extended version](JabinWang/Theorem1Closed.lean) also covers
+infinite initial entropy.
 
 ### Theorem 1 from Definition 2
 
@@ -260,8 +267,20 @@ No uniqueness of terminal traces is used.
 
 #### Finite initial entropy
 
+[`theorem1_integral`](JabinWang/Theorem1Integral.lean) takes exactly the
+hypotheses of `theorem1_closed`. It proves that integrability of the
+initial integrand in (11) is equivalent to the conjunction of
+
+- the real integral estimate, including integrability, almost everywhere
+  for the supplied densities, and
+- the same estimate and finite dissipation terms at every time for a
+  single pair of representatives solving the two equations.
+
+The reverse implication uses the selected traces at zero. This prevents
+a divergent integral from contributing Lean's default real value of zero.
+
 [`JabinWang.theorem1_definition2`](JabinWang/Theorem1Definition2.lean)
-is the real-valued theorem. The equivalence
+uses a time-slice formulation. The equivalence
 [`compactEntropySolution_finite_iff`](JabinWang/CompactEntropy.lean)
 recovers its particle assumptions from Definition 2 and finite initial entropy.
 [`theorem1_extended`](JabinWang/Theorem1Extended.lean) uses the same
@@ -1410,7 +1429,7 @@ For a [uniform reference](Examples/UniformReference.lean) and zero
 divergences, the proof gives $H_N(t)\le H_N(0)$ at every time without
 an external velocity bound. The argument uses (8) directly and passes to
 the continuous particle law. The [alternate drift hypotheses](Examples/UnboundedField.lean)
-remain available. Check the two specializations separately.
+remain available. To check either specialization separately, run the corresponding command below.
 
 ```sh
 lake env lean Examples/UnboundedField.lean

@@ -13,3 +13,6 @@ name = "JabinWang"
 
 [[lean_lib]]
 name = "Checks"
+
+[[lean_lib]]
+name = "Examples"

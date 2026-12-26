@@ -9,7 +9,7 @@ by the initial entropy. This argument for Theorem 1 needs no essential
 bound on the external field or weighted square integrability of the drift.
 -/
 
-namespace JabinWang
+namespace JabinWang.Examples
 open MeasureTheory Set InteractionFields
 
 variable {d N : ℕ} {κ : KernelDistribution d}
@@ -78,4 +78,4 @@ theorem theorem1_uniform (hN : 0 < N) (ht : 0 < t) (hσ : 0 ≤ σN)
     continuousOn_const ⟨0, by simp⟩ continuousOn_const ha
   exact ⟨q, hq, hq.jointTraceContinuous ht, h₀, heq, fun s hs => (hb s hs).2⟩
 
-end JabinWang
+end JabinWang.Examples

@@ -28,6 +28,7 @@ import JabinWang.Definition2Traces
 import JabinWang.Theorem1Extended
 import JabinWang.Theorem1Compact
 import JabinWang.Theorem1Closed
+import JabinWang.Theorem1Integral
 import JabinWang.EntropyFamily
 import JabinWang.Corollary1
 import JabinWang.Theorem1Functions

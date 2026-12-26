@@ -1,4 +1,6 @@
 import JabinWang
+import Examples
+import Lean.Util.CollectAxioms
 import Checks.PairIndex
 import Checks.Theorem4
 import Checks.Theorem1
@@ -41,6 +43,7 @@ import Checks.Axioms.Definition2
 import Checks.Axioms.Extended
 import Checks.Axioms.Compact
 import Checks.Axioms.ClosedDissipation
+import Checks.Axioms.Integral
 import Checks.Axioms.TerminalSlice
 import Checks.Axioms.SingularTheorem
 import Checks.Axioms.Heat
@@ -110,3 +113,33 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
     linarith
 
 end JabinWang.Checks
+
+/-!
+## Check the axioms used by the library, tests and examples
+
+Traverse declarations by module, so private theorems are included.
+Use a single visited set across roots, as most proofs depend on a
+common part of Mathlib. The same collector powers `#print axioms`.
+-/
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let mut roots := env.constants.map₂.foldl (init := #[]) fun ns n _ => ns.push n
+  let mut count := 1
+  for mod in env.header.modules, data in env.header.moduleData do
+    if (`JabinWang).isPrefixOf mod.module || (`Checks).isPrefixOf mod.module ||
+        (`Examples).isPrefixOf mod.module then
+      roots := roots ++ data.constNames
+      count := count + 1
+  unless roots.contains ``JabinWang.theorem1_closed &&
+      roots.contains ``JabinWang.theorem1_integral &&
+      roots.contains ``JabinWang.Examples.theorem1_uniform &&
+      roots.contains ``JabinWang.Checks.heat_line_theorem1 do
+    throwError "The audit did not include all expected Theorem 1 entry points"
+  let (_, audit) := ((roots.forM CollectAxioms.collect).run env).run {}
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let extra := audit.axioms.filter fun a => !allowed.contains a
+  unless extra.isEmpty do
+    throwError "Unexpected axioms in the project: {extra}"
+  logInfo m!"Audited {roots.size} declarations in {count} modules. Axioms: {audit.axioms}"
