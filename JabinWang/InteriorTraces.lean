@@ -41,13 +41,13 @@ structure InteriorJoint (ρ q : ℝ → (Fin N → Cell d) → ℝ) (t : ℝ) : 
   initial : q 0 =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ 0
   agree : ∀ᵐ s ∂volume.restrict (Icc 0 t), q s =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ s
 
-theorem FirstOrder.interiorJoint (ht : 0 < t)
-    (h : ∀ u ∈ Ioo 0 t, Estimate ρ r κ f u σ σN c) : ∃ q, InteriorJoint ρ q t := by
-  have hex (u) (hu : u ∈ Ioo 0 t) :
-      ∃ p, JointLimit ρ p u ∧ p 0 =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ 0 ∧
-        ∀ᵐ s ∂volume.restrict (Icc 0 u), p s =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ s := by
-    obtain ⟨_, _, p, _, hp, _, hinit, ha, _⟩ := h u hu
-    exact ⟨p, hp, hinit, ha.mono fun _ hs => hs.2⟩
+/-- Glue the representatives on shorter intervals without specifying
+the numerical entropy estimate used to obtain them. -/
+theorem InteriorJoint.of_local (ht : 0 < t)
+    (hex : ∀ u ∈ Ioo 0 t, ∃ p, JointLimit ρ p u ∧
+      p 0 =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ 0 ∧
+      ∀ᵐ s ∂volume.restrict (Icc 0 u), p s =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ s) :
+    ∃ q, InteriorJoint ρ q t := by
   obtain ⟨q, hq⟩ := exists_interior_jointLimit (ρ := ρ) ht (fun u hu => by
     obtain ⟨p, hp, _⟩ := hex u hu
     exact ⟨p, hp⟩)
@@ -59,6 +59,15 @@ theorem FirstOrder.interiorJoint (ht : 0 < t)
     obtain ⟨p, hp, _, ha⟩ := hex u hu
     filter_upwards [ha, ae_restrict_mem measurableSet_Icc] with s hs hsu
     exact ((hq u hu).unique hp hu.1 _ hsu).trans hs
+
+theorem FirstOrder.interiorJoint (ht : 0 < t)
+    (h : ∀ u ∈ Ioo 0 t, Estimate ρ r κ f u σ σN c) : ∃ q, InteriorJoint ρ q t := by
+  have hex (u) (hu : u ∈ Ioo 0 t) :
+      ∃ p, JointLimit ρ p u ∧ p 0 =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ 0 ∧
+        ∀ᵐ s ∂volume.restrict (Icc 0 u), p s =ᵐ[Measure.pi (fun _ => torusVolume d)] ρ s := by
+    obtain ⟨_, _, p, _, hp, _, hinit, ha, _⟩ := h u hu
+    exact ⟨p, hp, hinit, ha.mono fun _ hs => hs.2⟩
+  exact InteriorJoint.of_local ht hex
 
 theorem InteriorJoint.estimate (hq : InteriorJoint ρ q t) (h : AEEntropyBound ρ v t B)
     (hv : TraceReference v t c) (hN : 0 < N) (hB : Continuous B)

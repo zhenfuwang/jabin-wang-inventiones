@@ -58,7 +58,8 @@ $$
 For a Lean statement displaying the product, integral and upper bound
 explicitly, see [`theorem1_integral`](JabinWang/Theorem1Integral.lean).
 The [extended version](JabinWang/Theorem1Closed.lean) also covers
-infinite initial entropy.
+infinite initial entropy. A [quadratic viscosity estimate](#quadratic-diffusivity-error)
+allows the particle diffusivity to approach the limit from either side.
 
 ### Theorem 1 from Definition 2
 
@@ -312,6 +313,73 @@ with the same upper bound at every time in $[0,T]$.
   periodic tests. The [exceptional slice check](Checks/Definition2.lean)
   verifies recovery of the uniform law from a representative with a
   negative value on the entire terminal slice.
+
+### Quadratic diffusivity error
+
+The next estimate strengthens the viscosity dependence in Theorem 1.
+It is a separate result in this project. The paper's displayed estimate
+is still available with its original hypotheses.
+
+[`theorem1_quadratic`](JabinWang/Theorem1Quadratic.lean) uses the same
+solution concepts and kernel hypotheses. It requires $\sigma_N>0$.
+No ordering of the two diffusivities is used. Put
+$G=\|r\|_{L^\infty_t W^{1,\infty}_x}$ using the maximum of the
+componentwise essential bounds, $L=dG/c$ for the lower bound $r\ge c>0$,
+and choose any $0<\theta\le\sigma_N$. For the same representatives
+and all $s\in[0,T]$ the theorem gives
+
+$$
+H_N(s)+\frac1N\le e^{A s}
+\left(H_N(0)+\frac1N+\frac{(\sigma-\sigma_N)^2}{2\sigma_N}L^2s\right).
+$$
+
+Here $A=J(4k+16k^2)$, where
+$J=$ [`FirstOrder.cost`](JabinWang/FirstOrderReduction.lean)
+evaluated at $d$, $\theta/2$ and $G/c$. The coefficient uses neither
+the initial entropy nor the norm of the external divergence. The proof
+still uses the bounded divergence hypothesis to justify testing.
+[`theorem1_quadratic_uniform`](JabinWang/Theorem1Quadratic.lean)
+selects the reference before any particle law or diffusivity is supplied.
+
+The [diffusion calculation](JabinWang/QuadraticDiffusion.lean) uses
+$u=\nabla_X\log\rho_N$ and $v=\nabla_X\log r^{\otimes N}$. The weak
+integration by parts in (30) turns the diffusion term into the integral
+against the particle law of
+
+$$
+-\sigma_N|u-v|^2+(\sigma-\sigma_N)(u-v)\cdot v
+\le -\frac{\sigma_N}{2}|u-v|^2+
+\frac{(\sigma-\sigma_N)^2}{2\sigma_N}|v|^2.
+$$
+
+The [same logarithmic tests](JabinWang/MaterialEstimate.lean) supply
+the weak identities for both estimates. [The interaction bound](JabinWang/QuadraticSlab.lean)
+spends $\theta/2$ of the relative Fisher information.
+[Time integration](JabinWang/QuadraticEvolution.lean) retains the shift on
+the left. [Closing the estimate](JabinWang/QuadraticTraces.lean) and
+[passing to extended KL](JabinWang/QuadraticKL.lean) also cover an
+exceptional terminal time and infinite initial entropy.
+
+For $K=0$ the shift cancels. At equal diffusivities this gives
+$H_N(s)\le H_N(0)$. [`theorem1_product`](JabinWang/Noninteracting.lean)
+then gives exact preservation of product initial data at every time
+for the selected laws, without a symmetry assumption.
+
+Under $H_N(0)\le H/N$ and $(\sigma-\sigma_N)^2\le S/N$, the
+[rate](JabinWang/QuadraticRate.lean) is $H_N(s)\le C/N$ with
+
+$$
+C=e^{AT}\left(H+1+\frac{S}{2\theta}L^2T\right)-1.
+$$
+
+[`corollary1_quadratic_rate`](JabinWang/QuadraticChaos.lean) gives (13)
+for exchangeable laws under this weaker error requirement.
+[`corollary1_quadratic`](JabinWang/QuadraticChaos.lean) allows
+$\sigma_N\to\sigma>0$ from either side. The [test sequence](Checks/BelowDiffusion.lean)
+$\sigma_N=1-1/(2\sqrt N)$ lies below one for every $N\ge1$.
+Its error eventually exceeds $B/N$ for each fixed $B$. The
+[singular shear test](Checks/QuadraticShear.lean) uses the line
+distribution with this sequence and two different reference densities.
 
 ### Tests on the closed interval
 

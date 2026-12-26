@@ -44,6 +44,7 @@ import Checks.Axioms.Extended
 import Checks.Axioms.Compact
 import Checks.Axioms.ClosedDissipation
 import Checks.Axioms.Integral
+import Checks.Axioms.Quadratic
 import Checks.Axioms.TerminalSlice
 import Checks.Axioms.SingularTheorem
 import Checks.Axioms.Heat
