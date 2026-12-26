@@ -22,3 +22,21 @@ lake build
 
 The toolchain and Mathlib versions are pinned to v4.24.0. Import
 `JabinWang` to use the library.
+
+## Section 3
+
+The following results have Lean proofs. All names are in the `JabinWang` namespace.
+
+| Paper | Lean result | Content |
+| --- | --- | --- |
+| Lemma 6 | [`choose_le_exp_div`](JabinWang/Exponential.lean) | Bound a binomial coefficient using a term of the exponential series. |
+| Lemma 7 | [`card_positiveTuple`](JabinWang/Compositions.lean) | Count ordered compositions into positive parts. |
+| Lemma 8 and (47) | [`card_multiplicity_eq_factorial`, `sum_multinomial`](JabinWang/Multinomial.lean) | Count words with given multiplicities, then sum over all signatures. |
+| (48) | [`MultiIndex`, `multiplicity`, `effective`](JabinWang/MultiIndex.lean) | Represent words, their multiplicity vector and the set with no singleton labels. |
+| Lemma 9 and (49) | [`card_effective_le_sum`, `sum_le_floor_bound`](JabinWang/Counting.lean), [`card_effective_le_exp`](JabinWang/EffectiveBound.lean) | Bound the number of effective words by counting supports. |
+
+The paper numbers positions and labels starting at one. In Lean, a word is a
+function `Fin p → Fin q`. A label is a singleton when its fiber has cardinality
+one. Each label used by an effective word occupies at least two positions,
+so the support has size at most $\lfloor p/2\rfloor$. The final bound in
+(49) uses real powers and also covers odd lengths.
