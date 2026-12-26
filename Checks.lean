@@ -2,6 +2,7 @@ import JabinWang
 import Checks.PairIndex
 import Checks.Theorem4
 import Checks.Theorem1
+import Checks.Theorem1Fields
 
 /-!
 # Boundary cases and proof dependencies
@@ -75,5 +76,14 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
 #print axioms JabinWang.abs_pairAverage_le_of_growth
 #print axioms JabinWang.integral_gronwall
 #print axioms JabinWang.theorem1_of_weak_identities
+#print axioms JabinWang.scoreEnergy_sub_eq_integral_spatialFisher
+#print axioms JabinWang.particle_energy_bound
+#print axioms JabinWang.LpGrowth.div_density
+#print axioms JabinWang.tensorKernel_spec
+#print axioms JabinWang.hessian_column_zero
+#print axioms JabinWang.abs_scoreFluctuation_le
+#print axioms JabinWang.InteractionFields.reduction
+#print axioms JabinWang.WeakFieldStep.toEntropyStep
+#print axioms JabinWang.theorem1_of_field_identities
 
 end JabinWang.Checks

@@ -37,7 +37,8 @@ private theorem density_change (hσ : ∀ᵐ x ∂ν, 0 ≤ σ x) (hmσ : ∫ x,
     integrable_withDensity_iff_integrable_smul₀' hm hfin]
   exact ⟨integral_congr_ae heq, integrable_congr heq⟩
 
-private theorem ratio_change (hσ : ∀ᵐ x ∂ν, 0 ≤ σ x) (hmσ : ∫ x, σ x ∂ν = 1)
+/-- Integrating a weighted observable under the reference law recovers the particle law. -/
+theorem ratio_change (hσ : ∀ᵐ x ∂ν, 0 ≤ σ x) (hmσ : ∫ x, σ x ∂ν = 1)
     (hac : ∀ᵐ x ∂ν, σ x = 0 → ρ x = 0) (u : Ω → ℝ) :
     (∫ x, ρ x / σ x * u x ∂ν.withDensity (fun x => ENNReal.ofReal (σ x))) =
       (∫ x, ρ x * u x ∂ν) ∧

@@ -5,6 +5,7 @@ import JabinWang.Theorem3AE
 import JabinWang.RightWordEstimate
 import JabinWang.Theorem4
 import JabinWang.Theorem1
+import JabinWang.Theorem1Fields
 
 /-!
 # Quantitative propagation of chaos

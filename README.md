@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Fields.lean)
 is proved under explicit analytic hypotheses. The full PDE theorem remains open.
 
 ## Build
@@ -31,9 +31,9 @@ dependencies of the main results.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 under weak identities](JabinWang/Theorem1.lean) proves the following
+[Theorem 1 under field identities](JabinWang/Theorem1Fields.lean) proves the following
 conditional estimate for the joint density $\rho_N$ relative to the product
-of the one-particle density $r$. Put $k=\|K\|$ in the notation of the paper.
+of the one-particle density $r$. The parameter $k$ measures the size of the bounded kernel representatives.
 
 $$
 H_N(t)=\frac1N\int \rho_N(t,X)
@@ -45,16 +45,16 @@ H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
 $$
 
-The Lean entry point is `theorem1_of_weak_identities`. It takes a positive
-particle count, a positive lower bound for particle diffusivity, normalized
-densities, time integrability and two analytic inputs described below.
-The result includes $t=0$, $k=0$ and $\sigma_N=\sigma$.
+The main entry point is `theorem1_of_field_identities`. It derives the
+interaction bound, the score budget and the Fisher identity used by
+[theorem1_of_weak_identities](JabinWang/Theorem1.lean). Both statements
+include $t=0$, $k=0$ and $\sigma_N=\sigma$.
 
 ### Proof in Lean
 
 | Paper | Lean result | Content |
 | --- | --- | --- |
-| (11) | [`particleEntropy`](JabinWang/Theorem1.lean), [`withDensity_productDensity`](JabinWang/ProductDensity.lean) | Identify the law with product density with the product of the one-particle laws. |
+| (11) | [`particleEntropy`](JabinWang/Theorem1.lean), [`withDensity_productDensity`](JabinWang/ProductDensity.lean) | Show that the product density induces the product of the one-particle laws. |
 | Lemma 1 | [`entropy_inequality`](JabinWang/Entropy.lean), [`entropy_inequality_densities_of_memLp`](JabinWang/EntropyDensities.lean) | Prove the change-of-measure inequality for every positive tilt. An integrable version allows unbounded observables. |
 | (28)–(29) | [`weak_entropy_balance`](JabinWang/WeakEntropy.lean) | Subtract the weak logarithmic test identity from entropy dissipation. The external divergence cancels. |
 | (30)–(31) | [`diffusion_le`, `score_budget_of_energy_bounds`](JabinWang/Diffusion.lean) | Complete the square for the two score fields and bound the viscosity mismatch using their energies. |
@@ -72,21 +72,63 @@ kernel with envelope norms bounded by $pD$, the absolute value of its
 expected average over ordered pairs is at most $8e^2D(H_N+2/N)$. Both
 bounds include the diagonal and allow zero coefficients.
 
+### Deriving the estimates from fields
+
+The [field version](JabinWang/Theorem1Fields.lean) works on a normalized
+base space, with an orthonormal family of $d$ coordinate directions.
+[InteractionFields](JabinWang/KernelReduction.lean) contains the matrix
+potential $V$ of the divergence-free part, the bounded vector part $U$,
+and the gradient and Hessian of the reference density as input fields.
+Here $k$ bounds each component of $V$ and $U$, including diagonal values.
+Choosing $U$ itself as the bounded representative in (38) makes the
+second term of that decomposition zero.
+
+- [Bessel's inequality](JabinWang/ReferenceRatios.lean) and the
+  [weighted Young estimate](JabinWang/ScoreFluctuation.lean) allocate a
+  quarter of the Fisher dissipation to each of the two score terms.
+- [Fubini and the change of density](JabinWang/HessianCancellation.lean)
+  turn the uncentered identity $\int V(x,y):\nabla^2 r(x)\,dx=0$ for
+  every $y$ into the column cancellation in (35). The
+  [tensor kernel](JabinWang/TensorKernel.lean) has both cancellations
+  and an explicit envelope for Theorem 4.
+- [Spatial and space-time Fisher information](JabinWang/FisherTime.lean)
+  agree after integration in time. The [coordinate bounds](JabinWang/FieldScores.lean)
+  control the reference score and empirical potential. The
+  [energy estimate](JabinWang/ScoreBudget.lean) gives (9) from (8)
+  and the weak divergence pairing, then bounds the viscosity term in (31).
+
+For $r\ge c>0$, let $G$ bound each gradient entry and $pA$ bound the
+$L^p$ norm of the sum of absolute Hessian entries for every positive
+integer $p$. Set $g=G/c$ and $a=\max(1,1/c)A$. If $\beta>0$ bounds
+particle diffusivity from below, $E_0$ bounds the initial entropy per
+particle, and $D$ bounds the external divergence, the proof uses
+
+$$
+M=\max\left\{
+\frac{2E_0}{\beta}+2d^2g^2+\frac{d^2}{\beta^2}+\frac{2D}{\beta},
+\quad
+\frac{16e^2}{\beta}(d^3g^2+d)+32e^2a
+\right\}.
+$$
+
+This constant is independent of $N$ when the input bounds are uniform.
+The [field tests](Checks/Theorem1Fields.lean) check the column cancellation
+and instantiate the theorem for a stationary product law with a nonzero
+constant matrix potential. [Other tests](Checks/Theorem1.lean) cover a
+point mass against a uniform binary product law and a zero envelope.
+
 ### Analytic inputs still open
 
-- [`EntropyStep`](JabinWang/EntropyStep.lean) records the entropy dissipation
-  inequality, the logarithmic test identity, integration by parts, and the
-  identification and bounds of the space-time score integrals up to each
-  endpoint. Deriving these from Definition 2 and the mean-field PDE remains open.
-- [`InteractionReduction`](JabinWang/Theorem1.lean) assumes the two kernel
-  decompositions after integration by parts and Young's inequality at almost
-  every time. The remaining work includes constructing these decompositions
-  for the singular kernels, proving the required cancellation and envelope
-  bounds, and controlling $M$ uniformly in $N$ using the stated Sobolev norms.
-
-[Tests](Checks/Theorem1.lean) compute the entropy of a point mass against a
-uniform binary product law, check a zero envelope, and instantiate the
-conditional theorem for a stationary product law with equal diffusivities.
+- [WeakFieldStep](JabinWang/WeakFieldStep.lean) requires (8), the logarithmic
+  test following (28), the divergence and Laplacian integrations by parts,
+  and the identity for the signed interaction after integration by parts.
+  These are required up to each endpoint. The passage from Definition 2,
+  where (8) holds almost everywhere in time, remains to be proved.
+- The fields must still be constructed from the singular kernel and the
+  actual derivatives of the densities. This includes identifying the
+  particle score, justifying the uncentered Hessian identity, controlling
+  the representatives by the negative Sobolev norms in Theorem 1, and
+  verifying the regularity and integrability assumptions.
 
 ## Section 3
 
