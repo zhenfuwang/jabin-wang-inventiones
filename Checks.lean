@@ -1,4 +1,5 @@
 import JabinWang
+import Checks.PairIndex
 
 /-!
 # Boundary cases and proof dependencies
@@ -56,5 +57,8 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
 #print axioms JabinWang.card_effective_le_exp
 #print axioms JabinWang.interactionEnergy_exp_bound
 #print axioms JabinWang.theorem3_eq22
+#print axioms JabinWang.integral_pairProduct_zero
+#print axioms JabinWang.card_rightWords_le_exp
+#print axioms JabinWang.pairWeight_real_le
 
 end JabinWang.Checks

@@ -100,3 +100,35 @@ vanishes almost everywhere under the product law. Every row has mean zero.
 For $N=1$, however, $Z_1=1$ and the exponential integral is $e$, exceeding the
 constant $2$ obtained by substituting $B=0$ in (22). [Checks.lean](Checks.lean)
 verifies this example and explains why a choice of representative matters.
+
+## Theorem 4 and Section 5
+
+### Cancellation and counting
+
+A term in the expansion of order $p$ is indexed by two words $I,J$ of length
+$p$. For each particle $b$, write $a_b$ and $b_b$ for its left and right
+multiplicities. The pair is [compatible](JabinWang/PairIndex.lean) when
+$a_b+b_b\ne 1$ for every label. A self-interaction uses the same label twice.
+
+- [Lemma 10](JabinWang/DoubleCancellation.lean) uses the two identities in (55)
+  to integrate out a particle that appears once. It works before any relabeling.
+  Compatibility is necessary for a nonzero integral and does not guarantee it.
+- [Lemma 11](JabinWang/RightWordEstimate.lean) counts right words for a fixed
+  left word of length $2k$. With $m$ left singletons, there are at most
+  $d=\lfloor(2k-m)/2\rfloor$ new labels. The [finite count](JabinWang/RightWords.lean)
+  is at most $\binom{N}{d}(2k)^{2k}$. For $1\le k$ and $2k\le N$ this gives
+  $(4e)^k N^{k-m/2} k^{k+m/2}$.
+- [Small examples](Checks/PairIndex.lean) test both cancellation directions,
+  loops, reversed edges, zero-length words and exact counts.
+
+For the moment bound, [count both words together](JabinWang/WeightedPairs.lean).
+Their union uses at most $p$ labels since every used label occurs at least
+twice among the $2p$ positions. Cover this union by a set of size
+$r=\min(N,p)$. On each such set there are at most $r^p$ right words. The
+[left signatures](JabinWang/SignatureCount.lean) number at most $4^p$, and
+Lemma 8 bounds the total weight of each signature by $p!$. Consequently
+
+$$
+\sum_{(I,J)\,\mathrm{compatible}} \prod_b a_b!
+\le \binom{N}{r} r^p p!\,4^p \le N^p p!\,(4e)^p .
+$$
