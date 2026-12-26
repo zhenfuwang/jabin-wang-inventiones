@@ -429,6 +429,19 @@ unit weight under a probability law with absolutely continuous pair
 displacements, and zero interaction contribution to entropy production
 for the zero kernel.
 
+For an **unbounded** periodic $L^1$ component $k$ of either distribution,
+[`KernelDensity.tendsto_pairRow`](JabinWang/IntegrableKernel.lean)
+identifies the same limit with the ordinary integral whenever the
+weighted products $b(s,X)k(x_i-x_\ell)$ are integrable for $i\ne\ell$
+and the relative-coordinate derivative identities hold. The proof
+pushes the signed weight onto the torus to obtain a
+[$W^{1,1}$ density](JabinWang/TorusWeight.lean) $p$. At each scale,
+[symmetry](JabinWang/TorusMollifier.lean) moves the mollifier onto $p$.
+[Integration by parts](JabinWang/TorusClip.lean) identifies the limit
+with $\int p k$ by smoothing at a fixed truncation level and then
+removing the truncation. This avoids assuming a uniform bound on $p$
+or on the regularizations of $k$.
+
 The proof establishes convergence for the weights and laws used in
 the entropy argument.
 

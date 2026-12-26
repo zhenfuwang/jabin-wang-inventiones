@@ -35,6 +35,7 @@ import JabinWang.PowerEstimate
 import JabinWang.TorusRegularity
 import JabinWang.PowerDivergence
 import JabinWang.FunctionKernel
+import JabinWang.IntegrableKernel
 import JabinWang.DivergenceFreeKernel
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
