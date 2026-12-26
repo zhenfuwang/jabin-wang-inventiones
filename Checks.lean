@@ -20,6 +20,9 @@ import Checks.Axioms.Kernel
 import Checks.Axioms.Transport
 import Checks.Axioms.Flux
 import Checks.Axioms.SpaceTime
+import Checks.Axioms.PairAction
+import Checks.Axioms.Particles
+import Checks.Axioms.Uniform
 
 /-!
 # Boundary cases and proof dependencies

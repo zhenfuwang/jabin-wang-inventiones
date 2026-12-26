@@ -12,7 +12,7 @@ open MeasureTheory
 
 variable {d : ℕ}
 
-private theorem zero_size (ι : Type*) :
+theorem zero_size (ι : Type*) :
     PotentialSize (0 : CellAction d ι) 0 := by
   refine ⟨le_rfl, 0, ?_, fun _ _ => ⟨measurable_const, fun _ _ => rfl, ?_⟩⟩
   · intro i φ _
@@ -21,7 +21,7 @@ private theorem zero_size (ι : Type*) :
 
 /-- Neither potential can retain a nonzero representative when the
 negative norm vanishes. No division by a positive norm is needed. -/
-example : kernelNorm (0 : KernelDistribution d) = 0 ∧
+theorem zero_kernel_split : kernelNorm (0 : KernelDistribution d) = 0 ∧
     KernelSplit (0 : KernelDistribution d) 0 0 0 := by
   have hd : kernelDiv (0 : KernelDistribution d) = 0 := by
     funext i φ

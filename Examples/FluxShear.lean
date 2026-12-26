@@ -1,4 +1,6 @@
-import JabinWang.Theorem1Flux
+import Checks.Uniform.Law
+import Checks.NegativeSobolev
+import JabinWang.Theorem1Particle
 import Checks.Flux
 
 /-!
@@ -6,7 +8,8 @@ import Checks.Flux
 
 The reference equation holds even when the interaction kernel has
 nonzero divergence. This example constructs the one-particle data and
-applies the space-time theorem to any centered particle entropy solution.
+treats both a joint space-time entropy solution and the earlier
+centered formulation of the particle equation.
 -/
 
 namespace JabinWang.Examples
@@ -48,6 +51,56 @@ variable {N : ℕ} {κ : KernelDistribution 2} {t σ σN : ℝ}
   {ρ : ℝ → (Fin N → Cell 2) → ℝ}
   {w : Fin N → ℝ × (Fin N → Cell 2) → EuclideanSpace ℝ (Fin 2)}
 
+private theorem uniform_estimate (ht : 0 < t)
+    (hz : densityHessianSize (fun _ (_ : Cell 2) => 1) t = 0)
+    (h : Theorem1Estimate ρ (fun _ _ => 1) κ 0 t σ σN 1) :
+    let r := fun (_ : ℝ) (_ : Cell 2) => (1 : ℝ)
+    let P := kernelFields 0 0 (canonicalGrad r) (canonicalHess r)
+    let E₀ := normalizedEntropy N (Measure.pi fun _ => torusVolume 2) (ρ 0)
+    let G := sobolevGradientBound 2 (referenceSize r P t 0)
+    let C := 16 * theorem1Constant 2 σ E₀ 0 1 G 0
+    ∃ q, JointLimit ρ q t ∧ ∀ s ∈ Icc 0 t,
+      particleEntropy (torusVolume 2) (q s) (fun _ => 1) ≤
+        entropyUpperBound N (particleEntropy (torusVolume 2) (ρ 0) (fun _ => 1))
+          C (kernelNorm κ) σ σN s := by
+  intro r P E₀ G C
+  obtain ⟨_, v, q, hv, hq, _, _, ha, _, hb⟩ := h
+  have hv' (x : Cell 2) : EqOn (fun s => v s x) (fun _ => (1 : ℝ)) (Icc 0 t) := by
+    have hc : ContinuousOn (fun s => v s x) (Icc 0 t) :=
+      hv.comp (continuousOn_id.prodMk continuousOn_const) (fun _ hs => ⟨hs, trivial⟩)
+    refine Measure.eqOn_Icc_of_ae_eq volume ht.ne ?_ hc continuousOn_const
+    filter_upwards [ha, ae_restrict_mem measurableSet_Icc] with s hs hst
+    have hc' : Continuous (v s) := hv.comp_continuous
+      (continuous_const.prodMk continuous_id) (fun _ => ⟨hst, trivial⟩)
+    exact congrFun ((Continuous.ae_eq_iff_eq volume hc' continuous_const).mp hs.1) x
+  refine ⟨q, hq, fun s hs => ?_⟩
+  have he : v s = fun _ => (1 : ℝ) := funext fun x => hv' x hs
+  have hD : divergenceCost σ σN (divergenceSize (0 : Cell 2 → ℝ)) = 0 := by
+    simp [divergenceCost, divergenceSize]
+  simpa only [he, hD, hz, ENNReal.toReal_zero, mul_zero] using (hb s hs).2.2.2
+
+/-- Theorem 1 for a shear with infinite second moment. The particle
+hypothesis involves only the external field, the kernel and its divergence. -/
+theorem theorem1_shear_joint (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ ≤ σN)
+    (hκ : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hsol : SpaceTimeEntropySolution ρ w shearBasis (shearField singularProfile) 0 κ σN t) :
+    let r := fun (_ : ℝ) (_ : Cell 2) => (1 : ℝ)
+    let P := kernelFields 0 0 (canonicalGrad r) (canonicalHess r)
+    let E₀ := normalizedEntropy N (Measure.pi fun _ => torusVolume 2) (ρ 0)
+    let G := sobolevGradientBound 2 (referenceSize r P t 0)
+    let C := 16 * theorem1Constant 2 σ E₀ 0 1 G 0
+    ∃ q, JointLimit ρ q t ∧ ∀ s ∈ Icc 0 t,
+      particleEntropy (torusVolume 2) (q s) (fun _ => 1) ≤
+        entropyUpperBound N (particleEntropy (torusVolume 2) (ρ 0) (fun _ => 1))
+          C (kernelNorm κ) σ σN s := by
+  obtain ⟨hr, hz⟩ := uniform_data 2 t
+  have hF := (singularShear_current N).1
+  have heq := (torusFlux_iff_spaceTime ht hr hκ hd shearBasis_orthonormal hF).mp
+    (singularShear_torusFlux hκ σ t).1
+  exact uniform_estimate ht hz
+    (theorem1 hN ht hσ hσN zero_lt_one (EuclideanSpace.basisFun (Fin 2) ℝ)
+      hκ hd hF hr (by simp [hz]) heq hsol)
+
 /-- The same uniform density is used at every time, including the
 terminal time. The only remaining solution hypothesis concerns (6) and (8). -/
 theorem theorem1_shear (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ ≤ σN)
@@ -72,21 +125,28 @@ theorem theorem1_shear (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ ≤ �
   have hF := (singularShear_current N).1
   have heq := (torusFlux_iff_spaceTime ht hr hκ hd shearBasis_orthonormal hF).mp
     (singularShear_torusFlux hκ σ t).1
-  obtain ⟨_, v, q, hv, hq, _, _, ha, _, hb⟩ :=
-    theorem1_spaceTime hN ht hσ hσN zero_lt_one (EuclideanSpace.basisFun (Fin 2) ℝ)
-      hκ hd hF hr (by simp [hz]) heq hsol
-  have hv' (x : Cell 2) : EqOn (fun s => v s x) (fun _ => (1 : ℝ)) (Icc 0 t) := by
-    have hc : ContinuousOn (fun s => v s x) (Icc 0 t) :=
-      hv.comp (continuousOn_id.prodMk continuousOn_const) (fun _ hs => ⟨hs, trivial⟩)
-    refine Measure.eqOn_Icc_of_ae_eq volume ht.ne ?_ hc continuousOn_const
-    filter_upwards [ha, ae_restrict_mem measurableSet_Icc] with s hs hst
-    have hc' : Continuous (v s) := hv.comp_continuous
-      (continuous_const.prodMk continuous_id) (fun _ => ⟨hst, trivial⟩)
-    exact congrFun ((Continuous.ae_eq_iff_eq volume hc' continuous_const).mp hs.1) x
+  exact uniform_estimate ht hz
+    (theorem1_spaceTime hN ht hσ hσN zero_lt_one (EuclideanSpace.basisFun (Fin 2) ℝ)
+      hκ hd hF hr (by simp [hz]) heq hsol)
+
+/-- For the singular shear, uniform initial laws, equal diffusion
+coefficients and zero interaction, the bound supplied by Theorem 1
+reduces to the finite-size term. All solution data are constructed. -/
+theorem theorem1_shear_uniform (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) :
+    ∃ q, JointLimit (N := N) (d := 2) (fun _ _ => 1) q t ∧
+      ∀ s ∈ Icc 0 t, particleEntropy (torusVolume 2) (q s) (fun _ => 1) ≤ 1 / N := by
+  have hκ : NegSobolev (0 : KernelDistribution 2) := ⟨0, zero_size (Fin 2)⟩
+  have hd : NegSobolev (kernelDiv (0 : KernelDistribution 2)) := by
+    have he : kernelDiv (0 : KernelDistribution 2) = 0 := by
+      funext i φ
+      simp [kernelDiv]
+    rw [he]
+    exact ⟨0, zero_size Unit⟩
+  obtain ⟨q, hq, h⟩ := theorem1_shear_joint hN ht hσ le_rfl hκ hd
+    (singularShear_solution N ht.le σ)
   refine ⟨q, hq, fun s hs => ?_⟩
-  have he : v s = fun _ => (1 : ℝ) := funext fun x => hv' x hs
-  have hD : divergenceCost σ σN (divergenceSize (0 : Cell 2 → ℝ)) = 0 := by
-    simp [divergenceCost, divergenceSize]
-  simpa only [he, hD, hz, ENNReal.toReal_zero, mul_zero] using (hb s hs).2.2.2
+  have hz := (zero_kernel_split (d := 2)).1
+  simpa [entropyUpperBound, hz, particleEntropy, normalizedRelativeEntropy, productDensity]
+    using h s hs
 
 end JabinWang.Examples

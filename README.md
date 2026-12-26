@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Flux.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Particle.lean)
 uses both negative Sobolev assumptions on the kernel and a bounded
 distributional divergence for the external field. The proof requires
 finite weak pairings and a finite Hessian slope. The
@@ -36,7 +36,7 @@ are grouped by topic for parallel builds.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1Flux.lean) compares the
+[Theorem 1 on the torus](JabinWang/Theorem1Particle.lean) compares the
 joint density $\rho_N$ to the product of the one-particle density $r$.
 Here $k=\|K\|_{\dot W^{-1,\infty}}+\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$
 uses the infima of the componentwise essential bounds in Definition 1.
@@ -52,10 +52,14 @@ H_N(t)\le e^{M(k+k^2)t}
 $$
 
 The main finite-interval result is
-[`theorem1_spaceTime`](JabinWang/Theorem1Flux.lean). It takes equation (2)
-in divergence form on the torus with smooth space-time tests that are
-periodic in space and vanish at $T$. The particle equation uses the
-centered weak formulation of (6). For $N\ge 1$, $T>0$, a positive lower
+[`JabinWang.theorem1`](JabinWang/Theorem1Particle.lean). It takes
+[the reference flux equation (2)](JabinWang/SpaceTimeFlux.lean) and
+[the particle equation (6)](JabinWang/SpaceTimeParticle.lean) with
+smooth space-time tests on the torus. The particle solution uses the
+original field, the kernel and its divergence. Its definition is
+independent of the reference solution and the potential decomposition.
+
+For $N\ge 1$, $T>0$, a positive lower
 bound $c$ on the reference density and $\sigma_N\ge\sigma>0$, the
 estimate holds for the given densities at almost every time. The proof
 also selects representatives on $[0,T]$. The
@@ -86,6 +90,8 @@ Related statements expose different sets of hypotheses.
 
 | Lean theorem | Inputs supplied at this stage |
 | --- | --- |
+| [`theorem1_particle`](JabinWang/Theorem1Particle.lean) | The two test classes for (6), with distributional pair actions |
+| [`theorem1_spaceTime`](JabinWang/Theorem1Flux.lean) | The centered particle equation with the mean velocity and empirical fluctuations |
 | [`theorem1_torus_flux`](JabinWang/Theorem1Flux.lean) | Product tests for (2), with the material equation and the particle equation in the [conclusion](JabinWang/Theorem1Divergence.lean) |
 | [`theorem1_torus_pde`](JabinWang/Theorem1PDE.lean) | Measurable spatial derivatives, normalization at almost every time and the expanded source on the cover |
 | [`theorem1_divergence`](JabinWang/Theorem1Distributional.lean) | Upper bounds on the initial entropy, the weak divergence and the Hessian growth rate |
@@ -152,6 +158,61 @@ $$
 diagonal for one particle and independence of the reference convolutions
 from the chosen decomposition.
 
+### Particle interactions in equations (6) and (8)
+
+The [space-time entropy solution](JabinWang/Theorem1Particle.lean)
+specifies the particle law before a reference solution or a potential
+decomposition is chosen. The [entropy data](JabinWang/KernelSolution.lean)
+include a [weak spatial gradient](JabinWang/JointGradient.lean) on the
+configuration space, [finite Fisher information](JabinWang/JointFisher.lean)
+and the entropy inequality for almost every endpoint.
+
+For a scalar distribution $D$ on the torus, write $D_n$ for its
+[regularization](JabinWang/RegularizedKernel.lean) against a periodized
+reflected bump. For a law $\mu$ on time and configuration space and a
+weight $b$, the [pair action](JabinWang/PairAction.lean) at particle $i$ is
+
+$$
+\lim_{n\to\infty}\frac1N\sum_{\ell\ne i}
+  \int b(s,X)\,D_n(x_i-x_\ell)\,d\mu(s,X).
+$$
+
+The drift uses $D=K_a$ and $b=\partial_{i,a}\varphi$. The entropy
+inequality uses $D=\operatorname{div}K$ and $b=1$. For a bounded periodic
+function this [recovers the ordinary pair sum](JabinWang/FunctionKernel.lean)
+regardless of the value at the origin. [Regression tests](Checks/Particles.lean)
+give zero for one particle, $(N-1)/N$ for a constant unit kernel with
+unit weight under a probability law with absolutely continuous pair
+displacements, and zero interaction contribution to entropy production
+for the zero kernel.
+
+The proof establishes convergence for the weights and laws used in
+the entropy argument.
+
+1. Distinct particle coordinates [avoid null sets of displacements](JabinWang/RelativePosition.lean).
+   This allows [dominated convergence](JabinWang/RegularizedRows.lean)
+   for each bounded potential after the self-interaction has been removed.
+2. At positive scale write $K_a=U_a+\sum_j\partial_j W_{aj}$. The
+   [relative-position identity](JabinWang/RelativeScore.lean) moves
+   $\partial_j$ onto the weighted density. For the drift this gives
+   $u_{ij}\partial_{i,a}\varphi+\partial_{i,j}\partial_{i,a}\varphi$
+   under the particle law, where $u_i$ is the score. For the divergence
+   it gives just $u_{ij}$. Both derivative terms enter with a minus sign.
+3. [Time disintegration](JabinWang/DriftTime.lean) identifies the drift
+   on each good initial interval with the time integral of its slice
+   actions. The [joint space-time equation](JabinWang/SpaceTimeParticle.lean)
+   applies to a smooth periodic function of time and all positions,
+   with a scalar cutoff vanishing at $T$. Static tests give the joint
+   equation and [moving sums](JabinWang/MovingBalance.lean) give the
+   one-body balance with the initial pairing.
+4. For these two test families, [equivalence with the equations in
+   bounded potentials](JabinWang/KernelSolution.lean) proves independence
+   of the split. To [center the equation](JabinWang/CenterSolution.lean),
+   the vector averages cancel directly. For the matrix average,
+   [weighted convolution duality](JabinWang/WeightedConvolution.lean)
+   moves the derivative from the reference density to the weighted
+   particle test. The resulting terms [cancel the mean velocity](JabinWang/Centering.lean).
+
 ### External divergence and the particle current
 
 [`BoundedDivergence`](JabinWang/DivergenceSize.lean) uses a periodic lift of
@@ -163,17 +224,17 @@ $\int f\varphi=-\int F\cdot\nabla\varphi$ uses finite Lebesgue integrals.
 Lean assigns zero to the integral of a nonintegrable function. An equality
 of integral values alone would therefore allow spurious weak solutions.
 
-[`DistributionalEntropySolution`](JabinWang/Theorem1Distributional.lean)
-uses the centered form of (6) described below. For $V=F+K*r$, the
-[regular current](JabinWang/RegularCurrent.lean) in this formulation
-acts by integration of
+The [external current](JabinWang/ExternalCurrent.lean) in (6) acts by
+integration of
 $$
-\rho_N(q,X)\,\eta(q)\sum_i V(q,x_i)\cdot\nabla_i\varphi(X)
+\rho_N(q,X)\,\eta(q)\sum_i F(x_i)\cdot\nabla_i\varphi(X)
 $$
 for smooth periodic configuration tests and smooth $\eta$ with $\eta(T)=0$.
 Taking $\eta(q)=T-q$ gives an integrable action up to every $s<T$.
-[Subtracting the bounded mean velocity](JabinWang/ConfigurationActions.lean)
-and testing with $\varphi(X)=\psi(x_i)$ isolates a single particle.
+Testing with $\varphi(X)=\psi(x_i)$ isolates a single particle.
+Adding the bounded mean velocity gives the
+[regular current](JabinWang/RegularCurrent.lean) for $V=F+K*r$ in
+the centered [distributional formulation](JabinWang/Theorem1Distributional.lean).
 
 Use $\psi(x)=\sin(2\pi x_j)$ and $\psi(x)=\cos(2\pi x_j)$.
 Multiplying their drift actions by $\cos(2\pi x_j)$ and $-\sin(2\pi x_j)$
@@ -189,8 +250,10 @@ at integers. The [profile](Checks/Drift/SingularProfile.lean) is integrable
 and has infinite second moment. The [weak divergence](Checks/Drift/ShearField.lean)
 vanishes. Under the [uniform particle law](Checks/Drift/UniformCurrent.lean)
 the weak current is finite for every particle count, while every lifted
-velocity fails the earlier square-integrability condition. This example
-checks the drift hypotheses in isolation.
+velocity fails the earlier square-integrability condition. The
+[entropy solution test](Checks/Uniform/Law.lean) uses this same field
+with zero interaction and verifies every hypothesis of the particle
+equation for the uniform product law.
 
 ### Definition 2 and exceptional times
 
@@ -202,7 +265,7 @@ vacuum under the finite Fisher convention. The weighted score energy is
 exactly the Fisher integral, and [coordinate testing](JabinWang/CoordinateTrace.lean)
 gives the weak trace identity for the diffusion.
 
-Both families of tests use the same centered drift. The empirical
+After centering, both families of tests use the same drift. The empirical
 divergence acts on the density by pairing $U$ with its negative gradient.
 For the mean divergence, [shifted mollifiers](JabinWang/ShiftedApproximation.lean)
 and [score duality](JabinWang/MeanDuality.lean) identify the convolution
@@ -414,11 +477,21 @@ tests. Thus [both test formulations agree](JabinWang/FluxEquivalence.lean).
 Checks cover [a singular shear outside $L^2$](Checks/Flux.lean) and
 [stationary balance between transport and diffusion](Checks/FluxBalance.lean).
 
-The [shear example](Examples/FluxShear.lean) applies
-`theorem1_spaceTime` to the uniform reference and any centered particle
-entropy solution with that shear. It proves the Hessian size is zero,
-allows nonzero interaction divergence and identifies the reference at
-every time. After `lake test`, run `lake env lean Examples/FluxShear.lean`.
+The [shear example](Examples/FluxShear.lean) proves the Hessian size
+is zero and identifies the uniform reference at every time. It has two
+applications of `theorem1`.
+
+- `theorem1_shear_joint` allows a kernel with nonzero divergence and
+  takes any space-time particle entropy solution for that kernel.
+- `theorem1_shear_uniform` constructs the solution for zero interaction
+  and equal diffusion coefficients. The [spatial cancellation](Checks/Uniform/Partial.lean),
+  [weak drift](Checks/Uniform/Drift.lean) and [time integration](Checks/Uniform/Time.lean)
+  give the [uniform entropy solution](Checks/Uniform/Law.lean). The bound
+  in Theorem 1 simplifies to $1/N$ on the entire closed interval. The
+  uniform law itself has zero relative entropy.
+
+The centered entry point is also checked. After `lake test`, run
+`lake env lean Examples/FluxShear.lean`.
 
 #### Recovering time traces from equation (2)
 
@@ -820,12 +893,15 @@ is the bound on $\operatorname{div} F$.
   $\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p$, the quantity used in
   the paper's constant. Membership for each finite $p$ alone gives no
   such growth rate. The representative construction uses just $p=d+1$.
-- **Particle equation.** The one-particle equation (2) and spatial Sobolev
-  identities use periodic tests on the unit cell. For (6) the proof still
-  takes the centered distributional drift on both test families and the
-  finite-integral reading of (8). Deriving those particle actions from
-  the uncentered equation for general singular kernels and proving their
-  independence of the potential decomposition remain open.
+- **Particle equation.** The [space-time formulation](JabinWang/SpaceTimeParticle.lean)
+  requires interval integrability of the scalar drift for each smooth
+  periodic test. Its scalar time cutoff vanishes at the terminal time.
+  The singular products in (6) and (8) use the off-diagonal limit
+  [specified above](#particle-interactions-in-equations-6-and-8).
+  Independence of the bounded split is proved for the test families
+  used in the estimate. Equivalence with other conventions for singular
+  products or with a formulation requiring only local integrability
+  before $T$ is outside the present result.
 
 For a [uniform reference](Examples/UniformReference.lean) and zero
 divergences, the proof gives $H_N(t)\le H_N(0)$ at every time without

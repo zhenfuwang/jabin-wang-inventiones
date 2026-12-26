@@ -47,7 +47,7 @@ private theorem shifted_score (h : CoordinateScore μ u e) (j : Fin d) (i : Fin 
 
 /-- For bounded approximants and an integrable weight, one may integrate
 first in the particle variable and take the limit in the opposite order. -/
-private theorem tendsto_weighted_swap {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+theorem tendsto_weighted_swap {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {m : Measure X} {ν : Measure Y} [SFinite m] [SFinite ν]
     {w f : X × Y → ℝ} {g : ℕ → X × Y → ℝ} {C : ℝ}
     (hw : Integrable w (m.prod ν)) (hf : Measurable f)
