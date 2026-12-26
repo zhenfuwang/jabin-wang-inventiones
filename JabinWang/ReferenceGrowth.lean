@@ -65,6 +65,36 @@ theorem time_bound_of_trace
   rw [ht]
   exact abs_trace_le_hessian_sum (d := d) (fun k => (P z.1).hess k z.2)
 
+/-- Derivative moments follow from the growth estimates before the
+space-time weak partials have been identified. -/
+theorem derivativeMoments_of_growth
+    (hmt : Measurable (Function.uncurry R.dt))
+    (hmh : ∀ k, Measurable (fun z : ℝ × Cell d => (P z.1).hess k z.2))
+    (hph : ∀ k, SpacePeriodic (fun z : ℝ × Cell d => (P z.1).hess k z.2))
+    (hA : 0 ≤ A)
+    (hlp : ∀ᵐ s ∂volume, LpGrowth (torusVolume d) (fun x => ∑ k, |(P s).hess k x|) A)
+    (hdt : ∀ᵐ z ∂cellTimeVolume d,
+      |R.dt z.1 z.2| ≤ C * (∑ k, |(P z.1).hess k z.2|) + B) :
+    HasLocalExpMoment (Function.uncurry R.dt) ∧
+      ∀ k, HasLocalExpMoment (fun z : ℝ × Cell d => (P z.1).hess k z.2) := by
+  let H := fun z : ℝ × Cell d => ∑ k, |(P z.1).hess k z.2|
+  have hnn (z) : 0 ≤ H z := sum_nonneg fun _ _ => abs_nonneg _
+  have hm : Measurable H := Finset.measurable_sum _ fun k _ =>
+    continuous_abs.measurable.comp (hmh k)
+  have hp : SpacePeriodic H := by
+    intro a z
+    exact sum_congr rfl fun k _ => congrArg abs (hph k a z)
+  have hH : HasLocalExpMoment H := by
+    apply HasLocalExpMoment.of_periodic_lpGrowth hm hp hA
+    simp only [abs_of_nonneg (hnn _)]
+    exact hlp
+  refine ⟨hH.of_affine_bound hmt (C := C) (B := B) ?_, ?_⟩
+  · simpa only [abs_of_nonneg (hnn _)] using hdt
+  · intro k
+    apply HasLocalExpMoment.of_periodic_lpGrowth_of_le (hmh k) (hph k) hA hlp
+    exact ae_of_all _ fun s => ae_of_all _ fun x =>
+      single_le_sum (f := fun i => |(P s).hess i x|) (fun _ _ => abs_nonneg _) (mem_univ k)
+
 /-- The spatial growth hypothesis is the one in `InteractionFields.Bounds`.
 The time derivative only needs an almost-everywhere bound on the cover. -/
 theorem TorusReferenceMoments.of_growth
@@ -82,22 +112,7 @@ theorem TorusReferenceMoments.of_growth
     (hdt : ∀ᵐ z ∂cellTimeVolume d,
       |R.dt z.1 z.2| ≤ C * (∑ k, |(P z.1).hess k z.2|) + B) :
     TorusReferenceMoments r P R := by
-  let H := fun z : ℝ × Cell d => ∑ k, |(P z.1).hess k z.2|
-  have hnn (z) : 0 ≤ H z := sum_nonneg fun _ _ => abs_nonneg _
-  have hm : Measurable H := Finset.measurable_sum _ fun k _ =>
-    continuous_abs.measurable.comp (hmh k)
-  have hp : SpacePeriodic H := by
-    intro a z
-    exact sum_congr rfl fun k _ => congrArg abs (hph k a z)
-  have hH : HasLocalExpMoment H := by
-    apply HasLocalExpMoment.of_periodic_lpGrowth hm hp hA
-    simp only [abs_of_nonneg (hnn _)]
-    exact hlp
-  refine ⟨hd, hpos, hbound, hgrad, hmg, hH.of_affine_bound hmt (C := C) (B := B) ?_, ?_⟩
-  · simpa only [abs_of_nonneg (hnn _)] using hdt
-  · intro k
-    apply HasLocalExpMoment.of_periodic_lpGrowth_of_le (hmh k) (hph k) hA hlp
-    exact ae_of_all _ fun s => ae_of_all _ fun x =>
-      single_le_sum (f := fun i => |(P s).hess i x|) (fun _ _ => abs_nonneg _) (mem_univ k)
+  obtain ⟨ht, hH⟩ := derivativeMoments_of_growth (P := P) (R := R) hmt hmh hph hA hlp hdt
+  exact ⟨hd, hpos, hbound, hgrad, hmg, ht, hH⟩
 
 end JabinWang

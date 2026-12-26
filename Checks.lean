@@ -6,6 +6,7 @@ import Checks.Theorem1Fields
 import Checks.Theorem1Weak
 import Checks.ExceptionalTime
 import Checks.EntropyLimits
+import Checks.JointRepresentative
 import Checks.TorusApproximation
 import Checks.WeakTimeBalance
 
@@ -141,5 +142,17 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
 #print axioms JabinWang.theorem1_torus_moments
 #print axioms JabinWang.theorem1_torus_reference
 #print axioms JabinWang.theorem1_torus_test_trace
+#print axioms JabinWang.reflectedTime_weak
+#print axioms JabinWang.ReferenceTimeEquation.balance
+#print axioms JabinWang.ReferenceTimeBalance.paths
+#print axioms JabinWang.ReferenceSlab.extendWeak
+#print axioms JabinWang.ReferenceSlab.extend
+#print axioms JabinWang.JointLiouvilleEquation.balance
+#print axioms JabinWang.exists_setwise_density
+#print axioms JabinWang.JointWeakBalance.jointLimit
+#print axioms JabinWang.JointLimit.continuous
+#print axioms JabinWang.JointLimit.unique
+#print axioms JabinWang.SlabEquation.data
+#print axioms JabinWang.theorem1_slab
 
 end JabinWang.Checks

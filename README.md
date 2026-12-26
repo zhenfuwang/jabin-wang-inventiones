@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Reference.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Slab.lean)
 is proved under explicit analytic hypotheses. The full PDE theorem remains open.
 
 ## Build
@@ -31,7 +31,7 @@ dependencies of the main results.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1Reference.lean) proves the following
+[Theorem 1 on the torus](JabinWang/Theorem1Slab.lean) proves the following
 conditional estimate for the joint density $\rho_N$ relative to the product
 of the one-particle density $r$. The parameter $k$ measures the size of the bounded kernel representatives.
 
@@ -45,10 +45,22 @@ H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
 $$
 
-The [reference density formulation](JabinWang/Theorem1Reference.lean)
-starts with weak derivatives of $r$ and the almost-everywhere entropy
-dissipation inequality (8). The conclusions depend on the available
-time traces.
+The main finite-interval result is
+[`theorem1_slab`](JabinWang/Theorem1Slab.lean). For $T>0$ and
+$\sigma_N\ge\sigma>0$, it constructs a jointly measurable probability
+density $q(t,X)$ representing $\rho_N$. Its law agrees with the initial
+law at zero and the original law at almost every time. The same weak
+equation on joint tests holds for $q$. The entropy of $q$ relative to
+$r^{\otimes N}$ is finite and lower semicontinuous on $[0,T]$ and
+satisfies the displayed bound at **every** time, including $T$.
+
+The reference density and the derivative bounds are given on the
+original time interval. The proof constructs the extension and selects
+the joint representative. The [remaining analytic inputs](#analytic-inputs-still-open)
+include a bound on the reference transport term and the interpretation
+of the singular drift.
+
+The following results also allow direct use of an existing extension.
 
 | Lean theorem | Times covered | Additional time condition |
 | --- | --- | --- |
@@ -124,6 +136,89 @@ show why a single modified endpoint can violate the pointwise estimate.
 derivative and the initial value term. [Entropy tests](Checks/EntropyLimits.lean)
 cover a density vanishing on one atom, a discontinuous joint test and
 the terminal bound for the uniform law.
+
+### Selecting the joint law at every time
+
+[Equation (6) on joint tests](JabinWang/JointLiouville.lean) uses test
+functions $\eta(t)\varphi(X)$ with $\eta(T)=0$. Here $\varphi$ is any
+smooth bounded periodic function of the full configuration. This
+provides information about correlations that is unavailable from tests
+of the form $\sum_i f(t,x_i)$. The diffusion term is computed from the
+joint Laplacian of $\varphi$. The drift is supplied as an integrable
+distributional action on the test gradient.
+
+1. For each test, the time balance selects a unique continuous scalar
+   pairing. The exceptional set may depend on the test. At a fixed
+   time $s$, [the trace filter](JabinWang/EssentialTrace.lean) takes
+   limits through neighborhoods of $s$ modulo null sets in $[0,T]$.
+2. The [uniform entropy bound](JabinWang/RepresentativeBound.lean)
+   from (8) gives [uniform absolute continuity](JabinWang/EntropyUniform.lean)
+   at good times. Approximation by smooth periodic tests therefore
+   extends the limits to every bounded measurable observable.
+3. The indicator limits are finitely additive. Uniform control on sets
+   of small volume gives countable additivity and absolute continuity.
+   The [Radon–Nikodym construction](JabinWang/SetwiseDensity.lean) and
+   [finite grid approximation](JabinWang/SetwiseTests.lean) recover one
+   probability density realizing all the pairings at $s$.
+4. Setwise continuity gives a measurable probability kernel. Its
+   [jointly measurable derivative](JabinWang/JointMeasurable.lean)
+   preserves the law at each time. A [countable family of tests](JabinWang/TorusSeparation.lean)
+   identifies the original and selected laws outside a single null set
+   of times and identifies the prescribed initial law.
+5. [`JointLimit.continuous`](JabinWang/JointLimit.lean) gives continuity
+   of pairings with every bounded measurable test. This is weak continuity
+   in $L^1$. [Uniqueness](JabinWang/JointUniqueness.lean) is equality
+   almost everywhere in space at each fixed time.
+
+A [terminal-time example](Checks/JointRepresentative.lean) changes the
+last value of a stationary uniform flow to an arbitrary density of mass
+one. For zero drift and zero diffusion the distributional equation is
+unchanged. The construction recovers the uniform terminal law. This
+example tests the trace argument separately from the positive-diffusion
+estimate in Theorem 1.
+
+### Extending the reference solution in time
+
+[`ReferenceSlab`](JabinWang/ReferenceSlab.lean) records a continuous
+representative on $[0,T]$ and periodic lifts of its spatial derivatives.
+The weak spatial identities hold for almost every time. The
+[distributional time equation](JabinWang/ReferenceTimeEquation.lean)
+tests $\partial_t r=g$ against a compactly supported spatial test and a
+smooth temporal test vanishing at $T$. Fubini, continuity, and a countable
+dense family of times give [one set of full spatial measure](JabinWang/TimeSections.lean)
+on which
+$$
+r(s,x)=r(0,x)+\int_0^s g(u,x)\,du \qquad (0\le s\le T).
+$$
+
+Choose a good interior slice $a\in(0,T)$. For $s<0$ use
+$\tau(s)=\min(-s,a)$, for $0\le s\le T$ use $\tau(s)=s$, and for $s>T$
+use $\tau(s)=\max(2T-s,a)$. The extension is $r(\tau(s),x)$. Its
+[time derivative](JabinWang/ReflectedTime.lean) changes sign on the
+two reflected pieces and vanishes on the constant tails. The boundary
+terms at the four joins cancel. [Integration over slices](JabinWang/SliceDerivatives.lean)
+recovers the space-time weak partial derivatives. In particular no
+second derivative trace at either endpoint is required by this step.
+
+- [`ReferenceSlab.extendWeak`](JabinWang/WeakReferenceExtension.lean)
+  uses a bounded spatial gradient, a uniform spatial $L^1$ bound on each
+  Hessian entry at almost every time, and a [locally integrable time derivative](JabinWang/ReflectedIntegrability.lean)
+  on the slab. This extension does not use a transport bound.
+- [`ReferenceSlab.extend`](JabinWang/ReferenceExtension.lean) obtains
+  exponential moments for the weighted log tests using the Hessian
+  growth bound and an affine estimate of the time derivative.
+  [Equation (2)](JabinWang/SlabEquation.lean) supplies the latter under
+  the stated bound on the transport term.
+- [Restriction of the log tests](JabinWang/RestrictedLogTests.lean)
+  returns the weak estimates to the original interval. Only the
+  mollification takes place across the endpoints. The extended fields
+  need not solve the PDE at other times.
+
+The [unit density example](Examples/ReferenceExtension.lean) starts
+with a function that vanishes outside $[0,T]$. The construction gives a
+strictly positive extension agreeing on the entire original interval,
+and the logarithmic test hypotheses follow. To check it separately, run
+`lake env lean Examples/ReferenceExtension.lean`.
 
 ### Constructing smooth torus tests
 
@@ -364,21 +459,26 @@ point mass against a uniform binary product law and a zero envelope.
 
 ### Analytic inputs still open
 
-- The reference density needs an extension across both time endpoints
-  with the stated periodic weak derivatives, positivity and bounds.
-  The growth criterion uses spatial $L^p$ bounds on almost every time
-  slice of the extension and a bound on the lower order terms on the
-  cover. Constructing this extension from the paper's hypotheses on
-  $[0,T]$ and equation (2) remains open.
-- The [solution and field hypotheses](JabinWang/Definition2.lean) include
-  the score representation of the density gradient, an integrable source
-  for each time test, and the duality formula for the drift. For the PDE,
-  one must justify these representations, the convergence of empirical
-  and mean divergence actions, and the required integrability.
-- The all-time entropy estimate requires a joint density representing the
-  continuous traces of all smooth joint tests. The existing particle
-  equation only tests sums of one-particle functions. Constructing the
-  joint representative from the full distributional PDE remains open.
+- The paper assumes $r\in L^\infty_t W^{2,p}_x$ for each finite $p$,
+  and its constant involves $\sup_p \|\nabla^2 r\|_p/p$. The Lean
+  theorem works with a continuous representative on the slab, measurable
+  derivative fields, a uniform gradient bound, and a finite linear
+  growth constant for integer moments. Constructing those representatives
+  and passing from the Sobolev formulation to these fields remains open.
+  The current field bounds hold at all times, while the weak spatial
+  identities need only hold almost everywhere.
+- The weighted estimate uses boundedness of
+  $(F+K*r)\cdot\nabla r+r(\operatorname{div} F+\operatorname{div}(K*r))$
+  on the slab. This is an additional hypothesis. The paper bounds
+  $\operatorname{div} F$ explicitly and discusses the implicit regularity
+  of $F$ in Remark 2. The present argument does not deduce the transport
+  bound from the stated divergence bound.
+- [Definition 2 on additive tests](JabinWang/Definition2.lean) and
+  [equation (6) on full joint tests](JabinWang/JointLiouville.lean)
+  are supplied together. To derive both directly from the singular
+  PDE one must construct the score, identify the time-integrable drift
+  actions from the same field, and justify the empirical and mean
+  divergence pairings in [`KernelActions`](JabinWang/SlabEquation.lean).
 - The kernel decomposition and its bounds must be obtained from the
   negative Sobolev norms in the paper. This includes the diagonal
   convention, the weak double divergence condition and the Hessian
