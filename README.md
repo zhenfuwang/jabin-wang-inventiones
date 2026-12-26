@@ -11,10 +11,10 @@ The project covers Lemmas 6–11 and the exponential estimates in
 The statements specify how self-interactions are controlled. The numbering
 follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Particle.lean)
 uses both negative Sobolev assumptions on the kernel and a bounded
-distributional divergence for the external field. The proof requires
-finite weak pairings and a finite Hessian slope. The
-[scope of the result](#analytic-inputs-still-open) describes the precise
-interpretation of the PDE hypotheses.
+distributional divergence for the external field. It proves the estimate
+under the paper's finite-exponent Sobolev hypothesis. The [weak
+formulations](#scope-of-the-weak-formulations) specify the meaning of
+the singular interactions and the time traces.
 
 ## Build
 
@@ -62,9 +62,8 @@ independent of the reference solution and the potential decomposition.
 For $N\ge 1$, $T>0$, a positive lower
 bound $c$ on the reference density and $\sigma_N\ge\sigma>0$, the
 estimate holds for the given densities at almost every time. The proof
-also selects representatives on $[0,T]$. The
-[product-test theorem](JabinWang/Theorem1Flux.lean) retains their weak
-equations and the spatial Lipschitz bound.
+also selects representatives on $[0,T]$. The following properties
+are proved during the construction.
 
 - The reference $v(t,x)$ is jointly continuous, uniformly Lipschitz in
   space and equal to $r$ almost everywhere. It agrees with the initial
@@ -77,19 +76,95 @@ equations and the spatial Lipschitz bound.
   semicontinuous on $[0,T]$. The estimate holds at **every** time,
   including $T$. Its right side uses the original initial densities.
 
-The theorem uses the initial entropy per particle, the
-[essential supremum of the divergence](JabinWang/DivergenceSize.lean)
-on the unit cell, and the [Hessian growth rate](JabinWang/HessianSize.lean)
-$$
-A_0=\sup_{p\ge 1}\max_{i,j}\frac{\|\partial_{ij}r\|_{L^\infty_t L^p_x}}{p}.
-$$
-The supremum takes values in the extended nonnegative reals. The theorem
-requires $A_0<\infty$. The exceptional set of times may depend on $p$.
+[`TorusReference`](JabinWang/TorusRegularity.lean) uses a separate
+$L^\infty_t W^{2,p}_x$ bound for each finite $p\ge 1$. The witnesses
+and the exceptional time sets can depend on $p$.
+[`theorem1_of_exponent`](JabinWang/Theorem1Particle.lean) shows that
+$p=2(d+1)$ alone suffices. [`theorem1_continuous`](JabinWang/Theorem1Traces.lean)
+gives the pointwise bound for the supplied densities when $r$ is continuous
+and the joint law is already continuous against smooth periodic tests.
 
-Related statements expose different sets of hypotheses.
+Write $G$ for the essential maximum of the reference density and its
+first partials in absolute value, $g=G/c$, and $E_0$ for the initial
+entropy per particle relative to cell volume. Take
+$D=\|\operatorname{div} F\|_\infty$ if the diffusivities differ and
+$D=0$ if they agree. The [coefficient](JabinWang/PowerDivergence.lean)
+in the displayed estimate is
+
+$$
+M=16\max\left\{
+\frac{2 E_0}{\sigma}+2d^2 g^2+\frac{d^2}{\sigma^2}+\frac{2D}{\sigma},
+\quad
+\frac{16e^2}{\sigma}(d^3g^2+d)+48e^2d^2g^2
+\right\}.
+$$
+
+The factor $16$ comes from the choice of bounded potentials. The
+constant is independent of the higher Sobolev norms and is uniform
+in $N$ when the input bounds are uniform. The
+[checks](Checks/FirstOrder.lean) cover a single exponent, the
+equal-diffusivity simplification in Remark 2 and the endpoint estimate
+for an unbounded shear.
+
+### First-order interaction estimate
+
+The proof uses a different integration by parts for the matrix term.
+This avoids a growth assumption on $\|\nabla^2 r\|_{L^\infty_t L^p_x}$
+as $p\to\infty$. At a good time let $m(dx)=r(x)\,dx$, let
+$\ell=\nabla\log r$, and let $u_i$ be the particle score. For the matrix
+potential $W$ of the divergence-free part of $K$, set
+
+$$
+Z_{ab}(x,y)=\ell_a(y) W_{ab}(y-x),\qquad
+C_{ab}(y)=\int \ell_b(x)Z_{ab}(x,y)\,m(dx).
+$$
+
+For $i\ne j$, simultaneous translation of $x_i,x_j$ leaves $W(x_i-x_j)$
+unchanged. The [weak product rule](JabinWang/PairWeight.lean) gives
+
+$$
+\mathbb E_{\rho_N}\!\left[
+\left((u_{i,b}-\ell_b(x_i)) \ell_a(x_i)+\frac{\partial_{ab}r(x_i)}{r(x_i)}\right)
+W_{ab}(x_i-x_j)\right]
+=-\mathbb E_{\rho_N}\!\left[u_{j,b} Z_{ab}(x_j,x_i)\right].
+$$
+
+The [mean-field identity](JabinWang/TransposedMean.lean) replaces the
+reference average on the left by $-\mathbb E_{\rho_N} C_{ab}(x_i)$.
+The diagonal uses $W(0)=0$. The proof keeps the reference subtraction
+even when $N=1$. Let $\widetilde Z$ denote subtraction of the row mean
+under $m$. The weak double divergence identity implies that
+
+$$
+\phi(x,y)=\sum_{a,b}\bigl(\ell_b(x)\widetilde Z_{ab}(x,y)-C_{ab}(y)\bigr)
+$$
+
+has [both cancellations](JabinWang/TransposedCentering.lean) and
+$|\phi|\le 3d^2g^2\|W\|_\infty$. The [matrix identity](JabinWang/MatrixTransfer.lean)
+combines the original Hessian and score terms into the negative of
+a score fluctuation for $Z$ and a pair average for $\phi$.
+[Theorems 3 and 4](JabinWang/FirstOrderReduction.lean) control these
+two terms. The bounded vector part retains its usual estimate.
+
+The finite power has a separate analytic role. A
+[dyadic comparison of mollifications](JabinWang/MarginalPower.lean)
+uses the first moment of the particle score to integrate functions in
+$L^{d+1}$ against a particle marginal. Applying this to the square of
+the Hessian envelope gives [uniform bounds under translation](JabinWang/ParticleSquare.lean).
+These bounds justify both the weak product rule and the
+[logarithmic test limits](JabinWang/PowerMaterial.lean).
+The [time integration](JabinWang/PowerEstimate.lean) applies the
+spatial estimate only on a full-measure set of good times.
+
+### Related results
+
+The original proof with the additional finite Hessian growth rate
+remains available. The following statements expose its intermediate
+hypotheses.
 
 | Lean theorem | Inputs supplied at this stage |
 | --- | --- |
+| [`theorem1_with_hessian_growth`](JabinWang/Theorem1Particle.lean) | Space-time tests and a finite [Hessian growth rate](JabinWang/HessianSize.lean) |
 | [`theorem1_particle`](JabinWang/Theorem1Particle.lean) | The two test classes for (6), with distributional pair actions |
 | [`theorem1_spaceTime`](JabinWang/Theorem1Flux.lean) | The centered particle equation with the mean velocity and empirical fluctuations |
 | [`theorem1_torus_flux`](JabinWang/Theorem1Flux.lean) | Product tests for (2), with the material equation and the particle equation in the [conclusion](JabinWang/Theorem1Divergence.lean) |
@@ -527,6 +602,12 @@ derivative fields there. The selected density at $T$ is one everywhere.
 
 #### Bounds for the entropy argument
 
+The [first-order representatives](JabinWang/PowerFields.lean) use
+a countable sequence approaching the infimum of the admissible bounds.
+Clipping the gradient at that infimum preserves its weak derivative.
+The same proof transfers the selected Hessian's finite power and
+the matrix column cancellation. The main estimate uses these bounds.
+
 The paper's constant involves the ratio of the Hessian norm to $p$.
 [`HessianSlope`](JabinWang/SobolevBounds.lean) allows a different null
 set of times for each real $p\ge1$. If each entry has norm at most $pA_0$,
@@ -571,6 +652,10 @@ terms at the four joins cancel. [Integration over slices](JabinWang/SliceDerivat
 recovers the space-time weak partial derivatives. In particular no
 second derivative trace at either endpoint is required by this step.
 
+- [`ReferenceSlab.extendPower`](JabinWang/PowerReflection.lean) reflects
+  the time derivative, the material derivative and the finite-power
+  envelope. The reflected envelope squared belongs to $L^{d+1}$ on
+  each good spatial slice with the original uniform norm bound.
 - [`ReferenceSlab.extendMaterial`](JabinWang/MaterialRegularity.lean)
   reflects the ordinary time derivative and the material derivative
   with the same sign. Their difference still has a spatial bound, and
@@ -634,16 +719,18 @@ $$
 (\partial_t+V\cdot\nabla)\log r
 =\sigma\frac{\Delta r}{r}-f-(\operatorname{div}K)*r.
 $$
-The right side has local exponential moments. The ordinary derivative
+The right side is bounded by a constant plus a multiple of the
+Hessian envelope. The ordinary derivative
 $\partial_t\log r$ differs from it by a function dominated by a spatial
 multiple of $|F|+C$. This distinction matters for weighted smoothing.
 
 1. Take the [forward time average](JabinWang/TimeAverage.lean) over $[q,q+h]$.
    The derivative of the average is a difference quotient bounded by
    $2\|\log r\|_\infty/h$ for fixed $h>0$. Time translation preserves
-   the spatial bound on the remainder. Jensen's inequality and the
-   [entropy estimate for averages](JabinWang/TimeAverageMoment.lean)
-   give weighted convergence of the exponential part and of the Hessian.
+   the spatial bound on the remainder. The main proof uses the
+   [square bound](JabinWang/ShiftSquare.lean) to obtain weighted
+   convergence in $L^1$. The alternative proof uses Jensen's inequality
+   and [exponential moments](JabinWang/TimeAverageMoment.lean).
 2. Smooth the average in space and time. For fixed $h$ the derivative
    bound gives the [time limit](JabinWang/AveragedLimits.lean).
    [Dominated convergence](JabinWang/AveragedGradient.lean) gives the
@@ -843,7 +930,8 @@ second term of that decomposition zero.
   [energy estimate](JabinWang/ScoreBudget.lean) gives (9) from (8)
   and the weak divergence pairing, then bounds the viscosity term in (31).
 
-For $r\ge c>0$, let $G$ bound each gradient entry and $pA$ bound the
+For the alternative Hessian growth estimate, let $r\ge c>0$, let
+$G$ bound each gradient entry and $pA$ bound the
 $L^p$ norm of the sum of absolute Hessian entries for every positive
 integer $p$. Set $g=G/c$ and $a=\max(1,1/c)A$. If $\beta>0$ bounds
 particle diffusivity from below, $E_0$ bounds the initial entropy per
@@ -857,8 +945,8 @@ M=\max\left\{
 \right\}.
 $$
 
-In the main theorem the kernel decomposition contributes the factor $16$
-above. As in Remark 2, the [equal-diffusivity estimate](JabinWang/Theorem1AE.lean)
+For this estimate the kernel decomposition multiplies the displayed
+constant by $16$. As in Remark 2, the [equal-diffusivity estimate](JabinWang/Theorem1AE.lean)
 uses $D=0$ in this formula when $\sigma_N=\sigma$. The Fisher estimate
 still uses the true divergence bound. Its contribution to the entropy
 comparison is multiplied by $|\sigma-\sigma_N|$ and vanishes before
@@ -869,16 +957,14 @@ and instantiate the theorem for a stationary product law with a nonzero
 constant matrix potential. [Other tests](Checks/Theorem1.lean) cover a
 point mass against a uniform binary product law and a zero envelope.
 
-### Analytic inputs still open
+### Scope of the weak formulations
 
 The [reference source](JabinWang/ReferenceSource.lean) uses the
-convolutions of $K$ and $\operatorname{div}K$ identified above, the
-spatial Hessian trace and a bounded representative of the distributional
-divergence of $F$. The [first-order size](JabinWang/FirstOrderSize.lean)
-$G_0$ is the essential maximum of the density and its gradient entries.
-The proof can replace the auxiliary $W^{2,d+1}$ bound with
-$\max(G_0+1,(d+1)A_0)$. The only external norm in the final constant
-is the bound on $\operatorname{div} F$.
+convolutions of $K$ and $\operatorname{div}K$, the spatial Hessian
+trace and a bounded representative of the distributional divergence
+of $F$. The [first-order size](JabinWang/FirstOrderSize.lean) is
+determined from the density. The only external norm in the final
+constant is the bound on $\operatorname{div} F$.
 
 - **Meaning of the weak drift.** The main result requires finite actions
   of the weak divergence and the regular particle current, as detailed
@@ -889,10 +975,10 @@ is the bound on $\operatorname{div} F$.
   component. The proof uses existence of the weak integrals in (6).
   It does not cover an interpretation of the particle current solely
   by a renormalized distributional pairing.
-- **Hessian growth.** The entropy estimate takes a finite bound on
-  $\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p$, the quantity used in
-  the paper's constant. Membership for each finite $p$ alone gives no
-  such growth rate. The representative construction uses just $p=d+1$.
+- **Sobolev regularity.** The main theorem uses a single finite power.
+  The stronger bound $\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p
+  <\infty$ occurs only in the alternative proof. Membership for each
+  finite $p$ alone does not imply that bound.
 - **Particle equation.** The [space-time formulation](JabinWang/SpaceTimeParticle.lean)
   requires interval integrability of the scalar drift for each smooth
   periodic test. Its scalar time cutoff vanishes at the terminal time.

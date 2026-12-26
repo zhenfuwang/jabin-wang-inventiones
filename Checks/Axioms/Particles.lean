@@ -26,4 +26,4 @@ import Checks.Particles
 #print axioms JabinWang.SpaceTimeParticleEquation.moving
 #print axioms JabinWang.SpaceTimeEntropySolution.tested
 #print axioms JabinWang.theorem1_particle
-#print axioms JabinWang.theorem1
+#print axioms JabinWang.theorem1_with_hessian_growth

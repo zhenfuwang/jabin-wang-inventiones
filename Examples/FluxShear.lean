@@ -1,7 +1,4 @@
-import Checks.Uniform.Law
-import Checks.NegativeSobolev
-import JabinWang.Theorem1Particle
-import Checks.Flux
+import Checks.FirstOrder
 
 /-!
 # Theorem 1 with an unbounded shear and a uniform reference
@@ -85,21 +82,24 @@ theorem theorem1_shear_joint (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ
     (hκ : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
     (hsol : SpaceTimeEntropySolution ρ w shearBasis (shearField singularProfile) 0 κ σN t) :
     let r := fun (_ : ℝ) (_ : Cell 2) => (1 : ℝ)
-    let P := kernelFields 0 0 (canonicalGrad r) (canonicalHess r)
     let E₀ := normalizedEntropy N (Measure.pi fun _ => torusVolume 2) (ρ 0)
-    let G := sobolevGradientBound 2 (referenceSize r P t 0)
-    let C := 16 * theorem1Constant 2 σ E₀ 0 1 G 0
+    let C := 16 * FirstOrder.constant 2 σ E₀ 0 1 (FirstOrder.size r t)
     ∃ q, JointLimit ρ q t ∧ ∀ s ∈ Icc 0 t,
       particleEntropy (torusVolume 2) (q s) (fun _ => 1) ≤
         entropyUpperBound N (particleEntropy (torusVolume 2) (ρ 0) (fun _ => 1))
           C (kernelNorm κ) σ σN s := by
-  obtain ⟨hr, hz⟩ := uniform_data 2 t
+  have hr := uniform_reference 2 t
   have hF := (singularShear_current N).1
-  have heq := (torusFlux_iff_spaceTime ht hr hκ hd shearBasis_orthonormal hF).mp
+  have heq := (torusFlux_iff_spaceTime ht (hr.data (referenceExponent_mem 2)).1
+    hκ hd shearBasis_orthonormal hF).mp
     (singularShear_torusFlux hκ σ t).1
-  exact uniform_estimate ht hz
-    (theorem1 hN ht hσ hσN zero_lt_one (EuclideanSpace.basisFun (Fin 2) ℝ)
-      hκ hd hF hr (by simp [hz]) heq hsol)
+  have h := theorem1 hN ht hσ hσN zero_lt_one (EuclideanSpace.basisFun (Fin 2) ℝ)
+    hκ hd hF hr heq hsol
+  obtain ⟨q, hq, _, hb⟩ := h.continuous_reference ht continuousOn_const
+  refine ⟨q, hq, fun s hs => ?_⟩
+  have hD : divergenceCost σ σN (divergenceSize (0 : Cell 2 → ℝ)) = 0 := by
+    simp [divergenceCost, divergenceSize]
+  simpa only [FirstOrder.upper, FirstOrder.coefficient, hD] using (hb s hs).2
 
 /-- The same uniform density is used at every time, including the
 terminal time. The only remaining solution hypothesis concerns (6) and (8). -/

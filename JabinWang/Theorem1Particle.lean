@@ -1,4 +1,5 @@
-import JabinWang.Theorem1Flux
+import JabinWang.PowerDivergence
+import JabinWang.TorusRegularity
 import JabinWang.CenterSolution
 import JabinWang.KernelSolution
 import JabinWang.MovingBalance
@@ -40,8 +41,7 @@ theorem SpaceTimeEntropySolution.tested
   exact ⟨h.toKernelEntropyData, h.equation.joint,
     h.equation.moving ht he h.measurable h.nonneg h.mass hi⟩
 
-/-- The entropy bound for the given densities almost everywhere and
-for the selected representatives on the entire closed interval. -/
+/-- The estimate with the original Hessian growth coefficient. -/
 def Theorem1Estimate (ρ : ℝ → (Fin N → Cell d) → ℝ) (r : ℝ → Cell d → ℝ)
     (κ : KernelDistribution d) (f : Cell d → ℝ) (t σ σN c : ℝ) : Prop :=
     let P := kernelFields 0 0 (canonicalGrad r) (canonicalHess r)
@@ -86,7 +86,7 @@ theorem theorem1_particle
 /-- Theorem 1 with space-time weak formulations of (2) and (6).
 The quantitative assumption on the Hessian is finiteness of its
 linear growth rate in the spatial exponent. -/
-theorem theorem1
+theorem theorem1_with_hessian_growth
     (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ ≤ σN) (hc : 0 < c)
     (e : OrthonormalBasis (Fin d) ℝ E)
     (hκ : NegSobolev κ) (hκ' : NegSobolev (kernelDiv κ))
@@ -99,5 +99,41 @@ theorem theorem1
     simpa only [real_inner_comm v] using (e.sum_repr' v).symm)
   exact theorem1_particle hN ht hσ hσN hc e hκ hκ' hF hr hH heq
     (hsol.tested ht.le e.orthonormal hn hκ hκ' hF.distributional.externalField.measurable)
+
+/-- A single finite Sobolev exponent suffices. It can be supplied on
+its own or as a member of a larger set of exponents. -/
+theorem theorem1_of_exponent {S : Set ℝ}
+    (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ ≤ σN) (hc : 0 < c)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hκ : NegSobolev κ) (hκ' : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e)
+    (hr : TorusReference r t c S) (hp : referenceExponent d ∈ S)
+    (heq : SpaceTimeFluxEquation κ F r e σ t)
+    (hsol : SpaceTimeEntropySolution ρ w e F f κ σN t) :
+    FirstOrder.Estimate ρ r κ f t σ σN c := by
+  obtain ⟨hd, A, hA⟩ := hr.data hp
+  have hk := kernelSplit_chosen hκ hκ'
+  have hn := norm_le_sum_abs_inner_of_expansion e.orthonormal (fun v => by
+    simpa only [real_inner_comm v] using (e.sum_repr' v).symm)
+  have heq' := heq.toProducts ht.le hd
+  have h := hsol.tested ht.le e.orthonormal hn hκ hκ' hF.distributional.externalField.measurable
+  have hu := (kernelEntropySolution_iff ht.le e.orthonormal hk).mp h
+  exact FirstOrder.of_distributional hN ht hσ hσN hc e hκ hκ' hF hd heq' hA hsol.gradient
+    (hu.centered ht hc e.orthonormal hn hk hF hd heq')
+
+/-- Theorem 1 with the reference in L∞ in time and W^{2,p} in space
+for every finite p ≥ 1. The estimate holds almost everywhere for the
+given densities and everywhere for the continuous representatives.
+The constant involves only first-order norms of the reference. -/
+theorem theorem1
+    (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hσN : σ ≤ σN) (hc : 0 < c)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hκ : NegSobolev κ) (hκ' : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e)
+    (hr : TorusReference r t c)
+    (heq : SpaceTimeFluxEquation κ F r e σ t)
+    (hsol : SpaceTimeEntropySolution ρ w e F f κ σN t) :
+    FirstOrder.Estimate ρ r κ f t σ σN c := by
+  exact theorem1_of_exponent hN ht hσ hσN hc e hκ hκ' hF hr (referenceExponent_mem d) heq hsol
 
 end JabinWang

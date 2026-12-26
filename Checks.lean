@@ -4,6 +4,7 @@ import Checks.Theorem4
 import Checks.Theorem1
 import Checks.Theorem1Fields
 import Checks.Theorem1Weak
+import Checks.FirstOrder
 import Checks.ExceptionalTime
 import Checks.EntropyLimits
 import Checks.JointRepresentative
@@ -26,6 +27,7 @@ import Checks.Axioms.Marginals
 import Checks.Axioms.FinitePower
 import Checks.Axioms.Transposition
 import Checks.Axioms.PowerEstimate
+import Checks.Axioms.FirstOrder
 import Checks.Axioms.Uniform
 
 /-!

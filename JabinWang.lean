@@ -18,10 +18,13 @@ import JabinWang.Theorem1NegativeSobolev
 import JabinWang.Theorem1PDE
 import JabinWang.Theorem1Flux
 import JabinWang.Theorem1Particle
+import JabinWang.Theorem1Traces
 import JabinWang.ParticleSquare
 import JabinWang.PowerReflection
 import JabinWang.FirstOrderReduction
 import JabinWang.PowerEstimate
+import JabinWang.TorusRegularity
+import JabinWang.PowerDivergence
 import JabinWang.FunctionKernel
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
