@@ -7,14 +7,20 @@ import Checks.Theorem1Weak
 import Checks.ExceptionalTime
 import Checks.EntropyLimits
 import Checks.JointRepresentative
+import Checks.SobolevReference
 import Checks.TorusApproximation
 import Checks.WeakTimeBalance
+import Checks.Axioms.Entropy
+import Checks.Axioms.WeakTesting
+import Checks.Axioms.Time
+import Checks.Axioms.Sobolev
 
 /-!
 # Boundary cases and proof dependencies
 
-Run with `lake test`. The examples keep the exceptional label, the empty
-word and the diagonal in the probability estimate visible.
+Run with `lake test`. Lake checks proof dependencies in parallel by topic.
+The examples cover the exceptional label, the empty word and the
+diagonal in the probability estimate.
 -/
 
 namespace JabinWang.Checks
@@ -58,101 +64,5 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
     simp only [interactionEnergy, Fin.sum_univ_one]
     norm_num [diagonal, theorem3Constant]
     linarith
-
-#print axioms JabinWang.choose_le_exp_div
-#print axioms JabinWang.card_positiveTuple
-#print axioms JabinWang.card_multiplicity_eq_factorial
-#print axioms JabinWang.sum_multinomial
-#print axioms JabinWang.card_effective_le_exp
-#print axioms JabinWang.interactionEnergy_exp_bound
-#print axioms JabinWang.theorem3_eq22
-#print axioms JabinWang.integral_pairProduct_zero
-#print axioms JabinWang.card_rightWords_le_exp
-#print axioms JabinWang.pairWeight_real_le
-#print axioms JabinWang.integral_pairSum_pow_eq
-#print axioms JabinWang.meanInteraction_moment_le
-#print axioms JabinWang.propositions4_5
-#print axioms JabinWang.theorem4_of_envelope
-#print axioms JabinWang.theorem4
-#print axioms JabinWang.entropy_inequality_densities_of_memLp
-#print axioms JabinWang.withDensity_productDensity
-#print axioms JabinWang.entropy_balance_of_weak_identities
-#print axioms JabinWang.score_budget_of_energy_bounds
-#print axioms JabinWang.meanSquare_rowFluctuation_le
-#print axioms JabinWang.abs_pairAverage_le_of_growth
-#print axioms JabinWang.integral_gronwall
-#print axioms JabinWang.theorem1_of_weak_identities
-#print axioms JabinWang.scoreEnergy_sub_eq_integral_spatialFisher
-#print axioms JabinWang.particle_energy_bound
-#print axioms JabinWang.LpGrowth.div_density
-#print axioms JabinWang.tensorKernel_spec
-#print axioms JabinWang.hessian_column_zero
-#print axioms JabinWang.abs_scoreFluctuation_le
-#print axioms JabinWang.InteractionFields.reduction
-#print axioms JabinWang.WeakFieldStep.toEntropyStep
-#print axioms JabinWang.theorem1_of_field_identities
-#print axioms JabinWang.WeakTesting.extend
-#print axioms JabinWang.hasDerivAt_log_productDensity
-#print axioms JabinWang.hasDerivAt_log_productDensity_update
-#print axioms JabinWang.integral_log_product_transport
-#print axioms JabinWang.LogTestClosure.of_marginals
-#print axioms JabinWang.LogTestClosure.test
-#print axioms JabinWang.LogTestClosure.laplacian
-#print axioms JabinWang.bounded_divergence_limit
-#print axioms JabinWang.DensityDivergencePairing.score
-#print axioms JabinWang.DoubleDivergenceFree.column
-#print axioms JabinWang.InteractionFields.Bounds.of_double_divergence
-#print axioms JabinWang.periodic_jump_by_parts
-#print axioms JabinWang.periodicJump_weak_divergence
-#print axioms JabinWang.periodicJump_quadratic
-#print axioms JabinWang.hasDerivAt_weighted_log_gradient
-#print axioms JabinWang.matrixAction_limit
-#print axioms JabinWang.matrixAction_eq
-#print axioms JabinWang.empiricalRowMean_offDiagonal
-#print axioms JabinWang.integrated_interaction
-#print axioms JabinWang.WeakLiouvilleStep.toWeakFieldStep
-#print axioms JabinWang.theorem1_of_weak_testing
-#print axioms JabinWang.entropy_gronwall_ae
-#print axioms JabinWang.le_of_ae_le_Icc
-#print axioms JabinWang.WeakTimeBalance.endpoints
-#print axioms JabinWang.WeakPartial.mollify
-#print axioms JabinWang.smoothSeq_ae
-#print axioms JabinWang.TorusLogRegularity.closure
-#print axioms JabinWang.EntropySolutionOnTests.weakSteps
-#print axioms JabinWang.particleEntropy_intervalIntegrable
-#print axioms JabinWang.theorem1_of_ae_weak_testing
-#print axioms JabinWang.theorem1_torus_ae
-#print axioms JabinWang.theorem1_torus
-#print axioms JabinWang.EntropySolutionOnTests.spaceTime
-#print axioms JabinWang.entropy_weighted_limit
-#print axioms JabinWang.smoothSeq_exp_bound
-#print axioms JabinWang.smoothSeq_weighted
-#print axioms JabinWang.HasLocalExpMoment.of_periodic_lpGrowth
-#print axioms JabinWang.TorusReferenceMoments.of_growth
-#print axioms JabinWang.time_bound_of_trace
-#print axioms JabinWang.WeakPartial.log
-#print axioms JabinWang.WeakPartial.div
-#print axioms JabinWang.TorusReferenceMoments.log
-#print axioms JabinWang.entropy_of_periodic_test_bound
-#print axioms JabinWang.EntropyTraces.lowerSemicontinuousOn
-#print axioms JabinWang.EntropyTraces.extend
-#print axioms JabinWang.WeakTimeBalance.exists_trace
-#print axioms JabinWang.DistributionalTrace.unique
-#print axioms JabinWang.theorem1_torus_moments_ae
-#print axioms JabinWang.theorem1_torus_moments
-#print axioms JabinWang.theorem1_torus_reference
-#print axioms JabinWang.theorem1_torus_test_trace
-#print axioms JabinWang.reflectedTime_weak
-#print axioms JabinWang.ReferenceTimeEquation.balance
-#print axioms JabinWang.ReferenceTimeBalance.paths
-#print axioms JabinWang.ReferenceSlab.extendWeak
-#print axioms JabinWang.ReferenceSlab.extend
-#print axioms JabinWang.JointLiouvilleEquation.balance
-#print axioms JabinWang.exists_setwise_density
-#print axioms JabinWang.JointWeakBalance.jointLimit
-#print axioms JabinWang.JointLimit.continuous
-#print axioms JabinWang.JointLimit.unique
-#print axioms JabinWang.SlabEquation.data
-#print axioms JabinWang.theorem1_slab
 
 end JabinWang.Checks

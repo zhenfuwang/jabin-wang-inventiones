@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Slab.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Sobolev.lean)
 is proved under explicit analytic hypotheses. The full PDE theorem remains open.
 
 ## Build
@@ -27,11 +27,12 @@ The toolchain and Mathlib versions are pinned to v4.24.0. Import
 `JabinWang` to use the library. If the default cache is unavailable, run
 `USE_FRO_CACHE=1 lake exe cache get` to use Mathlib's alternate cache.
 The [test target](Checks.lean) checks boundary cases and prints the axiom
-dependencies of the main results.
+dependencies of the main results. The [dependency checks](Checks/Axioms)
+are grouped by topic for parallel builds.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1Slab.lean) proves the following
+[Theorem 1 on the torus](JabinWang/Theorem1Sobolev.lean) proves the following
 conditional estimate for the joint density $\rho_N$ relative to the product
 of the one-particle density $r$. The parameter $k$ measures the size of the bounded kernel representatives.
 
@@ -46,19 +47,24 @@ H_N(t)\le e^{M(k+k^2)t}
 $$
 
 The main finite-interval result is
-[`theorem1_slab`](JabinWang/Theorem1Slab.lean). For $T>0$ and
-$\sigma_N\ge\sigma>0$, it constructs a jointly measurable probability
-density $q(t,X)$ representing $\rho_N$. Its law agrees with the initial
-law at zero and the original law at almost every time. The same weak
-equation on joint tests holds for $q$. The entropy of $q$ relative to
-$r^{\otimes N}$ is finite and lower semicontinuous on $[0,T]$ and
-satisfies the displayed bound at **every** time, including $T$.
+[`theorem1_sobolev`](JabinWang/Theorem1Sobolev.lean). For $T>0$ and
+$\sigma_N\ge\sigma>0$, the proof selects both densities on the closed interval.
 
-The reference density and the derivative bounds are given on the
-original time interval. The proof constructs the extension and selects
-the joint representative. The [remaining analytic inputs](#analytic-inputs-still-open)
-include a bound on the reference transport term and the interpretation
-of the singular drift.
+- The reference $v(t,x)$ is jointly continuous, uniformly Lipschitz in
+  space and equal to $r$ almost everywhere. It preserves the initial
+  density, unit mass, periodicity and the positive lower bound.
+- The particle density $q(t,X)$ is jointly measurable and weakly continuous
+  in $L^1$. It preserves the initial law and agrees with $\rho_N$ at almost
+  every time. It satisfies the same equation on joint tests.
+- The entropy of $q$ relative to $v^{\otimes N}$ is finite and lower
+  semicontinuous on $[0,T]$. The estimate holds at **every** time,
+  including $T$. Its right side uses the original initial densities.
+
+[`theorem1_slab`](JabinWang/Theorem1Slab.lean) accepts an existing continuous
+reference and derivative bounds on the closed interval. Both theorems
+construct the time extension for smoothing. The [remaining analytic
+inputs](#analytic-inputs-still-open) include a transport bound for
+the weighted estimate and the interpretation of the singular kernel.
 
 The following results also allow direct use of an existing extension.
 
@@ -176,6 +182,109 @@ one. For zero drift and zero diffusion the distributional equation is
 unchanged. The construction recovers the uniform terminal law. This
 example tests the trace argument separately from the positive-diffusion
 estimate in Theorem 1.
+
+### The continuous reference from Sobolev data
+
+The paper assumes $r\in L^\infty([0,T],W^{2,p}(\mathbb T^d))$ for every
+finite $p$. [`SobolevSlab`](JabinWang/SobolevData.lean) uses just $p=d+1$.
+On almost every time slice, periodic lifts of the density and its first
+and second weak spatial partials have cell $L^{d+1}$ norms at most $B$.
+The weak derivatives are specified by testing on the cover. Their
+measurable spatial versions can be chosen separately at each time. The
+density is jointly measurable, has mass one at almost every time, and
+satisfies $r\ge c$ almost everywhere. Its initial trace is a locally
+integrable density in the weak equation.
+
+The [all-exponent example](Examples/SobolevFlux.lean) starts with
+the density and total velocity. For each real $p\ge1$ it assumes the
+existence of spatial derivatives at almost every time with a bound
+$B(p)$. The exceptional times and derivative versions may depend on
+$p$. Taking $B=B(d+1)$ gives the representative and derivative bounds
+below. To check the example, run `lake env lean Examples/SobolevFlux.lean`.
+
+#### Spatial estimate
+
+Let $S_n$ denote smoothing at radius $2^{-(d+1)n}$. For a periodic
+component $f$ with cell norm at most $B$, the
+[bound for normalized bumps](JabinWang/SobolevAverage.lean) is
+$\|S_n f\|_\infty\le 3B\,2^{dn}$. It follows by Jensen's inequality
+and a covering by neighboring cells. For $f=\partial_j r$ the same
+bound applies to the mollifications of all its weak derivatives.
+[Comparing successive scales](JabinWang/DyadicGradient.lean) through the
+common double convolution gives
+
+$$
+\|S_{n+1}f-S_nf\|_\infty \le 3Bd(2^d+1)2^{-n}.
+$$
+
+Summing the series and identifying the almost-everywhere limit gives the
+[explicit spatial bounds](JabinWang/SobolevEmbedding.lean)
+
+$$
+G=3B\bigl(1+2d(2^d+1)\bigr),\qquad
+|\partial_j r|\le G\quad\text{a.e.},\qquad
+|v(t,x)-v(t,y)|\le dG\|x-y\|_\infty .
+$$
+
+[Spatial differentiation of the bump](JabinWang/MeasurablePartials.lean)
+makes each approximate derivative jointly measurable. A pointwise limsup
+recovers the specified weak derivative almost everywhere on each good
+slice. [`SobolevSlab.fields`](JabinWang/SobolevFields.lean) repeats this
+construction for the Hessian, clips the gradient at its proven essential
+bound and chooses zero Hessian entries on discarded time slices. Each
+selected Hessian entry has cell $L^1$ norm at most $B$ at every time.
+The spatial derivative identities are asserted at almost every time.
+
+#### Recovering time traces from equation (2)
+
+[`SobolevSlab.ofFlux`](JabinWang/ReferenceFlux.lean) uses the divergence
+form of (2) with locally integrable flux $J=r(F+K*r)$. For every smooth
+compactly supported spatial test $\psi$, the source for the pairing is
+
+$$
+\int J\cdot\nabla\psi\,dx+\sigma\int r\,\Delta\psi\,dx .
+$$
+
+The flux hypothesis controls the first term. [Local integrability of
+the periodic density](JabinWang/SobolevIntegrability.lean) controls the second. The flux
+condition also follows from a locally integrable total velocity and
+the essential density bound. This construction works without a function
+representing $\partial_t r$ and without bounding the divergence of $J$.
+
+For every bump center and radius, [the time balance](JabinWang/SobolevTime.lean)
+gives a continuous scalar trace. The spatial Lipschitz estimate controls
+differences of traces at two radii on good slices. Continuity extends
+this comparison to both endpoints, and the uniform limit is jointly
+continuous. A countable dense family of centers identifies the original
+density outside one null set of times. [Periodicity, positivity and
+mass](JabinWang/SobolevDensity.lean) then hold throughout $[0,T]$.
+
+When a locally integrable time derivative is available,
+[`SobolevSlab.representative`](JabinWang/SobolevReference.lean) also
+recovers the weak time equation with that derivative and the spatial
+data required by the extension argument. The continuous density is
+unique pointwise on the closed slab. A [terminal-time test](Checks/SobolevReference.lean)
+changes a stationary unit density to zero at $T$ and assigns arbitrary
+derivative fields there. The selected density at $T$ is one everywhere.
+
+#### Bounds for the entropy argument
+
+The paper's constant involves the ratio of the Hessian norm to $p$.
+[`HessianSlope`](JabinWang/SobolevBounds.lean) allows a different null
+set of times for each real $p\ge1$. If each entry has norm at most $pA_0$,
+intersecting the good sets for integer exponents and [summing over the
+entries](JabinWang/HessianGrowth.lean) gives the envelope slope
+$A=d^2 A_0$. The column cancellation against the matrix potential also
+needs to hold only at almost every time. Both bounds and the cancellation
+hold for the selected fields at every time, including discarded slices.
+
+[`SlicedEquation`](JabinWang/SlicedEquation.lean) uses the expanded
+reference PDE on almost every slice. After selecting the fields, the
+same identities hold for the space-time product measure. Together with
+the additional transport bound, they give local integrability of the time
+derivative. [Changing representatives](JabinWang/ReferenceCongruence.lean)
+preserves the weak particle tests, matrix fluctuations and divergence
+pairings. The initial product entropy is unchanged too.
 
 ### Extending the reference solution in time
 
@@ -459,14 +568,16 @@ point mass against a uniform binary product law and a zero envelope.
 
 ### Analytic inputs still open
 
-- The paper assumes $r\in L^\infty_t W^{2,p}_x$ for each finite $p$,
-  and its constant involves $\sup_p \|\nabla^2 r\|_p/p$. The Lean
-  theorem works with a continuous representative on the slab, measurable
-  derivative fields, a uniform gradient bound, and a finite linear
-  growth constant for integer moments. Constructing those representatives
-  and passing from the Sobolev formulation to these fields remains open.
-  The current field bounds hold at all times, while the weak spatial
-  identities need only hold almost everywhere.
+- The formalization uses measurable periodic lifts and spatial weak
+  derivative identities to express Sobolev membership. An equivalence
+  with an abstract Bochner-space definition on the quotient torus has
+  not been formalized. The flux in (2) is supplied as a field. Its
+  identification with the singular convolution remains open.
+- The entropy estimate assumes a finite bound on
+  $\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p$, as used in the
+  paper's constant. Finiteness for each $p$ separately does not imply
+  this growth rate. The continuous representative and the gradient
+  bound do not require it.
 - The weighted estimate uses boundedness of
   $(F+K*r)\cdot\nabla r+r(\operatorname{div} F+\operatorname{div}(K*r))$
   on the slab. This is an additional hypothesis. The paper bounds
