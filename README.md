@@ -195,6 +195,30 @@ strictly negative integrated divergence at every positive time.
 Every [one-particle marginal](Checks/GibbsMarginal.lean) is exactly
 uniform. Hence the positive entropy measures correlations between particles.
 
+#### A nonstationary reference and a singular force
+
+For a [smooth positive periodic density](JabinWang/SmoothReference.lean),
+[`theorem1_smooth_reference`](JabinWang/SmoothReferenceFlux.lean) accepts
+the expanded equation (2) almost everywhere. The kernel and its divergence
+act directly on the smooth reflected density. [Time integration by parts](JabinWang/SmoothReferenceTime.lean)
+recovers the initial term. This supplies all reference assumptions of
+`theorem1_closed` and keeps the given reference at every time.
+
+The [heat profile](Checks/HeatProfile.lean) in two dimensions is
+
+$$
+r(s,x)=1+\tfrac12 e^{-4\pi^2\sigma s}\cos(2\pi x_2).
+$$
+
+Its mass is one and its lower bound is $1/2$. Both the time derivative
+and the gradient are nonzero somewhere at every finite time. The
+[singular line interaction](#a-singular-line-interaction) gives
+$K*r=(r-1,0)$, which is nonzero at the origin. This velocity and the
+unbounded horizontal shear are tangent to the level sets of $r$.
+[Theorem 1 applied to the uniform particle law](Checks/HeatTheorem.lean)
+gives $0<H_N(s)\le U(s)<\infty$ throughout $[0,T]$ for every $N\ge 1$
+and $0<\sigma\le\sigma_N$, where $U$ is the displayed upper bound.
+
 #### Extended integrals
 
 - [`EntropySolution`](JabinWang/CompactEntropy.lean) requires

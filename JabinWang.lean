@@ -43,6 +43,7 @@ import JabinWang.AbsoluteInteraction
 import JabinWang.ShearInteraction
 import JabinWang.BoundedKernel
 import JabinWang.Theorem1Approximation
+import JabinWang.SmoothReferenceFlux
 import JabinWang.DivergenceFreeKernel
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
