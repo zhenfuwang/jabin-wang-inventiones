@@ -22,13 +22,17 @@ structure TraceReference (v : ℝ → Cell d → ℝ) (t c : ℝ) : Prop where
   positive : 0 < c
   density : ∀ s ∈ Icc 0 t, (∀ x, c ≤ v s x) ∧ (∫ x, v s x ∂torusVolume d) = 1
   logBound : ∃ C, ∀ s ∈ Icc 0 t, ∀ x, ‖Real.log (v s x)‖ ≤ C
+  joint : Measurable (Function.uncurry v)
+  periodic : ∀ s ∈ Icc 0 t, ∀ b : Fin d → ℤ, Function.Periodic (v s) (fun j => (b j : ℝ))
+  lipschitz : ∃ L, ∀ s ∈ Icc 0 t, ∀ x y, dist (v s x) (v s y) ≤ L * dist x y
 
 theorem SobolevReference.traceReference {E : Type*} {P Q : ℝ → InteractionFields (Cell d) d}
     {R : ReferenceEquation (Cell d) E} {M : ℝ}
     (h : SobolevReference r v P Q R t c M) (hc : 0 < c) :
     TraceReference v t c := by
   obtain ⟨C, hC⟩ := h.slab.bounded
-  refine ⟨h.slab.continuous, hc, h.density, max (-Real.log c) (Real.log C), ?_⟩
+  refine ⟨h.slab.continuous, hc, h.density, ⟨max (-Real.log c) (Real.log C), ?_⟩,
+    h.slab.measurable, h.slab.periodic, _, h.lipschitz⟩
   intro s hs x
   have hlo := (h.density s hs).1 x
   have hhi := (Real.le_norm_self _).trans (hC s hs x)

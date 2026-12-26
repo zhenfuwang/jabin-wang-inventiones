@@ -23,6 +23,8 @@ import JabinWang.InteriorEstimate
 import JabinWang.EssentialCluster
 import JabinWang.Theorem1Interior
 import JabinWang.VersionEstimate
+import JabinWang.Theorem1Definition2
+import JabinWang.Definition2Traces
 import JabinWang.ParticleSquare
 import JabinWang.PowerReflection
 import JabinWang.FirstOrderReduction

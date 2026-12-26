@@ -6,6 +6,7 @@ import Checks.Theorem1Fields
 import Checks.Theorem1Weak
 import Checks.FirstOrder
 import Checks.Interior
+import Checks.Definition2
 import Checks.ExceptionalTime
 import Checks.EntropyLimits
 import Checks.JointRepresentative
@@ -33,6 +34,7 @@ import Checks.Axioms.Interior
 import Checks.Axioms.ClosedTraces
 import Checks.Axioms.LocalEstimate
 import Checks.Axioms.Versions
+import Checks.Axioms.Definition2
 import Checks.Axioms.Uniform
 
 /-!

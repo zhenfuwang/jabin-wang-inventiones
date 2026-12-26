@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Particle.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Definition2.lean)
 uses both negative Sobolev assumptions on the kernel and a bounded
 distributional divergence for the external field. It proves the estimate
 under the paper's finite-exponent Sobolev hypothesis. The [weak
@@ -36,7 +36,7 @@ are grouped by topic for parallel builds.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1Particle.lean) compares the
+[Theorem 1 on the torus](JabinWang/Theorem1Definition2.lean) compares the
 joint density $\rho_N$ to the product of the one-particle density $r$.
 Here $k=\|K\|_{\dot W^{-1,\infty}}+\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$
 uses the infima of the componentwise essential bounds in Definition 1.
@@ -51,8 +51,42 @@ H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
 $$
 
-The main finite-interval result is
-[`JabinWang.theorem1`](JabinWang/Theorem1Particle.lean). It takes
+### Theorem 1 from Definition 2
+
+The entry point [`JabinWang.theorem1_definition2`](JabinWang/Theorem1Definition2.lean)
+uses the two distributional equations, inequality (8) and the
+finite-exponent Sobolev assumption of the paper.
+`FirstOrder.Conclusion.inequality` gives the displayed formula.
+The `ae` field also proves integrability of the log ratio. The
+`traces` field constructs representatives solving the same equations
+with the same upper bound at every time in $[0,T]$.
+
+- [`WeakEntropySolution`](JabinWang/WeakDefinition2.lean) specifies the
+  initial probability density separately. At positive times, positivity
+  and unit mass need hold only almost everywhere. The [particle
+  equation](JabinWang/InteriorParticle.lean) and [reference flux
+  equation](JabinWang/InteriorFlux.lean) use time tests supported before $T$.
+- The [weak gradient](JabinWang/DistributionGradient.lean) is tested in
+  space and time. The finite Fisher integral gives local integrability.
+  The [countable density argument](JabinWang/JointTestDensity.lean) uses
+  the restrictions of both a test and its partial to the closed cube.
+  This recovers the gradient identity for all tests on the same good slices.
+- [Changing a density on null sets](JabinWang/VersionEquation.lean)
+  preserves the regular current, both singular pairings and the Fisher
+  integral. The [selected reference](JabinWang/ReferenceVersion.lean)
+  satisfies the original flux equation, with unchanged first-order size.
+  The particle law is weakly continuous before $T$. The [terminal
+  construction](#compactly-supported-time-tests) selects a cluster law.
+- [`theorem1_definition2_continuous`](JabinWang/Definition2Traces.lean)
+  gives the estimate at every time for the original densities when the
+  reference is continuous and the joint law is continuous against smooth
+  periodic tests. The [exceptional slice check](Checks/Definition2.lean)
+  verifies recovery of the uniform law from a representative with a
+  negative value on the entire terminal slice.
+
+### Tests on the closed interval
+
+The result [`JabinWang.theorem1`](JabinWang/Theorem1Particle.lean) takes
 [the reference flux equation (2)](JabinWang/SpaceTimeFlux.lean) and
 [the particle equation (6)](JabinWang/SpaceTimeParticle.lean) with
 smooth space-time tests on the torus. The particle solution uses the
