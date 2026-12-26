@@ -7,6 +7,8 @@ import Checks.Theorem1Weak
 import Checks.FirstOrder
 import Checks.Interior
 import Checks.Definition2
+import Checks.Extended
+import Checks.InfiniteKL
 import Checks.ExceptionalTime
 import Checks.EntropyLimits
 import Checks.JointRepresentative
@@ -35,6 +37,8 @@ import Checks.Axioms.ClosedTraces
 import Checks.Axioms.LocalEstimate
 import Checks.Axioms.Versions
 import Checks.Axioms.Definition2
+import Checks.Axioms.Extended
+import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
 
 /-!

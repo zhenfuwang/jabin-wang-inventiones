@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Definition2.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Extended.lean)
 uses both negative Sobolev assumptions on the kernel and a bounded
 distributional divergence for the external field. It proves the estimate
 under the paper's finite-exponent Sobolev hypothesis. The [weak
@@ -36,7 +36,7 @@ are grouped by topic for parallel builds.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1Definition2.lean) compares the
+[Theorem 1 on the torus](JabinWang/Theorem1Extended.lean) compares the
 joint density $\rho_N$ to the product of the one-particle density $r$.
 Here $k=\|K\|_{\dot W^{-1,\infty}}+\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$
 uses the infima of the componentwise essential bounds in Definition 1.
@@ -53,9 +53,44 @@ $$
 
 ### Theorem 1 from Definition 2
 
-The entry point [`JabinWang.theorem1_definition2`](JabinWang/Theorem1Definition2.lean)
+The entry point [`JabinWang.theorem1_extended`](JabinWang/Theorem1Extended.lean)
 uses the two distributional equations, inequality (8) and the
-finite-exponent Sobolev assumption of the paper.
+finite-exponent Sobolev assumption of the paper. It gives representatives
+solving the same equations and satisfying the estimate at **every** time
+in $[0,T]$. The statement `FirstOrder.ExtendedConclusion.inequality`
+gives the displayed formula for the input densities almost everywhere.
+[`theorem1_extended_continuous`](JabinWang/Theorem1Extended.lean) applies
+to the input laws at every time if the reference is continuous and the
+joint law is continuous against smooth tests. The degenerate case $T=0$
+is [`theorem1_extended_zero`](JabinWang/Theorem1Extended.lean).
+
+- [`ExtendedEntropySolution`](JabinWang/ExtendedDefinition2.lean) requires
+  no separate finiteness assumptions on entropy or Fisher information.
+  [Inequality (8)](JabinWang/ExtendedDissipation.lean) uses the extended
+  reals for the signed divergence terms. Its [Fisher integral](JabinWang/ExtendedFisher.lean)
+  has value zero at simultaneous zeros of density and gradient, and
+  infinite integrand at a nonzero gradient in vacuum.
+- [`particleKL`](JabinWang/ParticleKL.lean) divides Mathlib's KL divergence
+  of the two probability measures by $N$. The [density formula](JabinWang/DensityKL.lean)
+  proves that finiteness is equivalent to integrability of the logarithmic
+  expression above. A [test with strictly positive laws](Checks/InfiniteKL.lean)
+  shows why the real integral alone is insufficient for divergent entropy.
+- The [initial reference trace](JabinWang/KLUpper.lean) has bounded
+  logarithm. Thus finite initial relative entropy is equivalent to finite
+  initial entropy relative to volume. If these are infinite, the right
+  side is infinite and the bound is vacuous. If they are finite, (8)
+  forces finite entropy, finite Fisher information and the vacuum
+  condition at almost every observation time. The right side then
+  agrees with the real-valued formula and the selected laws have the
+  trace properties described below. [Tests](Checks/Extended.lean) include
+  the unbounded shear, a zero time interval and both vacuum conventions.
+
+#### Finite initial entropy
+
+[`JabinWang.theorem1_definition2`](JabinWang/Theorem1Definition2.lean)
+is the real-valued theorem. The equivalence
+[`extendedEntropySolution_finite_iff`](JabinWang/ExtendedDefinition2.lean)
+recovers its particle assumptions from (8) and finite initial entropy.
 `FirstOrder.Conclusion.inequality` gives the displayed formula.
 The `ae` field also proves integrability of the log ratio. The
 `traces` field constructs representatives solving the same equations

@@ -25,6 +25,7 @@ import JabinWang.Theorem1Interior
 import JabinWang.VersionEstimate
 import JabinWang.Theorem1Definition2
 import JabinWang.Definition2Traces
+import JabinWang.Theorem1Extended
 import JabinWang.ParticleSquare
 import JabinWang.PowerReflection
 import JabinWang.FirstOrderReduction
