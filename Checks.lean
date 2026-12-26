@@ -52,6 +52,8 @@ import Checks.Axioms.SobolevAction
 import Checks.Axioms.Approximation
 import Checks.Axioms.EntropyFamily
 import Checks.Axioms.Repulsive
+import Checks.Axioms.MarginalKL
+import Checks.Axioms.Corollary1
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform

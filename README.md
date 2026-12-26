@@ -14,7 +14,9 @@ uses both negative Sobolev assumptions on the kernel and a bounded
 distributional divergence for the external field. It proves the estimate
 under the paper's finite-exponent Sobolev hypothesis. The [weak
 formulations](#scope-of-the-weak-formulations) specify the meaning of
-the singular interactions and the time traces.
+the singular interactions and the time traces. See also the
+[uniform estimate](#uniformity-in-the-particle-count) and the
+[strong propagation of chaos result](#corollary-1-and-finite-marginals).
 
 ## Build
 
@@ -362,6 +364,43 @@ makes the [energy](Checks/RepulsiveCosine.lean) nonpositive. Its mean
 under the uniform product law is $-1$, from the diagonal alone. The
 [partition function](Checks/GibbsEntropy.lean) is at least $e^{-1}$ by
 Jensen's inequality. Thus $0<H_N(0)\le 1/N$ for every $N\ge 2$.
+
+### Corollary 1 and finite marginals
+
+[`corollary1`](JabinWang/Corollary1.lean) takes the same two equations
+and Definition 2 at each particle count. It proves convergence of the
+entropies when $H_N(0)\to0$ and $\sigma_N\to\sigma>0$. If the laws are
+exchangeable at almost every time, it also proves strong convergence
+of the marginals at each fixed order $m\ge1$. Under the two rate
+hypotheses above, `corollary1_rate` gives (13) with the explicit
+constant $C$ in the entropy bound $C/N$.
+
+$$
+\operatorname*{ess\,sup}_{0\le s\le T}\;
+\max_{a:\{1,\ldots,m\}\hookrightarrow\{1,\ldots,N\}}
+\|\rho_{N,a}(s)-r(s)^{\otimes m}\|_{L^1}
+\le \frac{\sqrt{2mC}}{\sqrt N}.
+$$
+
+Here $a$ is any ordered selection of distinct labels.
+[Formula (7)](JabinWang/MarginalDensity.lean) integrates out the other
+coordinates. The [proof of (12)](JabinWang/MarginalKL.lean) uses all
+$N$ [cyclic translates](JabinWang/CyclicCover.lean) of a selection.
+Each label occurs $m$ times. Applying [Finner's inequality](JabinWang/Finner.lean)
+to these overlapping sets and using [bounded tests](JabinWang/ParticleDual.lean)
+gives $H_m\le H_N$ even when $m$ does not divide $N$.
+[Pinsker's inequality](JabinWang/ParticlePinsker.lean) then gives
+the squared $L^1$ error bound $2mH_m$. The [time argument](JabinWang/StrongChaos.lean)
+works with the original density versions.
+
+The individual marginal inequality holds already under cyclic symmetry.
+For general laws the proof controls the [cyclic average](JabinWang/CyclicMarginal.lean)
+of the marginal densities. The [labeled counterexample](Checks/LabelSymmetry.lean)
+shows the issue with dropping symmetry in (12). Biasing just one
+particle gives joint entropy per particle $2/N$ and entropy $2$ for
+that particle alone. The [Gibbs example](Checks/GibbsChaos.lean)
+checks the rate with correlations. The [line distribution example](Checks/SingularChaos.lean)
+checks both conclusions with $\sigma_N=\sigma+1/N$.
 
 ### Compactly supported time tests
 
