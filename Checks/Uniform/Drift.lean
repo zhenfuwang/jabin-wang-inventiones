@@ -17,7 +17,7 @@ open scoped RealInnerProductSpace
 variable {N d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {F : Cell d → E} {e : Fin d → E} {φ : (Fin N → Cell d) → ℝ}
 
-private theorem uniform_external (hF : BoundedDivergence F 0 e)
+theorem uniform_external (hF : BoundedDivergence F 0 e)
     (hi : Integrable F (torusVolume d)) (hφ : JointPeriodicTest φ) (i : Fin N) :
     (∫ x, ∑ j, ⟪F (x i), e j⟫ * jointPartial i j φ x
       ∂Measure.pi fun _ => torusVolume d) = 0 := by

@@ -42,6 +42,7 @@ import Checks.Axioms.Extended
 import Checks.Axioms.Compact
 import Checks.Axioms.ClosedDissipation
 import Checks.Axioms.TerminalSlice
+import Checks.Axioms.SingularTheorem
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
 

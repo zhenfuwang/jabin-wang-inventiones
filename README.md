@@ -100,7 +100,8 @@ pairing. For finite initial entropy,
 proves convergence of the regularizations in (6) and (8) on every initial
 interval, even for moving tests without a cutoff at the last time. The
 [shear example](Checks/Compact.lean) checks the complete implication
-for an unbounded external field.
+for an unbounded external field. The [line interaction](#a-singular-line-interaction)
+also tests it with a nonzero singular distribution.
 
 #### Extended integrals
 
@@ -454,6 +455,30 @@ the entropy argument.
    [weighted convolution duality](JabinWang/WeightedConvolution.lean)
    moves the derivative from the reference density to the weighted
    particle test. The resulting terms [cancel the mean velocity](JabinWang/Centering.lean).
+
+### A singular line interaction
+
+On the two-dimensional torus consider the [horizontal interaction](Checks/LineKernel.lean)
+
+$$
+K=(dx_1\otimes\delta_0-dx_1\,dx_2,0).
+$$
+
+Its divergence is zero. The vertical derivative of the periodic sawtooth
+gives the first component. Smooth [cosine peaks](Checks/LineSingular.lean)
+remain one on the line and converge to zero almost everywhere in the
+cell. They rule out every $L^1$ density for $K$. Their variation is at
+most two, which gives the matching [lower bound](Checks/LineNorm.lean)
+for the norm, so $k=1/2$.
+
+More generally, a [distributionally divergence-free interaction](JabinWang/DivergenceFreeKernel.lean)
+in Definition 1 admits a split with zero vector potential. Under the
+uniform law, [freezing the other particles](Checks/Uniform/Interaction.lean)
+reduces each off-diagonal test to a translated double divergence.
+This gives an [entropy solution](Checks/Uniform/Singular.lean) for every
+particle number. The [application of Theorem 1](Checks/SingularTheorem.lean)
+combines the line interaction with an external shear outside $L^2$.
+For equal diffusivities the bound becomes $e^{3Mt/4}/N$.
 
 ### External divergence and the particle current
 

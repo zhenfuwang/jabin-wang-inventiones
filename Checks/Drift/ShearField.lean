@@ -32,7 +32,7 @@ noncomputable def shearField (u : ℝ → ℝ) (x : Cell 2) : EuclideanSpace ℝ
 theorem shearField_norm (u : ℝ → ℝ) (x : Cell 2) : ‖shearField u x‖ = ‖u (x 1)‖ := by
   rw [shearField, norm_smul, shearBasis_orthonormal.norm_eq_one, mul_one]
 
-private theorem horizontal_integral {φ : Cell 2 → ℝ} (hφ : PeriodicTest φ) (y : ℝ) :
+theorem horizontal_integral {φ : Cell 2 → ℝ} (hφ : PeriodicTest φ) (y : ℝ) :
     (∫ x in Ico (0 : ℝ) 1, cellPartial 0 φ (MeasurableEquiv.finTwoArrow.symm (x, y))) = 0 := by
   let v : Cell 2 := Pi.single 0 1
   let z : Cell 2 := MeasurableEquiv.finTwoArrow.symm (0, y)
