@@ -41,10 +41,11 @@ private theorem convolution_bound {f g : Cell d → ℝ} {B : ℝ}
   simpa using norm_integral_le_of_norm_le_const (ae_of_all (torusVolume d) h)
 
 /-- The mean divergence formula is stable under the choice of Sobolev versions. -/
-theorem SobolevReference.meanPairing
+theorem SobolevReference.meanPairing_of_integrable
     [IsFiniteMeasure (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)]
     (h : SobolevReference r v P Q R t c M) (ht : 0 < t) (hs : s ∈ Icc 0 t)
-    (hc : 0 < c) (hM : 0 ≤ M) (heq : SlabEquation v Q R e σ t)
+    (hc : 0 < c)
+    (hdt : LocallyIntegrable (Function.uncurry R.dt) ((volume.restrict (Icc 0 t)).prod volume))
     (hk : KernelSplit κ W U K) (hU : ∀ q, (P q).U = fun j x y => U j (x - y))
     (hd : ∀ᵐ q ∂volume.restrict (Icc 0 t), R.divMean q = meanDivergence U P q)
     (hu : ∀ i, MemLp (u i) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s))
@@ -83,9 +84,6 @@ theorem SobolevReference.meanPairing
     exact hinner.bdd_mul'
       (convolution_measurable (hk.vector_meas j) h.slab.measurable i).aestronglyMeasurable
       (htime.mono fun z hz => convolution_bound (hk.vector_bound j) (hC _ hz) _)
-  obtain ⟨D, hD⟩ := heq.timeGrowth
-  have hdt := locallyIntegrable_of_timeGrowth h.slab.time h.fields.hess h.fields.periodic
-    hM (ae_of_all _ h.fields.hessian_bound) hD
   refine ⟨integrable_finset_sum univ hi, ?_⟩
   unfold liftSum
   rw [integral_finset_sum univ hi, scoreCross, ← sum_neg_distrib]
@@ -109,5 +107,23 @@ theorem SobolevReference.meanPairing
   simpa only [A, B, Function.uncurry_apply_pair, mul_comm] using
     coordinateScore_convolution hscore hu j i (hk.vector_meas j) ⟨K, hk.vector_bound j⟩
       h.slab.measurable (h.fields.grad j) happ
+
+/-- The bounded-transport specialization obtains local integrability
+from the pointwise growth bound for the time derivative. -/
+theorem SobolevReference.meanPairing
+    [IsFiniteMeasure (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)]
+    (h : SobolevReference r v P Q R t c M) (ht : 0 < t) (hs : s ∈ Icc 0 t)
+    (hc : 0 < c) (hM : 0 ≤ M) (heq : SlabEquation v Q R e σ t)
+    (hk : KernelSplit κ W U K) (hU : ∀ q, (P q).U = fun j x y => U j (x - y))
+    (hd : ∀ᵐ q ∂volume.restrict (Icc 0 t), R.divMean q = meanDivergence U P q)
+    (hu : ∀ i, MemLp (u i) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s))
+    (hscore : CoordinateScore (particleLaw (Measure.pi fun _ => torusVolume d) ρ s) u e) :
+    let μ := particleLaw (Measure.pi fun _ => torusVolume d) ρ s
+    Integrable (liftSum N R.divMean) μ ∧
+      (∫ z, liftSum N R.divMean z ∂μ) = -scoreCross μ u (meanPotential (torusVolume d) v Q e) := by
+  obtain ⟨D, hD⟩ := heq.timeGrowth
+  have hdt := locallyIntegrable_of_timeGrowth h.slab.time h.fields.hess h.fields.periodic
+    hM (ae_of_all _ h.fields.hessian_bound) hD
+  exact h.meanPairing_of_integrable ht hs hc hdt hk hU hd hu hscore
 
 end JabinWang

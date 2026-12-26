@@ -9,11 +9,12 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1NegativeSobolev.lean)
-now starts with both negative Sobolev assumptions on the kernel. The proof
-uses a bounded external field, a finite Hessian slope and a specified weak
-formulation. The [scope of the result](#analytic-inputs-still-open) explains
-what is left to recover the full generality of the paper.
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1PDE.lean)
+uses both negative Sobolev assumptions on the kernel and a bounded
+distributional divergence for the external field. The proof requires
+finite weak pairings and a finite Hessian slope. The
+[scope of the result](#analytic-inputs-still-open) describes the precise
+interpretation of the PDE hypotheses.
 
 ## Build
 
@@ -35,7 +36,7 @@ are grouped by topic for parallel builds.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 on the torus](JabinWang/Theorem1NegativeSobolev.lean) compares the
+[Theorem 1 on the torus](JabinWang/Theorem1PDE.lean) compares the
 joint density $\rho_N$ to the product of the one-particle density $r$.
 Here $k=\|K\|_{\dot W^{-1,\infty}}+\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$
 uses the infima of the componentwise essential bounds in Definition 1.
@@ -51,8 +52,8 @@ H_N(t)\le e^{M(k+k^2)t}
 $$
 
 The main finite-interval result is
-[`theorem1_negativeSobolev`](JabinWang/Theorem1NegativeSobolev.lean).
-Its [conclusion](JabinWang/Theorem1Kernel.lean) includes representative
+[`theorem1_torus_pde`](JabinWang/Theorem1PDE.lean).
+Its [conclusion](JabinWang/Theorem1Divergence.lean) includes representative
 selection and the entropy estimate. For $T>0$ and
 $\sigma_N\ge\sigma>0$, the proof selects both densities on the closed interval.
 
@@ -66,10 +67,23 @@ $\sigma_N\ge\sigma>0$, the proof selects both densities on the closed interval.
   semicontinuous on $[0,T]$. The estimate holds at **every** time,
   including $T$. Its right side uses the original initial densities.
 
-Three related statements expose different sets of hypotheses.
+The theorem uses the initial entropy per particle, the
+[essential supremum of the divergence](JabinWang/DivergenceSize.lean)
+on the unit cell, and the [Hessian growth rate](JabinWang/HessianSize.lean)
+$$
+A_0=\sup_{p\ge 1}\max_{i,j}\frac{\|\partial_{ij}r\|_{L^\infty_t L^p_x}}{p}.
+$$
+The supremum takes values in the extended nonnegative reals. The theorem
+requires $A_0<\infty$. The exceptional set of times may depend on $p$.
+
+Related statements expose different sets of hypotheses.
 
 | Lean theorem | Inputs supplied at this stage |
 | --- | --- |
+| [`theorem1_divergence`](JabinWang/Theorem1Distributional.lean) | Upper bounds on the initial entropy, the weak divergence and the Hessian growth rate |
+| [`theorem1_of_external_tests`](JabinWang/Theorem1Divergence.lean) | A measurable time derivative, the expanded PDE and finite periodic drift tests |
+| [`theorem1_material_slab`](JabinWang/MaterialEstimate.lean) | Continuous reference data, a spatial envelope for the drift and the equation with the material derivative |
+| [`theorem1_negativeSobolev`](JabinWang/Theorem1NegativeSobolev.lean) | The earlier bounded-field specialization |
 | [`theorem1_kernel`](JabinWang/Theorem1Kernel.lean) | A quantitative kernel split, the PDE on Sobolev slices, bounded transport and square integrability of the lifted drift under the particle law |
 | [`theorem1_sobolev`](JabinWang/Theorem1Sobolev.lean) | Bounds on the potentials, their column cancellation and the particle actions |
 | [`theorem1_slab`](JabinWang/Theorem1Slab.lean) | A continuous reference and derivative bounds on the closed slab |
@@ -129,6 +143,46 @@ $$
 [Regression tests](Checks/NegativeSobolev.lean) check the zero norm, the
 diagonal for one particle and independence of the reference convolutions
 from the chosen decomposition.
+
+### External divergence and the particle current
+
+[`BoundedDivergence`](JabinWang/DivergenceSize.lean) uses a periodic lift of
+the divergence in $L^\infty$ on the unit cell. Countably many translations
+give the same bound on the cover. In the resulting
+[`DistributionalDivergence`](JabinWang/ExternalTests.lean) hypothesis,
+$f=\operatorname{div}F$ has essential bound $D$ and the weak identity
+$\int f\varphi=-\int F\cdot\nabla\varphi$ uses finite Lebesgue integrals.
+Lean assigns zero to the integral of a nonintegrable function. An equality
+of integral values alone would therefore allow spurious weak solutions.
+
+[`DistributionalEntropySolution`](JabinWang/Theorem1Distributional.lean)
+uses the centered form of (6) described below. For $V=F+K*r$, the
+[regular current](JabinWang/RegularCurrent.lean) in this formulation
+acts by integration of
+$$
+\rho_N(q,X)\,\eta(q)\sum_i V(q,x_i)\cdot\nabla_i\varphi(X)
+$$
+for smooth periodic configuration tests and smooth $\eta$ with $\eta(T)=0$.
+Taking $\eta(q)=T-q$ gives an integrable action up to every $s<T$.
+[Subtracting the bounded mean velocity](JabinWang/ConfigurationActions.lean)
+and testing with $\varphi(X)=\psi(x_i)$ isolates a single particle.
+
+Use $\psi(x)=\sin(2\pi x_j)$ and $\psi(x)=\cos(2\pi x_j)$.
+Multiplying their drift actions by $\cos(2\pi x_j)$ and $-\sin(2\pi x_j)$
+and adding gives $2\pi F_j$. These finitely many tests recover the
+$L^1$ estimates both on the cell and under each time-position marginal.
+The resulting [spatial bound](JabinWang/DriftEnvelope.lean)
+$|V(q,x)|\le |F(x)|+C$ holds at almost every time. Neither its size nor
+a norm of $F$ occurs in the entropy estimate.
+
+The [singular shear check](Checks/Drift/Shear.lean) uses
+$F(x,y)=(u(y),0)$ with $u(y)=\{y\}^{-1/2}$ off the integers and zero
+at integers. The [profile](Checks/Drift/SingularProfile.lean) is integrable
+and has infinite second moment. The [weak divergence](Checks/Drift/ShearField.lean)
+vanishes. Under the [uniform particle law](Checks/Drift/UniformCurrent.lean)
+the weak current is finite for every particle count, while every lifted
+velocity fails the earlier square-integrability condition. This example
+checks the drift hypotheses in isolation.
 
 ### Definition 2 and exceptional times
 
@@ -341,11 +395,15 @@ $A=d^2 A_0$. The column cancellation against the matrix potential also
 needs to hold only at almost every time. Both bounds and the cancellation
 hold for the selected fields at every time, including discarded slices.
 
-[`SlicedEquation`](JabinWang/SlicedEquation.lean) uses the expanded
-reference PDE on almost every slice. After selecting the fields, the
-same identities hold for the space-time product measure. Together with
-the additional transport bound, they give local integrability of the time
-derivative. [Changing representatives](JabinWang/ReferenceCongruence.lean)
+The [reference equation](JabinWang/ReferenceSource.lean) tests
+$\partial_t r=\sigma\Delta r-(F+K*r)\cdot\nabla r-
+r(f+(\operatorname{div}K)*r)$ against products of space and time tests.
+The two convolution identities supply a measurable version of the source.
+The [material equation](JabinWang/MaterialEquation.lean) absorbs
+$V\cdot\nabla r$ into the time derivative. The remaining source is bounded
+by a constant plus $\sigma$ times the sum of absolute Hessian entries.
+The spatial bound on $V$ then gives local integrability of the ordinary
+time derivative. [Changing representatives](JabinWang/ReferenceCongruence.lean)
 preserves the weak particle tests, matrix fluctuations and divergence
 pairings. The initial product entropy is unchanged too.
 
@@ -372,6 +430,10 @@ terms at the four joins cancel. [Integration over slices](JabinWang/SliceDerivat
 recovers the space-time weak partial derivatives. In particular no
 second derivative trace at either endpoint is required by this step.
 
+- [`ReferenceSlab.extendMaterial`](JabinWang/MaterialRegularity.lean)
+  reflects the ordinary time derivative and the material derivative
+  with the same sign. Their difference still has a spatial bound, and
+  the reflected material derivative has local exponential moments.
 - [`ReferenceSlab.extendWeak`](JabinWang/WeakReferenceExtension.lean)
   uses a bounded spatial gradient, a uniform spatial $L^1$ bound on each
   Hessian entry at almost every time, and a [locally integrable time derivative](JabinWang/ReflectedIntegrability.lean)
@@ -422,7 +484,38 @@ available for other test classes when the weak data hold at every endpoint.
 Its proof uses the [field estimates](JabinWang/Theorem1Fields.lean) and
 [relative entropy balance](JabinWang/Theorem1.lean).
 
-### From reference derivatives to weighted convergence
+### Testing with the material derivative
+
+For a smooth test $\psi$ the [weak identity](JabinWang/MaterialTests.lean)
+groups $\partial_t\psi+V\cdot\nabla\psi$ into a single term. For
+$\psi=\log r$, equation (2) gives
+$$
+(\partial_t+V\cdot\nabla)\log r
+=\sigma\frac{\Delta r}{r}-f-(\operatorname{div}K)*r.
+$$
+The right side has local exponential moments. The ordinary derivative
+$\partial_t\log r$ differs from it by a function dominated by a spatial
+multiple of $|F|+C$. This distinction matters for weighted smoothing.
+
+1. Take the [forward time average](JabinWang/TimeAverage.lean) over $[q,q+h]$.
+   The derivative of the average is a difference quotient bounded by
+   $2\|\log r\|_\infty/h$ for fixed $h>0$. Time translation preserves
+   the spatial bound on the remainder. Jensen's inequality and the
+   [entropy estimate for averages](JabinWang/TimeAverageMoment.lean)
+   give weighted convergence of the exponential part and of the Hessian.
+2. Smooth the average in space and time. For fixed $h$ the derivative
+   bound gives the [time limit](JabinWang/AveragedLimits.lean).
+   [Dominated convergence](JabinWang/AveragedGradient.lean) gives the
+   gradient limit in $L^2$ and the drift pairing limit in $L^1$ using
+   only the integrable drift and uniformly bounded gradients.
+3. The two indices describe one countable family of smooth tests.
+   At each good endpoint a [diagonal selection](JabinWang/IteratedClosure.lean)
+   simultaneously handles both traces, all particles and all derivative
+   components. [Closure of the logarithmic test](JabinWang/MaterialClosure.lean)
+   and the [entropy argument](JabinWang/MaterialEstimate.lean) then give
+   the estimate on the closed interval.
+
+### Direct smoothing under stronger time regularity
 
 The [reference hypotheses](JabinWang/ReferenceMoments.lean) concern $r$
 on a periodic cover of space-time. They require a bounded continuous
@@ -623,7 +716,13 @@ M=\max\left\{
 \right\}.
 $$
 
-This constant is independent of $N$ when the input bounds are uniform.
+In the main theorem the kernel decomposition contributes the factor $16$
+above. As in Remark 2, the [equal-diffusivity estimate](JabinWang/Theorem1AE.lean)
+uses $D=0$ in this formula when $\sigma_N=\sigma$. The Fisher estimate
+still uses the true divergence bound. Its contribution to the entropy
+comparison is multiplied by $|\sigma-\sigma_N|$ and vanishes before
+Gronwall's inequality. The final constant is independent of $N$ when
+the input bounds are uniform.
 The [field tests](Checks/Theorem1Fields.lean) check the column cancellation
 and instantiate the theorem for a stationary product law with a nonzero
 constant matrix potential. [Other tests](Checks/Theorem1.lean) cover a
@@ -631,33 +730,31 @@ point mass against a uniform binary product law and a zero envelope.
 
 ### Analytic inputs still open
 
-The [reference equation](JabinWang/SingularReference.lean) uses the
+The [reference source](JabinWang/ReferenceSource.lean) uses the
 convolutions of $K$ and $\operatorname{div}K$ identified above, the
 spatial Hessian trace and a bounded representative of the distributional
 divergence of $F$. The [first-order size](JabinWang/FirstOrderSize.lean)
 $G_0$ is the essential maximum of the density and its gradient entries.
 The proof can replace the auxiliary $W^{2,d+1}$ bound with
-$\max(G_0+1,(d+1)A_0)$. Consequently neither that auxiliary bound nor
-the bound on $F$ enters the final constant independently.
+$\max(G_0+1,(d+1)A_0)$. The only external norm in the final constant
+is the bound on $\operatorname{div} F$.
 
-Three distinctions matter when using the theorem.
-
-- **External field.** The main entry point assumes $F\in L^\infty$.
-  This [controls reference transport and the lifted drift](JabinWang/BoundedTransport.lean).
-  The paper states $\operatorname{div} F\in L^\infty$ and discusses
-  implicit regularity in Remark 2. The divergence bound alone gives
-  no bound on the divergence-free part of $F$. The
-  [unbounded-field variant](Examples/UnboundedField.lean) proves the
-  same conclusion under an essential bound on $F\cdot\nabla r$ and
-  square integrability of $F(x_i)$ against each space-time particle law.
-  Neither bound enters the constant.
+- **Meaning of the weak drift.** The main result requires finite actions
+  of the weak divergence and the regular particle current, as detailed
+  [above](#external-divergence-and-the-particle-current). It has no
+  separate boundedness assumption on $F$ or $F\cdot\nabla r$ and no
+  square-integrability assumption on $F(x_i)$ under the particle law.
+  A divergence bound by itself gives no control of a divergence-free
+  component. The proof uses existence of the weak integrals in (6).
+  It does not cover an interpretation of the particle current solely
+  by a renormalized distributional pairing.
 - **Hessian growth.** The entropy estimate takes a finite bound on
   $\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p$, the quantity used in
   the paper's constant. Membership for each finite $p$ alone gives no
   such growth rate. The representative construction uses just $p=d+1$.
 - **Weak formulation.** The theorem uses measurable periodic lifts with
-  weak spatial derivatives, a weak time equation with initial trace and
-  the expanded equation (2) on almost every slice. For equation (6) it
+  weak spatial derivatives and the expanded spatial terms of (2) in a
+  distributional time equation with initial trace. For equation (6) it
   uses the centered distributional drift on both test families and the
   finite-integral reading of (8). Equivalence with a formulation starting
   solely from the divergence-form equations on the quotient torus, including
@@ -666,7 +763,8 @@ Three distinctions matter when using the theorem.
 For a [uniform reference](Examples/UniformReference.lean) and zero
 divergences, the proof gives $H_N(t)\le H_N(0)$ at every time without
 an external velocity bound. The argument uses (8) directly and passes to
-the continuous particle law. Check the two specializations separately.
+the continuous particle law. The [alternate drift hypotheses](Examples/UnboundedField.lean)
+remain available. Check the two specializations separately.
 
 ```sh
 lake env lean Examples/UnboundedField.lean

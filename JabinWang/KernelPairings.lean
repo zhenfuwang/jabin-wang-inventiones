@@ -26,9 +26,10 @@ noncomputable def empiricalDivergence (ρ : ℝ → (Fin N → Cell d) → ℝ)
 
 /-- Both divergence pairings and all the integrability facts used by
 Lemma 2 follow from the score and the one-particle equations. -/
-theorem SobolevReference.kernelActions (h : SobolevReference r v P Q R t c M)
-    (ht : 0 < t) (hs : s ∈ Icc 0 t) (hc : 0 < c) (hM : 0 ≤ M)
-    (he : Orthonormal ℝ e) (heq : SlabEquation v Q R e σ t)
+theorem SobolevReference.kernelActions_of_integrable (h : SobolevReference r v P Q R t c M)
+    (ht : 0 < t) (hs : s ∈ Icc 0 t) (hc : 0 < c) (he : Orthonormal ℝ e)
+    (hdt : LocallyIntegrable (Function.uncurry R.dt) ((volume.restrict (Icc 0 t)).prod volume))
+    (a : ℝ → Cell d → ℝ) (V : ℝ → Cell d → E)
     (hk : KernelSplit κ W U K) (hW : ∀ q, (P q).V = translatedMatrix W)
     (hU : ∀ q, (P q).U = fun j x y => U j (x - y))
     (hd : ∀ᵐ q ∂volume.restrict (Icc 0 t), R.divMean q = meanDivergence U P q)
@@ -37,11 +38,12 @@ theorem SobolevReference.kernelActions (h : SobolevReference r v P Q R t c M)
     (hmass : ∀ q ∈ Icc 0 t, (∫ x, ρ q x ∂Measure.pi fun _ => torusVolume d) = 1)
     (hu : ∀ i, MemLp (u i) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s))
     (hscore : CoordinateScore (particleLaw (Measure.pi fun _ => torusVolume d) ρ s) u e)
-    (hv : ∀ i, MemLp (R.lift i) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)) :
-    KernelActions (torusVolume d) ρ v u e Q R s (empiricalDivergence ρ u e P s) := by
+    (hv : ∀ i, MemLp (fun z => V z.1 (z.2 i)) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)) :
+    KernelActions (torusVolume d) ρ v u e Q { R with dt := a, drift := V } s
+      (empiricalDivergence ρ u e P s) := by
   haveI : IsFiniteMeasure (particleLaw (Measure.pi fun _ => torusVolume d) ρ s) :=
     particleLaw_finite hm hp (fun q hq => hmass q (Icc_subset_Icc_right hs.2 hq))
-  obtain ⟨hi, hmean⟩ := h.meanPairing ht hs hc hM heq hk hU hd hu hscore
+  obtain ⟨hi, hmean⟩ := h.meanPairing_of_integrable ht hs hc hdt hk hU hd hu hscore
   have ha : empiricalPotential (N := N) e P = empiricalPotential e Q := by
     funext i z
     simp only [empiricalPotential, h.fields.vector]
@@ -69,5 +71,25 @@ theorem SobolevReference.kernelActions (h : SobolevReference r v P Q R t c M)
       D ?_
     filter_upwards [particleLaw_time (Measure.pi fun _ => torusVolume d) ρ s] with z hz
     exact hb _ (Icc_subset_Icc_right hs.2 hz) _
+
+/-- Recover the original actions with an unchanged drift and time derivative. -/
+theorem SobolevReference.kernelActions (h : SobolevReference r v P Q R t c M)
+    (ht : 0 < t) (hs : s ∈ Icc 0 t) (hc : 0 < c) (hM : 0 ≤ M)
+    (he : Orthonormal ℝ e) (heq : SlabEquation v Q R e σ t)
+    (hk : KernelSplit κ W U K) (hW : ∀ q, (P q).V = translatedMatrix W)
+    (hU : ∀ q, (P q).U = fun j x y => U j (x - y))
+    (hd : ∀ᵐ q ∂volume.restrict (Icc 0 t), R.divMean q = meanDivergence U P q)
+    (hf : Measurable (Function.uncurry R.divF)) (hb : ∀ q ∈ Icc 0 t, ∀ x, |R.divF q x| ≤ D)
+    (hm : Measurable (Function.uncurry ρ)) (hp : ∀ q x, 0 ≤ ρ q x)
+    (hmass : ∀ q ∈ Icc 0 t, (∫ x, ρ q x ∂Measure.pi fun _ => torusVolume d) = 1)
+    (hu : ∀ i, MemLp (u i) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s))
+    (hscore : CoordinateScore (particleLaw (Measure.pi fun _ => torusVolume d) ρ s) u e)
+    (hv : ∀ i, MemLp (R.lift i) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)) :
+    KernelActions (torusVolume d) ρ v u e Q R s (empiricalDivergence ρ u e P s) := by
+  obtain ⟨B, hB⟩ := heq.timeGrowth
+  have hdt := locallyIntegrable_of_timeGrowth h.slab.time h.fields.hess h.fields.periodic
+    hM (ae_of_all _ h.fields.hessian_bound) hB
+  exact h.kernelActions_of_integrable ht hs hc he hdt R.dt R.drift hk hW hU hd hf hb
+    hm hp hmass hu hscore hv
 
 end JabinWang

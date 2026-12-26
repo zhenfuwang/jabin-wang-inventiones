@@ -15,6 +15,7 @@ import JabinWang.Theorem1Reference
 import JabinWang.Theorem1Slab
 import JabinWang.Theorem1Sobolev
 import JabinWang.Theorem1NegativeSobolev
+import JabinWang.Theorem1PDE
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 
