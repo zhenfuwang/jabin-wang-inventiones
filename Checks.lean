@@ -3,6 +3,7 @@ import Checks.PairIndex
 import Checks.Theorem4
 import Checks.Theorem1
 import Checks.Theorem1Fields
+import Checks.Theorem1Weak
 
 /-!
 # Boundary cases and proof dependencies
@@ -85,5 +86,26 @@ example (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
 #print axioms JabinWang.InteractionFields.reduction
 #print axioms JabinWang.WeakFieldStep.toEntropyStep
 #print axioms JabinWang.theorem1_of_field_identities
+#print axioms JabinWang.WeakTesting.extend
+#print axioms JabinWang.hasDerivAt_log_productDensity
+#print axioms JabinWang.hasDerivAt_log_productDensity_update
+#print axioms JabinWang.integral_log_product_transport
+#print axioms JabinWang.LogTestClosure.of_marginals
+#print axioms JabinWang.LogTestClosure.test
+#print axioms JabinWang.LogTestClosure.laplacian
+#print axioms JabinWang.bounded_divergence_limit
+#print axioms JabinWang.DensityDivergencePairing.score
+#print axioms JabinWang.DoubleDivergenceFree.column
+#print axioms JabinWang.InteractionFields.Bounds.of_double_divergence
+#print axioms JabinWang.periodic_jump_by_parts
+#print axioms JabinWang.periodicJump_weak_divergence
+#print axioms JabinWang.periodicJump_quadratic
+#print axioms JabinWang.hasDerivAt_weighted_log_gradient
+#print axioms JabinWang.matrixAction_limit
+#print axioms JabinWang.matrixAction_eq
+#print axioms JabinWang.empiricalRowMean_offDiagonal
+#print axioms JabinWang.integrated_interaction
+#print axioms JabinWang.WeakLiouvilleStep.toWeakFieldStep
+#print axioms JabinWang.theorem1_of_weak_testing
 
 end JabinWang.Checks

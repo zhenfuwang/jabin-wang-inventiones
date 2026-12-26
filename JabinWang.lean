@@ -6,6 +6,10 @@ import JabinWang.RightWordEstimate
 import JabinWang.Theorem4
 import JabinWang.Theorem1
 import JabinWang.Theorem1Fields
+import JabinWang.Theorem1Weak
+import JabinWang.PeriodicJump
+import JabinWang.DoubleDivergence
+import JabinWang.LiftLogTests
 
 /-!
 # Quantitative propagation of chaos

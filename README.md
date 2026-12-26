@@ -9,7 +9,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 The project covers Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Fields.lean)
+follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Weak.lean)
 is proved under explicit analytic hypotheses. The full PDE theorem remains open.
 
 ## Build
@@ -31,7 +31,7 @@ dependencies of the main results.
 
 ## Theorem 1 and Section 2
 
-[Theorem 1 under field identities](JabinWang/Theorem1Fields.lean) proves the following
+[Theorem 1 from weak testing](JabinWang/Theorem1Weak.lean) proves the following
 conditional estimate for the joint density $\rho_N$ relative to the product
 of the one-particle density $r$. The parameter $k$ measures the size of the bounded kernel representatives.
 
@@ -45,10 +45,63 @@ H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
 $$
 
-The main entry point is `theorem1_of_field_identities`. It derives the
-interaction bound, the score budget and the Fisher identity used by
-[theorem1_of_weak_identities](JabinWang/Theorem1.lean). Both statements
+The main entry point is `theorem1_of_weak_testing`. It takes a weak
+Liouville equation on a specified test class, a reference equation and
+entropy dissipation at each endpoint. It derives the integrated identities
+and time integrability of the interaction used by
+[`theorem1_of_field_identities`](JabinWang/Theorem1Fields.lean). The latter
+supplies the interaction bound, score budget and Fisher identity to
+[`theorem1_of_weak_identities`](JabinWang/Theorem1.lean). All three statements
 include $t=0$, $k=0$ and $\sigma_N=\sigma$.
+
+### Weak tests and singular kernels
+
+Write $d\mu=\rho_N\,dt\,dX$ on $(0,s]$ and $v_i=\nabla\log r(t,x_i)$.
+The [weak formulation](JabinWang/WeakTesting.lean) keeps the two endpoint
+traces separate from the space-time integrals. For the test
+$\log\prod_i r(t,x_i)$ the proof proceeds as follows.
+
+1. [Differentiate the log product](JabinWang/LogProduct.lean) in time and
+   along one particle coordinate. Integrating the one-particle equation
+   gives the reference terms in (28).
+2. [Lift one-particle approximations](JabinWang/LiftLogTests.lean) using the
+   marginal laws of the particles. This sufficient condition for
+   [`LogTestClosure`](JabinWang/LiouvilleTest.lean) permits different
+   marginals. The endpoint values and time derivatives converge in weighted
+   $L^1$, gradients in $L^2(\mu)$ and Hessians in $L^1(\mu)$.
+3. [Pass the singular drift to the limit](JabinWang/LogTestLimit.lean).
+   The divergence of the centered matrix acts on $\rho_N\nabla_i\varphi$
+   by pairing the bounded matrix with the negative derivative of this
+   product. Hölder's inequality controls the product of the particle score
+   $u_i$ and the test gradient. [Tracing the log Hessian](JabinWang/WeakLaplacian.lean)
+   and using weak differentiation on admissible gradients gives (30),
+   including integrability of the Laplacian ratio.
+4. [Expand the differentiated product](JabinWang/SingularMatrix.lean).
+   With the density in the measure, its entries are
+
+   $$
+   (u_{i,\beta}-v_{i,\beta})v_{i,\alpha}
+   +\frac{\partial_{\alpha\beta}r(t,x_i)}{r(t,x_i)}.
+   $$
+
+   The proof avoids division by $\rho_N$. For (35),
+   [`DoubleDivergenceFree.column`](JabinWang/DoubleDivergence.lean)
+   transfers the zero double divergence identity to the reference Hessian
+   by entrywise $L^1$ approximation.
+5. [Test the vector divergences](JabinWang/WeakDivergence.lean) against the
+   particle density by taking limits of gradient pairings. Combining the
+   [space-time integrals](JabinWang/InteractionTime.lean) yields the
+   [signed interaction](JabinWang/IntegratedInteraction.lean) of Lemmas 3
+   and 4. One factor $1/N$ comes from the empirical average and one from
+   the entropy normalization. For a zero-diagonal kernel, removing the
+   diagonal leaves the full convolution in the centered average.
+
+[The weak formulation checks](Checks/Theorem1Weak.lean) instantiate the full
+estimate for a stationary product law and check the diagonal convention
+at $N=1$. A separate [periodic example](JabinWang/PeriodicJump.lean)
+proves that the bounded potential $1/2-x$ on $(0,1]$, extended periodically,
+has derivative $\delta_0-1$. Its action on $1+x-x^2$ is $-1/6$.
+The limiting argument keeps the trace at the atom.
 
 ### Proof in Lean
 
@@ -119,16 +172,22 @@ point mass against a uniform binary product law and a zero envelope.
 
 ### Analytic inputs still open
 
-- [WeakFieldStep](JabinWang/WeakFieldStep.lean) requires (8), the logarithmic
-  test following (28), the divergence and Laplacian integrations by parts,
-  and the identity for the signed interaction after integration by parts.
-  These are required up to each endpoint. The passage from Definition 2,
-  where (8) holds almost everywhere in time, remains to be proved.
-- The fields must still be constructed from the singular kernel and the
-  actual derivatives of the densities. This includes identifying the
-  particle score, justifying the uncentered Hessian identity, controlling
-  the representatives by the negative Sobolev norms in Theorem 1, and
-  verifying the regularity and integrability assumptions.
+- [`WeakLiouvilleStep`](JabinWang/WeakLiouville.lean) assumes weak testing
+  with the singular drift represented by distributional duality, weak
+  differentiation on admissible gradients and the entropy inequality (8).
+  Passing from distributional solutions in Definition 2 to these endpoint
+  statements, including the almost-everywhere time qualification in (8),
+  remains open.
+- The admissible test class and its derivatives must be realized on the
+  torus. The proof needs approximations in the weighted norms above and
+  convergence of the empirical and mean divergence actions on density
+  approximations. It also needs the regularity and integrability conditions
+  stated in the theorem.
+- The kernel decomposition, the score fields and the reference derivatives
+  must be identified for the actual PDE. This includes verifying the
+  diagonal convention, constructing bounded representatives controlled by
+  the negative Sobolev norms, and supplying the double divergence condition
+  and Hessian approximation used for the column identity.
 
 ## Section 3
 

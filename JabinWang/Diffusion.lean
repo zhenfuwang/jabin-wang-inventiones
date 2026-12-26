@@ -45,7 +45,7 @@ theorem score_completion_pointwise (a b : E) :
 
 variable {μ : Measure Ω} {u v : Fin N → Ω → E} {L σ σN β : ℝ}
 
-private theorem integrable_score_inner {a b : Ω → E} (ha : MemLp a 2 μ) (hb : MemLp b 2 μ) :
+theorem integrable_score_inner {a b : Ω → E} (ha : MemLp a 2 μ) (hb : MemLp b 2 μ) :
     Integrable (fun x => ⟪a x, b x⟫) μ := by
   have ha2 := ha.integrable_norm_pow (p := 2) (by decide)
   have hb2 := hb.integrable_norm_pow (p := 2) (by decide)
