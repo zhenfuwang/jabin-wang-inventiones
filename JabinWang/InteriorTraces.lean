@@ -21,7 +21,7 @@ variable {N d : ℕ} {ρ q : ℝ → (Fin N → Cell d) → ℝ} {r v : ℝ → 
 at almost every time, with a fixed continuous reference. -/
 def AEEntropyBound (ρ : ℝ → (Fin N → Cell d) → ℝ) (v : ℝ → Cell d → ℝ)
     (t : ℝ) (B : ℝ → ℝ) : Prop :=
-  ∀ᵐ u ∂volume.restrict (Icc 0 t), (∀ x, 0 ≤ ρ u x) ∧
+  ∀ᵐ u ∂volume.restrict (Icc 0 t), (∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ ρ u x) ∧
     (∫ x, ρ u x ∂Measure.pi fun _ => torusVolume d) = 1 ∧ EntropyAt (ρ u) (v u) (B u)
 
 theorem AEEntropyBound.limit (h : AEEntropyBound ρ v t B) (hv : TraceReference v t c)
@@ -96,7 +96,7 @@ theorem InteriorJoint.lsc (hq : InteriorJoint ρ q t) (hv : TraceReference v t c
   have he : EntropyAt (q y) (v y) (particleEntropy (torusVolume d) (q y) (v y)) :=
     ⟨(hb y hyt).integrable, le_rfl⟩
   exact (lt_div_iff₀ (Nat.cast_pos.mpr hN)).mpr (by
-    have hh := hy.trans_le (he.test hN hv (Ico_subset_Icc_self hyt) (hj.nonneg y)
+    have hh := hy.trans_le (he.test hN hv (Ico_subset_Icc_self hyt) (ae_of_all _ (hj.nonneg y))
       (hj.mass y ⟨hyt.1, le_of_lt hyu⟩) hφ)
     simpa only [particleEntropy, normalizedRelativeEntropy, div_mul_cancel₀ _
       (Nat.cast_ne_zero.mpr hN.ne' : (N : ℝ) ≠ 0)] using hh)

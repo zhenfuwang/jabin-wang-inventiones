@@ -53,12 +53,7 @@ structure InteriorEntropySolution (ρ : ℝ → (Fin N → Cell d) → ℝ)
   fisher : ∀ᵐ s ∂volume.restrict (Icc 0 t), FisherData ρ w s
   current : InteriorCurrent ρ F e t
   equation : InteriorParticleEquation ρ e F κ σN t
-  dissipation : ∀ᵐ s ∂volume.restrict (Icc 0 t),
-    let m := Measure.pi (fun _ : Fin N => torusVolume d)
-    logPairing m (ρ s) (ρ s) + σN * (∑ i, ∫ z, ‖w i z‖ ^ 2 / ρ z.1 z.2
-      ∂(volume.restrict (Ioc 0 s)).prod m) ≤
-    logPairing m (ρ 0) (ρ 0) - (∫ z, liftSum N (fun _ => f) z ∂particleLaw m ρ s) -
-      kernelParticleDivergence (particleLaw m ρ s) κ
+  dissipation : ∀ᵐ s ∂volume.restrict (Icc 0 t), KernelDissipation ρ w f κ σN s
 
 variable {ρ : ℝ → (Fin N → Cell d) → ℝ} {w : Fin N → ℝ × (Fin N → Cell d) → E}
   {F : Cell d → E} {f : Cell d → ℝ} {κ : KernelDistribution d}

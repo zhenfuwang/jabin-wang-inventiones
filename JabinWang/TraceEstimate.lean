@@ -79,10 +79,11 @@ structure EntropyAt (p : (Fin N → Cell d) → ℝ) (a : Cell d → ℝ) (b : �
 
 theorem EntropyAt.test (h : EntropyAt p (v s) b) (hN : 0 < N)
     (hv : TraceReference v t c) (hs : s ∈ Icc 0 t)
-    (hp : ∀ x, 0 ≤ p x) (hm : (∫ x, p x ∂Measure.pi fun _ => torusVolume d) = 1)
+    (hp : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
+    (hm : (∫ x, p x ∂Measure.pi fun _ => torusVolume d) = 1)
     {φ} (hφ : JointPeriodicTest φ) :
     entropyTest (Measure.pi fun _ => torusVolume d) p (productDensity N (v s)) φ ≤ b * N :=
-  (entropyTest_le (ae_of_all _ hp) (ae_of_all _ (hv.prod_pos hs)) hm
+  (entropyTest_le hp (ae_of_all _ (hv.prod_pos hs)) hm
     (integral_productDensity N (hv.density s hs).2) h.integrable hφ.1.continuous.measurable
     hφ.2.2).trans ((div_le_iff₀ (Nat.cast_pos.mpr hN)).mp h.bound)
 
@@ -111,7 +112,7 @@ theorem TraceReference.limit [l.NeBot] (hv : TraceReference v t c) (hN : 0 < N)
     (hpm : Measurable p) (hp : ∀ x, 0 ≤ p x)
     (hm : (∫ x, p x ∂Measure.pi fun _ => torusVolume d) = 1)
     (hc : JointConvergence ρ p l) (hB : Tendsto B l (𝓝 b))
-    (h : ∀ᶠ u in l, (∀ x, 0 ≤ ρ u x) ∧
+    (h : ∀ᶠ u in l, (∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ ρ u x) ∧
       (∫ x, ρ u x ∂Measure.pi fun _ => torusVolume d) = 1 ∧ EntropyAt (ρ u) (v u) (B u)) :
     EntropyAt p (v s) b := by
   refine hv.of_tests hN hs hpm hp hm fun φ hφ => ?_

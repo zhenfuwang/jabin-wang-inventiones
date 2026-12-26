@@ -32,6 +32,7 @@ import Checks.Axioms.FirstOrder
 import Checks.Axioms.Interior
 import Checks.Axioms.ClosedTraces
 import Checks.Axioms.LocalEstimate
+import Checks.Axioms.Versions
 import Checks.Axioms.Uniform
 
 /-!

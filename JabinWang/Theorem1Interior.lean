@@ -80,7 +80,7 @@ theorem theorem1_interior_of_exponent {S : Set ℝ}
       with s hs hi he hst
     rw [← particleEntropy_congr_reference (ρ s) he] at hs
     have hm := hsol.mass s hst
-    exact ⟨hsol.nonneg s, hm, integrable_product_log_ratio (hsol.nonneg s) hm hi
+    exact ⟨ae_of_all _ (hsol.nonneg s), hm, integrable_product_log_ratio (hsol.nonneg s) hm hi
       (htr.pos hst) (htr.measurable hst) (hC s hst), hs⟩
   obtain ⟨q', hq'⟩ := hq.complete ht hN htr FirstOrder.upper_continuous hab
   exact ⟨ha, v, q', htr, hv.initial, hv.agree, hab, hq'⟩

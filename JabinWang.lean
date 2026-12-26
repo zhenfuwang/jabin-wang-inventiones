@@ -22,6 +22,7 @@ import JabinWang.Theorem1Traces
 import JabinWang.InteriorEstimate
 import JabinWang.EssentialCluster
 import JabinWang.Theorem1Interior
+import JabinWang.VersionEstimate
 import JabinWang.ParticleSquare
 import JabinWang.PowerReflection
 import JabinWang.FirstOrderReduction

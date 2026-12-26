@@ -85,7 +85,7 @@ theorem terminal (h : InteriorJoint ρ q t) (ht : 0 < t) (hN : 0 < N)
   have hl := hU.trans (nhdsWithin_mono t Ico_subset_Icc_self)
   have hle := hv.limit hN ht' hl hpm hp hm hc hlim (by
     filter_upwards [hin.filter_mono hU] with s hs
-    exact ⟨h.nonneg ht s, h.mass hs, (hb s hs).integrable, le_rfl⟩)
+    exact ⟨ae_of_all _ (h.nonneg ht s), h.mass hs, (hb s hs).integrable, le_rfl⟩)
   have hB' : Tendsto B (U : Filter ℝ) (𝓝 (B t)) :=
     hB.continuousAt.tendsto.mono_left (hl.trans nhdsWithin_le_nhds)
   have hfin := le_of_tendsto_of_tendsto hlim hB'

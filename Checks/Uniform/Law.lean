@@ -51,7 +51,7 @@ theorem uniform_entropy_solution (N : ℕ) (ht : 0 ≤ t) (σN : ℝ)
   · filter_upwards with s
     exact ⟨fun _ => aestronglyMeasurable_const, by simp, by simp⟩
   · filter_upwards with s
-    simp [logPairing, liftSum, zero_particle_divergence]
+    simp [KernelDissipation, logPairing, liftSum, zero_particle_divergence]
 
 /-- A concrete entropy solution whose external velocity is outside L². -/
 theorem singularShear_solution (N : ℕ) (ht : 0 ≤ t) (σN : ℝ) :
