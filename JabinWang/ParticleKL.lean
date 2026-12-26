@@ -33,6 +33,19 @@ theorem particleKL_congr (hp : p =ᵐ[Measure.pi (fun _ => ν)] p') (ha : a =ᵐ
   unfold particleKL
   rw [densityKL_congr hp hu]
 
+/-- Equation (11) detects independence with the prescribed common marginal. -/
+theorem particleKL_eq_zero_iff
+    (hp : ∀ᵐ x ∂Measure.pi (fun _ => ν), 0 ≤ p x)
+    (hm : (∫ x, p x ∂Measure.pi fun _ => ν) = 1)
+    (ha : ∀ᵐ x ∂ν, 0 ≤ a x) (hn : ∫ x, a x ∂ν = 1) :
+    particleKL ν p a = 0 ↔ p =ᵐ[Measure.pi (fun _ => ν)] productDensity N a := by
+  have he (i : Fin N) : ∀ᵐ x ∂Measure.pi (fun _ : Fin N => ν), 0 ≤ a (x i) :=
+    (measurePreserving_eval (fun _ : Fin N => ν) i).quasiMeasurePreserving.ae ha
+  have hprod : ∀ᵐ x ∂Measure.pi (fun _ => ν), 0 ≤ productDensity N a x :=
+    (ae_all_iff.mpr he).mono fun _ hx => Finset.prod_nonneg fun i _ => hx i
+  rw [particleKL, ENNReal.div_eq_zero_iff, or_iff_left (ENNReal.natCast_ne_top N),
+    densityKL_eq_zero_iff hp hprod hm (integral_productDensity _ hn)]
+
 theorem particleKL_formula (hN : 0 < N)
     (hp : ∀ᵐ x ∂Measure.pi (fun _ => ν), 0 ≤ p x)
     (hm : (∫ x, p x ∂Measure.pi fun _ => ν) = 1)

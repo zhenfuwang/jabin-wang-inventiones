@@ -23,7 +23,8 @@ theorem PeriodicTest.integrable_mul_right (hψ : PeriodicTest ψ)
     (hf : Integrable f (torusVolume d)) : Integrable (fun x => f x * ψ x) (torusVolume d) := by
   simpa only [mul_comm] using hf.bdd_mul hψ.1.continuous.aestronglyMeasurable hψ.bounded
 
-private theorem smooth_parts (hf : PeriodicTest f) (hψ : PeriodicTest ψ) (j : Fin d) :
+/-- Integration by parts for two smooth periodic functions on the unit cell. -/
+theorem PeriodicTest.parts (hf : PeriodicTest f) (hψ : PeriodicTest ψ) (j : Fin d) :
     (∫ x, cellPartial j f x * ψ x ∂torusVolume d) =
       -(∫ x, f x * cellPartial j ψ x ∂torusVolume d) := by
   have hprod : PeriodicTest (fun x => f x * ψ x) :=
@@ -52,7 +53,7 @@ theorem weak_partial_cell (hf : CellLp f M) (hg : CellLp g M)
     (hψ.partial j).memLp_top_cell).integral.neg
   simp only [mul_comm (g _), mul_comm (f _)]
   refine tendsto_nhds_unique_of_eventuallyEq hl hr (Eventually.of_forall fun n => ?_)
-  have he := smooth_parts (ht n) hψ j
+  have he := PeriodicTest.parts (ht n) hψ j
   rw [hder] at he
   simpa only [Pi.smul_apply, smul_eq_mul, mul_comm] using he
 

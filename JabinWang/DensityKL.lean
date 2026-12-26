@@ -32,6 +32,20 @@ private theorem density_probability (hp : ∀ᵐ x ∂m, 0 ≤ p x) (hm : ∫ x,
     ← ofReal_integral_eq_lintegral_ofReal (integrable_of_integral_eq_one hm) hp, hm,
     ENNReal.ofReal_one]
 
+/-- Equality in the relative entropy lower bound requires no integrability
+of the logarithm. Either probability density may vanish. -/
+theorem densityKL_eq_zero_iff [SigmaFinite m] (hp : ∀ᵐ x ∂m, 0 ≤ p x)
+    (hq : ∀ᵐ x ∂m, 0 ≤ q x) (hm : ∫ x, p x ∂m = 1) (hn : ∫ x, q x ∂m = 1) :
+    densityKL m p q = 0 ↔ p =ᵐ[m] q := by
+  haveI := density_probability hp hm
+  haveI := density_probability hq hn
+  have hp' := (integrable_of_integral_eq_one hm).aemeasurable.ennreal_ofReal
+  have hq' := (integrable_of_integral_eq_one hn).aemeasurable.ennreal_ofReal
+  rw [densityKL, klDiv_eq_zero_iff, withDensity_eq_iff_of_sigmaFinite hp' hq']
+  refine ⟨fun he => ?_, fun he => he.fun_comp ENNReal.ofReal⟩
+  filter_upwards [hp, hq, he] with x hx hy heq
+  simpa only [ENNReal.toReal_ofReal hx, ENNReal.toReal_ofReal hy] using congrArg ENNReal.toReal heq
+
 theorem densityKL_formula [SigmaFinite m]
     (hp : ∀ᵐ x ∂m, 0 ≤ p x) (hq : ∀ᵐ x ∂m, 0 < q x)
     (hm : ∫ x, p x ∂m = 1) (hn : ∫ x, q x ∂m = 1) :

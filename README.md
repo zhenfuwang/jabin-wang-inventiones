@@ -139,6 +139,28 @@ Applying it also to each component of $K$ gives
 an equivalence of the two versions of Definition 2. This sufficient
 condition is separate from the hypotheses of `theorem1_functions`.
 
+#### A nonuniform stationary law
+
+For any smooth periodic even potential $W$, take $F=0$, $K=2\nabla W$,
+$\sigma_N=1$ and $0<\sigma\le 1$. The reference is the uniform density.
+The [Gibbs law](Checks/GibbsDensity.lean) is
+
+$$
+p_N(X)=Z_N^{-1}\exp\left(\frac1N\sum_{i,\ell}W(x_i-x_\ell)\right).
+$$
+
+[Differentiating the two occurrences of each particle](Checks/GibbsEnergy.lean)
+gives the exact drift in (6). The [stationary equation](Checks/StationaryEquation.lean)
+and [detailed balance identity](Checks/DetailedBalance.lean) verify the
+particle hypotheses. The [application of Theorem 1](Checks/GibbsTheorem.lean)
+also checks that the ordinary integrated divergence in (8) equals
+**minus** the cumulative Fisher information, with no diagonal contribution.
+For $W(x)=\cos(2\pi x_j)$ and $N\ge 2$, the [strict inequalities](Checks/CosineTheorem.lean)
+give positive relative entropy, a finite upper bound at every time and
+strictly negative integrated divergence at every positive time.
+Every [one-particle marginal](Checks/GibbsMarginal.lean) is exactly
+uniform. Hence the positive entropy measures correlations between particles.
+
 #### Extended integrals
 
 - [`EntropySolution`](JabinWang/CompactEntropy.lean) requires
