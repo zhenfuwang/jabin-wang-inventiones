@@ -8,12 +8,14 @@ import Checks.ExceptionalTime
 import Checks.EntropyLimits
 import Checks.JointRepresentative
 import Checks.SobolevReference
+import Checks.NegativeSobolev
 import Checks.TorusApproximation
 import Checks.WeakTimeBalance
 import Checks.Axioms.Entropy
 import Checks.Axioms.WeakTesting
 import Checks.Axioms.Time
 import Checks.Axioms.Sobolev
+import Checks.Axioms.Kernel
 
 /-!
 # Boundary cases and proof dependencies

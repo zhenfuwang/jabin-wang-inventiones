@@ -14,6 +14,7 @@ import JabinWang.Theorem1Torus
 import JabinWang.Theorem1Reference
 import JabinWang.Theorem1Slab
 import JabinWang.Theorem1Sobolev
+import JabinWang.Theorem1NegativeSobolev
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 
