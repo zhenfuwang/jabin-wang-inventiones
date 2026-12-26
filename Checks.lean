@@ -25,6 +25,7 @@ import Checks.Axioms.Particles
 import Checks.Axioms.Marginals
 import Checks.Axioms.FinitePower
 import Checks.Axioms.Transposition
+import Checks.Axioms.PowerEstimate
 import Checks.Axioms.Uniform
 
 /-!

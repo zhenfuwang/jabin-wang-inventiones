@@ -21,6 +21,7 @@ import JabinWang.Theorem1Particle
 import JabinWang.ParticleSquare
 import JabinWang.PowerReflection
 import JabinWang.FirstOrderReduction
+import JabinWang.PowerEstimate
 import JabinWang.FunctionKernel
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
