@@ -71,7 +71,8 @@ theorem bound (hb : ∀ x, |u x| ≤ B) (j : Fin d) (x : Cell d) :
     ((path_bound j).mono fun z hz => entry_bound hb j x z hz)).trans_eq ?_
   rw [integral_const, measureReal_univ_eq_one, one_smul]
 
-private theorem line_identity (h : PeriodicTest φ) (x y : Cell d) :
+/-- The line integral of the directional derivative is the endpoint difference. -/
+theorem line_identity (h : PeriodicTest φ) (x y : Cell d) :
     (∫ t in Ioc (0 : ℝ) 1, ∑ j, y j * cellPartial j φ (x + t • y)) =
       φ (x + y) - φ x := by
   let F := fun t : ℝ => ∑ j, y j * cellPartial j φ (x + t • y)

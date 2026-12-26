@@ -82,7 +82,7 @@ private theorem eventually_cutoff {x : Ω} (hx : p x ≠ 0) :
   simp [cutoff, hx, hn]
 
 /-- Fatou's lemma recovers both finiteness and a real upper bound. -/
-private theorem fatou_bound {F : ℕ → Ω → ℝ} {g : Ω → ℝ} {B : ℝ}
+theorem fatou_bound {F : ℕ → Ω → ℝ} {g : Ω → ℝ} {B : ℝ}
     (hf : ∀ n, Integrable (F n) ν) (hn : ∀ n, 0 ≤ᵐ[ν] F n)
     (hm : Measurable g) (hlim : ∀ᵐ x ∂ν, Tendsto (fun n => F n x) atTop (𝓝 (g x)))
     (hb : ∀ n, (∫ x, F n x ∂ν) ≤ B) :

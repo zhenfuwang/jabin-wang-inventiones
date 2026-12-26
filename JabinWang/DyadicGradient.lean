@@ -78,15 +78,16 @@ theorem smoothSeq_lipschitz_error (hC : 0 ≤ C) (hf : Continuous f)
     (fun y hy => (hl y x).trans ?_)
   exact mul_le_mul_of_nonneg_left (Metric.mem_ball.mp hy).le hC
 
-private def scale (d n : ℕ) := 2 ^ ((d + 1) * n) - 1
+/-- Index of the smoothing with outer radius `2 ^ (-(d + 1) * n)`. -/
+def dyadicScale (d n : ℕ) := 2 ^ ((d + 1) * n) - 1
 
-private theorem scale_radius (d n : ℕ) :
-    (smallBump (Cell d) (scale d n)).rOut = 1 / (2 : ℝ) ^ ((d + 1) * n) := by
+theorem dyadicScale_radius (d n : ℕ) :
+    (smallBump (Cell d) (dyadicScale d n)).rOut = 1 / (2 : ℝ) ^ ((d + 1) * n) := by
   have h : 1 ≤ (2 : ℕ) ^ ((d + 1) * n) := Nat.one_le_pow _ _ (by decide)
-  simp only [smallBump, scale, Nat.cast_sub h, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one,
+  simp only [smallBump, dyadicScale, Nat.cast_sub h, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one,
     sub_add_cancel]
 
-private theorem scale_tendsto (d : ℕ) : Tendsto (scale d) atTop atTop := by
+theorem dyadicScale_tendsto (d : ℕ) : Tendsto (dyadicScale d) atTop atTop := by
   refine tendsto_atTop_mono (f := fun n : ℕ => n) (fun n => ?_) tendsto_id
   change n ≤ 2 ^ ((d + 1) * n) - 1
   have h : n ≤ (d + 1) * n := by rw [Nat.add_mul, one_mul]; omega
@@ -96,15 +97,15 @@ private theorem scale_tendsto (d : ℕ) : Tendsto (scale d) atTop atTop := by
 /-- Compare both scales with the same double convolution. Replacing the smaller
 radius by the larger one leaves a geometric bound on this difference. -/
 private theorem scale_step (hC : 0 ≤ C) (hf : LocallyIntegrable f volume)
-    (hb : ∀ j n x, ‖fderiv ℝ (smoothSeq volume f (scale d n)) x (Pi.single j 1)‖
+    (hb : ∀ j n x, ‖fderiv ℝ (smoothSeq volume f (dyadicScale d n)) x (Pi.single j 1)‖
       ≤ C * (2 : ℝ) ^ (d * n)) (n : ℕ) (x : Cell d) :
-    dist (smoothSeq volume f (scale d (n + 1)) x) (smoothSeq volume f (scale d n) x)
+    dist (smoothSeq volume f (dyadicScale d (n + 1)) x) (smoothSeq volume f (dyadicScale d n) x)
       ≤ d * C * (2 ^ d + 1) / 2 ^ n := by
-  let F := fun m => smoothSeq volume f (scale d m)
-  have hs (m) := smoothSeq_smooth hf (scale d m)
-  have he (m k : ℕ) : dist (smoothSeq volume (F m) (scale d k) x) (F m x) ≤
+  let F := fun m => smoothSeq volume f (dyadicScale d m)
+  have hs (m) := smoothSeq_smooth hf (dyadicScale d m)
+  have he (m k : ℕ) : dist (smoothSeq volume (F m) (dyadicScale d k) x) (F m x) ≤
       d * (C * (2 : ℝ) ^ (d * m)) * (1 / (2 : ℝ) ^ ((d + 1) * k)) := by
-    rw [← scale_radius]
+    rw [← dyadicScale_radius]
     exact smoothSeq_lipschitz_error (by positivity) (hs m).continuous
       (lipschitz_of_partials (by positivity) (hs m) (fun j => hb j m)) _ _
   have hn := he (n + 1) n
@@ -135,17 +136,17 @@ theorem ae_bound_of_dyadic {g : Fin d → Cell d → ℝ} (hC : 0 ≤ C)
     (h₀ : ∀ x, ‖smoothSeq volume f 0 x‖ ≤ C)
     (h : ∀ j n x, ‖smoothSeq volume (g j) (2 ^ ((d + 1) * n) - 1) x‖ ≤ C * (2 : ℝ) ^ (d * n)) :
     ∀ᵐ x ∂volume, ‖f x‖ ≤ dyadicConstant d C := by
-  have hb (j n x) : ‖fderiv ℝ (smoothSeq volume f (scale d n)) x (Pi.single j 1)‖
+  have hb (j n x) : ‖fderiv ℝ (smoothSeq volume f (dyadicScale d n)) x (Pi.single j 1)‖
       ≤ C * (2 : ℝ) ^ (d * n) := by
     rw [(hw j).smoothSeq hf]
     exact h j n x
   filter_upwards [smoothSeq_ae hf] with x hx
   let A := d * C * (2 ^ d + 1)
   have hA : 0 ≤ A := by unfold A; positivity
-  let F := fun n => smoothSeq volume f (scale d n) x
+  let F := fun n => smoothSeq volume f (dyadicScale d n) x
   have htel (n : ℕ) : ‖F n‖ ≤ C + 2 * A - 2 * A / 2 ^ n := by
     induction n with
-    | zero => simpa [F, scale] using h₀ x
+    | zero => simpa [F, dyadicScale] using h₀ x
     | succ n ih =>
       have hd : dist (F (n + 1)) (F n) ≤ A / 2 ^ n := scale_step hC hf hb n x
       have htri := dist_triangle (F (n + 1)) (F n) 0
@@ -153,7 +154,7 @@ theorem ae_bound_of_dyadic {g : Fin d → Cell d → ℝ} (hC : 0 ≤ C)
       refine htri.trans ((add_le_add hd ih).trans_eq ?_)
       rw [pow_succ]
       ring
-  apply le_of_tendsto (hx.comp (scale_tendsto d)).norm
+  apply le_of_tendsto (hx.comp (dyadicScale_tendsto d)).norm
   refine Eventually.of_forall fun n => (htel n).trans ?_
   rw [dyadicConstant, abs_of_nonneg hC, show 2 * d * C * (2 ^ d + 1) = 2 * A by unfold A; ring]
   exact sub_le_self _ (by positivity)

@@ -18,6 +18,7 @@ import JabinWang.Theorem1NegativeSobolev
 import JabinWang.Theorem1PDE
 import JabinWang.Theorem1Flux
 import JabinWang.Theorem1Particle
+import JabinWang.ParticleSquare
 import JabinWang.FunctionKernel
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension

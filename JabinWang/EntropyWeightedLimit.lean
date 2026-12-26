@@ -18,7 +18,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω}
 
 /-- The part above an integrable cutoff can have an arbitrarily small
 integral, uniformly over the sequence. -/
-private theorem tendsto_integral_cutoff {u b : ℕ → Ω → ℝ} {B : ℝ}
+theorem tendsto_integral_cutoff {u b : ℕ → Ω → ℝ} {B : ℝ}
     (hu : ∀ n, Integrable (u n) ν) (hu₀ : ∀ n z, 0 ≤ u n z)
     (hl : ∀ᵐ z ∂ν, Tendsto (fun n => u n z) atTop (𝓝 0))
     (hb : ∀ n, Integrable (b n) ν) (hb₀ : ∀ n z, 0 ≤ b n z)
