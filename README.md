@@ -18,10 +18,14 @@ from the repository root.
 ```sh
 lake exe cache get
 lake build
+lake test
 ```
 
 The toolchain and Mathlib versions are pinned to v4.24.0. Import
-`JabinWang` to use the library.
+`JabinWang` to use the library. If the default cache is unavailable, run
+`USE_FRO_CACHE=1 lake exe cache get` to use Mathlib's alternate cache.
+The [test target](Checks.lean) checks boundary cases and prints the axiom
+dependencies of the main results.
 
 ## Section 3
 
@@ -74,3 +78,25 @@ works on any probability space. The argument uses a different count from (53)–
 4. [Normalize both counts](JabinWang/MomentBound.lean) to get
    $\mathbb E[Z_a^k]/k!\le ((eB)^2)^k$. [Integrate the exponential series](JabinWang/ExponentialMoment.lean)
    using this summable majorant.
+
+### Almost-everywhere bounds and self-interaction
+
+[`theorem3_eq22`](JabinWang/Theorem3AE.lean) recovers the constant in (22)
+with the following hypotheses on a jointly measurable kernel. The same
+hypotheses give the bound $4/3$ in [`theorem3_ae`](JabinWang/Theorem3AE.lean).
+
+- $0\le B<1/(2e)$.
+- $|\psi(z,y)|\le B$ for $\mu\otimes\mu$-almost every pair.
+- $|\psi(z,z)|\le B$ for $\mu$-almost every $z$.
+- The integral of $\psi(z,\cdot)$ against $\mu$ vanishes for $\mu$-almost every $z$.
+
+The [representative lemma](JabinWang/Representative.lean) constructs a bounded
+centered kernel agreeing with the given kernel under both laws. The
+[two-coordinate marginal](JabinWang/Coordinates.lean) transfers this agreement
+to distinct particles. Self-interaction uses the diagonal bound separately.
+
+For an atomless law on the real line, the kernel $\psi(z,y)=\mathbf{1}_{y=z}$
+vanishes almost everywhere under the product law. Every row has mean zero.
+For $N=1$, however, $Z_1=1$ and the exponential integral is $e$, exceeding the
+constant $2$ obtained by substituting $B=0$ in (22). [Checks.lean](Checks.lean)
+verifies this example and explains why a choice of representative matters.
