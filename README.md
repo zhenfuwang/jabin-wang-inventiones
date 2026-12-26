@@ -505,6 +505,26 @@ the entropy argument.
    moves the derivative from the reference density to the weighted
    particle test. The resulting terms [cancel the mean velocity](JabinWang/Centering.lean).
 
+### An unbounded function kernel
+
+Take $u(y)=\{y\}^{-1/2}$ away from the integers and give it value zero
+at the integers. On the two-dimensional torus, set
+
+$$
+F(x)=(u(x_2),0), \qquad K(x)=\left(u(x_2)-\int_0^1 u(y)\,dy,0\right).
+$$
+
+Both fields are integrable, both lie outside $L^2$, and both divergences
+vanish. The [circle primitive](JabinWang/CirclePrimitive.lean) integrates
+the centered profile. Its [lift to one coordinate](JabinWang/CoordinatePrimitive.lean)
+gives a bounded potential for $K$ and for each centered absolute component.
+The [shear construction](JabinWang/ShearInteraction.lean) works for any
+periodic $L^1$ profile in two distinct coordinate directions, in any
+dimension at least two. The [inverse-square-root test](Checks/UnboundedInteraction.lean)
+verifies the ordinary weak equations and applies `theorem1_functions`
+to uniform laws for every $N>0$. Only differences of distinct particles
+enter the interaction.
+
 ### A singular line interaction
 
 On the two-dimensional torus consider the [horizontal interaction](Checks/LineKernel.lean)
