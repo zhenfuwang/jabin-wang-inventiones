@@ -1,3 +1,4 @@
+import Examples.FirstOrderChaos
 import Examples.FluxShear
 import Examples.ReferenceExtension
 import Examples.SobolevFlux

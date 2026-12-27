@@ -774,6 +774,40 @@ when $\sigma>0$. For unequal diffusivities the quadratic choice is
 $\xi=\tau/2$, $\eta=(\sigma-\tau)^2/(2\tau)$. At equal diffusivities
 one may keep $\xi=\tau$ with $\eta=0$.
 
+[Corollary 1 with first derivatives](JabinWang/Theorem1W1Rate.lean)
+gives an explicit constant $L$ independent of $N$. If
+$H_N(0)\le H/N$, $(\sigma-\tau_N)^2\le S/N$ and
+$\tau_N\ge\theta>0$, the entropy is bounded by $L/N$ and, for
+exchangeable laws, the $k$-particle marginal error in $L^1$ is at most
+$\sqrt{2kL/N}$. The bounds hold for the essential time supremum and for
+the ordinary supremum of the selected continuous curves. The integrated
+relative Fisher information also has an $O(1/N)$ bound for every
+gradient witness in Definition 2.
+
+#### An example outside the second-order hypothesis
+
+The [first-order chaos example](Examples/FirstOrderChaos.lean) on the
+two-dimensional unit torus uses the heat flow
+
+$$
+r_\sigma(t,x,y)=1+\frac14\sum_{n\ge0}8^{-n}
+   e^{-\sigma(2\pi\,4^n)^2 t}\cos(2\pi\,4^n y).
+$$
+
+The density lies between $1/2$ and $3/2$, with spatial Lipschitz
+constant at most $\pi$. No almost everywhere equal version has a
+uniform $W^{2,p}$ bound for any $p\ge1$. Testing the second derivative
+against the $n$-th cosine would bound $\pi^2 2^n/2$ uniformly as
+$t\downarrow0$. A singular line interaction and an unbounded shear
+outside $L^2$ both act tangentially to the level sets.
+
+The $N$-particle solution is the product of the first $N$ modes with
+diffusivity $\tau_N=1+(-1)^N/(2\sqrt N)$ for $N\ge1$. Its initial
+per-particle entropy is at most $8/(49\cdot64^N)$. The mismatch
+has magnitude $1/(2\sqrt N)$ and square $1/(4N)$. Lean checks
+the joint weak equation, entropy dissipation, the quantitative bounds
+and convergence for every sequence of marginal orders $k_N=o(N)$.
+
 ### Quadratic diffusivity error
 
 The next estimate strengthens the viscosity dependence in Theorem 1.

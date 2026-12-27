@@ -72,6 +72,7 @@ import Checks.Axioms.Theorem2Energy
 import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.Theorem1Energy
 import Checks.Axioms.Theorem1W1
+import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -212,6 +213,20 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.W1Theorem1.law &&
+      roots.contains ``JabinWang.corollary1_w1_rate &&
+      roots.contains ``JabinWang.corollary1_w1_continuous_rate &&
+      roots.contains ``JabinWang.theorem1_w1_information_rate &&
+      roots.contains ``JabinWang.Checks.Lacunary.no_uniform_bound &&
+      roots.contains ``JabinWang.Checks.Lacunary.equation &&
+      roots.contains ``JabinWang.Checks.Lacunary.solution &&
+      roots.contains ``JabinWang.Checks.Lacunary.comparison &&
+      roots.contains ``JabinWang.Checks.Lacunary.rate &&
+      roots.contains ``JabinWang.Checks.Lacunary.limit &&
+      roots.contains ``JabinWang.Examples.FirstOrderChaos.beyond_linear &&
+      roots.contains ``JabinWang.Examples.FirstOrderChaos.assumptions &&
+      roots.contains ``JabinWang.Examples.FirstOrderChaos.quantitative &&
+      roots.contains ``JabinWang.Examples.FirstOrderChaos.convergence &&
       roots.contains ``JabinWang.SingularFlow.moving_trace &&
       roots.contains ``JabinWang.SingularFlow.full_reference &&
       roots.contains ``JabinWang.RoughReference.evolution &&

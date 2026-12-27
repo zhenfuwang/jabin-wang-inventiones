@@ -245,6 +245,8 @@ import JabinWang.Theorem1W1Fisher
 import JabinWang.Theorem1W1Uniform
 import JabinWang.Theorem1W1
 import JabinWang.Theorem1W1Balance
+import JabinWang.Theorem1W1Law
+import JabinWang.Theorem1W1Rate
 import JabinWang.TangentBalance
 import JabinWang.RelativePaths
 import JabinWang.RelativeSlice
