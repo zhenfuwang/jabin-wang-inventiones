@@ -227,6 +227,40 @@ unbounded horizontal shear are tangent to the level sets of $r$.
 gives $0<H_N(s)\le U(s)<\infty$ throughout $[0,T]$ for every $N\ge 1$
 and $0<\sigma\le\sigma_N$, where $U$ is the displayed upper bound.
 
+#### Compression and singular interactions in the same system
+
+[This instance of Theorem 1](Checks/CompressibleTheorem.lean) uses
+the line distribution, $\sigma_N=1$, $\sigma=1/2$ and the stationary laws
+
+$$
+p(x)=1+\tfrac12\cos(2\pi x_2),\qquad
+\rho_N=p^{\otimes N},\qquad r=\tfrac89 p^2.
+$$
+
+The [velocity](Checks/CompressibleField.lean) adds
+$\partial_2\log p$ in the vertical direction to the singular shear.
+It lies outside $L^2$. The [divergence norm](Checks/CompressibleSize.lean)
+is exactly $4\pi^2$, attained at $x_2=1/2$. The
+[weak divergence proof](JabinWang/DivergencePerturbation.lean) treats a
+smooth perturbation of any drift in the hypothesis of Theorem 1.
+
+In [both equations](Checks/CompressibleEquation.lean) the vertical
+flux balances diffusion. For the singular term in (6), the
+[product test](Checks/TangentialKernel.lean) moves the density into
+the horizontal derivative before taking the regularization limit.
+The [entropy production](Checks/CompressibleProduction.lean) satisfies
+
+$$
+\int_0^s\int \frac{|\nabla_X\rho_N|^2}{\rho_N}
+= -\int_0^s\int \rho_N\sum_i\operatorname{div}F(x_i)
+\ge \frac{Ns\pi^2}{3}.
+$$
+
+The [cosine expectations](Checks/CompressibleReference.lean) are
+$1/4$ under $p$ and $4/9$ under $r$. They give $H_N\ge49/2592$.
+The upper bound in Theorem 1 is finite for every $N\ge1$ and throughout
+the closed interval.
+
 #### Extended integrals
 
 - [`EntropySolution`](JabinWang/CompactEntropy.lean) requires
