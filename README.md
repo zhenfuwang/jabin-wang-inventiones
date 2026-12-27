@@ -81,6 +81,37 @@ is separate. The estimates use finite initial entropy. The strict
 negative entropy hypothesis printed in the preprint is impossible for
 probability densities relative to the unit-volume torus.
 
+### A variational construction for Proposition 1
+
+[**`Existence.Balance.exists_solution`**](JabinWang/ExistenceRecovery.lean)
+reduces existence to one feasible trial for each combined test, a closed
+linear side condition and the algebraic properties of the weak equation.
+This reduction works on any finite spatial measure space. The unknowns
+are a density $p$ and signed derivative coordinates $w_j$. Write
+$H(p)=p\log p-p+1$ and
+
+$$
+G(p,w)=pf-\sum_j w_j U_j + \sigma_N\sum_j w_j^2/p.
+$$
+
+Here $f$ is the total external divergence and $U$ is a bounded potential
+for the interaction divergence. For a nonnegative continuous time test
+$a$ and $b>0$ put $A(s)=b+\int_s^T a(t)\,dt$. Each constraint adds
+$\int(aH+AG)-A(0)S_0$ to the weak balance for a smooth test.
+The proof proceeds as follows.
+
+1. [Finite-dimensional separation](JabinWang/ExistenceSeparation.lean)
+   combines the single-test witnesses into approximate solutions for
+   finite families of tests. These approximations need no mass constraint.
+2. [Two choices of test](JabinWang/ExistenceBalance.lean) bound the
+   mass, entropy and Fisher information. [Weak compactness](JabinWang/ExistenceVacuum.lean)
+   preserves the vacuum condition. [Lower semicontinuity](JabinWang/ExistenceLimit.lean)
+   follows from bounded affine minorants of both nonlinear terms.
+3. [Removing the positive shift](JabinWang/ExistenceFeasible.lean)
+   recovers the equation. [Integration over the time triangle](JabinWang/ExistenceTriangle.lean)
+   and [continuous localization](JabinWang/ExistenceSign.lean) then give
+   $\int H(p(t))+\int_0^t\int G(p,w)\le S_0$ for almost every $t$.
+
 ### The two-particle product in (10)
 
 [**`proposition1_ten`**](JabinWang/Proposition1Ten.lean) takes the

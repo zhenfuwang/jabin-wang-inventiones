@@ -63,6 +63,7 @@ import Checks.Axioms.MarginalKL
 import Checks.Axioms.Corollary1
 import Checks.Axioms.SharpChaos
 import Checks.Axioms.ClosedChaos
+import Checks.Axioms.Existence
 import Checks.Axioms.Proposition1Nine
 import Checks.Axioms.Proposition1Ten
 import Checks.Axioms.AllReferences
@@ -202,6 +203,8 @@ run_cmd do
       roots.contains ``JabinWang.lemma5_growth &&
       roots.contains ``JabinWang.Inviscid.LogHessianSlice.scored &&
       roots.contains ``JabinWang.theorem2 &&
+      roots.contains ``JabinWang.Existence.Problem.solve &&
+      roots.contains ``JabinWang.Existence.Balance.exists_solution &&
       roots.contains ``JabinWang.theorem2_closed &&
       roots.contains ``JabinWang.theorem2_bounded_closed &&
       roots.contains ``JabinWang.theorem2_weighted_closed &&

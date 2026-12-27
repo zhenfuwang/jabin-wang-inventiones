@@ -15,7 +15,7 @@ namespace JabinWang
 open MeasureTheory Filter Set
 open scoped ENNReal Topology Function
 
-variable {Ω ι : Type*} [MeasurableSpace Ω] {m : Measure Ω} [IsProbabilityMeasure m]
+variable {Ω ι : Type*} [MeasurableSpace Ω] {m : Measure Ω} [IsFiniteMeasure m]
   {l : Filter ι} [l.NeBot] {p : ι → Ω → ℝ}
 
 /-- The part of a countable union outside a growing finite subfamily
@@ -118,7 +118,7 @@ theorem exists_density_of_indicator_limits
   · rw [hq S hS]
     exact ha S hS
 
-omit [l.NeBot] [IsProbabilityMeasure m] in
+omit [l.NeBot] [IsFiniteMeasure m] in
 private theorem indicator_limits_of_bounded_limits
     (hlim : ∀ φ : Ω → ℝ, Measurable φ → (∃ C, ∀ x, |φ x| ≤ C) →
       ∃ a : ℝ, Tendsto (fun i => ∫ x, p i x * φ x ∂m) l (𝓝 a))
