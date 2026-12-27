@@ -1593,6 +1593,32 @@ at a quarter period. With a uniform particle law and an external shear
 outside $L^2$, both formulations give the relative entropy bound at every
 time on the closed interval.
 
+#### The Patlak–Keller–Segel obstruction
+
+[**`KellerSegel.obstruction`**](JabinWang/KellerSegelDivergence.lean)
+separates the two hypotheses on the interaction in Theorem 1. On the
+centered square let $K(x)=\alpha x/|x|^2+R(x)$ for a bounded periodic
+remainder $R$. A zero-mean $R$ gives
+$K\in\dot W^{-1,\infty}$ by the [coordinate estimates](JabinWang/KellerSegel.lean).
+For every such bounded remainder, even without the mean condition,
+
+$$
+\operatorname{div} K\in\dot W^{-1,\infty}\quad\Longleftrightarrow\quad
+\alpha=0.
+$$
+
+Rotating the square-lattice field clockwise gives the canonical example
+with divergence $2\pi\alpha(\delta_0-1)$. Changing the remainder alters
+this by the divergence of a bounded field. For $\alpha\ne0$ the full
+divergence also has no integrable density.
+
+[Concentrating periodic tests](JabinWang/PeriodicConcentration.lean)
+equal one at the origin and have integrated gradient of order $r^{d-1}$.
+Thus every bounded divergence potential gives a pairing tending to zero
+as $r\downarrow0$ in dimension $d>1$. The same tests [recover the atom
+of a weighted measure](JabinWang/DiracObstruction.lean) at the origin.
+In particular an integrable density cannot compensate a nonzero Dirac mass.
+
 ### Proposition 2 and weak Ld kernels
 
 [**`proposition2`**](JabinWang/Proposition2.lean) proves that on the unit

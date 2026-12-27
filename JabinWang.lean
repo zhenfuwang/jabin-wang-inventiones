@@ -134,6 +134,10 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.PeriodicConcentration
+import JabinWang.DiracObstruction
+import JabinWang.KellerSegel
+import JabinWang.KellerSegelDivergence
 import JabinWang.FluidProbe
 import JabinWang.FluidEstimator
 import JabinWang.FluidTest
