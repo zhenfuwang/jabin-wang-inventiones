@@ -68,6 +68,9 @@ import JabinWang.BoundedKernel
 import JabinWang.Theorem1Approximation
 import JabinWang.SmoothReferenceFlux
 import JabinWang.DivergenceFreeKernel
+import JabinWang.Theorem1Applications
+import JabinWang.StripKernel
+import JabinWang.CollisionSize
 import JabinWang.DivergencePerturbation
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension

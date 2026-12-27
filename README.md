@@ -1179,6 +1179,45 @@ $$
 diagonal for one particle and independence of the reference convolutions
 from the chosen decomposition.
 
+### Applications in Section 1.3
+
+[`Theorem1Applications`](JabinWang/Theorem1Applications.lean) discharges
+the two kernel conditions directly for the following three families.
+The solution hypotheses are the compact equations and Definition 2.
+
+* [**`theorem1_hamiltonian`**](JabinWang/HamiltonianKernel.lean)
+  uses only $H\in L^\infty$ on the phase torus, with diffusion in all
+  position and momentum variables. For the standard symplectic matrix $J$,
+  the row divergence of $JH$ has components $(\nabla_pH,-\nabla_qH)$ in
+  the distributional sense. Its kernel norm is at most $\|H\|_\infty$.
+* [**`theorem1_collision`**](JabinWang/CollisionKernel.lean) takes
+  $K=\operatorname{div}(M\,1_{\{u\le0\}})$ for $u\in L^1$ and a continuous
+  skew matrix field $M$. The indicator can have a rough boundary.
+  For constant $M$ the action vanishes on tests supported wholly inside
+  or wholly outside the set. [Centering the indicator](JabinWang/CollisionSize.lean)
+  gives a bound of $\max_{ij}|M_{ij}|/2$.
+* [**`theorem1_gradient`**](JabinWang/GradientKernel.lean) treats
+  $K=\nabla\psi$. Bounded $\psi$ gives the first negative Sobolev bound.
+  For a periodic $C$-Lipschitz potential,
+  [Rademacher's theorem and periodic integration by parts](JabinWang/LipschitzPartial.lean)
+  identify the weak gradient with a bounded function. Each of the two
+  negative Sobolev norms is at most $C$ for the maximum norm on the cell.
+
+In the first two applications,
+[commutation of mixed derivatives](JabinWang/SkewPotential.lean)
+cancels the double divergence. The matrix entries can be given only
+almost everywhere on a single cell.
+
+The [strip calculation](JabinWang/StripKernel.lean) includes the trace
+at the periodic seam. With $M=J$ in two dimensions and $u(x)=x_2-1/2$
+on the cell, the horizontal component is the difference of the uniform
+line measures at heights $0$ and $1/2$. The same distribution arises from
+a discontinuous Hamiltonian. It has [no $L^1$ representative and kernel
+norm exactly $1/2$](Checks/StripCollision.lean). The
+[heat profile example](Checks/StripTheorem.lean) verifies a nonzero mean
+velocity, the equations for both laws and the positive relative entropy
+estimate against a moving reference in a singular shear.
+
 ### Particle interactions in equations (6) and (8)
 
 The [space-time entropy solution](JabinWang/Theorem1Particle.lean)

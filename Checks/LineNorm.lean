@@ -66,7 +66,7 @@ private theorem peak_variation (n : ℕ) :
   rw [h0, h1, one_pow]
   linarith only [pow_nonneg (hp a) n]
 
-private theorem linePeak_variation (n : ℕ) :
+theorem linePeak_variation (n : ℕ) :
     (∑ j, ∫ x, ‖cellPartial j (fun z => linePeak z ^ n) x‖ ∂torusVolume 2) ≤ 2 := by
   have hder (x : Cell 2) (j : Fin 2) :
       cellPartial j (fun z => linePeak z ^ n) x = peakDerivative n (x 1) * (Pi.single j 1 : Cell 2) 1 := by

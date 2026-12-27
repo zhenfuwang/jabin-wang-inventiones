@@ -27,7 +27,7 @@ theorem integrable_coordinate (hi : Integrable u (volume.restrict (Ico 0 1))) (j
     Integrable (fun x : Cell d => u (x j)) (torusVolume d) :=
   (torus_projection j).integrable_comp_of_integrable hi
 
-private theorem integral_coord {f : Cell (n + 1) → ℝ}
+theorem torus_integral_coord {f : Cell (n + 1) → ℝ}
     (hf : Integrable f (torusVolume (n + 1))) (j : Fin (n + 1)) :
     (∫ x, f x ∂torusVolume (n + 1)) =
       ∫ y, (∫ a in Ico (0 : ℝ) 1, f (j.insertNth (α := fun _ => ℝ) a y)) ∂torusVolume n := by
@@ -40,7 +40,7 @@ private theorem integral_coord {f : Cell (n + 1) → ℝ}
   rw [← h.integral_comp']
   exact integral_prod_symm _ (h.integrable_comp_of_integrable hf)
 
-private theorem coord_line {φ : Cell (n + 1) → ℝ} (hφ : PeriodicTest φ)
+theorem PeriodicTest.coord_line {φ : Cell (n + 1) → ℝ} (hφ : PeriodicTest φ)
     (j : Fin (n + 1)) (y : Cell n) :
     let X := fun a => j.insertNth (α := fun _ => ℝ) a y
     (∀ a, HasDerivAt (fun t : ℝ => φ (X t)) (cellPartial j φ (X a)) a) ∧
@@ -80,10 +80,10 @@ theorem coordinate_parts (hi : Integrable u (volume.restrict (Ico 0 1)))
     have hp : Integrable (fun x : Cell (n + 1) => circlePrimitive u (x j)) (torusVolume _) :=
       Integrable.of_bound (hm.comp (measurable_pi_apply j)).aestronglyMeasurable B
         (ae_of_all _ fun _ => hb _)
-    rw [integral_coord (hφ.integrable_mul_right hc) j,
-      integral_coord ((hφ.partial j).integrable_mul_right hp) j, ← integral_neg]
+    rw [torus_integral_coord (hφ.integrable_mul_right hc) j,
+      torus_integral_coord ((hφ.partial j).integrable_mul_right hp) j, ← integral_neg]
     refine integral_congr_ae (ae_of_all _ fun y => ?_)
-    obtain ⟨hd, hg, _⟩ := coord_line hφ j y
+    obtain ⟨hd, hg, _⟩ := hφ.coord_line j y
     simpa only [Fin.insertNth_apply_same] using circlePrimitive_parts hi hd hg
 
 /-- A transverse derivative of a one-coordinate L¹ profile is zero. -/
@@ -94,9 +94,9 @@ theorem coordinate_transverse (hi : Integrable u (volume.restrict (Ico 0 1)))
   | zero => exact Fin.elim0 j
   | succ n =>
     have hc := integrable_coordinate hi i
-    rw [integral_coord ((hφ.partial j).integrable_mul_right hc) j]
+    rw [torus_integral_coord ((hφ.partial j).integrable_mul_right hc) j]
     refine (integral_congr_ae (ae_of_all _ fun y => ?_)).trans (integral_zero _ _)
-    obtain ⟨hd, hg, he⟩ := coord_line hφ j y
+    obtain ⟨hd, hg, he⟩ := hφ.coord_line j y
     obtain ⟨a, rfl⟩ := Fin.exists_succAbove_eq hij
     simp only [Fin.insertNth_apply_succAbove, integral_const_mul, restrict_Ico_eq_restrict_Ioc]
     rw [← intervalIntegral.integral_of_le zero_le_one,

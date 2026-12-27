@@ -71,6 +71,7 @@ import Checks.Axioms.CommonTraces
 import Checks.Axioms.Initial
 import Checks.Axioms.Fisher
 import Checks.Axioms.MarginalFisher
+import Checks.Axioms.Applications
 import Checks.Axioms.Remark5
 import Checks.Axioms.TransportMetric
 import Checks.Axioms.Functions
@@ -155,6 +156,9 @@ run_cmd do
       roots.contains ``JabinWang.corollary1_fisher_rate &&
       roots.contains ``JabinWang.theorem1_marginal_fisher &&
       roots.contains ``JabinWang.corollary1_sobolev_rate &&
+      roots.contains ``JabinWang.theorem1_hamiltonian &&
+      roots.contains ``JabinWang.theorem1_collision &&
+      roots.contains ``JabinWang.theorem1_gradient &&
       roots.contains ``JabinWang.Checks.SharpHeat.sobolev_example &&
       roots.contains ``JabinWang.remark5_marginal &&
       roots.contains ``JabinWang.remark5_rate &&
