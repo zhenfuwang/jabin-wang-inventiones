@@ -134,6 +134,9 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.FluidNormalization
+import JabinWang.FluidObservations
+import JabinWang.FluidLimit
 import JabinWang.InviscidSmoothSlab
 import JabinWang.VortexProductLaw
 import JabinWang.VortexUniformComparison

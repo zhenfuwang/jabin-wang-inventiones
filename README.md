@@ -1583,6 +1583,18 @@ mean-zero test on the vortex locations. This order of integration
 matters because the kernel is singular and the components have infinite
 second moment under the uniform law.
 
+[Fluid.Equation5.inviscid_limit](JabinWang/FluidLimit.lean) also
+allows a smooth Euler solution. For any positive $\tau_N\to\sigma\ge0$,
+[one choice of scale](JabinWang/FluidNormalization.lean) keeps the
+normalized reference between $1/2$ and $3/2$ on the whole interval.
+The [bounds for both observables](JabinWang/FluidObservations.lean)
+are then proportional to $1/N+|\sigma-\tau_N|$. The theorem constructs
+particle laws satisfying these bounds together with the
+[joint limit for normalized vorticity](#a-joint-limit-for-periodic-vortex-laws).
+Convergence in mean square holds even when the observation time and
+unit test depend on $N$. The construction uses a positive diffusion
+coefficient at each finite particle count.
+
 #### A decaying Taylor–Green vortex
 
 [**`TaylorGreen.equation5`**](JabinWang/TaylorGreenPressure.lean)
