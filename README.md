@@ -2243,6 +2243,19 @@ uses positivity only on the closed time interval.
 [Admissible.limit](JabinWang/InviscidClosure.lean) also gives a
 criterion for passing the test inequality to less regular data.
 
+[TestingData.weak_of_current](JabinWang/InviscidWeakTest.lean) applies
+that criterion to bounded, continuous, periodic tests with bounded
+first weak derivatives. Their distributional heat operator may grow
+linearly in the external velocity. At positive reference diffusivity,
+[integration by parts on the particle marginals](JabinWang/InviscidParts.lean)
+moves one derivative onto the particle density. This gives
+[convergence of the integrated heat operator](JabinWang/InviscidHeatLimit.lean)
+without a uniform Hessian bound. At zero reference diffusivity the
+time derivative suffices. The [ordinary particle equation](JabinWang/InviscidPairCurrent.lean)
+supplies absolute pair integrability on almost every prefix by testing
+with sines and cosines. The version for antisymmetrized interactions,
+`TestingData.weak_test`, keeps convergence of the full pair sum explicit.
+
 * [VortexHeat.comparison_zero](Checks/InviscidVortex.lean) verifies the
   inviscid joint system at every particle count for an odd singular
   vortex, a uniform particle law and a nonconstant stationary reference.
