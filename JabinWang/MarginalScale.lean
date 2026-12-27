@@ -1,4 +1,4 @@
-import JabinWang.WeightedChaos
+import JabinWang.NoninteractingScale
 
 /-!
 # Growing marginals with an arbitrary initial entropy error
@@ -25,28 +25,16 @@ namespace MarginalScale
 variable (h : MarginalScale m j H σ ν)
 include h
 
-theorem finite : ∀ᶠ N in atTop, H N ≠ ∞ := by
-  filter_upwards [h.positive, h.initial.eventually (gt_mem_nhds ENNReal.zero_lt_top)]
-    with N hn hi
-  intro he
-  change (m N : ℝ≥0∞)^j * H N < ∞ at hi
-  rw [he, ENNReal.mul_top (by positivity)] at hi
-  exact lt_irrefl _ hi
+theorem inputs : NoninteractingScale m j H σ ν :=
+  ⟨h.positive, h.initial, h.diffusion⟩
+
+theorem finite : ∀ᶠ N in atTop, H N ≠ ∞ := h.inputs.finite
 
 theorem initial_real :
-    Tendsto (fun N => (m N : ℝ)^j * (H N).toReal) atTop (𝓝 0) := by
-  simpa [Function.comp_def, ENNReal.toReal_mul] using (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h.initial
+    Tendsto (fun N => (m N : ℝ)^j * (H N).toReal) atTop (𝓝 0) :=
+  h.inputs.initial_real
 
-theorem viscosity : Tendsto ν atTop (𝓝 σ) := by
-  rw [tendsto_iff_dist_tendsto_zero]
-  have hu := h.diffusion.sqrt
-  rw [Real.sqrt_zero] at hu
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu
-    (Eventually.of_forall fun _ => dist_nonneg) ?_
-  filter_upwards [h.positive] with N hn
-  rw [dist_comm, Real.dist_eq, ← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt (le_mul_of_one_le_left (sq_nonneg _)
-    (one_le_pow₀ (by exact_mod_cast hn : (1 : ℝ) ≤ m N)))
+theorem viscosity : Tendsto ν atTop (𝓝 σ) := h.inputs.viscosity
 
 theorem upper (hσ : 0 < σ) (A L T : ℝ) :
     Tendsto (fun N => (m N : ℝ≥0∞)^j * ENNReal.ofReal

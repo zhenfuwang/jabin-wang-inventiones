@@ -271,6 +271,10 @@ import JabinWang.GradientScaling
 import JabinWang.MarginalScale
 import JabinWang.Theorem1W1GradientBound
 import JabinWang.Theorem1W1GradientLimit
+import JabinWang.GradientErrors
+import JabinWang.NoninteractingScale
+import JabinWang.Theorem1W1Noninteracting
+import JabinWang.Theorem1W1NoninteractingLimit
 import JabinWang.Theorem1W1Weighted
 import JabinWang.TensorComparison
 import JabinWang.TensorDerivativeLower

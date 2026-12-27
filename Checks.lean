@@ -77,6 +77,7 @@ import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
 import Checks.Axioms.TwoModes
 import Checks.Axioms.FirstOrderInitial
+import Checks.Axioms.NoninteractingGradients
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -218,6 +219,16 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.GradientSlab.gradient_errors_eq,
+    ``JabinWang.NoninteractingScale.upper,
+    ``JabinWang.theorem1_w1_noninteracting_sobolev,
+    ``JabinWang.corollary1_w1_noninteracting_gradient_limit,
+    ``JabinWang.Checks.TwoModes.solution_zero,
+    ``JabinWang.Checks.TwoModes.initial_lower,
+    ``JabinWang.Checks.TwoModes.entropy_scale_iff,
+    ``JabinWang.Checks.TwoModes.gradient_iff_all,
+    ``JabinWang.Checks.TwoModes.gradient_entropy_iff,
+    ``JabinWang.Checks.TwoModes.full_order,
     ``JabinWang.proposition1_family,
     ``JabinWang.InitialLaws.w1_family,
     ``JabinWang.theorem1_w1_from_initial,

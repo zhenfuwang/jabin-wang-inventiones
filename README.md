@@ -874,6 +874,30 @@ holds uniformly on the closed time interval, without exchangeability.
 For marginal convergence it suffices to have exchangeability for all
 sufficiently large $N$.
 
+#### Observation of the full configuration
+
+When $K=0$ the [first-order gradient bound](JabinWang/Theorem1W1Noninteracting.lean)
+contains no $1/N$ term. The proof retains the shifted entropy estimate
+until the finite particle correction cancels. The
+[convergence theorem](JabinWang/Theorem1W1NoninteractingLimit.lean)
+only needs the initial and diffusivity conditions in the preceding
+display. The gradients can be taken from any other weak equation
+solved by the same density, by [uniqueness](JabinWang/GradientErrors.lean)
+of the spatial weak derivatives after projection.
+
+The two-mode density also satisfies the equation without interaction.
+Its [initial entropy](Checks/TwoModesFree.lean) satisfies
+$a_N^2/8192\le H_N^0\le a_N^2$. For any $0\le a_N\le1$ and eventually
+$1\le k_N\le N$, each of the three gradient errors tends to zero
+[if and only if](Checks/TwoModesAll.lean) $k_N^j H_N^0\to0$,
+or equivalently $k_N^j a_N^2\to0$. This includes perturbations smaller
+than $N^{-1/2}$ and amplitudes that vanish on a subsequence.
+
+In the [full configuration example](Checks/TwoModesFull.lean), let
+$k_N=N$ and $a_N=N^{-p/2}$ for a natural number $p$. The three
+thresholds are exactly $p>1$, $p>2$ and $p>3$, respectively. They
+apply to the same solution with the singular shear and line kernel.
+
 #### Prescribed correlated initial laws
 
 [Proposition 1 for a family](JabinWang/InitialLaws.lean) chooses
