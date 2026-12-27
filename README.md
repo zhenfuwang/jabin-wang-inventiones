@@ -1173,7 +1173,54 @@ In particular, [`heatParticles_rate`](Checks/HeatRate.lean) sets
 $\sigma=1$ and $\tau=1\pm1/(2\sqrt N)$. At every fixed $s>0$
 the entropy lies between positive multiples of $1/N$, even though
 $H_N(0)=0$. The plus sign satisfies the ordering in Theorem 1.
-The example proves sharpness of the diffusivity dependence for $K=0$.
+The same particles solve (6) and (8) with the
+[nonzero singular line interaction](Checks/DiffusionLine.lean), which
+is tangent to the heat profiles.
+
+#### Critical marginal orders from diffusion alone
+
+In [`sharp_example`](Checks/DiffusionSharp.lean) the initial law is
+exactly the reference product. Take any sequence $\tau_N>0$ and fix
+$\sigma,T>0$. For every $1\le k=k_N\le N$, the following conditions are
+necessary and sufficient for convergence to zero.
+
+| Error | Condition |
+| --- | --- |
+| Marginal $L^1$ at any fixed positive time, or uniformly in time | $k(\sigma-\tau_N)^2\to0$ |
+| Largest single gradient in space-time $L^1$ | $k(\sigma-\tau_N)^2\to0$ |
+| Space-time $L^1$ with the Euclidean norm on all gradients | $k^2(\sigma-\tau_N)^2\to0$ |
+| Space-time $L^1$ with the sum of the gradient norms | $k^3(\sigma-\tau_N)^2\to0$ |
+
+The [three gradient criteria](Checks/DiffusionCriteria.lean) use the
+same weak gradient for every reference diffusivity and every order.
+For the lower bounds a [sine test](Checks/DiffusionTest.lean) on the
+differentiated coordinate leaves a
+[weighted difference of products](JabinWang/WeightedDistance.lean)
+on the other coordinates. A [bounded observation](JabinWang/TensorStatistic.lean)
+separates these products, and the [time integral](Checks/DiffusionSlab.lean)
+uses $[T/2,T]$. At $\tau_N=1\pm1/(2\sqrt N)$ with $\sigma=1$ the
+[critical orders](Checks/DiffusionRate.lean) are $o(N)$, $o(\sqrt N)$
+and $o(N^{1/3})$ for the respective gradient norms. The sign can be
+chosen separately at each $N$.
+
+The [density criterion](Checks/DiffusionFixed.lean) also holds at
+$\sigma=0$. More generally, let $T>0$ and $\sigma,\tau\ge0$ all vary
+with $N$. Define
+$$
+\lambda=4\pi^2,\qquad
+w=\frac{T}{1+\lambda T\max(\sigma,\tau)},\qquad
+D=\min\{\sqrt k\,\lambda w|\sigma-\tau|,1\}.
+$$
+The essential supremum and the closed-interval supremum of the
+marginal $L^1$ error both lie
+[between $e^{-1}D/32$ and $3D$](Checks/DiffusionMarginal.lean).
+The [time $w$](Checks/DiffusionWindow.lean) detects the difference
+before the faster mode decays below $e^{-1}$ of its initial amplitude.
+The [moving interval criterion](Checks/DiffusionMoving.lean) is
+$k(\lambda w|\sigma-\tau|)^2\to0$. On a single moving time slice $s$
+the corresponding criterion is $k(a_\tau(s)-a_\sigma(s))^2\to0$.
+Both estimates use a [two-sided comparison](JabinWang/TensorTiltDistance.lean)
+for products of two different perturbations of a common base law.
 
 ### Tests on the closed interval
 

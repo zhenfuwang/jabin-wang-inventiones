@@ -78,6 +78,7 @@ import Checks.Axioms.GrowingGradients
 import Checks.Axioms.TwoModes
 import Checks.Axioms.FirstOrderInitial
 import Checks.Axioms.NoninteractingGradients
+import Checks.Axioms.DiffusionGradients
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -219,6 +220,28 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.SmoothReference.w1Reference_of_le,
+    ``JabinWang.CenteredMode.statistic_comparison,
+    ``JabinWang.CenteredMode.tensor_observation,
+    ``JabinWang.CenteredMode.tilt_entropy_gap,
+    ``JabinWang.CenteredMode.tilt_distance_gap,
+    ``JabinWang.weighted_l1_lower,
+    ``JabinWang.gradient_lower_scale,
+    ``JabinWang.tendsto_of_truncated_sqrt,
+    ``JabinWang.tendsto_iff_truncated_sqrt,
+    ``JabinWang.Checks.DiffusionGradient.tensor_distance,
+    ``JabinWang.Checks.DiffusionGradient.slice_all,
+    ``JabinWang.Checks.DiffusionGradient.lower,
+    ``JabinWang.Checks.DiffusionGradient.solution,
+    ``JabinWang.Checks.DiffusionGradient.gradient_iff,
+    ``JabinWang.Checks.DiffusionGradient.sharp_example,
+    ``JabinWang.Checks.DiffusionGradient.window_lower,
+    ``JabinWang.Checks.DiffusionGradient.window_upper,
+    ``JabinWang.Checks.DiffusionGradient.interval_bounds,
+    ``JabinWang.Checks.DiffusionGradient.moving_iff,
+    ``JabinWang.Checks.DiffusionGradient.slice_iff,
+    ``JabinWang.Checks.DiffusionGradient.density_iff,
+    ``JabinWang.Checks.DiffusionGradient.critical_orders,
     ``JabinWang.GradientSlab.gradient_errors_eq,
     ``JabinWang.NoninteractingScale.upper,
     ``JabinWang.theorem1_w1_noninteracting_sobolev,

@@ -25,8 +25,10 @@ theorem Inviscid.Test.uniform_slice {g : ℝ × Cell d → ℝ} (h : Test g) (T 
   rw [← h.partial t j]
   exact (hc t ht j x).trans (le_max_right _ _)
 
-theorem SmoothReference.w1Reference (h : SmoothReference r T c) (hT : 0 ≤ T) (hc : 0 ≤ c) :
-    ∃ B, W1Reference r T 0 B B := by
+/-- Keep any certified lower bound when passing to first-order data. -/
+theorem SmoothReference.w1Reference_of_le {b : ℝ}
+    (h : SmoothReference r T c) (hT : 0 ≤ T) (hc : b ≤ c) :
+    ∃ B, W1Reference r T b B B := by
   have ht : Test (Function.uncurry r) := ⟨h.smooth, fun b z => by
     simp only [Function.uncurry, Prod.fst_add, Prod.snd_add, add_zero, h.periodic z.1 b z.2]⟩
   obtain ⟨B,hB,hb⟩ := ht.uniform_slice T
@@ -34,6 +36,10 @@ theorem SmoothReference.w1Reference (h : SmoothReference r T c) (hT : 0 ≤ T) (
     (ae_restrict_mem measurableSet_Icc).mono fun t ht => ae_of_all _ fun x =>
       hc.trans (h.lower t ht x),
     (ae_restrict_mem measurableSet_Icc).mono hb, hB, hB⟩
+
+theorem SmoothReference.w1Reference (h : SmoothReference r T c) (hT : 0 ≤ T) (hc : 0 ≤ c) :
+    ∃ B, W1Reference r T 0 B B :=
+  h.w1Reference_of_le hT hc
 
 /-- The constants control every time in the closed interval. Only the values
 on that interval need a lower bound for the logarithm. -/

@@ -54,11 +54,7 @@ theorem flux (hT : 0 < T) :
     shearBasis_orthonormal (singularShear_current 1).1 (line_equation T)
 
 theorem regularity (hT : 0 ≤ T) :
-    ∃ B, Inviscid.W1Reference reference T (1/2) B B := by
-  have hs := smooth le_rfl zero_le_one T
-  obtain ⟨B,hr⟩ := hs.w1Reference hT (by norm_num)
-  exact ⟨B, hr.measurable, hr.periodic, hr.initial,
-    (ae_restrict_mem measurableSet_Icc).mono fun t ht => ae_of_all _ fun x => hs.lower t ht x,
-    hr.spatial, hr.density_nonneg, hr.gradient_nonneg⟩
+    ∃ B, Inviscid.W1Reference reference T (1/2) B B :=
+  (smooth le_rfl zero_le_one T).w1Reference_of_le hT le_rfl
 
 end JabinWang.Checks.TwoModes
