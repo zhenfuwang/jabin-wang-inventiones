@@ -40,7 +40,10 @@ theorem materialTest_log (r : ℝ → Cell d → ℝ) (P : ℝ → InteractionFi
     exact congrArg (_ + ·) (Finset.sum_congr rfl fun _ _ => by ring)
   exact congrArg (fun a => { ParticleTest.logData r P e R with dt := a }) (funext h)
 
-private theorem material_action (μ : Measure (ℝ × (Fin N → Cell d))) (T : ParticleTest (Cell d) E d)
+/-- Transfer the transport term from the drift to the tested time
+derivative. Both pairings need only be integrable, so this also
+applies to a smooth comparison density with a nonzero residual. -/
+theorem material_action (μ : Measure (ℝ × (Fin N → Cell d))) (T : ParticleTest (Cell d) E d)
     (ht : ∀ i : Fin N, Integrable (fun z => T.dt (timePosition i z)) μ)
     (hb : ∀ i : Fin N, Integrable (fun z => ⟪R.lift i z, T.grad (timePosition i z)⟫) μ) :
     (∫ z, ((materialTest R T).lift N).dt z ∂μ) +

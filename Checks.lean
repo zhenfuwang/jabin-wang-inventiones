@@ -71,6 +71,7 @@ import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
 import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.Theorem1Energy
+import Checks.Axioms.Theorem1W1
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -211,6 +212,16 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.SingularFlow.moving_trace &&
+      roots.contains ``JabinWang.SingularFlow.full_reference &&
+      roots.contains ``JabinWang.RoughReference.evolution &&
+      roots.contains ``JabinWang.theorem1_w1_balance &&
+      roots.contains ``JabinWang.theorem1_w1_fisher &&
+      roots.contains ``JabinWang.theorem1_w1_uniform &&
+      roots.contains ``JabinWang.theorem1_w1 &&
+      roots.contains ``JabinWang.theorem1_w1_inequality &&
+      roots.contains ``JabinWang.theorem1_w1_quadratic &&
+      roots.contains ``JabinWang.theorem1_w1_continuous &&
       roots.contains ``JabinWang.theorem1_energy &&
       roots.contains ``JabinWang.theorem1_weak_uniqueness &&
       roots.contains ``JabinWang.theorem1_sobolev_uniqueness &&

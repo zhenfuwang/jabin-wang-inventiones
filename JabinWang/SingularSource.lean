@@ -46,17 +46,24 @@ theorem measurable (hp : RegularDensity p P c B C)
   exact ((Finset.measurable_sum _ fun j _ => (hv j).mul (hp.measurable j)).add
     (hp.continuous.measurable.mul hf)).neg
 
-theorem source_bound (hp : RegularDensity p P c B C) (hC : 0 ≤ C)
+/-- A common bound for a family of densities. It uses just the
+uniform density and gradient bounds and the distribution norms. -/
+noncomputable def sourceConstant (κ : KernelDistribution d) (f : Cell d → ℝ) (B C : ℝ) :=
+  (∑ _j : Fin d, (1 + negativeNorm κ * (d*C)) * C) +
+    B * (divergenceSize f + negativeNorm (kernelDiv κ) * (d*C))
+
+theorem uniform_source_bound (hp : RegularDensity p P c B C) (hC : 0 ≤ C)
     (he : Orthonormal ℝ e) (hF : BoundedDivergence F f e)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) :
-    ∃ R : ℝ, ∀ᵐ z ∂cellTimeVolume d, ‖source κ F f e p P z‖ ≤ R * (1 + ‖F z.2‖) := by
+    ∀ᵐ z ∂cellTimeVolume d, ‖source κ F f e p P z‖ ≤
+      sourceConstant κ f B C * (1 + ‖F z.2‖) := by
   let U := negativeNorm κ * (d*C)
   let H := negativeNorm (kernelDiv κ) * (d*C)
   have hU : 0 ≤ U := mul_nonneg (negativeNorm_nonneg _) (by positivity)
   have hH : 0 ≤ H := mul_nonneg (negativeNorm_nonneg _) (by positivity)
   have hB := (norm_nonneg _).trans (hp.bounded 0)
   have hD : 0 ≤ divergenceSize f := ENNReal.toReal_nonneg
-  refine ⟨(∑ _j : Fin d, (1+U) * C) + B * (divergenceSize f + H), ?_⟩
+  unfold sourceConstant
   filter_upwards [Measure.quasiMeasurePreserving_snd.ae hF.distributional.div_bound] with z hz
   have hf := norm_nonneg (F z.2)
   have h₁ : 1 ≤ 1 + ‖F z.2‖ := le_add_of_nonneg_right hf
@@ -79,6 +86,12 @@ theorem source_bound (hp : RegularDensity p P c B C) (hC : 0 ≤ C)
     unfold divergence
     exact mul_le_mul (hp.bounded z) ((norm_add_le _ _).trans
       (add_le_add hz (slice_bound hs hd hC () z.2))) (norm_nonneg _) hB
+
+theorem source_bound (hp : RegularDensity p P c B C) (hC : 0 ≤ C)
+    (he : Orthonormal ℝ e) (hF : BoundedDivergence F f e)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) :
+    ∃ R : ℝ, ∀ᵐ z ∂cellTimeVolume d, ‖source κ F f e p P z‖ ≤ R * (1 + ‖F z.2‖) :=
+  ⟨_, uniform_source_bound hp hC he hF hk hd⟩
 
 theorem control (a : OrthonormalBasis (Fin d) ℝ E)
     (hp : RegularDensity p P c B C) (hC : 0 ≤ C)

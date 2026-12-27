@@ -14,7 +14,10 @@ The statements specify how self-interactions are controlled. The numbering
 follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Compact.lean)
 uses both negative Sobolev assumptions on the kernel and a bounded
 distributional divergence for the external field. It proves the estimate
-under the paper's finite-exponent Sobolev hypothesis. The [weak
+under the paper's finite-exponent Sobolev hypothesis. A separate
+[first-order extension](#theorem-1-with-only-first-spatial-derivatives)
+requires only a positive lower bound and uniform spatial $W^{1,\infty}$
+control of the reference solution. The [weak
 formulations](#scope-of-the-weak-formulations) specify the meaning of
 the singular interactions and the time traces. See also the
 [uniform estimate](#uniformity-in-the-particle-count) and the
@@ -720,6 +723,56 @@ with the same upper bound at every time in $[0,T]$.
   periodic tests. The [exceptional slice check](Checks/Definition2.lean)
   verifies recovery of the uniform law from a representative with a
   negative value on the entire terminal slice.
+
+### Theorem 1 with only first spatial derivatives
+
+The extension [`theorem1_w1`](JabinWang/Theorem1W1.lean) replaces
+`TorusReference` by [`Inviscid.W1Reference`](JabinWang/InviscidSobolev.lean).
+For almost every time the density lies between $c>0$ and $B$, and its
+periodic weak first derivatives have a common essential bound $C$.
+The initial mass and the two weak equations are unchanged. The kernel
+and its divergence still belong to $W^{-1,\infty}$. The external field
+satisfies the same distributional divergence hypothesis as in Theorem 1.
+
+| Entry point | Conclusion |
+| --- | --- |
+| [`theorem1_w1`](JabinWang/Theorem1W1.lean) | The paper's coefficient and the all-time version of (8) for $0<\sigma\le\sigma_N$, allowing infinite initial entropy |
+| [`theorem1_w1_inequality`](JabinWang/Theorem1W1.lean) | The displayed estimate for the supplied densities at almost every time |
+| [`theorem1_w1_quadratic`](JabinWang/Theorem1W1.lean) | The shifted estimate for $\sigma_N>0$, including $\sigma=0$ |
+| [`theorem1_w1_continuous`](JabinWang/Theorem1W1.lean) | Both bounds on the given continuous traces, including $T$ |
+| [`theorem1_w1_uniform`](JabinWang/Theorem1W1Uniform.lean) | Choose the reference before the particle system |
+| [`theorem1_w1_fisher`](JabinWang/Theorem1W1Fisher.lean) | For finite initial entropy, choose one particle trace before all comparisons |
+| [`theorem1_w1_balance`](JabinWang/Theorem1W1Balance.lean) | Exact production, including the defect in (8) and the original weak scores |
+
+The proof first tests a [smooth comparison profile](JabinWang/ComparisonResidual.lean)
+and keeps its signed residual in the equation. [Transposing the matrix
+term](JabinWang/ComparisonTranspose.lean) removes the second derivatives
+from the interaction. [Time averages and mollification](JabinWang/ComparisonWeak.lean)
+then preserve the lower bound, mass and the [intrinsic gradient
+bound](JabinWang/ComparisonSize.lean). Only the heat term needs a weak
+limit. The residual cancels by the reference equation. An [integral
+identity](JabinWang/ComparisonLaw.lean) extends to the terminal time
+using the particle trace. The reference also satisfies a [moving test
+identity](JabinWang/SingularFull.lean) with both boundary terms.
+
+Write $\tau=\sigma_N$, let $D$ be the defect in (8) and let $I_N(s)$ be
+the normalized relative Fisher information integrated from $0$ to $s$.
+With $G$ the intrinsic first-order bound, $L=dG/c$ and $A$ as in the
+next section, [`RoughReference.Estimate.bound`](JabinWang/ComparisonFisher.lean)
+gives
+
+$$
+H_N(s)+\frac{D(s)}{N}+\left(\xi-\frac{\theta}{2}\right)I_N(s)+\frac1N
+\le e^{As}\left(H_N(0)+\frac1N+\eta L^2s\right)
+$$
+
+whenever $0<\theta\le 2\xi$, $\xi\le\tau$, $\eta\ge0$ and
+$(\sigma-\tau)^2\le4(\tau-\xi)\eta$.
+For $\sigma\le\tau$ take $\xi=\sigma$, $\eta=|\sigma-\tau|/4$ and
+$\theta=2\sigma$ to [recover the paper's bound](JabinWang/ComparisonLinear.lean)
+when $\sigma>0$. For unequal diffusivities the quadratic choice is
+$\xi=\tau/2$, $\eta=(\sigma-\tau)^2/(2\tau)$. At equal diffusivities
+one may keep $\xi=\tau$ with $\eta=0$.
 
 ### Quadratic diffusivity error
 
