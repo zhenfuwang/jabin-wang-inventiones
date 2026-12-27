@@ -1143,10 +1143,24 @@ statement alone gives no information on a singleton.
 ### Definition 1 and the kernel decomposition
 
 [`NegSobolev`](JabinWang/NegativeSobolev.lean) represents a periodic distribution
-by its action on smooth tests. The proof selects a potential within a factor
-two of the infimum. If the infimum is zero, testing first shows the action
-vanishes. This justifies choosing a zero potential even when attainment
-of an arbitrary positive infimum is unknown.
+by its action on smooth tests. The entropy argument uses potentials within
+a factor of two of the infimum. In fact, [`NegSobolev.attained`](JabinWang/DualNorm.lean)
+proves that a potential realizing the infimum always exists.
+
+For a family of linear actions on smooth periodic tests, the
+[dual characterization](JabinWang/DualNorm.lean) gives a potential bounded
+entrywise by $C\ge0$ if and only if, for every component $i$ and test $\phi$,
+
+$$
+|F_i(\phi)|\le C\sum_j\int_{\Pi^d}|\partial_j\phi|.
+$$
+
+The [gradient map](JabinWang/TestGradient.lean) takes values in a finite
+sum of $L^1$ spaces. [Hahn–Banach extension](JabinWang/DualFactorization.lean)
+preserves the estimate on that range. Restricting each component of the
+extended functional to $L^2$ gives a [representing density](JabinWang/L1Dual.lean).
+Indicator tests give its essential bound. Using the [sum norm](JabinWang/ProductL1Dual.lean)
+keeps the same constant for every component, independently of the dimension.
 
 The [decomposition proof](JabinWang/KernelDecomposition.lean) constructs
 $K=U+\operatorname{div}W$ with $\operatorname{div}\operatorname{div} W=0$.
