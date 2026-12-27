@@ -20,8 +20,8 @@ the singular interactions and the time traces. See also the
 [strong propagation of chaos result](#corollary-1-and-finite-marginals),
 including [transport on the torus](#wasserstein-distance-in-remark-5).
 The [Theorem 2 section](#theorem-2-and-vanishing-viscosity) covers the
-time comparison for smooth positive references, the spatial interaction
-estimate and the dependence on the time horizon.
+first-order result for bounded kernels, the smooth comparison for odd
+singular kernels and the dependence on the time horizon.
 
 ## Build
 
@@ -2154,6 +2154,44 @@ lake env lean Examples/UniformReference.lean
 
 ## Theorem 2 and vanishing viscosity
 
+### A first-order reference for bounded velocities
+
+[theorem2_bounded](JabinWang/Theorem2Bounded.lean) proves the finite-horizon
+estimate for essentially bounded $K$ and $\operatorname{div}K$.
+The [reference data](JabinWang/InviscidSobolev.lean) consist of a measurable
+density, periodic initial data of mass one, a positive essential lower
+bound $c$, and essential bounds $B,C$ on the density and its first weak
+partial derivatives on almost every spatial slice. Equation (2) is
+[the distributional flux identity](JabinWang/IntegrableFlux.lean) with
+smooth periodic tests of compact time support. The external field has
+bounded weak divergence. Both diffusivities can vanish independently.
+
+The proof obtains mass conservation from the equation, then
+[selects a continuous representative](JabinWang/InviscidRepresentative.lean)
+with spatial Lipschitz constant $dC$. The
+[measurable spatial gradient](JabinWang/InviscidSelected.lean) is bounded
+on every slice. The initial trace and almost every later slice agree
+with the supplied density almost everywhere in space. This equality
+also transfers the extended-valued relative entropy back to the raw law.
+
+For the logarithmic test the [transport product rule](JabinWang/TransportProduct.lean)
+yields a [weak heat balance](JabinWang/InviscidReferenceBalance.lean).
+The [forward averages](JabinWang/InviscidHeatBalance.lean) have a continuous
+time derivative. Taking the logarithm after averaging produces a
+[weak chain rule](JabinWang/InviscidWeakLog.lean) with the squared score.
+[TestingData.log_test](JabinWang/InviscidLogTest.lean) first removes the
+smooth approximation and then shrinks the averaging interval on each
+strict time prefix. This step requires convergence of the pairings.
+Bounded velocities supply it directly. For the ordinary particle
+equation, [theorem2_lipschitz_functions](JabinWang/Theorem2Lipschitz.lean)
+allows integrable velocities with a spatial moment estimate.
+
+[Corner.corner](Checks/CornerDensity.lean) proves that the normalized
+distance profile on a circle coordinate is nondifferentiable at zero.
+[Corner.comparison](Checks/CornerEquation.lean) proves its stationary
+reference equation and applies the estimate to the heat particle laws
+with $\sigma_N=1/N$ for every $N>0$.
+
 ### Compact tests and essential kernel bounds
 
 [theorem2_essential](JabinWang/Theorem2Essential.lean) is the entry
@@ -2201,8 +2239,8 @@ the particle diffusivity $\tau=\sigma_N$, the particle law and its
 initial condition. It applies to both kernel classes and to all
 $\sigma,\tau\ge 0$. The conclusion holds for the supplied law almost
 everywhere in time and allows infinite initial relative entropy.
-The extension to the full $W^{1,\infty}$ reference hypothesis of
-Theorem 2 is still open here.
+For the odd singular branch, passing the antisymmetrized pairings to
+the limit for a rough reference remains a separate step.
 
 The [joint weak equation](JabinWang/InviscidJoint.lean) uses smooth
 periodic permutation invariant tests with compact time support before

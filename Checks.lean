@@ -187,6 +187,12 @@ run_cmd do
   unless roots.contains ``JabinWang.Inviscid.EnergyPath.estimate15 &&
       roots.contains ``JabinWang.Inviscid.TestingData.weak_of_current &&
       roots.contains ``JabinWang.theorem2_essential &&
+      roots.contains ``JabinWang.Inviscid.TestingData.log_test &&
+      roots.contains ``JabinWang.Inviscid.W1Reference.select &&
+      roots.contains ``JabinWang.theorem2_lipschitz_functions &&
+      roots.contains ``JabinWang.theorem2_bounded &&
+      roots.contains ``JabinWang.Checks.Corner.corner &&
+      roots.contains ``JabinWang.Checks.Corner.comparison &&
       roots.contains ``JabinWang.Checks.VortexHeat.exceptional_comparison &&
       roots.contains ``JabinWang.theorem2_smooth &&
       roots.contains ``JabinWang.theorem2_equal &&

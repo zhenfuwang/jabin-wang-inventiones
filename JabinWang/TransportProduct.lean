@@ -83,6 +83,45 @@ private theorem tendsto_transport_factor {g w : Cell d → ℝ} {C : ℝ}
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_right (smoothSeq_bound_of_ae hC hb n x) (norm_nonneg _)
 
+/-- The product rule with only bounded first weak derivatives. -/
+theorem bounded_transport_pairing {G : Fin d → Cell d → ℝ} {B C : ℝ}
+    (hp : ∀ b : Fin d → ℤ, Function.Periodic r (fun j => (b j : ℝ)))
+    (hm : Measurable r) (hmG : ∀ j, Measurable (G j))
+    (hi : LocallyIntegrable r volume) (hiG : ∀ j, LocallyIntegrable (G j) volume)
+    (hw : ∀ j, WeakPartial volume r (G j) (Pi.single j 1))
+    (hB : 0 ≤ B) (hC : 0 ≤ C) (hr : ∀ᵐ x ∂volume, ‖r x‖ ≤ B)
+    (hg : ∀ j, ∀ᵐ x ∂volume, ‖G j x‖ ≤ C)
+    (hv : ∀ j, Integrable (v j) (torusVolume d)) (hf : Integrable f (torusVolume d))
+    (hd : ∀ φ, PeriodicTest φ → (∫ x, f x * φ x ∂torusVolume d) =
+      -(∑ j, ∫ x, v j x * cellPartial j φ x ∂torusVolume d))
+    {ψ : Cell d → ℝ} (hψ : PeriodicTest ψ) :
+    (∑ j, ∫ x, (r x * v j x) * cellPartial j ψ x ∂torusVolume d) =
+      -(∫ x, ((∑ j, v j x * G j x) + r x * f x) * ψ x ∂torusVolume d) := by
+  have hA := tendsto_finset_sum Finset.univ fun j _ =>
+    tendsto_transport_factor hi hB hr (test_mul_integrable (hψ.partial j) (hv j))
+  have hdG := tendsto_finset_sum Finset.univ fun j _ =>
+    tendsto_transport_factor (hiG j) hC (hg j) (test_mul_integrable hψ (hv j))
+  have hF := tendsto_transport_factor hi hB hr (test_mul_integrable hψ hf)
+  have hlim : (∑ j, ∫ x, r x * (cellPartial j ψ x * v j x) ∂torusVolume d) =
+      -((∑ j, ∫ x, G j x * (ψ x * v j x) ∂torusVolume d) +
+        ∫ x, r x * (ψ x * f x) ∂torusVolume d) := by
+    refine tendsto_nhds_unique_of_eventuallyEq hA (hdG.add hF).neg (Eventually.of_forall fun n => ?_)
+    have hn : PeriodicTest (smoothSeq volume r n) :=
+      ⟨smoothSeq_smooth hi n, fun b => smoothSeq_periodic (hp b) n⟩
+    have he (j : Fin d) : cellPartial j (smoothSeq volume r n) = smoothSeq volume (G j) n :=
+      funext ((hw j).smoothSeq hi n)
+    simpa only [he] using smooth_transport_pairing hv hd hn hψ
+  have hit (j : Fin d) (_ : j ∈ Finset.univ) :
+      Integrable (fun x => G j x * (ψ x * v j x)) (torusVolume d) :=
+    (test_mul_integrable hψ (hv j)).bdd_mul' (hmG j).aestronglyMeasurable
+      (ae_restrict_of_ae (hg j))
+  have hj : Integrable (fun x => r x * (ψ x * f x)) (torusVolume d) :=
+    (test_mul_integrable hψ hf).bdd_mul' hm.aestronglyMeasurable
+      (ae_restrict_of_ae hr)
+  rw [← integral_finset_sum Finset.univ hit, ← integral_add (integrable_finset_sum _ hit) hj] at hlim
+  simp only [add_mul, Finset.sum_mul]
+  simpa only [mul_assoc, mul_comm, mul_left_comm] using hlim
+
 /-- Testing the divergence of the product of a Sobolev density and an
 integrable velocity requires only the scalar weak divergence identity. -/
 theorem SpatialSobolev.transport_pairing (h : SpatialSobolev r D M)
@@ -92,31 +131,9 @@ theorem SpatialSobolev.transport_pairing (h : SpatialSobolev r D M)
     {ψ : Cell d → ℝ} (hψ : PeriodicTest ψ) :
     (∑ j, ∫ x, (r x * v j x) * cellPartial j ψ x ∂torusVolume d) =
       -(∫ x, ((∑ j, v j x * D.grad j x) + r x * f x) * ψ x ∂torusVolume d) := by
-  have hr := h.density.essential_bound h.grad h.weak.1
-  have hC := sobolevGradientBound_nonneg d M
-  have hA := tendsto_finset_sum Finset.univ fun j _ =>
-    tendsto_transport_factor h.density.local hC hr (test_mul_integrable (hψ.partial j) (hv j))
-  have hB := tendsto_finset_sum Finset.univ fun j _ =>
-    tendsto_transport_factor (h.grad j).local hC (h.gradient j) (test_mul_integrable hψ (hv j))
-  have hF := tendsto_transport_factor h.density.local hC hr (test_mul_integrable hψ hf)
-  have hlim : (∑ j, ∫ x, r x * (cellPartial j ψ x * v j x) ∂torusVolume d) =
-      -((∑ j, ∫ x, D.grad j x * (ψ x * v j x) ∂torusVolume d) +
-        ∫ x, r x * (ψ x * f x) ∂torusVolume d) := by
-    refine tendsto_nhds_unique_of_eventuallyEq hA (hB.add hF).neg (Eventually.of_forall fun n => ?_)
-    have hn : PeriodicTest (smoothSeq volume r n) :=
-      ⟨smoothSeq_smooth h.density.local n, fun b => smoothSeq_periodic (h.density.periodic b) n⟩
-    have he (j : Fin d) : cellPartial j (smoothSeq volume r n) = smoothSeq volume (D.grad j) n :=
-      funext ((h.weak.1 j).smoothSeq h.density.local n)
-    simpa only [he] using smooth_transport_pairing hv hd hn hψ
-  have hi (j : Fin d) (_ : j ∈ Finset.univ) :
-      Integrable (fun x => D.grad j x * (ψ x * v j x)) (torusVolume d) :=
-    (test_mul_integrable hψ (hv j)).bdd_mul' (h.grad j).measurable.aestronglyMeasurable
-      (ae_restrict_of_ae (h.gradient j))
-  have hj : Integrable (fun x => r x * (ψ x * f x)) (torusVolume d) :=
-    (test_mul_integrable hψ hf).bdd_mul' h.density.measurable.aestronglyMeasurable
-      (ae_restrict_of_ae hr)
-  rw [← integral_finset_sum Finset.univ hi, ← integral_add (integrable_finset_sum _ hi) hj] at hlim
-  simp only [add_mul, Finset.sum_mul]
-  simpa only [mul_assoc, mul_comm, mul_left_comm] using hlim
+  exact bounded_transport_pairing h.density.periodic h.density.measurable
+    (fun j => (h.grad j).measurable) h.density.local (fun j => (h.grad j).local)
+    h.weak.1 (sobolevGradientBound_nonneg d M) (sobolevGradientBound_nonneg d M)
+    (h.density.essential_bound h.grad h.weak.1) h.gradient hv hf hd hψ
 
 end JabinWang
