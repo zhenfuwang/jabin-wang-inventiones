@@ -1586,6 +1586,38 @@ relative entropy by $(Ak/N)^2$ for $N\ge2$. These conclusions require
 square integrability of the joint density. The entropy assumptions of
 Corollary 1 alone do not provide this bound.
 
+#### Square bounds from the particle equation
+
+For a smooth periodic drift $b$ on the full configuration space,
+[`Equation`](JabinWang/PeriodicEquation.lean) uses spatial tests, continuous
+traces and the integrated equation on each time prefix.
+[`of_particles`](JabinWang/PeriodicParticle.lean) derives it from a
+Proposition 1 solution with zero external field when the interaction
+rows have smooth periodic representatives. This includes the gradient
+example above. For $\sigma>0$, $r\ge 0$ and $\mathrm{div}\,b\ge -r$,
+[`Equation.normSq_le`](JabinWang/PeriodicSquare.lean) gives
+$\|p_t\|_2^2\le e^{rt}\|p_0\|_2^2$ whenever the initial density is
+square integrable. For $p_0=1$, [`Equation.centered`](JabinWang/PeriodicGrowth.lean)
+also gives
+$$
+\|p_t-1\|_2^2 \le e^{rt+1}t^2\|\mathrm{div}\,b\|_2^2.
+$$
+For the [repulsive potential](JabinWang/RepulsiveSquare.lean) with
+$\Delta U=-rU$, $U\le1$, $\int U=0$ and $\int (1-U)^2\le V$,
+the divergence moment is at most $r^2(V-1)$. The cosine example
+has $r=8\pi^2$ and $V=4$ independently of $N$ and $d$.
+
+The proof [convolves the weak equation](JabinWang/PeriodicFlux.lean)
+with a [product of periodized bumps](JabinWang/JointMollifier.lean).
+The [flux error](JabinWang/JointApproximation.lean) in each direction
+is bounded by an arbitrarily small multiple of the mollified density.
+[Integration by parts](JabinWang/PeriodicEnergy.lean) and
+[positive diffusion](JabinWang/PeriodicEnergyBound.lean) control this
+error. The [time estimate](JabinWang/PeriodicGronwall.lean) is applied
+at a fixed smoothing scale. Finally [duality and truncation](JabinWang/JointSquareDual.lean)
+pass the bound to each original time slice. No space derivative of
+the unsmoothed density is required in this argument.
+
 ### Wasserstein distance in Remark 5
 
 [Remark 5](JabinWang/Remark5.lean) uses the laws on the quotient

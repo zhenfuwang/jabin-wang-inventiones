@@ -71,6 +71,7 @@ import Checks.Axioms.Repulsion
 import Checks.Axioms.RepulsionChaos
 import Checks.Axioms.MarginalSquare
 import Checks.Axioms.JointConvolution
+import Checks.Axioms.PeriodicGrowth
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -225,6 +226,19 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.PeriodicFlow.of_particles,
+    ``JabinWang.PeriodicFlow.of_reversible,
+    ``JabinWang.PeriodicFlow.Equation.derivative_convolve,
+    ``JabinWang.PeriodicFlow.Equation.path,
+    ``JabinWang.PeriodicFlow.slope_forward,
+    ``JabinWang.PeriodicFlow.forward_bound,
+    ``JabinWang.PeriodicFlow.Path.estimate,
+    ``JabinWang.PeriodicFlow.Equation.normSq_le,
+    ``JabinWang.PeriodicFlow.centered_slope,
+    ``JabinWang.PeriodicFlow.Equation.centered,
+    ``JabinWang.PeriodicFlow.Equation.uniform_bound,
+    ``JabinWang.RepulsivePotential.divergence_moment,
+    ``JabinWang.RepulsivePotential.square_bound,
     ``JabinWang.CompactAverage.average_smooth,
     ``JabinWang.JointPeriodicTest.integral_shift,
     ``JabinWang.PeriodicFlow.grad_convolve,
