@@ -189,6 +189,32 @@ one partner different from each particle. The same bound holds for
 the average of the lengths over those $N$ ordered pairs. Exchangeability
 makes the marginal laws identical, which gives (10) for each pair.
 
+#### Why the specified pair needs a symmetry hypothesis
+
+[The counterexample](Checks/LabelCounterexample.lean) concerns the literal
+fixed-label interpretation of (10) without an exchangeability convention.
+Take $T=1$, $N\ge 100000$, $\sigma_N=\sigma=10^{-4}$, $F=0$, and
+the smooth divergence-free shear $K(x,y)=(2\pi\cos(2\pi y),0)$.
+Its [negative norm](Checks/LabelShear.lean) is positive and at most one.
+Writing $y_i$ for the second coordinate of particle $i$, use
+$u=\cos(2\pi(y_1-y_2))$ and $p_N=1+0.9u$. This [strictly positive
+smooth density](Checks/LabelMode.lean) has entropy at most one.
+
+For **every** entropy solution starting from this law,
+[testing (6) with $(1-t)u$](Checks/LabelMoment.lean) gives a time
+integral of the moment of at least $2/5$. Thus the constant unit test
+in (10) gives a left side greater than $12/5$, while its right side
+is at most $11/5$. Existence still holds, and the averaged estimate
+above applies. The calculation uses no uniqueness principle.
+
+In fact [testing with the backward heat mode](Checks/LabelEvolution.lean)
+gives the moment $0.45\exp(-8\pi^2\sigma_N t)$ at each time on the
+closed representative. [The distinguished pair](Checks/LabelPersistence.lean)
+stays at least $2/5$ away from the uniform product in $L^1$, even though
+the relative entropy per particle is at most $1/N$ throughout the
+interval. This also explains the role of symmetry in (12) and in the
+marginal conclusion of Corollary 1.
+
 [**`proposition1_operator`**](JabinWang/PairOperator.lean) extends
 (10) to the [linear space of tests](JabinWang/PairTestSpace.lean)
 with finite $L^2$ time envelope. The right hand side is multiplied

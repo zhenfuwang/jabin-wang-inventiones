@@ -67,6 +67,7 @@ import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
 import Checks.Axioms.InitialChaos
+import Checks.Axioms.DistinguishedPair
 import Checks.Axioms.Proposition1Nine
 import Checks.Axioms.Proposition1Ten
 import Checks.Axioms.AllReferences
@@ -182,6 +183,10 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.Checks.Labels.counterexample &&
+      roots.contains ``JabinWang.Checks.Labels.action_lower &&
+      roots.contains ``JabinWang.Checks.Labels.moment_eq &&
+      roots.contains ``JabinWang.Checks.Labels.persistence &&
       roots.contains ``JabinWang.theorem1_from_initial &&
       roots.contains ``JabinWang.theorem1_family_from_initial &&
       roots.contains ``JabinWang.InitialFamily.inequality &&
