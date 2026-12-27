@@ -67,6 +67,7 @@ import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
 import Checks.Axioms.Reversible
+import Checks.Axioms.Repulsion
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -221,6 +222,24 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.RepulsivePotential.square_le,
+    ``JabinWang.RepulsivePotential.force_lower,
+    ``JabinWang.RepulsivePotential.balance,
+    ``JabinWang.RepulsivePotential.mean_lower,
+    ``JabinWang.RepulsivePotential.uniform_upper,
+    ``JabinWang.RepulsivePotential.quadratic_upper,
+    ``JabinWang.RepulsivePotential.particle_bounds,
+    ``JabinWang.Checks.Repulsion.deficit,
+    ``JabinWang.Checks.Repulsion.force_bound,
+    ``JabinWang.Checks.Repulsion.second,
+    ``JabinWang.Checks.Repulsion.laplacian,
+    ``JabinWang.Checks.Repulsion.row_variance,
+    ``JabinWang.Checks.Repulsion.mean_force,
+    ``JabinWang.Checks.Repulsion.mode,
+    ``JabinWang.Checks.Repulsion.comparison,
+    ``JabinWang.Checks.Repulsion.entropy,
+    ``JabinWang.Checks.Repulsion.sharp_family,
+    ``JabinWang.Checks.Repulsion.not_little_o,
     ``JabinWang.entropy_deficit,
     ``JabinWang.entropy_deficit_sq,
     ``JabinWang.ParticleTestingData.jointScore,

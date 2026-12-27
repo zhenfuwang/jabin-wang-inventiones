@@ -140,6 +140,11 @@ import JabinWang.ReversibleInteraction
 import JabinWang.ReversibleTesting
 import JabinWang.ReversibleFreeEnergy
 import JabinWang.ReversibleEvolution
+import JabinWang.RepulsivePotential
+import JabinWang.RepulsiveBalance
+import JabinWang.RepulsiveDrift
+import JabinWang.RepulsiveEntropy
+import JabinWang.RepulsiveRate
 import JabinWang.VortexStability
 import JabinWang.FluidMeanConservation
 import JabinWang.FluidFrame

@@ -611,6 +611,48 @@ $$
 \le 4\left(\int f^2\,d\mu\right)\left(\int p\log p\,d\mu\right).
 $$
 
+#### Why the finite particle term is necessary
+
+[`sharp_family`](Checks/RepulsionFamily.lean) takes the same diffusion
+$\sigma>0$ in both equations, zero external field, and the uniform
+initial product. The uniform reference stays constant. For any
+coordinate $j$ of the torus take
+$$
+W(x)=-\cos(2\pi x_j),\qquad K=2\nabla W,\qquad
+U(X)=1+\frac1N\sum_{i,\ell}W(x_i-x_\ell).
+$$
+The family satisfies Proposition 1 and Theorem 1. For every $N\ge2$
+and every $s\in[0,T]$ its normalized entropy obeys
+$$
+c_\sigma\frac{\min(s,1)^2}{N}
+\le H_N(s)\le C_\sigma\frac{\min(s,1)^2}{N}.
+$$
+The [positive lower constant and the upper constant](Checks/RepulsionEntropy.lean)
+are independent of the dimension, horizon and particle count.
+In particular $NH_N(s)$ cannot tend to zero at any fixed $s>0$.
+This isolates the $1/N$ term in Theorem 1 even when the initial
+relative entropy and the diffusivity error both vanish.
+
+Write $r=8\pi^2$ and $G=|\nabla U|^2$. The
+[diagonal correction](Checks/RepulsionLaplacian.lean) gives
+$\Delta U=-rU$. Under the independent uniform law the
+[exact mean of $G$](Checks/RepulsionVariance.lean) is $r(N-1)/N$.
+The [trigonometric estimates](Checks/RepulsionForce.lean) give
+$G\le2r(1-U)$ and $\mathbb E_0(1-U)^2\le4$. In particular
+$\mathbb E_0 G^2\le16r^2$.
+
+For $D(s)=\mathbb E_{P_s}U$, free energy and the one-sided entropy
+bound give $\sigma H(s)\le D(s)$ and $D(s)^2\le16H(s)$.
+The [exponentially weighted weak equation](JabinWang/RepulsiveBalance.lean)
+is the integral form of $D'=-\sigma rD+\mathbb E_{P_s}G$.
+The [force estimate](JabinWang/RepulsivePotential.lean) supplies
+$\mathbb E_{P_s}G\ge r/4-64rH(s)$, so
+$D(s)\ge r(1-e^{-bs})/(4b)$ with $b=\sigma r+64r/\sigma$.
+For the upper bound, $D(s)\le 2rs$ in (8) yields
+$H(s)\le r^2s^2$. The [general estimate](JabinWang/RepulsiveRate.lean)
+applies to any smooth joint potential with the stated eigenfunction,
+moment and force bounds.
+
 #### A nonstationary reference and a singular force
 
 For a [smooth positive periodic density](JabinWang/SmoothReference.lean),
