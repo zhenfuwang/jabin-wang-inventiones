@@ -1618,6 +1618,37 @@ at a fixed smoothing scale. Finally [duality and truncation](JabinWang/JointSqua
 pass the bound to each original time slice. No space derivative of
 the unsmoothed density is required in this argument.
 
+#### Stability and exactly uniform one-particle laws
+
+For two weak solutions with square-integrable initial densities and
+the same smooth periodic drift and positive diffusion,
+[`Equation.stability`](JabinWang/PeriodicStability.lean) proves
+$$
+\|p_t-q_t\|_2^2\le e^{rt}\|p_0-q_0\|_2^2.
+$$
+In particular the solution is unique as a spatial almost-everywhere
+class at each fixed time. The same [energy comparison](JabinWang/PeriodicDifference.lean)
+allows a translation by any period of the drift. For uniform data
+this yields [translation invariance](JabinWang/PeriodicInvariance.lean).
+If every simultaneous translation is a period, [averaging the
+translation](JabinWang/PeriodicOneSite.lean) proves that **each**
+one-particle law remains uniform.
+
+For a particle drift built from differences of positions, simultaneous
+translations are automatic. With the above divergence bounds,
+[`PeriodicFlow.particle_bounds`](JabinWang/PeriodicMarginals.lean)
+applies to solutions from Proposition 1 with exact uniform product
+initial data and zero external field. Put
+$A_T^2=e^{rT+1}\max(1,\|\mathrm{div}\,b\|_2^2)$.
+For every selection of $k$ distinct labels, $N\ge2$, $0\le t\le T$,
+$$
+\|p_{t,k}-1\|_1\le A_T\min(t,1)\,k/N,\qquad
+\int p_{t,k}\log p_{t,k}\le (A_T\min(t,1)\,k/N)^2 .
+$$
+The [repulsive case](JabinWang/RepulsiveMarginals.lean) uses
+$r^2(V-1)$ in place of the divergence moment. Here the uniform
+one-site identity is a conclusion of the equation.
+
 ### Wasserstein distance in Remark 5
 
 [Remark 5](JabinWang/Remark5.lean) uses the laws on the quotient

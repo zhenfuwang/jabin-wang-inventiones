@@ -390,6 +390,12 @@ import JabinWang.PeriodicCentered
 import JabinWang.PeriodicRemainder
 import JabinWang.PeriodicGrowth
 import JabinWang.RepulsiveSquare
+import JabinWang.PeriodicDifference
+import JabinWang.PeriodicStability
+import JabinWang.PeriodicInvariance
+import JabinWang.PeriodicOneSite
+import JabinWang.PeriodicMarginals
+import JabinWang.RepulsiveMarginals
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge
