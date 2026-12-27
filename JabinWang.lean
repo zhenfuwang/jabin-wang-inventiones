@@ -369,6 +369,14 @@ import JabinWang.FluidTest
 import JabinWang.FluidWeak
 import JabinWang.FluidParticles
 import JabinWang.SmoothCellAverage
+import JabinWang.CompactAverage
+import JabinWang.ConfigurationCalculus
+import JabinWang.JointConvolution
+import JabinWang.JointMollifier
+import JabinWang.JointApproximation
+import JabinWang.JointConvolutionLimit
+import JabinWang.JointSquareDual
+import JabinWang.ConfigurationShift
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge
