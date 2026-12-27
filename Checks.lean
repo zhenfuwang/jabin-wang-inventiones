@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -206,6 +207,20 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.Inviscid.EssentialKernel.center &&
+      roots.contains ``JabinWang.Inviscid.driftCorrection_one &&
+      roots.contains ``JabinWang.Inviscid.restore_velocity &&
+      roots.contains ``JabinWang.Inviscid.EssentialKernel.solution &&
+      roots.contains ``JabinWang.Inviscid.EssentialKernel.product &&
+      roots.contains ``JabinWang.Inviscid.ClosedFamily.product_limit &&
+      roots.contains ``JabinWang.theorem2_product_limit &&
+      roots.contains ``JabinWang.theorem2_bounded_product_limit &&
+      roots.contains ``JabinWang.Inviscid.ClosedFamily.stability_of_particles &&
+      roots.contains ``JabinWang.Inviscid.ClosedFamily.stability &&
+      roots.contains ``JabinWang.Inviscid.Stability.same &&
+      roots.contains ``JabinWang.theorem2_stability &&
+      roots.contains ``JabinWang.theorem2_uniqueness &&
+      roots.contains ``JabinWang.theorem2_bounded_stability &&
       roots.contains ``JabinWang.particleMean_gap &&
       roots.contains ``JabinWang.particleMean_tendsto &&
       roots.contains ``JabinWang.LogDensity.change_eq &&

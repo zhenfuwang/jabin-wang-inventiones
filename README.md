@@ -2896,6 +2896,57 @@ to a product of normalized entropy two preserves the compact equation
 and almost everywhere dissipation. The selection recovers the uniform
 law even at $T$.
 
+### Particle construction and stability for both velocity classes
+
+[EssentialKernel.solution](JabinWang/InviscidProductSolutions.lean)
+constructs particle solutions with **positive** diffusion for both kernel
+classes in Theorem 2. It accepts any initial probability density of finite
+entropy. It assumes bounded $F$ and bounded divergence for the construction.
+The solutions satisfy (6) by ordinary absolutely integrable pair terms,
+have continuous joint traces, satisfy the entropy inequality at every time,
+and preserve exchangeability of the initial law.
+
+The proof [centers the kernel](JabinWang/KernelCentering.lean).
+For an odd velocity the inverse-distance estimate gives the weak
+$L^d$ hypothesis of Proposition 2 and the mean is zero. For a bounded
+velocity with mean $m$, replace $K$ by $K-m$ and add
+$((N-1)/N)m$ to the external field. This [exact correction](JabinWang/ConstantParticleDrift.lean)
+accounts for the omitted diagonal in (6). It is zero at $N=1$.
+Both divergences are unchanged.
+
+[theorem2_product_limit](JabinWang/Theorem2ProductLimit.lean) starts
+these laws from $r_0^{\otimes N}$. For any positive $\nu_N\to\sigma\ge0$
+it gives a continuous reference $u$, a single constant $C$ and
+[uniform bounds](JabinWang/InviscidProductRates.lean) on $[0,T]$.
+With $\delta_N=1/N+|\sigma-\nu_N|$ they are
+$$
+ H_N\le C\delta_N,\qquad
+ \|p_{N,m}-u^{\otimes m}\|_1\le\sqrt{2mC\delta_N},\qquad
+ \mathbb E|\langle\mu_N-u,\phi\rangle|^2
+ \le 4(C+\log\sqrt{2})\delta_N,\quad |\phi|\le1.
+$$
+The marginal bound is for $1\le m\le N$. It yields uniform convergence
+for growing orders with $m_N\delta_N\to0$. For bounded velocities and
+a positive lower bound, `theorem2_bounded_product_limit` uses just one
+weak derivative of the reference.
+
+[theorem2_stability](JabinWang/Theorem2Stability.lean) compares two
+solutions $u,v$ of the reference equation at diffusivities $\tau,\sigma$.
+Take $R=A+L$, let $G$ bound the score of $v$, and let $U$ be its
+`hessianCoefficient`. If $\tau>0$, the quadratic comparison gives
+$$
+ D(u_t\mid v_t)\le e^{URt}\left(D(u_0\mid v_0)
+      +\frac{(\sigma-\tau)^2}{4\tau}G^2t\right).
+$$
+When $\tau=\sigma=0$ the error term is zero. Indeed the cost at
+$\sigma=0$ is $\nu_N/4$ before taking the limit. The linear comparison
+also covers $\tau=0<\sigma$. In particular `theorem2_uniqueness`
+includes zero diffusion. The bounded case again admits first-order
+data. For [given particle solutions](JabinWang/InviscidStability.lean)
+the proof works with bounded divergence alone and allows nonsymmetric
+initially chaotic laws. The proof that [constructs the sequence](JabinWang/InviscidProductFamily.lean)
+uses bounded $F$ and takes $\nu_N=\tau+1/(N+1)$.
+
 ### A joint limit for periodic vortex laws
 
 [theorem2_product_vorticity](JabinWang/VortexProductEstimates.lean)

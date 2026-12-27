@@ -134,6 +134,15 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.InviscidComparisonLimit
+import JabinWang.InviscidStability
+import JabinWang.KernelCentering
+import JabinWang.ConstantParticleDrift
+import JabinWang.InviscidProductSolutions
+import JabinWang.InviscidProductRates
+import JabinWang.InviscidProductFamily
+import JabinWang.Theorem2ProductLimit
+import JabinWang.Theorem2Stability
 import JabinWang.MeanObservation
 import JabinWang.ChaoticReference
 import JabinWang.QuadraticLimit
