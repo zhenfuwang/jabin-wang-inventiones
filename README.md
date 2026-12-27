@@ -2762,6 +2762,30 @@ to a product of normalized entropy two preserves the compact equation
 and almost everywhere dissipation. The selection recovers the uniform
 law even at $T$.
 
+### A joint limit for periodic vortex laws
+
+[theorem2_product_vorticity](JabinWang/VortexProductEstimates.lean)
+takes a smooth periodic solution $r$ of (4) on the square torus with
+mass one, a positive lower bound on $[0,T]$, circulation $\Gamma$ and
+viscosity $\sigma\ge0$. The [logarithm and Hessian bounds](JabinWang/InviscidSmoothSlab.lean)
+come from smoothness and positivity on this slab. For each $N\ge1$ and
+$\tau>0$ there exists a [particle law](JabinWang/VortexProductLaw.lean)
+with initial density $r(0)^{\otimes N}$ and kernel `biot Γ`. Its weak
+equation and entropy inequality use the same gradient. Every such law
+satisfies the following bounds with one $C>0$ independent of $N,\tau$.
+Write $\delta=1/N+|\sigma-\tau|$.
+
+* The supremum of normalized relative entropy on $[0,T]$ is at most $C\delta$.
+* The supremum of the $L^1$ error for any $m$ distinct labels is at most
+  $\sqrt{2mC\delta}$.
+* The supremum of the mean squared empirical error over measurable tests
+  bounded by one is at most $4(C+\log\sqrt{2})\delta$.
+
+[vortex_limit](JabinWang/VortexVanishingViscosity.lean) constructs a sequence
+of these solutions for **any** positive $\tau_N\to\sigma$, including
+$\sigma=0$. Entropy and empirical risk tend to zero uniformly in time.
+The same holds for the marginal error when $m_N\delta_N\to0$.
+
 ### Equal diffusivities and Remark 6
 
 [remark6_log](JabinWang/Remark6Log.lean) starts with nonnegative

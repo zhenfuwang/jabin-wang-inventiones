@@ -134,6 +134,11 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.InviscidSmoothSlab
+import JabinWang.VortexProductLaw
+import JabinWang.VortexUniformComparison
+import JabinWang.VortexProductEstimates
+import JabinWang.VortexVanishingViscosity
 import JabinWang.TaylorGreenModes
 import JabinWang.TaylorGreenProfiles
 import JabinWang.TaylorGreenVelocity
