@@ -685,6 +685,19 @@ interval, the quadratic estimate, and the original estimate whenever
 $\sigma_N\ge\sigma$. The weak gradient is shared with the supplied law.
 For a sequence of systems use [`theorem1_family`](JabinWang/SelectedFamily.lean).
 
+The order of selection can also be reversed.
+[**`theorem1_all_references`**](JabinWang/AllReferences.lean) takes a
+particle solution with finite initial entropy. It chooses the joint
+law before any reference density, its lower bound or its diffusivity
+is supplied. The same joint law then satisfies both estimates and
+both supremum identities for every admissible comparison. For the
+original inequality the comparison diffusivity must be at most
+$\sigma_N$. The proof [passes continuous upper bounds to one cluster
+of the joint laws](JabinWang/ClusterKL.lean). It does not intersect
+uncountably many full-measure sets of times. A [check with all positive
+heat diffusivities](Checks/AllHeatReferences.lean) uses one correction of
+a biased terminal slice and a nonzero singular interaction.
+
 With finite initial relative entropy, the [entropy supremum](JabinWang/TraceSupremum.lean)
 and the [marginal error supremum](JabinWang/TraceMarginal.lean) of these
 representatives on $[0,T]$ equal the corresponding essential suprema

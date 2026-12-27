@@ -65,6 +65,7 @@ import Checks.Axioms.SharpChaos
 import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Proposition1Nine
 import Checks.Axioms.Proposition1Ten
+import Checks.Axioms.AllReferences
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
