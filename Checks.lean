@@ -70,6 +70,7 @@ import Checks.Axioms.Endpoints
 import Checks.Axioms.CommonTraces
 import Checks.Axioms.Initial
 import Checks.Axioms.Fisher
+import Checks.Axioms.Remark5
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
@@ -150,6 +151,8 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_initial &&
       roots.contains ``JabinWang.theorem1_fisher &&
       roots.contains ``JabinWang.corollary1_fisher_rate &&
+      roots.contains ``JabinWang.remark5_marginal &&
+      roots.contains ``JabinWang.remark5_rate &&
       roots.contains ``JabinWang.theorem1_integral &&
       roots.contains ``JabinWang.Examples.theorem1_uniform &&
       roots.contains ``JabinWang.Checks.heat_line_theorem1 do

@@ -17,7 +17,8 @@ under the paper's finite-exponent Sobolev hypothesis. The [weak
 formulations](#scope-of-the-weak-formulations) specify the meaning of
 the singular interactions and the time traces. See also the
 [uniform estimate](#uniformity-in-the-particle-count) and the
-[strong propagation of chaos result](#corollary-1-and-finite-marginals).
+[strong propagation of chaos result](#corollary-1-and-finite-marginals),
+including [transport on the torus](#wasserstein-distance-in-remark-5).
 
 ## Build
 
@@ -796,6 +797,52 @@ family, `order_iff` proves convergence exactly when $m_N/N\to 0$.
 This demonstrates worst-case sharpness under the permitted initial bias.
 It leaves open the corresponding question with initial law exactly
 equal to the reference product and equal diffusivities.
+
+### Wasserstein distance in Remark 5
+
+[Remark 5](JabinWang/Remark5.lean) uses the laws on the quotient
+$\Pi^d=(\mathbb R/\mathbb Z)^d$. The metric is the maximum of the
+geodesic distances on the circles, across all coordinates and labels.
+Its diameter is at most $1/2$ for every $d$ and $k$. The
+[pushforward identities](JabinWang/TorusLaw.lean) identify the law of
+(7) with projection onto the observed labels and the reference law with
+the product of $k$ copies of the one-particle law. A
+[measurable inverse](JabinWang/TorusLawEquality.lean) on the half-open
+cell recovers the original densities almost everywhere.
+
+For $p\ge 1$, `wasserstein` is the $p$-th root of the infimum of
+the $p$-th distance moments over [all couplings](JabinWang/TransportPlan.lean).
+A [coupling of the common density](JabinWang/DensityOverlap.lean)
+$\min(f,g)$ on the diagonal leaves mass $\|f-g\|_1/2$ on each side.
+Couple the remainders independently. Applying Pinsker's inequality gives
+
+$$
+W_p(\rho_{N,k},r^{\otimes k})
+\le \frac12\left(\frac{\|\rho_{N,k}-r^{\otimes k}\|_1}{2}\right)^{1/p}
+\le \frac12\left(\frac{k H_k(\rho_{N,k}\mid r^{\otimes k})}{2}\right)^{1/(2p)} .
+$$
+
+This uses the entropy of the marginal itself and requires no symmetry.
+The inequalities also hold for the cost functional with $0<p<1$.
+[Optimal plans](JabinWang/TransportOptimum.lean) exist on compact
+metric spaces. The [limit of couplings](JabinWang/TransportLimit.lean)
+retains the two marginal constraints via the
+[Riesz–Markov–Kakutani theorem](JabinWang/CompactLaw.lean).
+Consequently [the closed interval supremum](JabinWang/TransportTrace.lean)
+for the selected laws equals the essential supremum for the original
+versions, even if the terminal cluster is not known to be unique.
+A [terminal label example](Checks/TransportLabels.lean) shows why
+an arbitrary pointwise assignment can spoil this equality.
+
+For exchangeable laws, [the uniform estimate](JabinWang/TransportChaos.lean)
+replaces $H_k$ by the joint entropy per particle. If this is at most
+$C/N$, the bound becomes $\tfrac12(kC/(2N))^{1/(2p)}$ uniformly over
+time and all ordered selections of $k$ distinct labels. The
+[rate theorems](JabinWang/TransportRate.lean) start from the PDE
+hypotheses of Corollary 1 or the two-sided quadratic viscosity estimate.
+They also prove convergence for $k=o(N)$. For fixed $k$,
+`remark5_convergence` only needs convergence of the initial entropy
+per particle to zero and of the diffusivities to a positive limit.
 
 ### Compactly supported time tests
 
