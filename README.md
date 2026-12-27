@@ -20,7 +20,8 @@ the singular interactions and the time traces. See also the
 [strong propagation of chaos result](#corollary-1-and-finite-marginals),
 including [transport on the torus](#wasserstein-distance-in-remark-5).
 The [Theorem 2 section](#theorem-2-and-vanishing-viscosity) covers the
-spatial interaction estimate and the dependence on the time horizon.
+time comparison for smooth positive references, the spatial interaction
+estimate and the dependence on the time horizon.
 
 ## Build
 
@@ -2152,6 +2153,65 @@ lake env lean Examples/UniformReference.lean
 ```
 
 ## Theorem 2 and vanishing viscosity
+
+### Time comparison and the two viscosity regimes
+
+[theorem2_joint](JabinWang/Theorem2Joint.lean) proves a finite-horizon
+form of (16) for a **smooth positive reference** solving the expanded
+equation (2) almost everywhere. The constant is chosen before $N$,
+the particle diffusivity $\tau=\sigma_N$, the particle law and its
+initial condition. It applies to both kernel classes and to all
+$\sigma,\tau\ge 0$. The conclusion holds for the supplied law almost
+everywhere in time and allows infinite initial relative entropy.
+The extension to the full $W^{1,\infty}$ reference hypothesis of
+Theorem 2 is still open here.
+
+The [joint weak equation](JabinWang/InviscidJoint.lean) uses smooth
+periodic permutation invariant tests with compact time support before
+$T$. It integrates the sum of the ordered interactions as one function.
+The [solution](JabinWang/InviscidEmpirical.lean) also satisfies (8) almost
+everywhere, with a weak gradient required only for $\tau>0$.
+[theorem2_functions](JabinWang/Theorem2Joint.lean) starts with
+the ordinary function-kernel form of Definition 2.
+Both statements take zero values for $K$ and $D=\operatorname{div}K$
+at the origin and use pointwise representatives of the kernel bounds.
+
+Write $H_s=H_N(\rho_N\mid r^{\otimes N})(s)$, $R=A+L$ for the two
+kernel bounds below and $G$ for a uniform bound on the Euclidean norm
+of the score. The sharper [theorem2_smooth](JabinWang/Theorem2Smooth.lean)
+uses the empirical consequences of the joint tests and yields
+
+$$
+H_s+\frac1N\le e^{C_d(B)Rs}
+\left(H_0+\frac1N+\frac{(\sigma-\tau)^2}{4\tau}G^2s\right).
+$$
+
+This holds for every $\tau>0$ and for $\sigma=\tau=0$ with zero error.
+For equal diffusivities [theorem2_equal](JabinWang/Theorem2Smooth.lean)
+uses just the moment constant $B$, with no separate score supremum.
+For $\sigma\le 2\tau$ the quadratic coefficient is bounded by
+$|\sigma-\tau|/4$. For $2\tau<\sigma$ the
+[coarse estimate](JabinWang/InviscidCoarse.lean) follows from
+[(15)](JabinWang/InviscidEntropy.lean) and the two endpoint logarithms,
+giving $H_s\le H_0+2\|\log r\|_\infty+s(\|\operatorname{div} F\|_\infty+L)$.
+[EnergyPath.linear](JabinWang/InviscidHorizon.lean) combines the two
+ranges, keeping the dependence on $T$ explicit.
+
+The proof [recovers time derivatives](JabinWang/InviscidCutoff.lean)
+from compact tests, [completes a square](JabinWang/InviscidTests.lean)
+in the particle score, and [identifies the logarithmic equation](JabinWang/InviscidReference.lean)
+by reflection on the torus. The [smooth cutoff](JabinWang/InviscidSmoothLog.lean)
+uses positivity only on the closed time interval.
+[Admissible.limit](JabinWang/InviscidClosure.lean) also gives a
+criterion for passing the test inequality to less regular data.
+
+* [VortexHeat.comparison_zero](Checks/InviscidVortex.lean) verifies the
+  inviscid joint system at every particle count for an odd singular
+  vortex, a uniform particle law and a nonconstant stationary reference.
+* [VanishingHeat.linear_in_time](Checks/InviscidHeat.lean) gives
+  $H_s\le Cs/N$ for the family below, with one constant for all
+  particle counts and horizons. The [cancellation](JabinWang/InviscidFree.lean)
+  removes the finite-particle correction when $K=0$.
 
 ### The spatial estimate in Section 2.7
 
