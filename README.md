@@ -3031,6 +3031,59 @@ the proof works with bounded divergence alone and allows nonsymmetric
 initially chaotic laws. The proof that [constructs the sequence](JabinWang/InviscidProductFamily.lean)
 uses bounded $F$ and takes $\nu_N=\tau+1/(N+1)$.
 
+### Reference solutions with vacuum and integrable kernels
+
+The [direct comparison](JabinWang/Theorem2Energy.lean) is an additional
+result for equation (2). Take two given `W1Reference` solutions $u,v$
+with viscosities $\tau,\sigma\ge0$, density bounds $B,B'$ and spatial
+derivative bounds $C,C'$. They satisfy the weak `FunctionFluxEquation`
+with the same external field and interaction. Only bounded divergence
+is imposed on the external field in the sense described above. It
+suffices that each $K_j$ and $D=\operatorname{div}K$ belong to $L^1$.
+The densities may vanish.
+
+The [continuous representatives](JabinWang/EnergySelection.lean)
+satisfy the same weak equations. Put $G=dC$, $G'=dC'$ for their
+derivative bounds, $E(t)=\int |u_t-v_t|^2$ and
+$$
+ A=\|\operatorname{div}F\|_\infty+B\|D\|_1+
+ 2\left(G'\sum_j\|K_j\|_1+B'\|D\|_1\right).
+$$
+For every $0\le t\le T$ the [energy estimate](JabinWang/EnergyEstimate.lean) gives
+$$
+ E(t)\le e^{At}E(0)+d\,\Phi(A,t)\,\varepsilon,\qquad
+ \Phi(A,t)=\int_0^t e^{As}\,ds .
+$$
+One can use $\varepsilon=2(\sqrt\tau-\sqrt\sigma)^2 GG'$ or,
+for $\tau>0$, $\varepsilon=(\sigma-\tau)^2(G')^2/(2\tau)$.
+The [diffusion bounds](JabinWang/EnergyDiffusion.lean) apply to the same
+pair of representatives. With positive lower bounds $c,b$,
+[entropy comparison](JabinWang/EnergyEntropy.lean) follows by using
+$2\max(B,B')D_{\rm KL}(u_0\mid v_0)$ in place of $E(0)$ and dividing
+the right hand side by $2\min(c,b)$.
+
+The [balance law](JabinWang/EnergyBalance.lean) follows by averaging
+in time and using the difference of the two densities as a spatial
+test. [Integration by parts](JabinWang/EnergyTransport.lean) removes
+the common drift from the interaction difference. The remaining
+terms use [Young's inequality](JabinWang/EnergyYoung.lean).
+`theorem2_weak_uniqueness` applies to both kernel classes in Theorem 2.
+`integrable_kernel_uniqueness` gives equality almost everywhere for
+the input functions and pointwise on the closed interval for continuous inputs.
+
+For a family with uniform bounds and $\tau_n\to\sigma$, convergence
+of the initial data in $L^2$ implies [uniform convergence in time](JabinWang/EnergyUniform.lean)
+of the squared error. For any $0<\delta\le1$ a [translated cube estimate](JabinWang/EnergySpace.lean)
+gives $|u_t(x)-v_t(x)|\le (G+G')\delta+\sqrt{E(t)/\delta^d}$.
+Hence `integrable_kernel_limit` gives uniform convergence on the entire
+closed space-time slab, including at zero limiting viscosity.
+
+The [vacuum example](Checks/VacuumShear.lean) has an external field and
+an interaction component both outside $L^2$. The [initial density](Checks/VacuumProfile.lean)
+$1+\cos(2\pi x_2)$ vanishes on $x_2=1/2$. The inviscid solution has
+no positive essential lower bound at any time. The check proves its
+uniqueness in this class and uniform convergence of the viscous profiles.
+
 ### A joint limit for periodic vortex laws
 
 [theorem2_product_vorticity](JabinWang/VortexProductEstimates.lean)

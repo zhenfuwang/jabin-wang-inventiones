@@ -68,6 +68,7 @@ import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
+import Checks.Axioms.Theorem2Energy
 import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
@@ -209,6 +210,18 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.integrable_kernel_uniqueness &&
+      roots.contains ``JabinWang.theorem2_weak_uniqueness &&
+      roots.contains ``JabinWang.theorem2_energy &&
+      roots.contains ``JabinWang.theorem2_energy_entropy &&
+      roots.contains ``JabinWang.integrable_kernel_limit &&
+      roots.contains ``JabinWang.integrable_kernel_continuous_limit &&
+      roots.contains ``JabinWang.Checks.VacuumShear.reference &&
+      roots.contains ``JabinWang.Checks.VacuumShear.no_floor &&
+      roots.contains ``JabinWang.Checks.VacuumShear.rough &&
+      roots.contains ``JabinWang.Checks.VacuumShear.flux &&
+      roots.contains ``JabinWang.Checks.VacuumShear.uniqueness &&
+      roots.contains ``JabinWang.Checks.VacuumShear.limit &&
       roots.contains ``JabinWang.RelativeFlow.identity &&
       roots.contains ``JabinWang.NegSobolev.convolution_gap &&
       roots.contains ``JabinWang.RelativeFlow.comparison &&
