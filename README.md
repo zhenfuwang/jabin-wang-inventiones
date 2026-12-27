@@ -1595,6 +1595,14 @@ Convergence in mean square holds even when the observation time and
 unit test depend on $N$. The construction uses a positive diffusion
 coefficient at each finite particle count.
 
+[Fluid.pointRisk_product_law](JabinWang/FluidPointRisk.lean) makes
+the distinction between tested velocities and pointwise values precise.
+For each $N\ge1$, component, fixed point and deterministic target,
+the unregularized velocity has **infinite** mean squared error at time
+zero under the positive product law. This is an extended integral.
+[Freezing all but one label](JabinWang/EmpiricalSquare.lean) shows why
+averaging finitely many vortices cannot remove the singularity.
+
 #### A decaying Taylor–Green vortex
 
 [**`TaylorGreen.equation5`**](JabinWang/TaylorGreenPressure.lean)
@@ -1627,6 +1635,16 @@ The same laws satisfy the entropy, marginal, vorticity and velocity
 estimates against the explicit profiles on $[0,T]$. The bounds include
 $O(1/N)$ mean-square errors for bounded tests of both fields and
 convergence of all marginals of order $o(N)$.
+
+The inverse-particle order is attained at the initial time. The
+[product variance identity](JabinWang/EmpiricalVariance.lean) gives
+the variance of a bounded test divided by $N$. For $s_1s_2$, the
+[exact empirical error](JabinWang/TaylorGreenVariance.lean) is
+$15/(64N)$. Undoing the normalization gives the vorticity error
+$(8\pi)^2\,15/(64N)$. For the first component of the velocity tested
+against $s_1 c_2$, a quarter-period translation of the vorticity gives
+[exact mean squared error](JabinWang/TaylorGreenVelocityRisk.lean)
+$15/(16N)$. All these identities refer to the same initial particle law.
 
 #### A quadratic viscosity error including the Euler limit
 

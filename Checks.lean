@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
 import Checks.Axioms.TaylorGreenRates
 import Checks.Axioms.TaylorGreenLimit
@@ -204,6 +205,11 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.empiricalMSE_product &&
+      roots.contains ``JabinWang.Fluid.pointRisk_product_law &&
+      roots.contains ``JabinWang.TaylorGreen.initial_vorticity &&
+      roots.contains ``JabinWang.TaylorGreen.initial_velocity &&
+      roots.contains ``JabinWang.TaylorGreen.pointwise_velocity &&
       roots.contains ``JabinWang.tensor_separation &&
       roots.contains ``JabinWang.productDistance_le_marginalErrors &&
       roots.contains ``JabinWang.TaylorGreen.marginal_criterion &&
