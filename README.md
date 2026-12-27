@@ -830,6 +830,34 @@ entropy bound. In the [inverse square root shear example](Checks/EndpointLabels.
 a normalized density with a biased last slice satisfies Definition 2
 and fails the terminal formula. The selected law satisfies it.
 
+#### Material log balance at the last time
+
+[**`theorem1_common_traces`**](JabinWang/CommonTraces.lean) makes
+a single choice of $q$ before quantifying over all reference solutions
+and reference diffusivities. For every continuous version $v$ of such
+a reference, put $A_v(s)=\int q(s)\log(v(s)^{\otimes N})$. The
+[closed balance](JabinWang/ClosedLogBalance.lean) gives
+$$
+ A_v(s)-A_v(0) = \int_0^s \! \int q(u,X)\,g(u,X)\,dX\,du
+ \qquad (0\le s\le T).
+$$
+
+The [rate](JabinWang/MaterialLogRate.lean) combines the material
+derivative of the reference log density, the centered vector and
+matrix corrections, and the cross term between the two scores.
+Using (2) inside the material derivative gives integrability up to
+$T$ under the hypotheses of Theorem 1. In particular this identity
+does not need the terminal current condition for general tests in (6).
+
+The pairing $A_v$ is absolutely continuous. All essential cluster
+laws at a time give the same value for this pairing, even at $T$.
+Subtracting it from the absolute entropy gives
+[lower semicontinuity](JabinWang/RelativeSemicontinuity.lean) of
+each normalized relative entropy on the closed interval. Both the
+paper's bound and the quadratic bound hold there. A
+[check with a line interaction](Checks/CommonHeat.lean) uses the
+same corrected terminal density for every positive heat diffusivity.
+
 ### First-order interaction estimate
 
 The proof uses a different integration by parts for the matrix term.
