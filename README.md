@@ -874,6 +874,39 @@ holds uniformly on the closed time interval, without exchangeability.
 For marginal convergence it suffices to have exchangeability for all
 sufficiently large $N$.
 
+#### Prescribed correlated initial laws
+
+[Proposition 1 for a family](JabinWang/InitialLaws.lean) chooses
+the density and weak gradient for every $N$ before a reference is
+specified. For a positive $W^{1,\infty}$ reference the
+[construction from initial data](JabinWang/Theorem1W1Initial.lean)
+accepts arbitrary normalized nonnegative densities $p_N$ with finite
+relative entropy. The choice of solutions uses a bounded external
+field, as in Proposition 1. The comparison of existing solutions
+continues to require only bounded divergence and the weak equations.
+
+The [entropy and empirical risk limits](JabinWang/Theorem1W1InitialLimit.lean)
+hold without symmetry. Eventual symmetry of $p_N$ suffices for convergence
+of fixed marginals uniformly on the closed interval. The
+[weighted Fisher and gradient estimates](JabinWang/Theorem1W1InitialGradient.lean)
+use the prescribed $p_N$ in the initial entropy. They keep the weak
+gradients from the construction. An [eventual rate bound](JabinWang/MarginalScaleRate.lean)
+on the entropy and squared diffusivity error implies the corresponding
+weighted conditions.
+
+The [correlated example](Checks/CorrelatedLimit.lean) imposes a parity
+constraint on the product of the initial density of the lacunary heat
+flow below. A spin is $1$ on the first horizontal half of the cell
+and $-1$ on the other half. Since the reference depends only on the
+vertical coordinate, this spin has mean zero under the initial law.
+Multiplying the joint density by $1+\prod_i\mathrm{spin}(x_i)$
+preserves [every proper marginal](Checks/ConstrainedCost.lean).
+Yet the full joint density vanishes on half the configuration space
+and its $L^1$ distance from the independent product is exactly one.
+The normalized relative entropy is $(\log 2)/N$. For the singular line
+kernel and zero external field the constructed laws converge in the
+summed Sobolev norm whenever $k_N^3/N\to0$.
+
 #### An example outside the second-order hypothesis
 
 The [first-order chaos example](Examples/FirstOrderChaos.lean) on the

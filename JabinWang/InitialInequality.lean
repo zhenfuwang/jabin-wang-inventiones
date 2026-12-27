@@ -25,7 +25,8 @@ noncomputable def FirstOrder.initialUpper (a : (Fin N → Cell d) → ℝ)
 
 namespace InitialFamily
 
-variable (h : InitialFamily p ρ r v e F f κ T σ c τ)
+variable {Regular : (ℝ → Cell d → ℝ) → Prop}
+variable (h : InitialFamily p ρ r v e F f κ T σ c τ Regular)
 include h
 
 theorem upper (hn : 0 < N) :

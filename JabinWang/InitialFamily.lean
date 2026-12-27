@@ -1,4 +1,5 @@
 import JabinWang.Theorem1Existence
+import JabinWang.InitialLaws
 import JabinWang.SelfTraces
 import JabinWang.SelectedFamily
 
@@ -38,7 +39,9 @@ prescribed initially and has finite entropy. -/
 structure InitialFamily (p : ∀ N : ℕ, (Fin N → Cell d) → ℝ)
     (ρ : ∀ N : ℕ, ℝ → (Fin N → Cell d) → ℝ) (r v : ℝ → Cell d → ℝ)
     (e : Fin d → E) (F : Cell d → E) (f : Cell d → ℝ) (κ : KernelDistribution d)
-    (T σ c : ℝ) (τ : ℕ → ℝ) : Prop extends SelectedFamily ρ ρ r v e F f κ T σ c τ where
+    (T σ c : ℝ) (τ : ℕ → ℝ)
+    (Regular : (ℝ → Cell d → ℝ) → Prop := fun a => TorusReference a T c) : Prop
+    extends SelectedFamily ρ ρ r v e F f κ T σ c τ Regular where
   solution : ∀ N, 0 < N → ∃ w, Proposition1Solution (p N) (ρ N) w e F f κ (τ N) (τ N) T
   finite : ∀ N, 0 < N → absoluteKL (Measure.pi fun _ => torusVolume d) (p N) ≠ ∞
 
@@ -55,16 +58,11 @@ theorem theorem1_family_from_initial (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
     (h₀ : ∀ N, 0 < N → absoluteKL (Measure.pi fun _ => torusVolume d) (p N) ≠ ∞) :
     ∃ v ρ, InitialFamily p ρ r v e F f κ T σ c τ := by
   obtain ⟨v,hv⟩ := theorem1_quadratic_uniform hT hc e hk hd hF hr (referenceExponent_mem d) heq
-  have hex (N : ℕ) : ∃ ρ, 0 < N → ∃ w, Proposition1Solution (p N) ρ w e F f κ (τ N) (τ N) T := by
-    by_cases hi : 0 < N
-    · obtain ⟨ρ,w,h⟩ := proposition1 hi hT (hτ N hi) le_rfl e hk hd hF hb (hn N hi)
-        (hm N hi) (h₀ N hi)
-      exact ⟨ρ,fun _ => ⟨w,h⟩⟩
-    exact ⟨0,fun hi' => (hi hi').elim⟩
-  choose ρ hρ using hex
-  refine ⟨v,ρ,⟨hv.toReferenceVersion,hT,hσ,hv.regularity,hv.equation,?_⟩,hρ,h₀⟩
+  obtain ⟨ρ, w, hw⟩ := proposition1_family hT e hk hd hF hb hτ hn hm h₀
+  refine ⟨v, ρ, ⟨hv.toReferenceVersion, hT, hσ, hv.regularity, hv.equation, ?_⟩,
+    fun N hi => ⟨w N, hw.particle N hi⟩, h₀⟩
   intro N hi
-  obtain ⟨_,h⟩ := hρ N hi
-  exact h.selected hi hT (hτ N hi) hσ hc e hk hd hF hr (referenceExponent_mem d) heq hv
+  exact (hw.particle N hi).selected hi hT (hτ N hi) hσ hc e hk hd hF hr
+    (referenceExponent_mem d) heq hv
 
 end JabinWang

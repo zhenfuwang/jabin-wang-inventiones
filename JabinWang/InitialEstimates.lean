@@ -15,7 +15,8 @@ variable {N d : ℕ} {T σ σN c θ : ℝ} {E : Type*} [NormedAddCommGroup E] [I
 
 namespace InitialFamily
 
-variable (h : InitialFamily p ρ r v e F f κ T σ c τ)
+variable {Regular : (ℝ → Cell d → ℝ) → Prop}
+variable (h : InitialFamily p ρ r v e F f κ T σ c τ Regular)
 include h
 
 theorem initial_law (hn : 0 < N) : ρ N 0 =ᵐ[Measure.pi fun _ => torusVolume d] p N :=

@@ -76,6 +76,7 @@ import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
 import Checks.Axioms.TwoModes
+import Checks.Axioms.FirstOrderInitial
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -217,6 +218,20 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.proposition1_family,
+    ``JabinWang.InitialLaws.w1_family,
+    ``JabinWang.theorem1_w1_from_initial,
+    ``JabinWang.InitialLaws.weighted_information,
+    ``JabinWang.InitialLaws.gradient_limit,
+    ``JabinWang.MarginalScale.of_rate,
+    ``JabinWang.corollary1_w1_from_initial,
+    ``JabinWang.Checks.Parity.constrained_vacuum,
+    ``JabinWang.Checks.Parity.relative_cost,
+    ``JabinWang.Checks.Parity.proper_marginal,
+    ``JabinWang.Checks.Parity.joint_distance,
+    ``JabinWang.Checks.Parity.base_centered,
+    ``JabinWang.Checks.Parity.equation_zero,
+    ``JabinWang.Checks.Parity.rough_limit,
     ``JabinWang.tensor_l1_comparison,
     ``JabinWang.CenteredMode.tensor_lower_all,
     ``JabinWang.tensorPartial_lower,

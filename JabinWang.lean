@@ -262,6 +262,11 @@ import JabinWang.Theorem1W1Family
 import JabinWang.Theorem1W1ProductLaw
 import JabinWang.Theorem1W1Product
 import JabinWang.Theorem1W1ProductLimit
+import JabinWang.InitialLaws
+import JabinWang.Theorem1W1Initial
+import JabinWang.Theorem1W1InitialGradient
+import JabinWang.Theorem1W1InitialLimit
+import JabinWang.MarginalScaleRate
 import JabinWang.GradientScaling
 import JabinWang.MarginalScale
 import JabinWang.Theorem1W1GradientBound

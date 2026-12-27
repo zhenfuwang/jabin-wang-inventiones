@@ -19,7 +19,8 @@ count, even though the Biot–Savart kernel may fail to be square integrable. -/
 theorem InitialFamily.vortex_solution
     {p : ∀ N : ℕ, (Fin N → Cell 2) → ℝ} {ρ : ∀ N : ℕ, ℝ → (Fin N → Cell 2) → ℝ}
     {τ : ℕ → ℝ} (e : OrthonormalBasis (Fin 2) ℝ E)
-    (h : InitialFamily p ρ r v e F f (functionKernel (biotSavart α R)) T σ c τ)
+    {Regular : (ℝ → Cell 2 → ℝ) → Prop}
+    (h : InitialFamily p ρ r v e F f (functionKernel (biotSavart α R)) T σ c τ Regular)
     (hR : Vortex.Correction R) (hF : BoundedDivergence F f e) (hn : 0 < N) (ht : 0 < τ N) :
     ∃ w, Proposition1Solution (p N) (ρ N) w e F f (functionKernel (biotSavart α R)) (τ N) (τ N) T ∧
       FunctionEntropySolution (ρ N) w e F f (biotSavart α R) 0 (τ N) T := by

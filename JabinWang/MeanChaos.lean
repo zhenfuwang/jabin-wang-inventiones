@@ -51,7 +51,8 @@ theorem corollary1_mean (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
 
 /-- For constructed solutions the same result holds at growing marginal
 orders controlled by the three weighted errors. -/
-theorem InitialFamily.rms_growing (h : InitialFamily p ρ r v e F f κ T σ c τ)
+theorem InitialFamily.rms_growing {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : InitialFamily p ρ r v e F f κ T σ c τ Regular)
     (hτ : Tendsto τ atTop (𝓝 σ)) (hp : ∀ᶠ N in atTop, 0 < m N)
     (hm : Tendsto (fun N => (m N : ℝ) / N) atTop (𝓝 0))
     (hi : Tendsto (fun N => m N * (particleKL (torusVolume d) (p N) (r 0)).toReal) atTop (𝓝 0))

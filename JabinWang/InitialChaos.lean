@@ -16,7 +16,8 @@ variable {N d : ℕ} {T σ σN c θ : ℝ} {E : Type*} [NormedAddCommGroup E] [I
 
 namespace InitialFamily
 
-variable {m : ℕ → ℕ} (h : InitialFamily p ρ r v e F f κ T σ c τ)
+variable {Regular : (ℝ → Cell d → ℝ) → Prop}
+variable {m : ℕ → ℕ} (h : InitialFamily p ρ r v e F f κ T σ c τ Regular)
 include h
 
 theorem weighted (hτ : Tendsto τ atTop (𝓝 σ))
