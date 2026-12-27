@@ -1674,6 +1674,29 @@ product-initialized particle solutions with $\tau_N>0$. Then
   In particular, $O(1/N)$ holds exactly when
   $|\tau_N-\sigma|=O(1/\sqrt N)$.
 
+#### How many labels can detect the viscosity difference?
+
+For $m_N\ge1$ with $m_N/N\to0$, the [marginal criterion](JabinWang/TaylorGreenMarginalLimit.lean)
+characterizes convergence to the target products. The $L^1$ error at $T$
+or uniformly on $[0,T]$ tends to zero if and only if
+$m_N(\sigma-\tau_N)^2\to0$. If $\tau_N\to\sigma$ but this weighted
+quantity tends to infinity, both errors tend to **two**, their maximum.
+
+The [product separation inequality](JabinWang/ProductAffinity.lean)
+uses a measurable test bounded by one. If its means under $q$ and $r$
+differ by $D$, the $L^1$ distance between the two products of order
+$m$ is at least $2(1-e^{-mD^2/8})$. The proof bounds the Hellinger
+affinity and uses its multiplicativity. The [matching marginals](JabinWang/TaylorGreenMarginals.lean)
+approximate the products at viscosity $\tau_N$. The [inverse
+estimate](JabinWang/TaylorGreenMarginalCost.lean) then relates the
+weighted Fourier signal to the viscosity gap.
+
+[Examples/TaylorGreen.lean](Examples/TaylorGreen.lean) sets
+$\sigma=0$ and $m_N=\lfloor\sqrt N\rfloor$. With $\tau_N=m_N^{-1/4}$
+the normalized entropy and every fixed marginal error vanish, yet
+the order-$m_N$ error tends to two. With $\tau_N=N^{-1/2}$ the same
+growing marginal converges.
+
 #### A localized vortex with external shear
 
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular

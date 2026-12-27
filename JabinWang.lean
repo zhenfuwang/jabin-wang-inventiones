@@ -134,6 +134,10 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.ProductAffinity
+import JabinWang.TaylorGreenMarginals
+import JabinWang.TaylorGreenMarginalCost
+import JabinWang.TaylorGreenMarginalLimit
 import JabinWang.LabelObservation
 import JabinWang.TaylorGreenMoment
 import JabinWang.TaylorGreenInverse
