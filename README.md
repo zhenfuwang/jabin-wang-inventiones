@@ -587,6 +587,39 @@ that particle alone. The [Gibbs example](Checks/GibbsChaos.lean)
 checks the rate with correlations. The [line distribution example](Checks/SingularChaos.lean)
 checks both conclusions with $\sigma_N=\sigma+1/N$.
 
+### Growing marginals and sharpness in Remark 4
+
+Under the rate hypotheses of Corollary 1, [`corollary1_growing`](JabinWang/GrowingMarginals.lean)
+allows any eventually positive order $m_N=o(N)$. The error above tends
+to zero uniformly over the label selections. The same conclusion holds
+under the quadratic diffusivity condition with a common positive lower
+bound on $\sigma_N$.
+
+[An explicit family](Checks/SharpChaos.lean) attains the order of (13).
+The reference is uniform, both diffusivities are one, and the particles
+are independent with one-particle density
+$1+e^{-4\pi^2s}\cos(2\pi x_2)/(2\sqrt N)$.
+The [equations and entropy inequality](Checks/SharpSolution.lean)
+hold with the singular line kernel and the unbounded shear field.
+The initial entropy per particle is at most $1/(8N)$. For $T>0$ and
+$1\le m\le N$, [`essential_distance`](Checks/SharpDistance.lean) gives
+
+$$
+\frac{1}{8}\sqrt{\frac{m}{N}}
+\le \operatorname*{ess\,sup}_{0\le s\le T}
+\max_a\|\rho_{N,a}(s)-1\|_{L^1}
+\le \frac{1}{2}\sqrt{\frac{m}{N}}.
+$$
+
+The [lower bound](JabinWang/TensorLower.lean) tests the product
+density against a sum of centered modes and controls its
+[fourth moment](JabinWang/TensorMoment.lean). Continuity at the initial
+time gives the lower bound for the essential supremum. For this one
+family, `order_iff` proves convergence exactly when $m_N/N\to 0$.
+This demonstrates worst-case sharpness under the permitted initial bias.
+It leaves open the corresponding question with initial law exactly
+equal to the reference product and equal diffusivities.
+
 ### Compactly supported time tests
 
 [Theorem 1 with local tests](JabinWang/Theorem1Interior.lean) uses only
