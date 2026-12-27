@@ -504,6 +504,51 @@ Its error eventually exceeds $B/N$ for each fixed $B$. The
 [singular shear test](Checks/QuadraticShear.lean) uses the line
 distribution with this sequence and two different reference densities.
 
+#### Retaining the relative Fisher information
+
+[**`theorem1_fisher`**](JabinWang/Theorem1Fisher.lean) strengthens
+the quadratic estimate. Use $u,v$ as in the diffusion calculation,
+let $D$ be the [defect in (8)](#strong-attainment-of-the-initial-law),
+and put
+$$
+\mathcal F_N(s)=\frac1N\int_0^s\!\int\rho_N |u-v|^2,\qquad
+\alpha=\begin{cases}
+\sigma_N&\sigma=\sigma_N,\\
+\sigma_N/2&\sigma\ne\sigma_N.
+\end{cases}
+$$
+The same right hand side now bounds
+$$
+H_N(s)+\frac1N+\frac{D(s)}N+
+\left(\alpha-\frac\theta2\right)\mathcal F_N(s).
+$$
+The [closed identity](JabinWang/ClosedScoreEvolution.lean) precedes
+Young's inequality. It retains the signed viscosity term and the exact
+difference in (8). The [Grönwall step](JabinWang/FisherGronwall.lean)
+uses only the almost everywhere spatial estimate. The
+[Fisher integral](JabinWang/FisherVersion.lean) is absolutely
+continuous and uses the input densities. Its value is
+[independent of the witness](JabinWang/IntrinsicFisher.lean) of
+the distributional gradient, by
+[uniqueness on finite Fisher slabs](JabinWang/GradientUniqueness.lean).
+
+[**`corollary1_fisher`**](JabinWang/FisherChaos.lean) proves uniform
+convergence of $\mathcal F_N$ to zero when $H_N(0)\to 0$ and
+$\sigma_N\to\sigma>0$. No symmetry is required. With
+$H_N(0)\le H/N$, $(\sigma-\sigma_N)^2\le S/N$ and $\sigma_N\ge\theta>0$,
+[`corollary1_fisher_rate`](JabinWang/FisherChaos.lean) gives
+$\mathcal F_N(s)\le 4 C/(\theta N)$ with $C$ as above, evaluating
+the growth exponent at $\theta/2$ and keeping $2\theta$ in the
+viscosity denominator.
+
+At zero interaction norm one can
+[let the spatial coefficient tend to zero](JabinWang/FisherZero.lean).
+For equal diffusivities this leaves the full $\sigma_N$ in front
+of $\mathcal F_N$. Product initial data then give
+[zero defect and equality of the scores](JabinWang/FisherRigidity.lean).
+The [heat tensor check](Checks/FisherHeat.lean) also treats unequal
+diffusivities in an unbounded shear.
+
 #### Sharpness of the quadratic error
 
 The [moving particle example](Checks/HeatTensors.lean) takes $K=0$

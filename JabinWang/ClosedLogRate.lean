@@ -18,7 +18,7 @@ variable {N d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E
   {P : ℝ → InteractionFields (Cell d) d} {R : ReferenceEquation (Cell d) E}
   {K G t σ σN δ M c : ℝ}
 
-theorem ParticleTestingData.integrable_log_rate (h : ParticleTestingData ρ w e F t)
+theorem ParticleTestingData.material_integrability (h : ParticleTestingData ρ w e F t)
     (ht : 0 ≤ t) (he : Orthonormal ℝ e) (hf : FisherData ρ w t) (hK : 0 ≤ K)
     (hv : TraceReference v t c) (hs : ReferenceSlab v P R t)
     (hp : HessianPower P t M) (hP : ∀ s ∈ Icc 0 t, (P s).FirstOrderBounds K G)
@@ -26,7 +26,9 @@ theorem ParticleTestingData.integrable_log_rate (h : ParticleTestingData ρ w e 
     (hd : StronglyMeasurable (Function.uncurry R.drift))
     (hk : KernelActions (torusVolume d) ρ v (densityScore ρ w) e P (materialEquation P e R) t δ) :
     Integrable (materialLogRate v (densityScore ρ w) e P R σN)
-      (particleLaw (Measure.pi fun _ => torusVolume d) ρ t) := by
+      (particleLaw (Measure.pi fun _ => torusVolume d) ρ t) ∧
+    IntervalIntegrable (reducedInteraction (torusVolume d) ρ v (densityScore ρ w) e P)
+      volume 0 t := by
   let m := Measure.pi (fun _ : Fin N => torusVolume d)
   let μ := particleLaw m ρ t
   haveI : IsFiniteMeasure μ := particleLaw_finite h.measurable h.nonneg h.mass
@@ -47,7 +49,22 @@ theorem ParticleTestingData.integrable_log_rate (h : ParticleTestingData ρ w e 
       isProbabilityMeasure_withDensity_of_mass (fun x => (hv.pos hz x).le) (hv.density _ hz).2
     rw [Real.norm_eq_abs]
     exact matrixFluctuation_bound hK (hP _ hz).matrix_meas (hP _ hz).matrix_bound i k z.2
-  exact (materialLogRate_integral hdt hu hw hc hV
-    (fun i k => hs.weighted_log he hv.positive hlo hu hw i k (hi i))).1
+  have hH := fun i k => hs.weighted_log he hv.positive hlo hu hw i k (hi i)
+  have hr (s) (h : s ∈ Icc 0 t) :=
+    And.intro (hv.pos h) (And.intro (hv.measurable h) (hv.density s h).2)
+  exact ⟨(materialLogRate_integral hdt hu hw hc hV hH).1,
+    (integrated_interaction ht he h.measurable h.nonneg hr hu hw hk.empirical hk.mean
+      hV hH hk.empirical_div hk.mean_div).2⟩
+
+theorem ParticleTestingData.integrable_log_rate (h : ParticleTestingData ρ w e F t)
+    (ht : 0 ≤ t) (he : Orthonormal ℝ e) (hf : FisherData ρ w t) (hK : 0 ≤ K)
+    (hv : TraceReference v t c) (hs : ReferenceSlab v P R t)
+    (hp : HessianPower P t M) (hP : ∀ s ∈ Icc 0 t, (P s).FirstOrderBounds K G)
+    (heq : SlabEquation v P (materialEquation P e R) e σ t)
+    (hd : StronglyMeasurable (Function.uncurry R.drift))
+    (hk : KernelActions (torusVolume d) ρ v (densityScore ρ w) e P (materialEquation P e R) t δ) :
+    Integrable (materialLogRate v (densityScore ρ w) e P R σN)
+      (particleLaw (Measure.pi fun _ => torusVolume d) ρ t) :=
+  (h.material_integrability (σN := σN) ht he hf hK hv hs hp hP heq hd hk).1
 
 end JabinWang
