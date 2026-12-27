@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.InitialChaos
 import Checks.Axioms.Proposition1Nine
 import Checks.Axioms.Proposition1Ten
 import Checks.Axioms.AllReferences
@@ -181,6 +182,15 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.theorem1_from_initial &&
+      roots.contains ``JabinWang.theorem1_family_from_initial &&
+      roots.contains ``JabinWang.InitialFamily.inequality &&
+      roots.contains ``JabinWang.InitialFamily.growing &&
+      roots.contains ``JabinWang.corollary1_from_initial &&
+      roots.contains ``JabinWang.corollary1_product_equal &&
+      roots.contains ``JabinWang.corollary1_biot_savart &&
+      roots.contains ``JabinWang.Checks.Parity.chaos &&
+      roots.contains ``JabinWang.Checks.VortexHeat.product_chaos &&
       roots.contains ``JabinWang.theorem1_biot_savart_functions &&
       roots.contains ``JabinWang.Vortex.Correction.no_bounded_skew &&
       roots.contains ``JabinWang.Checks.VortexHeat.estimate &&

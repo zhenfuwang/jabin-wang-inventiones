@@ -221,6 +221,54 @@ The [extended version](JabinWang/Theorem1Closed.lean) also covers
 infinite initial entropy. A [quadratic viscosity estimate](#quadratic-diffusivity-error)
 allows the particle diffusivity to approach the limit from either side.
 
+### From initial densities to propagation of chaos
+
+[**`theorem1_from_initial`**](JabinWang/Theorem1Existence.lean)
+first constructs a solution by Proposition 1 and then proves the
+comparison with every admissible reference. The law and its weak
+gradient are fixed before the reference, its lower bound and its
+diffusivity are specified. This construction uses $F\in L^\infty$.
+For an existing entropy solution the theorem below still requires only
+the bounded divergence condition.
+
+[**`theorem1_family_from_initial`**](JabinWang/InitialFamily.lean)
+works for a sequence of initial densities $p_N$ and arbitrary positive
+diffusivities $\sigma_N$. Each solution [realizes its own traces](JabinWang/SelfTraces.lean)
+throughout the closed interval. For $\sigma_N\ge\sigma$,
+[`InitialFamily.inequality`](JabinWang/InitialInequality.lean)
+proves the displayed real inequality with $p_N$ in the initial entropy
+and in the coefficient. It also proves integrability of the weighted
+log ratio. [The quadratic estimate](JabinWang/InitialEstimates.lean)
+works for either ordering of the diffusivities.
+
+[**`corollary1_from_initial`**](JabinWang/InitialRelative.lean)
+takes initial densities with finite relative entropy per particle
+$H_N(0)\to0$ and $\sigma_N\to\sigma>0$. The maximum error measured
+by the time supremum of $H_N$ tends to zero. With exchangeable data,
+[**`InitialFamily.growing`**](JabinWang/InitialChaos.lean) gives
+uniform $L^1$ convergence of the $k_N$-particle marginals whenever
+
+$$
+k_N/N\to0,\qquad k_N H_N(0)\to0,\qquad k_N(\sigma_N-\sigma)^2\to0.
+$$
+
+The [weighted comparison](JabinWang/WeightedChaos.lean) allows different
+rates for these three limits. For [product initial data](JabinWang/ProductChaos.lean)
+and equal diffusivities, put $A$ equal to `FirstOrder.quadraticGrowth`
+at $\sigma$ and $C=e^{AT}-1$. Then on $[0,T]$,
+$H_N\le C/N$ and the marginal error is at most $\sqrt{2k C/N}$
+for every selection of $k$ labels. These bounds compare to the
+continuous reference obtained from the reference equation.
+
+- [`corollary1_biot_savart`](JabinWang/VortexChaos.lean) gives the same
+  result for the ordinary pair integrals in the vortex system. The
+  [moving heat profile](Checks/VortexProduct.lean) has a nonzero
+  induced velocity and an interaction with neither component in $L^2$.
+- For [incompressible drifts](JabinWang/IncompressibleChaos.lean)
+  and the uniform reference the entropy supremum equals the initial
+  value. [The parity example](Checks/ParityChaos.lean) gives
+  $H_N(0)=(\log 2)/N$ with a vacuum of volume $1/2$.
+
 ### Theorem 1 from Definition 2
 
 The main entry point is [`JabinWang.theorem1_compact`](JabinWang/Theorem1Compact.lean).
