@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.FluidRisk
@@ -207,6 +208,26 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.SquareGreen.Equation4.stability &&
+      roots.contains ``JabinWang.SquareGreen.Equation4.unique &&
+      roots.contains ``JabinWang.entropy_quadratic &&
+      roots.contains ``JabinWang.LogDensity.square_bounds &&
+      roots.contains ``JabinWang.Inviscid.convolution_square &&
+      roots.contains ``JabinWang.Fluid.Equation5.mean_conserved &&
+      roots.contains ``JabinWang.Fluid.Equation5.galilean &&
+      roots.contains ``JabinWang.Fluid.Equation5.unique_of_curl &&
+      roots.contains ``JabinWang.Fluid.Equation5.unique &&
+      roots.contains ``JabinWang.Fluid.Smooth.maximum &&
+      roots.contains ``JabinWang.Fluid.Equation5.curl_bound &&
+      roots.contains ``JabinWang.Fluid.Equation5.curl_stability &&
+      roots.contains ``JabinWang.Fluid.SmoothVelocity.gradientGap_eq &&
+      roots.contains ``JabinWang.Fluid.Equation5.velocityGap_le &&
+      roots.contains ``JabinWang.Fluid.Equation5.h1_stability &&
+      roots.contains ``JabinWang.Fluid.Equation5.h1_limit &&
+      roots.contains ``JabinWang.Fluid.Equation5.same_initial_rate &&
+      roots.contains ``JabinWang.Fluid.Equation5.euler_rate &&
+      roots.contains ``JabinWang.Checks.TranslatedVortex.unique &&
+      roots.contains ``JabinWang.Checks.TranslatedVortex.euler_rate &&
       roots.contains ``JabinWang.Inviscid.EssentialKernel.center &&
       roots.contains ``JabinWang.Inviscid.driftCorrection_one &&
       roots.contains ``JabinWang.Inviscid.restore_velocity &&

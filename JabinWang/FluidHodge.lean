@@ -100,15 +100,20 @@ theorem primitive (hu : SmoothVelocity u) (hc : ∀ x, curl u (t,x) = 0)
     u j (t,x) = D (spaceAxis j) (potential u) (t,x) := by
   simpa only [hm, sub_zero, induced_zero_slice hc, zero_add] using hu.decompose t x j
 
-theorem recover (hu : SmoothVelocity u) (hd : ∀ x, divergence u (t,x) = 0)
-    (hm : ∀ j, mean (u j) t = 0) (j : Fin 2) (x : Cell 2) :
-    induced (curl u) j (t,x) = u j (t,x) := by
+theorem recover_mean (hu : SmoothVelocity u) (hd : ∀ x, divergence u (t,x) = 0)
+    (j : Fin 2) (x : Cell 2) :
+    induced (curl u) j (t,x) = u j (t,x) - mean (u j) t := by
   have h : D (spaceAxis j) (potential u) (t,x) = 0 := by
     rcases (show j = 0 ∨ j = 1 by fin_cases j <;> decide) with rfl | rfl
     · exact (congrFun hu.potential_dx (t,x)).trans (induced_zero_slice hd _ x)
     · rw [show D (spaceAxis (1 : Fin 2)) = dy from rfl, hu.potential_dy,
         Pi.neg_apply, induced_zero_slice hd, neg_zero]
-  simpa only [hm, sub_zero, h, add_zero] using (hu.decompose t x j).symm
+  simpa only [h, add_zero] using (hu.decompose t x j).symm
+
+theorem recover (hu : SmoothVelocity u) (hd : ∀ x, divergence u (t,x) = 0)
+    (hm : ∀ j, mean (u j) t = 0) (j : Fin 2) (x : Cell 2) :
+    induced (curl u) j (t,x) = u j (t,x) := by
+  rw [hu.recover_mean hd, hm, sub_zero]
 
 end SmoothVelocity
 

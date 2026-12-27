@@ -1638,6 +1638,49 @@ zero under the positive product law. This is an extended integral.
 [Freezing all but one label](JabinWang/EmpiricalSquare.lean) shows why
 averaging finitely many vortices cannot remove the singularity.
 
+#### Uniqueness and stability for smooth solutions of (5)
+
+[Equation4.stability](JabinWang/VortexStability.lean) first applies the
+two comparisons from Theorem 2 to smooth positive vorticity densities
+of mass one. The following consequences concern given smooth periodic
+solutions of (5) on $[0,T]$ and allow nonzero spatial means.
+
+* The [velocity mean](JabinWang/FluidMeanConservation.lean) is conserved.
+  For mean $m$, the [change of frame](JabinWang/FluidGalilean.lean)
+  $u(t,x+tm)-m$ reduces the equation to zero mean. Pressure is translated
+  by the same coordinate change.
+* [Equation5.unique_of_curl](JabinWang/FluidUniqueness.lean) proves that
+  the initial mean and the initial curl up to null sets determine the
+  velocity at every time, for every $\sigma\ge0$. The pressure is unique
+  up to a function of time. This includes smooth Euler solutions.
+* The [maximum principle](JabinWang/FluidMaximum.lean) controls the curl
+  by its initial bound $B$ even when viscosity vanishes. Thus a common
+  $a>0$ with $aB\le1/2$ keeps both normalized densities between $1/2$ and
+  $3/2$. For densities in $[c,H]$ the [entropy comparison](JabinWang/EntropyQuadratic.lean)
+  is $\|r-s\|_2^2/(2H)\le D(r\mid s)\le\|r-s\|_2^2/(2c)$.
+* With equal means, [Young's inequality](JabinWang/YoungSquare.lean)
+  applied to Biot–Savart bounds the squared velocity error by a constant
+  times the squared curl error. The [periodic div-curl identity](JabinWang/FluidDirichlet.lean)
+  identifies the squared gradient error exactly with the squared curl error.
+
+Fix the second solution $v$ at viscosity $\sigma$. For the first solution
+$u$ at viscosity $\tau$, put $E_0=\|\operatorname{curl}(u_0-v_0)\|_2^2$.
+Assume the same initial mean and the common initial curl bound $B$.
+[Equation5.h1_stability](JabinWang/FluidViscosityLimit.lean) gives
+$$
+ \|u_t-v_t\|_{H^1}^2\le C(E_0+|\sigma-\tau|).
+$$
+For $\tau>0$ the same constant also gives
+$$
+ \|u_t-v_t\|_{H^1}^2\le C\left(E_0+\frac{(\sigma-\tau)^2}{4\tau}t\right).
+$$
+The constant is chosen before $u$ and $\tau$. The quadratic error vanishes
+when both viscosities are zero. With a common initial velocity and an Euler
+target the **squared** $H^1$ error is $O(\tau t)$. The theorem proves
+stability and convergence given the smooth flows. It does not construct
+the smooth solutions of (5). A [translating Taylor–Green vortex](Checks/TranslatedVortex.lean)
+checks these statements for any prescribed mean velocity.
+
 #### A decaying Taylor–Green vortex
 
 [**`TaylorGreen.equation5`**](JabinWang/TaylorGreenPressure.lean)
