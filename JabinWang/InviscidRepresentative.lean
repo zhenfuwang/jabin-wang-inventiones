@@ -56,11 +56,12 @@ theorem on_cover (h : W1Reference r t c B C) (ht : 0 ≤ t) (he : Orthonormal �
   filter_upwards [h.spatial] with q hq
   exact periodized_pairing hψ hs _ hq.periodic hq.integrable
 
-theorem select (h : W1Reference r t c B C) (ht : 0 < t) (he : Orthonormal ℝ e)
-    (hF : BoundedDivergence F f e) (hk : IntegrableKernel K D)
-    (heq : FunctionFluxEquation K F r e σ t) :
+/-- Selection uses only the spatial test balances and conservation of mass.
+It applies equally to integrable and distributional interactions. -/
+theorem select_of_balance (h : W1Reference r t c B C) (ht : 0 < t)
+    (hw : SpatialTestBalance r t)
+    (hmass : ∀ᵐ q ∂volume.restrict (Icc 0 t), (∫ x, r q x ∂torusVolume d) = 1) :
     ∃ p, SelectedDensity r p t c B (d * C) := by
-  have hw := h.on_cover ht.le he hF hk heq
   have hi := periodic_locallyIntegrable h.periodic (integrable_of_integral_eq_one h.initial)
   have hl : ∀ᵐ q ∂volume.restrict (Icc 0 t), ∀ᵐ x ∂volume, c ≤ r q x := by
     filter_upwards [h.lower, h.spatial] with q hq hs
@@ -68,7 +69,7 @@ theorem select (h : W1Reference r t c B C) (ht : 0 < t) (he : Orthonormal ℝ e)
   have hL := mul_nonneg (Nat.cast_nonneg (α := ℝ) d) h.gradient_nonneg
   obtain ⟨v, hc, _, h0, ha, hd, hp, hm⟩ := hw.continuousDensity ht hi hL
     (h.spatial.mono fun _ hs => hs.lipschitz h.gradient_nonneg)
-    (h.spatial.mono fun _ hs => hs.periodic) hl (h.mass ht.le heq)
+    (h.spatial.mono fun _ hs => hs.periodic) hl hmass
   let τ := fun s : ℝ => max 0 (min s t)
   have htau : Continuous τ := continuous_const.max (continuous_id.min continuous_const)
   have hq (s) : τ s ∈ Icc 0 t := ⟨le_max_left _ _, max_le ht.le (min_le_right _ _)⟩
@@ -98,6 +99,12 @@ theorem select (h : W1Reference r t c B C) (ht : 0 < t) (he : Orthonormal ℝ e)
       continuousOn_const hu _ (hq z.1)
     simpa only [p, hfix (hq z.1)] using hv
   · simpa only [p,hfix (left_mem_Icc.mpr ht.le)] using h0
+
+theorem select (h : W1Reference r t c B C) (ht : 0 < t) (he : Orthonormal ℝ e)
+    (hF : BoundedDivergence F f e) (hk : IntegrableKernel K D)
+    (heq : FunctionFluxEquation K F r e σ t) :
+    ∃ p, SelectedDensity r p t c B (d * C) :=
+  h.select_of_balance ht (h.on_cover ht.le he hF hk heq) (h.mass ht.le heq)
 
 end W1Reference
 end JabinWang.Inviscid

@@ -70,6 +70,7 @@ import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
 import Checks.Axioms.Theorem1Stability
+import Checks.Axioms.Theorem1Energy
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -210,6 +211,14 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.theorem1_energy &&
+      roots.contains ``JabinWang.theorem1_weak_uniqueness &&
+      roots.contains ``JabinWang.theorem1_sobolev_uniqueness &&
+      roots.contains ``JabinWang.theorem1_weak_limit &&
+      roots.contains ``JabinWang.theorem1_weak_continuous_limit &&
+      roots.contains ``JabinWang.Checks.VacuumShear.no_positive_slab &&
+      roots.contains ``JabinWang.Checks.VacuumShear.line_uniqueness &&
+      roots.contains ``JabinWang.Checks.VacuumShear.line_limit &&
       roots.contains ``JabinWang.integrable_kernel_uniqueness &&
       roots.contains ``JabinWang.theorem2_weak_uniqueness &&
       roots.contains ``JabinWang.theorem2_energy &&

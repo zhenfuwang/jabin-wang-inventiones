@@ -348,6 +348,68 @@ uses a field outside $L^2$, a nonzero line interaction and evolving
 heat profiles. It bounds the same entropy from both sides with a
 quadratic factor in the diffusivity gap.
 
+#### First order comparison with vacuum
+
+[theorem1_energy](JabinWang/Theorem1Energy.lean) is a separate estimate
+for two given solutions of the reference equation (2). It uses the two
+negative Sobolev assumptions of Theorem 1 and bounded divergence of $F$.
+The densities may vanish. Each solution only needs the compact flux
+identity and [one bounded spatial derivative](JabinWang/InviscidSobolev.lean).
+A [single Sobolev exponent](JabinWang/SingularSobolev.lean) in the paper's
+hypothesis implies these bounds.
+
+Write $u,v$ for the continuous representatives and $\tau,\sigma$ for
+their diffusivities, with $\tau>0$. Write $B'$ for the bound on $|v|$
+and $G,G'$ for bounds on each coordinate derivative of $u,v$.
+The selection argument uses $G=dC$ and $G'=dC'$ if the original
+weak derivative bounds are $C,C'$. Set
+$$
+ E(t)=\int |u_t-v_t|^2,\qquad
+ J(t)=\int_0^t\int |\nabla u_s-\nabla v_s|^2\,ds .
+$$
+Use $k=\|K\|_{\dot W^{-1,\infty}}$ and
+$l=\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$. For $0<\alpha\le\tau$ put
+$$
+ a=dG'k+B'l,\qquad
+ L=\|\operatorname{div}F\|_\infty+dGl+da^2/\alpha .
+$$
+[SingularFlow.compare](JabinWang/SingularComparison.lean) proves that
+one pair of representatives satisfies the following bound for every
+such $\alpha$ and every $t\in[0,T]$.
+$$
+ E(t)+2(\tau-\alpha)J(t)\le e^{Lt}E(0)+
+  R_L(t)\,d\frac{(\sigma-\tau)^2}{\alpha}(G')^2 .
+$$
+Use $\alpha=\tau$ to bound the density error or $\alpha=\tau/2$
+to retain $\tau J(t)$. The [gradient integral](JabinWang/SingularTrace.lean)
+is finite and agrees at every time with that of the original weak gradients.
+The bound on the original densities holds almost everywhere in time,
+and everywhere for continuous inputs.
+
+The [selection](JabinWang/SingularFlux.lean) needs only the negative
+norm of $K$. [Spatial smoothing](JabinWang/SingularDivergence.lean)
+identifies the weak divergence on Lipschitz slices. Testing the
+[averaged equations](JabinWang/SingularBalance.lean) gives the time
+balance for $E$. [Absorbing the interaction difference](JabinWang/SingularInteraction.lean)
+into the [diffusion](JabinWang/SingularDiffusion.lean) yields the
+[derivative estimate](JabinWang/SingularRate.lean).
+
+* `theorem1_weak_uniqueness` gives equality for common initial data and
+  the same positive diffusivity. `theorem1_sobolev_uniqueness` specializes
+  this to the paper's Sobolev class without a positive density floor.
+* `theorem1_weak_limit` gives uniform convergence of the selected densities
+  and strong space-time $L^2$ convergence of their gradients as the
+  viscosities tend to a positive limit. The first order bounds must be
+  uniform and the initial densities must converge in $L^2$.
+* The [line interaction check](Checks/VacuumLine.lean) has no integrable
+  kernel representative, an external velocity outside $L^2$ and initial
+  data $1+\cos(2\pi x_2)$. No uniform positive lower bound holds even
+  almost everywhere on the time slab. The convolution at the origin
+  is $e^{-4\pi^2\tau t}$.
+
+These comparisons concern the reference equation only. The propagation
+of chaos estimate below uses a positive reference density.
+
 #### Comparison through a common particle law
 
 `theorem1_stability_by_existence` uses [Proposition 1](JabinWang/ReferenceParticles.lean)
