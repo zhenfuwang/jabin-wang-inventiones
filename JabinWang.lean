@@ -20,6 +20,13 @@ import JabinWang.PartitionRate
 import JabinWang.PairedWords
 import JabinWang.PartitionLower
 import JabinWang.PartitionLimit
+import JabinWang.EntropyTilt
+import JabinWang.TiltedEnvelope
+import JabinWang.TiltedPairs
+import JabinWang.PopulationEntropy
+import JabinWang.DeviationMinimum
+import JabinWang.Deviation
+import JabinWang.BoundedDeviation
 import JabinWang.EmpiricalTest
 import JabinWang.EmpiricalTrace
 import JabinWang.EmpiricalChaos

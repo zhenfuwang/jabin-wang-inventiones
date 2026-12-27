@@ -7,7 +7,8 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
 The project covers the [existence and estimates in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
-[Proposition 2](#proposition-2-and-weak-ld-kernels), Lemmas 6–11 and the exponential estimates in
+[Proposition 2](#proposition-2-and-weak-ld-kernels),
+[Proposition 3](#section-22-and-proposition-3), Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
 follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Compact.lean)
@@ -2318,6 +2319,119 @@ lake env lean Examples/UnboundedField.lean
 lake env lean Examples/UniformReference.lean
 ```
 
+## Section 2.2 and Proposition 3
+
+[**`proposition3`**](JabinWang/Proposition3.lean) gives the universal
+constants $C_1=4$ and $C_2=\sqrt{2}$. For any probability law $\mu$,
+$N>0$ and measurable test $|\varphi|\le1$ almost everywhere for $\mu$,
+
+$$
+\mathbb E_{\mu^{\otimes N}}
+\exp\left(\frac{N}{4}(\mu_N(\varphi)-\mu(\varphi))^2\right)
+\le\sqrt{2}.
+$$
+
+The proof combines Hoeffding's lemma, independence and
+[a Gaussian integral](JabinWang/GaussianMoment.lean). The sampling law
+determines which representatives of the test are equivalent. This
+matters for atomic laws. [The empirical measure](JabinWang/Empirical.lean)
+counts repeated observations with their multiplicities.
+
+[**`theorem4_empirical`**](JabinWang/Partition.lean) expresses Theorem 4
+as the bound on $Z_N$ in (27). A measurable interaction is integrable
+against each empirical product law. All $N^2$ ordered pairs enter.
+If two kernels agree almost everywhere under $\mu\otimes\mu$ and one
+adds $a$ to the diagonal almost everywhere under $\mu$, then
+[the partition function gains a factor $e^a$](JabinWang/EmpiricalDiagonal.lean).
+For an atomless law on $\mathbb R$, the [diagonal example](Checks/Empirical.lean)
+is doubly centered and gives $Z_N=e^a$ at every positive particle count.
+
+### The large deviation minimum
+
+[**`theorem4_deviation`**](JabinWang/Deviation.lean) proves $m_0=0$
+and uniqueness of the minimizer under the row hypotheses of Theorem 4.
+The infimum is over **all probability measures**. In
+[`deviationFunctional`](JabinWang/DeviationMinimum.lean) the value
+is $+\infty$ whenever $D(\nu\mid\mu)$ is infinite. At finite
+entropy [the envelope is integrable](JabinWang/TiltedEnvelope.lean)
+under $\nu$, and double cancellation gives
+
+$$
+\Phi(\nu)=\int K\,d\nu^{\otimes 2}
+=\int K(x,y)\,(\nu-\mu)(dx)\,(\nu-\mu)(dy).
+$$
+
+The [product law comparison](JabinWang/PopulationEntropy.lean)
+bounds $|\Phi(\nu)|$ by $8e^2B\,D(\nu\mid\mu)$. The proof applies
+the particle entropy inequality to independent samples from $\nu$,
+keeps the [diagonal correction](JabinWang/TiltedPairs.lean), and
+passes to the limit. Theorem 4's smallness hypothesis gives $8e^2 B<1$.
+
+For a bound $|K|\le B$ almost everywhere under $\mu^{\otimes 2}$,
+[two applications of Pinsker](JabinWang/BoundedDeviation.lean)
+give $|\Phi(\nu)|\le 2B\,D(\nu\mid\mu)$. This proves $m_0=0$
+for $B\le 1/2$ and uniqueness for $B<1/2$.
+[Changing the kernel on an atomless diagonal](Checks/Deviation.lean)
+can change every $Z_N$ while leaving this minimum unchanged.
+
+### A quantitative limit in (27)
+
+[**`theorem4_partition_limit`**](JabinWang/PartitionLimit.lean) gives
+an additional consequence of the hypotheses of Theorem 4. The paper
+discusses the limit in Section 2.2. The proof here uses the word
+expansion, with no continuity assumption on the interaction. It also
+works with an envelope $g$ of growth coefficient $B$ whenever
+$r=4e^2B<1$.
+
+For order $p$, let $P_p$ consist of pairs of words $I,J$ of length
+$p$ on $p$ labels such that each label occurs exactly twice among the
+$2p$ endpoints. A self-interaction uses two endpoints. With independent
+$X_i$ of law $\mu$, the series below converges absolutely.
+
+$$
+Z_\infty=\sum_{p\ge0}\frac{1}{(p!)^2}
+\sum_{(I,J)\in P_p}\mathbb E\!\left[\prod_{j=1}^p
+K(X_{I_j},X_{J_j})\right],
+\qquad
+|Z_N-Z_\infty|\le\frac{2+2r+8r^2}{N(1-r)^3}.
+$$
+
+- [Group words by their support](JabinWang/WordIntegral.lean).
+  Double cancellation leaves at most $p$ labels. The contribution
+  using $q$ labels has a factor $\binom Nq$ from choosing the labels.
+- [Control the lower orders](JabinWang/SupportScale.lean) by comparing
+  binomial coefficients at $N$ and $2p^2+1$. In the leading order,
+  full support forces [a pairing](JabinWang/PairedWords.lean).
+  The two factorials come from the Taylor expansion and the
+  ordering of the labels.
+- [Integrate the signed exponential series](JabinWang/PartitionSeries.lean).
+  The [error at order $p$](JabinWang/PartitionCoefficient.lean) is at
+  most $(6p^2+2)r^p/N$. [Summing it](JabinWang/PartitionRate.lean)
+  gives the displayed bound.
+- [Jensen's inequality](JabinWang/PartitionLower.lean) gives
+  $Z_N,Z_\infty\ge\exp(\int K(x,x)\,d\mu(x))$.
+  [The diagonal calculation](Checks/Partition.lean) verifies that the
+  pairing series recovers $e^a$ for the atomless example above.
+
+### An empirical consequence of Theorem 1
+
+[**`corollary1_empirical`**](JabinWang/EmpiricalChaos.lean) gives uniform
+convergence for bounded empirical tests under the hypotheses of
+Corollary 1 without symmetry. In detail, [the entropy inequality](JabinWang/EmpiricalTest.lean)
+and Proposition 3 give
+
+$$
+\sup_{|\varphi|\le1}
+\mathbb E_{\rho_N}\left[(\mu_N(\varphi)-\bar\rho(\varphi))^2\right]
+\le 4\left(H_N+\frac{\log\sqrt{2}}{N}\right).
+$$
+
+The test is deterministic and may vary with time and $N$. The supremum
+over tests is outside the expectation. [The closed interval supremum](JabinWang/EmpiricalTrace.lean)
+equals the original essential supremum in time for finite initial
+entropy. The bound $H_N\le C/N$ gives a uniform mean square rate of
+$4(C+\log\sqrt{2})/N$.
+
 ## Theorem 2 and vanishing viscosity
 
 ### Weak Sobolev data for both classes of kernels
@@ -2716,91 +2830,6 @@ function `Fin p → Fin q`. A label is a singleton when its fiber has cardinalit
 one. Each label used by an effective word occupies at least two positions,
 so the support has size at most $\lfloor p/2\rfloor$. The final bound in
 (49) uses real powers and also covers odd lengths.
-
-## Section 2.2 and Proposition 3
-
-[**`proposition3`**](JabinWang/Proposition3.lean) gives the universal
-constants $C_1=4$ and $C_2=\sqrt{2}$. For any probability law $\mu$,
-$N>0$ and measurable test $|\varphi|\le1$ almost everywhere for $\mu$,
-
-$$
-\mathbb E_{\mu^{\otimes N}}
-\exp\left(\frac{N}{4}(\mu_N(\varphi)-\mu(\varphi))^2\right)
-\le\sqrt{2}.
-$$
-
-The proof combines Hoeffding's lemma, independence and
-[a Gaussian integral](JabinWang/GaussianMoment.lean). The sampling law
-determines which representatives of the test are equivalent. This
-matters for atomic laws. [The empirical measure](JabinWang/Empirical.lean)
-counts repeated observations with their multiplicities.
-
-[**`theorem4_empirical`**](JabinWang/Partition.lean) expresses Theorem 4
-as the bound on $Z_N$ in (27). A measurable interaction is integrable
-against each empirical product law. All $N^2$ ordered pairs enter.
-If two kernels agree almost everywhere under $\mu\otimes\mu$ and one
-adds $a$ to the diagonal almost everywhere under $\mu$, then
-[the partition function gains a factor $e^a$](JabinWang/EmpiricalDiagonal.lean).
-For an atomless law on $\mathbb R$, the [diagonal example](Checks/Empirical.lean)
-is doubly centered and gives $Z_N=e^a$ at every positive particle count.
-
-### A quantitative limit in (27)
-
-[**`theorem4_partition_limit`**](JabinWang/PartitionLimit.lean) gives
-an additional consequence of the hypotheses of Theorem 4. The paper
-discusses the limit in Section 2.2. The proof here uses the word
-expansion, with no continuity assumption on the interaction. It also
-works with an envelope $g$ of growth coefficient $B$ whenever
-$r=4e^2B<1$.
-
-For order $p$, let $P_p$ consist of pairs of words $I,J$ of length
-$p$ on $p$ labels such that each label occurs exactly twice among the
-$2p$ endpoints. A self-interaction uses two endpoints. With independent
-$X_i$ of law $\mu$, the series below converges absolutely.
-
-$$
-Z_\infty=\sum_{p\ge0}\frac{1}{(p!)^2}
-\sum_{(I,J)\in P_p}\mathbb E\!\left[\prod_{j=1}^p
-K(X_{I_j},X_{J_j})\right],
-\qquad
-|Z_N-Z_\infty|\le\frac{2+2r+8r^2}{N(1-r)^3}.
-$$
-
-- [Group words by their support](JabinWang/WordIntegral.lean).
-  Double cancellation leaves at most $p$ labels. The contribution
-  using $q$ labels has a factor $\binom Nq$ from choosing the labels.
-- [Control the lower orders](JabinWang/SupportScale.lean) by comparing
-  binomial coefficients at $N$ and $2p^2+1$. In the leading order,
-  full support forces [a pairing](JabinWang/PairedWords.lean).
-  The two factorials come from the Taylor expansion and the
-  ordering of the labels.
-- [Integrate the signed exponential series](JabinWang/PartitionSeries.lean).
-  The [error at order $p$](JabinWang/PartitionCoefficient.lean) is at
-  most $(6p^2+2)r^p/N$. [Summing it](JabinWang/PartitionRate.lean)
-  gives the displayed bound.
-- [Jensen's inequality](JabinWang/PartitionLower.lean) gives
-  $Z_N,Z_\infty\ge\exp(\int K(x,x)\,d\mu(x))$.
-  [The diagonal calculation](Checks/Partition.lean) verifies that the
-  pairing series recovers $e^a$ for the atomless example above.
-
-### An empirical consequence of Theorem 1
-
-[**`corollary1_empirical`**](JabinWang/EmpiricalChaos.lean) gives uniform
-convergence for bounded empirical tests under the hypotheses of
-Corollary 1 without symmetry. In detail, [the entropy inequality](JabinWang/EmpiricalTest.lean)
-and Proposition 3 give
-
-$$
-\sup_{|\varphi|\le1}
-\mathbb E_{\rho_N}\left[(\mu_N(\varphi)-\bar\rho(\varphi))^2\right]
-\le 4\left(H_N+\frac{\log\sqrt{2}}{N}\right).
-$$
-
-The test is deterministic and may vary with time and $N$. The supremum
-over tests is outside the expectation. [The closed interval supremum](JabinWang/EmpiricalTrace.lean)
-equals the original essential supremum in time for finite initial
-entropy. The bound $H_N\le C/N$ gives a uniform mean square rate of
-$4(C+\log\sqrt{2})/N$.
 
 ## Theorem 3 and Section 4
 
