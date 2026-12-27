@@ -134,6 +134,12 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.EntropyDeficit
+import JabinWang.JointScorePrefix
+import JabinWang.ReversibleInteraction
+import JabinWang.ReversibleTesting
+import JabinWang.ReversibleFreeEnergy
+import JabinWang.ReversibleEvolution
 import JabinWang.VortexStability
 import JabinWang.FluidMeanConservation
 import JabinWang.FluidFrame

@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.Reversible
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -220,6 +221,17 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.entropy_deficit,
+    ``JabinWang.entropy_deficit_sq,
+    ``JabinWang.ParticleTestingData.jointScore,
+    ``JabinWang.JointScore.laplacian,
+    ``JabinWang.forceSquare_integral,
+    ``JabinWang.ReversibleInteraction.equation,
+    ``JabinWang.ReversibleInteraction.stationary_test,
+    ``JabinWang.ReversibleInteraction.production,
+    ``JabinWang.ReversibleInteraction.free_energy,
+    ``JabinWang.Proposition1Solution.free_energy,
+    ``JabinWang.Proposition1Solution.uniform_energy,
     ``JabinWang.SmoothReference.w1Reference_of_le,
     ``JabinWang.CenteredMode.statistic_comparison,
     ``JabinWang.CenteredMode.tensor_observation,

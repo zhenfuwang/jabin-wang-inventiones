@@ -579,6 +579,38 @@ strictly negative integrated divergence at every positive time.
 Every [one-particle marginal](Checks/GibbsMarginal.lean) is exactly
 uniform. Hence the positive entropy measures correlations between particles.
 
+#### Free energy along a reversible particle evolution
+
+Assume $F=0$ and that the empirical drift is the gradient of a smooth
+periodic [potential $U$ on configuration space](JabinWang/ReversibleInteraction.lean).
+Write $P_s$ for the joint law with density $p_s$, $H(s)=\int p_s\log p_s$
+for the total entropy and $u$ for the score extended by zero on the
+vacuum. At diffusivity $\tau>0$, the [solution from Proposition 1](JabinWang/ReversibleEvolution.lean)
+satisfies, for every $s\in[0,T]$,
+$$
+\tau H(s)-\mathbb E_{P_s}U
++\int_0^s\mathbb E_{P_r}|\tau u-\nabla U|^2\,dr
+\le \tau H(0)-\mathbb E_{P_0}U.
+$$
+The [weak equation tested on $U$](JabinWang/ReversibleTesting.lean)
+evaluates the interaction as the integrated squared force.
+[Integration by parts](JabinWang/JointScorePrefix.lean) identifies
+the Laplacian pairing with the integrated divergence in (8).
+[Completing the square](JabinWang/ReversibleFreeEnergy.lean) then
+gives the inequality using the original weak gradient. No regularity
+of $p_s$ at either endpoint is needed for the integration by parts.
+
+With uniform initial data and $\int U=0$ this gives
+$0\le\tau H(s)\le\mathbb E_{P_s}U$. A complementary
+[lower estimate](JabinWang/EntropyDeficit.lean) controls decreases in
+nonnegative observables. For $f\ge0$ with finite second moment under
+the reference probability $\mu$, a density $p$ of finite entropy and
+$\int pf\,d\mu\le\int f\,d\mu$,
+$$
+\left(\int (1-p)f\,d\mu\right)^2
+\le 4\left(\int f^2\,d\mu\right)\left(\int p\log p\,d\mu\right).
+$$
+
 #### A nonstationary reference and a singular force
 
 For a [smooth positive periodic density](JabinWang/SmoothReference.lean),
