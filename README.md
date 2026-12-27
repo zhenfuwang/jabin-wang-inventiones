@@ -1568,6 +1568,21 @@ circulation $1/a$ for a common $a>0$. The empirical vorticity has
 mean-square error at most $C/N$ against every measurable test bounded
 in absolute value by one, uniformly on $[0,T]$.
 
+[**`Fluid.Equation5.particle_estimates`**](JabinWang/FluidEstimator.lean)
+uses the same particle laws to compare the empirical velocity
+$u^N(x)=N^{-1}\sum_j K_{1/a}(x-X_j)$ with $u(t,x)$. For each
+component $i$ and the same class of tests,
+
+$$
+\mathbb E_{\rho_N(t)}\left|\int_{\mathbb T^2}(u_i^N-u_i(t))\psi\right|^2
+\le (1+\|K_{1,i}\|_1)^2 C/N.
+$$
+
+The [integrated kernel](JabinWang/FluidProbe.lean) gives a bounded,
+mean-zero test on the vortex locations. This order of integration
+matters because the kernel is singular and the components have infinite
+second moment under the uniform law.
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).
