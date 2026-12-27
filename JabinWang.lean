@@ -134,6 +134,11 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.PeriodicWaves
+import JabinWang.PeriodicProductRule
+import JabinWang.LogSinePotential
+import JabinWang.LogSineLaplacian
+import JabinWang.LogSineGradient
 import JabinWang.PeriodicConcentration
 import JabinWang.DiracObstruction
 import JabinWang.KellerSegel

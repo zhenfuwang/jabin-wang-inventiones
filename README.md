@@ -1593,6 +1593,31 @@ at a quarter period. With a uniform particle law and an external shear
 outside $L^2$, both formulations give the relative entropy bound at every
 time on the closed interval.
 
+#### A bounded gradient potential without a Lipschitz representative
+
+[**`LogSine.counterexample`**](JabinWang/LogSineGradient.lean) checks
+the necessity claim in the gradient-flow paragraph of Section 1.3.
+Both negative Sobolev hypotheses hold for a gradient whose potential
+has no Lipschitz periodic representative. Thus Lipschitz regularity is
+sufficient here, and the proposed converse fails in dimension two.
+
+On the centered square put $L(x)=\log |x|$, $k=2\pi$ and
+$\psi(x)=L(x)\sin(kx_1)$, with the value zero at the origin.
+The [potential](JabinWang/LogSinePotential.lean) is bounded. Its weak
+gradient is $A+kL\cos(kx_1)e_1$, where
+$A=\sin(kx_1)\nabla L$ is bounded. If the horizontal component were
+essentially bounded, then both $L\sin(kx_1)$ and $L\cos(kx_1)$ would be
+essentially bounded, contradicting the unboundedness of $L$.
+
+For the divergence, the [horizontal derivative](JabinWang/LogSineLaplacian.lean)
+of $L\cos(kx_1)$ has zero mean and uniformly bounded absolute integrals
+along vertical lines. The coordinate construction supplies a bounded
+potential for this term. The identities use the [weak product
+rule](JabinWang/PeriodicProductRule.lean) on the torus, including the
+seams. [A particle application](Checks/LogSineChaos.lean) starts from
+uniform product data with positive viscosity. It gives the $O(1/N)$
+entropy estimate and convergence of all marginals of order $o(N)$.
+
 #### The Patlak–Keller–Segel obstruction
 
 [**`KellerSegel.obstruction`**](JabinWang/KellerSegelDivergence.lean)
