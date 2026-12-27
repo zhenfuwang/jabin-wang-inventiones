@@ -1436,6 +1436,27 @@ weak derivatives and hence a bounded representative. This contradicts
 This distinction explains the role of the general interaction estimate
 from Theorem 4 even for a divergence-free velocity.
 
+[**The square-lattice correction**](JabinWang/GreenCR.lean) constructs
+$R$ satisfying every correction hypothesis, for each pole coefficient
+$\alpha$. Write $z=x_1+i x_2$, $L(z)=\pi\cot(\pi z)$ and put
+
+$$
+S(z)=\sum_{n\ge1}\big(L(z+ni)+\pi i\big),\qquad
+G(z)=L(z)+S(z)-S(-z)+2\pi i\,\operatorname{Im} z .
+$$
+
+[Removing the simple pole](JabinWang/GreenPole.lean) and bounding the
+[vertical series](JabinWang/GreenImages.lean) by a geometric majorant
+show that $G(z)-1/z$ is smooth near the whole closed square. The
+[vertical shift](JabinWang/GreenProfile.lean) changes the meromorphic
+part by $-2\pi i$, canceled by the affine term. The resulting
+[velocity](JabinWang/GreenCorrection.lean)
+$\alpha(\operatorname{Im}G,\operatorname{Re}G)$ is odd, mean zero,
+periodic in both directions and [smooth off the lattice](JabinWang/GreenSquare.lean).
+Only the extension of $R$ outside the square uses a cutoff. The
+Cauchy–Riemann equations give divergence zero and curl $-2\pi\alpha$
+for $R$ throughout the square.
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).

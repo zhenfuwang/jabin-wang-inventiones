@@ -134,6 +134,12 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.GreenPole
+import JabinWang.GreenImages
+import JabinWang.GreenProfile
+import JabinWang.GreenSquare
+import JabinWang.GreenCorrection
+import JabinWang.GreenCR
 import JabinWang.IncompressibleChaos
 import JabinWang.VortexChaos
 import JabinWang.MeanChaos

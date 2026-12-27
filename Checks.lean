@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.GreenCorrection
 import Checks.Axioms.InitialChaos
 import Checks.Axioms.DistinguishedPair
 import Checks.Axioms.MeanChaos
@@ -189,6 +190,9 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.SquareGreen.correction_curl &&
+      roots.contains ``JabinWang.SquareGreen.isCorrection &&
+      roots.contains ``JabinWang.SquareGreen.kernel_divergence &&
       roots.contains ``JabinWang.proposition3_subcritical &&
       roots.contains ``JabinWang.theorem3_subcritical &&
       roots.contains ``JabinWang.FairSign.empirical_bound_iff &&
