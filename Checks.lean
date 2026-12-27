@@ -69,6 +69,7 @@ import Checks.Axioms.Proposition1
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem1Stability
+import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
 import Checks.Axioms.TaylorGreenRates
@@ -208,6 +209,12 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.RelativeFlow.identity &&
+      roots.contains ``JabinWang.NegSobolev.convolution_gap &&
+      roots.contains ``JabinWang.RelativeFlow.comparison &&
+      roots.contains ``JabinWang.theorem1_reference_bound &&
+      roots.contains ``JabinWang.Checks.RelativeShear.comparison &&
+      roots.contains ``JabinWang.Checks.RelativeShear.uniqueness &&
       roots.contains ``JabinWang.SquareGreen.Equation4.stability &&
       roots.contains ``JabinWang.SquareGreen.Equation4.unique &&
       roots.contains ``JabinWang.entropy_quadratic &&

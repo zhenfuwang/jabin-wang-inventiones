@@ -1,8 +1,8 @@
 import JabinWang.ReferenceParticles
-import JabinWang.ReferenceUniqueness
+import JabinWang.RelativeStability
 
 /-!
-# Reference stability and uniqueness from Theorem 1 and Proposition 1
+# Reference stability and uniqueness for Theorem 1
 -/
 
 namespace JabinWang
@@ -40,12 +40,10 @@ theorem theorem1_stability_of_particles (hse : CompactFluxEquation κ F s a σ T
   obtain ⟨v,hv⟩ := theorem1_quadratic_uniform hT hb a hk hd hF hs hq hse
   exact ⟨u,v,hu,hv,hu.stability_of_particles hv hT hτ hpos hν hsol h0⟩
 
-variable (hbound : MemLp F ∞ (torusVolume d))
-include hbound
-
 /-- For bounded F construct the common sequence from the first initial
 law. The comparison constant itself is independent of F and div F. -/
-theorem theorem1_stability (hse : CompactFluxEquation κ F s a σ T) :
+theorem theorem1_stability_by_existence (hbound : MemLp F ∞ (torusVolume d))
+    (hse : CompactFluxEquation κ F s a σ T) :
     ∃ u v, QuadraticTheorem1 r u a F f κ T τ c P ∧ QuadraticTheorem1 s v a F f κ T σ b Q ∧
       ∀ t ∈ Icc 0 T, densityKL (torusVolume d) (u t) (v t) ≤
         stabilityBound κ τ σ b (FirstOrder.size s T) t
@@ -56,6 +54,30 @@ theorem theorem1_stability (hse : CompactFluxEquation κ F s a σ T) :
   exact ⟨u,v,hu,hv,hu.stability_of_particles hv hT hτ (fun _ _ => hτ)
     tendsto_const_nhds hsol h0⟩
 
+/-- Direct comparison from the two PDEs. The first inequality keeps
+the exact time integral of the diffusivity error. The second recovers
+the common particle estimate. -/
+theorem theorem1_reference_bound (hse : CompactFluxEquation κ F s a σ T) :
+    ∃ u v, QuadraticTheorem1 r u a F f κ T τ c P ∧ QuadraticTheorem1 s v a F f κ T σ b Q ∧
+      ∀ t ∈ Icc 0 T,
+        let D := densityKL (torusVolume d) (r 0) (s 0)
+        let B := RelativeFlow.bound κ τ σ b (FirstOrder.size s T) t D
+        densityKL (torusVolume d) (u t) (v t) ≤ B ∧
+          B ≤ stabilityBound κ τ σ b (FirstOrder.size s T) t D := by
+  obtain ⟨u,hu⟩ := theorem1_quadratic_uniform hT hc a hk hd hF hr hp heq
+  obtain ⟨v,hv⟩ := theorem1_quadratic_uniform hT hb a hk hd hF hs hq hse
+  exact ⟨u,v,hu,hv,RelativeFlow.comparison hu hv hT hτ a.orthonormal hk hd hF hp hq⟩
+
+/-- The particle stability bound for regular solutions holds with the
+same bounded divergence assumption on F as in Theorem 1. -/
+theorem theorem1_stability (hse : CompactFluxEquation κ F s a σ T) :
+    ∃ u v, QuadraticTheorem1 r u a F f κ T τ c P ∧ QuadraticTheorem1 s v a F f κ T σ b Q ∧
+      ∀ t ∈ Icc 0 T, densityKL (torusVolume d) (u t) (v t) ≤
+        stabilityBound κ τ σ b (FirstOrder.size s T) t
+          (densityKL (torusVolume d) (r 0) (s 0)) := by
+  obtain ⟨u,v,hu,hv,h⟩ := theorem1_reference_bound hT hτ hc hb a hk hd hF hr hp heq hs hq hse
+  exact ⟨u,v,hu,hv,fun t ht => (h t ht).1.trans (h t ht).2⟩
+
 /-- Uniqueness in the regular reference class. Arbitrary representatives
 agree almost everywhere. Continuous inputs agree up to both endpoints. -/
 theorem theorem1_uniqueness (hse : CompactFluxEquation κ F s a τ T)
@@ -64,7 +86,7 @@ theorem theorem1_uniqueness (hse : CompactFluxEquation κ F s a τ T)
     (ContinuousOn (Function.uncurry r) (Icc 0 T ×ˢ univ) →
       ContinuousOn (Function.uncurry s) (Icc 0 T ×ˢ univ) → EqOn r s (Icc 0 T)) := by
   obtain ⟨u,v,hu,hv,h⟩ :=
-    theorem1_stability hT hτ hc hb a hk hd hF hr hp heq hs hq hbound hse
+    theorem1_stability hT hτ hc hb a hk hd hF hr hp heq hs hq hse
   have he := hu.toReferenceVersion.uniqueness_of_bound hv.toReferenceVersion hT.le hinit h
   refine ⟨hu.toReferenceVersion.raw_eq hv.toReferenceVersion he, fun hr' hs' => ?_⟩
   exact (hu.eq_of_continuous hT hr' hu.agree).symm.trans

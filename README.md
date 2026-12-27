@@ -296,22 +296,63 @@ continuous reference obtained from the reference equation.
   value. [The parity example](Checks/ParityChaos.lean) gives
   $H_N(0)=(\log 2)/N$ with a vacuum of volume $1/2$.
 
-### Stability of the reference equation through a common particle law
+### Stability and uniqueness of the reference equation
 
 The following consequence compares two regular solutions of (2) with
 the same external field and interaction. Write $u,v$ for their continuous
 representatives and $\tau,\sigma$ for their diffusivities. Assume $\tau>0$.
-Let $b>0$ be the lower bound of the second solution and $G$ its first
-spatial derivative bound. With $D$ denoting the one-particle relative
-entropy and $A=$ `FirstOrder.quadraticGrowth κ τ b G`,
+Let $b>0$ be the lower bound of the second solution and $G$ the bound
+on both its density and gradient given by `FirstOrder.size`. Write $D$
+for the one-particle relative entropy. With
+$A=$ `FirstOrder.quadraticGrowth κ τ b G`,
 [theorem1_stability](JabinWang/Theorem1Stability.lean) proves
 $$
  D(u_t\mid v_t)\le e^{At}\left(D(u_0\mid v_0)
   +\frac{(\sigma-\tau)^2}{2\tau}(dG/b)^2 t\right),\qquad 0\le t\le T.
 $$
-The theorem uses [Proposition 1](JabinWang/ReferenceParticles.lean)
+Both stability and uniqueness use the same [bounded divergence
+assumption](#external-divergence-and-the-particle-current) as Theorem 1.
+They allow unbounded $F$ and require no particle family.
+
+#### Direct comparison
+
+[theorem1_reference_bound](JabinWang/Theorem1Stability.lean) gives a
+smaller upper bound. Write $L=G/b$ and put
+$$
+ a=\|\operatorname{div}K\|_{\dot W^{-1,\infty}}+
+ dL\|K\|_{\dot W^{-1,\infty}},\qquad
+ B=d(a^2/\tau+2La).
+$$
+With $R_B(t)=(e^{Bt}-1)/B$ for $B>0$ and $R_0(t)=t$, it gives
+$$
+ D(u_t\mid v_t)\le e^{Bt}D(u_0\mid v_0)+
+ R_B(t)\frac{d(\sigma-\tau)^2}{2\tau}L^2 .
+$$
+The [time chain rule](JabinWang/TangentBalance.lean) integrates both
+endpoint tangent inequalities for the scalar relative entropy. It applies
+to the integrable time sources recovered from (2). After averaging over
+space, [testing both fluxes](JabinWang/RelativeIdentity.lean) with
+$\log(u/v)$ and $1-u/v$ cancels the common external field. The proof
+also tests the difference of the velocity divergences with $u-v$.
+The [convolution difference estimate](JabinWang/RelativeKernel.lean)
+uses the infimum over potentials and the sum of the $L^1$ norms of the
+coordinate derivatives of $u-v$. Each such norm is bounded by
+$$
+ \int u\,|\partial_j\log(u/v)|+L\|u-v\|_1 .
+$$
+The [coordinatewise estimate](JabinWang/RelativeProduction.lean)
+and Pinsker's inequality yield $D'\le BD+d(\sigma-\tau)^2 L^2/(2\tau)$
+almost everywhere. The [time integration](JabinWang/RelativeGronwall.lean)
+keeps both endpoints. The [shear check](Checks/RelativeShear.lean)
+uses a field outside $L^2$, a nonzero line interaction and evolving
+heat profiles. It bounds the same entropy from both sides with a
+quadratic factor in the diffusivity gap.
+
+#### Comparison through a common particle law
+
+`theorem1_stability_by_existence` uses [Proposition 1](JabinWang/ReferenceParticles.lean)
 to construct a particle family with initial law $u_0^{\otimes N}$.
-This step assumes $F\in L^\infty$. For an existing family,
+This construction assumes $F\in L^\infty$. For an existing family,
 `theorem1_stability_of_particles` only needs bounded divergence.
 Its positive diffusivities may converge to $\tau$ from either side,
 and its initial normalized entropy relative to $u_0$ need only tend to zero.
