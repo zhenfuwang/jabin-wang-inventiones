@@ -46,12 +46,30 @@ outside `propext`, `Classical.choice` and `Quot.sound` fails the test.
 
 ## Proposition 1 and the particle energy estimate
 
+[**`proposition1`**](JabinWang/Proposition1.lean) gives a single density
+and weak gradient for (6), (8), (9) and (10) when $N,T>0$ and
+$\sigma_N\ge\sigma>0$. The [chosen law](JabinWang/Proposition1Closed.lean)
+agrees with the prescribed initial density up to null sets. Its pairing
+with every bounded measurable observable is continuous. The weak equation
+on each prefix and the entropy inequalities hold at every time, including
+$T$. The product in (10) is defined for each pair. Its estimate holds
+on average for arbitrary data and for each pair for exchangeable data.
+
+[**`proposition1_exchangeable`**](JabinWang/Proposition1Symmetry.lean)
+constructs a symmetric solution for symmetric initial data. The
+[separation argument](JabinWang/ExistenceSymmetric.lean) averages the
+test over permutations before constructing the exponential trial density.
+It does not require uniqueness. The [singular interaction test](Checks/ParticleExistence.lean)
+uses an [exchangeable density](Checks/Parity.lean) taking the values
+zero and two on sets of equal volume. Its entropy is $\log 2$ for every
+positive particle count.
+
 [**`proposition1_exists`**](JabinWang/Proposition1Existence.lean)
 constructs a Definition 2 entropy solution from any measurable probability
 density $p$ on the product torus with finite entropy. Its time-zero value
 is exactly $p$. The theorem assumes $\sigma_N>0$, $F,\operatorname{div} F\in L^\infty$
 and $K,\operatorname{div} K\in\dot W^{-1,\infty}$. No smooth-kernel
-approximation of the solution is required. The preprint prints a
+approximation of the solution is required. The preprint states a
 strictly negative initial entropy in Proposition 1. Such a density
 cannot exist on a unit-volume torus. The finite-entropy formulation
 gives a nonvacuous statement.

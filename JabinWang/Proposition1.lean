@@ -1,0 +1,91 @@
+import JabinWang.Proposition1Closed
+import JabinWang.Proposition1Ten
+
+/-!
+# Proposition 1, existence with estimates (8), (9) and (10)
+-/
+
+namespace JabinWang
+open MeasureTheory Set
+open scoped ENNReal
+
+variable {N d : ℕ} {T σ σN : ℝ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {e : Fin d → E} {F : Cell d → E} {f : Cell d → ℝ} {κ : KernelDistribution d}
+  {p : (Fin N → Cell d) → ℝ}
+
+/-- The product exists for each pair. The normalized bound holds after
+averaging over the first label and for each individual pair under symmetry. -/
+structure ParticlePairBounds (p : (Fin N → Cell d) → ℝ) (ρ : ℝ → (Fin N → Cell d) → ℝ)
+    (κ : KernelDistribution d) (f : Cell d → ℝ) (σ s : ℝ)
+    (φ : ℝ → (Fin 2 → Cell d) → ℝ) : Prop where
+  product : ∀ a : Fin 2 ↪ Fin N, PairProduct (marginalLaw ρ s a) φ κ
+  average :
+    let R := 1 + s + fisherBudget N (logPairing (Measure.pi fun _ => torusVolume d) p p) κ f σ s
+    ∀ A : Fin N → (Fin 2 ↪ Fin N), (∀ i, A i 0 = i) →
+      (∑ i, pairKernelNorm (marginalLaw ρ s (A i)) φ κ) / N ≤ frobeniusNegativeNorm κ * R
+  individual : ExchangeableDensity (torusVolume d) p →
+    let R := 1 + s + fisherBudget N (logPairing (Measure.pi fun _ => torusVolume d) p p) κ f σ s
+    ∀ a : Fin 2 ↪ Fin N, pairKernelNorm (marginalLaw ρ s a) φ κ ≤ frobeniusNegativeNorm κ * R ∧
+      1 / frobeniusNegativeNorm κ * pairKernelNorm (marginalLaw ρ s a) φ κ ≤ R
+
+/-- One representative and one gradient witness serve for the whole
+closed interval and for all two-particle tests. -/
+structure Proposition1Solution (p : (Fin N → Cell d) → ℝ)
+    (ρ : ℝ → (Fin N → Cell d) → ℝ) (w : Fin N → ℝ × (Fin N → Cell d) → E)
+    (e : Fin d → E) (F : Cell d → E) (f : Cell d → ℝ) (κ : KernelDistribution d)
+    (σ σN T : ℝ) : Prop extends ClosedEntropySolution ρ w e F f κ σN T where
+  initial_law : ρ 0 =ᵐ[Measure.pi fun _ => torusVolume d] p
+  symmetric : ExchangeableDensity (torusVolume d) p →
+    ∀ s ∈ Icc 0 T, ExchangeableDensity (torusVolume d) (ρ s)
+  traces : ∃ B, ClosedTraces ρ ρ (fun _ _ => 1) T (fun _ => B)
+  limit : JointLimit ρ ρ T
+  equation_at : ∀ s ∈ Icc 0 T, ParticleEquationAt ρ ρ e F κ σN s
+  nine :
+    let m := Measure.pi (fun _ : Fin N => torusVolume d)
+    ∀ s ∈ Icc 0 T, DissipationAt ρ w e f κ σN s ∧
+      (∫ x, ρ s x * Real.log (ρ s x) ∂m) +
+        σN / 2 * (∑ i, ∫ z, ‖w i z‖ ^ 2 / ρ z.1 z.2 ∂(volume.restrict (Ioc 0 s)).prod m) ≤
+      (∫ x, p x * Real.log (p x) ∂m) +
+        N * s * frobeniusNegativeNorm (kernelDiv κ) ^ 2 / (2 * σ) + N * s * divergenceSize f
+  ten : ∀ {φ : ℝ → (Fin 2 → Cell d) → ℝ} {D : Fin d → ℝ → (Fin 2 → Cell d) → ℝ}
+    {M : ℝ → ℝ}, PairSobolev φ D M T → ∀ s ∈ Icc 0 T, ParticlePairBounds p ρ κ f σ s φ
+
+/-- Existence with the initial law prescribed up to volume-null sets.
+No measurability assumption is needed beyond normalization. -/
+theorem proposition1 (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (hb : MemLp F ∞ (torusVolume d))
+    (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
+    (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
+    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
+    ∃ ρ w, Proposition1Solution p ρ w e F f κ σ σN T := by
+  obtain ⟨ρ,w,h,hp,hx,htr,hl,heq⟩ := proposition1_closed hN hT hσ hle e hk hd hF hb hn hm h₀
+  let m := Measure.pi (fun _ : Fin N => torusVolume d)
+  have hi : absoluteKL m (ρ 0) ≠ ∞ := (densityKL_congr hp (ae_eq_refl _)).trans_ne h₀
+  have he : logPairing m (ρ 0) (ρ 0) = logPairing m p p := by
+    apply integral_congr_ae
+    filter_upwards [hp] with x hx' using congrArg (fun r => r * Real.log r) hx'
+  refine ⟨ρ,w,h,hp,hx,htr,hl,heq,?_,?_⟩
+  · intro _ s hs
+    have hu := h.finiteAt hi s hs
+    have ht := h.testing (hσ.trans_le hle) e.orthonormal hi h.nonneg h.mass
+    have hb' := ht.production hs hσ hle e.orthonormal hk hd hF hu.fisher hu.dissipation
+    dsimp only at hb'
+    rw [scoreEnergy_densityScore h.measurable h.nonneg] at hb'
+    refine ⟨hu, hb'.trans_eq ?_⟩
+    rw [he, productionRate, mul_add, ← mul_div_assoc, ← add_assoc]
+    rfl
+  intro φ D M hφ s hs
+  have hρ : EntropySolution ρ e F f κ σN T := ⟨w,h.toCompactEntropySolution⟩
+  obtain ⟨_,hp',ha⟩ := proposition1_ten_average hN hT hσ hle e hk hd hF hi hρ hφ hs
+  rw [he] at ha
+  refine ⟨hp',ha,fun hx' a => ?_⟩
+  have hsym : ExchangeableOn ρ T :=
+    (ae_restrict_mem measurableSet_Icc).mono fun t ht => hx hx' t ht
+  have hd' := (proposition1_ten hT hσ hle e hk hd hF hi hρ hsym hφ hs a).2
+  unfold logPairing at he
+  rw [he] at hd'
+  exact hd'
+
+end JabinWang
