@@ -74,6 +74,9 @@ import JabinWang.VortexSmooth
 import JabinWang.VortexSquare
 import JabinWang.VortexSkew
 import JabinWang.DualNorm
+import JabinWang.Theorem1Lorentz
+import JabinWang.LorentzTranslation
+import JabinWang.VortexLorentz
 import JabinWang.StripKernel
 import JabinWang.CollisionSize
 import JabinWang.DivergencePerturbation

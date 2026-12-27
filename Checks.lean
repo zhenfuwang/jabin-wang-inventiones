@@ -74,6 +74,7 @@ import Checks.Axioms.MarginalFisher
 import Checks.Axioms.Applications
 import Checks.Axioms.Vortex
 import Checks.Axioms.DualNorm
+import Checks.Axioms.Proposition2
 import Checks.Axioms.Remark5
 import Checks.Axioms.TransportMetric
 import Checks.Axioms.Functions
@@ -163,6 +164,11 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_gradient &&
       roots.contains ``JabinWang.potentialSize_iff_test_bound &&
       roots.contains ``JabinWang.NegSobolev.attained &&
+      roots.contains ``JabinWang.proposition2 &&
+      roots.contains ``JabinWang.proposition2_inverseDistance &&
+      roots.contains ``JabinWang.theorem1_lorentz &&
+      roots.contains ``JabinWang.theorem1_lorentz_functions &&
+      roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
       roots.contains ``JabinWang.theorem1_biot_savart_functions &&
       roots.contains ``JabinWang.Vortex.Correction.no_bounded_skew &&

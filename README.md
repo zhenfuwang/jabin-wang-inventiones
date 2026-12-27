@@ -7,7 +7,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
 The project covers the [estimates in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
-Lemmas 6–11 and the exponential estimates in
+[Proposition 2](#proposition-2-and-weak-ld-kernels), Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
 follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Compact.lean)
@@ -1275,6 +1275,55 @@ has a [strictly positive induced horizontal velocity](Checks/VortexMoment.lean)
 at a quarter period. With a uniform particle law and an external shear
 outside $L^2$, both formulations give the relative entropy bound at every
 time on the closed interval.
+
+### Proposition 2 and weak Ld kernels
+
+[**`proposition2`**](JabinWang/Proposition2.lean) proves that on the unit
+torus in dimension $d>1$, a zero-mean kernel in $L^{d,\infty}$ belongs to
+$\dot W^{-1,\infty}$. The input is the componentwise bound
+$\mu\{|K_i|\ge t\}\le (B/t)^d$ for every $t>0$. The scale $B$ can be
+any positive upper bound. The result also applies to the centered
+part of an arbitrary scalar or vector field and to centered absolute
+values.
+
+For $q=d/(d-1)$ the [layer-cake argument](JabinWang/LorentzDistribution.lean)
+gives $\int_S|K_i|\le q B\mu(S)^{1/q}$ on any measurable set $S$.
+The proof then uses only the following estimates and constructions.
+
+1. [Integration along coordinate lines](JabinWang/GridLine.lean) and
+   Mathlib's product inequality bound the [volume of a level set](JabinWang/GridLevel.lean)
+   by the cost of a smooth periodic test.
+2. [Disjoint derivative bands](JabinWang/LevelSums.lean) give a uniform
+   bound on the [sum of variations](JabinWang/LevelCosts.lean) of smooth
+   cutoffs. The [staircase estimate](JabinWang/LorentzPairing.lean) passes
+   to the limit as the mesh tends to zero.
+3. A [Poincaré estimate](JabinWang/TorusPoincare.lean) removes the
+   lower-order term. The dual criterion for Definition 1 produces the
+   potential. Its entrywise bound is $qB(2+C)$, with $C$ bounding the
+   derivative of a [fixed smooth step](JabinWang/LevelStep.lean).
+
+The [strong $L^d$ implication](JabinWang/StrongLd.lean) accepts almost
+everywhere measurable representatives. The [inverse-distance implication](JabinWang/InverseDistance.lean)
+uses the flat torus maximum metric. A bound $|K_i(x)|\,\mathrm{dist}(x,0)\le C$
+almost everywhere gives weak scale $2C$ for $C>0$. No value at the pole
+enters the estimate.
+
+[**`theorem1_weak_ld`**](JabinWang/Theorem1Lorentz.lean) takes this tail
+condition on the velocity and the original negative Sobolev hypothesis
+on its divergence. When both have weak $L^d$ densities, the
+[distributional identity](JabinWang/LorentzKernel.lean) implies the zero
+mean of the divergence. In this case `theorem1_lorentz` and
+`theorem1_lorentz_functions` supply the two forms of the entropy estimate.
+For finite initial entropy `lorentz_entropy_iff` also identifies their
+solution hypotheses.
+
+The [vortex check](Checks/LorentzVortex.lean) uses the weak $L^2$
+estimate even though the velocity has no second moment. In the
+[compressible example](Checks/LorentzCompression.lean) the horizontal
+component and the divergence are both outside $L^2$. In dimension one
+the [periodic reciprocal](Checks/LorentzEndpoint.lean) has a weak $L^1$
+tail and infinite absolute integral, illustrating why the integrability
+step requires $d>1$.
 
 ### Particle interactions in equations (6) and (8)
 
