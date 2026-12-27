@@ -1218,6 +1218,50 @@ norm exactly $1/2$](Checks/StripCollision.lean). The
 velocity, the equations for both laws and the positive relative entropy
 estimate against a moving reference in a singular shear.
 
+#### The viscous vortex interaction in (3)
+
+[**`theorem1_biot_savart` and `theorem1_biot_savart_functions`**](JabinWang/Theorem1Vortex.lean)
+apply Theorem 1 to the field on the centered square
+
+$$
+K(x)=\alpha\frac{(-x_2,x_1)}{x_1^2+x_2^2}+R(x).
+$$
+
+The [correction hypotheses](JabinWang/VortexCorrection.lean) require $C^1$
+regularity, matching normal components on opposite faces, zero divergence
+on the square and zero spatial mean. The mean fixes the normalization in
+Definition 1. Tangential jumps of the two terms can cancel. The singular
+term takes value zero at the pole. For finite initial entropy the two
+forms of Definition 2 are equivalent by `biotSavart_entropy_iff`.
+
+For each component the [integral along its own coordinate](JabinWang/VortexCircle.lean)
+is bounded in absolute $L^1$ norm by $\pi$ before scaling. Subtracting
+the mean along that coordinate gives a [bounded primitive](JabinWang/CoordinateAverage.lean).
+The remaining transverse mean admits the bounded-field construction.
+This yields the [negative Sobolev bound](JabinWang/BiotSavart.lean)
+$2(\pi|\alpha|+B)$ when $|R_i|\le B$, as well as potentials for the
+centered absolute values used to control ordinary pair integrals.
+[Integration by parts for the logarithmic stream](JabinWang/VortexDivergence.lean)
+gives distributional incompressibility, including the pole and the seams.
+
+For $\alpha\ne0$, [neither component belongs to $L^p$ for $p\ge2$](JabinWang/VortexSquare.lean).
+There is also [no bounded skew matrix potential](JabinWang/VortexSkew.lean).
+Indeed, its independent entry minus $\alpha\log|x|$ would have bounded
+weak derivatives and hence a bounded representative. This contradicts
+[essential unboundedness of the logarithm](JabinWang/VortexLog.lean).
+This distinction explains the role of the general interaction estimate
+from Theorem 4 even for a divergence-free velocity.
+
+The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
+velocity on the disk of radius $1/4$ and vanishes near the faces.
+Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).
+This example tests the singularity in (3) without imposing a Green
+function equation. A [moving heat profile](Checks/VortexHeat.lean)
+has a [strictly positive induced horizontal velocity](Checks/VortexMoment.lean)
+at a quarter period. With a uniform particle law and an external shear
+outside $L^2$, both formulations give the relative entropy bound at every
+time on the closed interval.
+
 ### Particle interactions in equations (6) and (8)
 
 The [space-time entropy solution](JabinWang/Theorem1Particle.lean)

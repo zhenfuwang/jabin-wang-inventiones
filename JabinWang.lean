@@ -69,6 +69,10 @@ import JabinWang.Theorem1Approximation
 import JabinWang.SmoothReferenceFlux
 import JabinWang.DivergenceFreeKernel
 import JabinWang.Theorem1Applications
+import JabinWang.Theorem1Vortex
+import JabinWang.VortexSmooth
+import JabinWang.VortexSquare
+import JabinWang.VortexSkew
 import JabinWang.StripKernel
 import JabinWang.CollisionSize
 import JabinWang.DivergencePerturbation
