@@ -35,6 +35,7 @@ import JabinWang.TensorObservation
 import JabinWang.EntropyFamily
 import JabinWang.Corollary1
 import JabinWang.GrowingMarginals
+import JabinWang.ClosedChaos
 import JabinWang.TensorDistance
 import JabinWang.Theorem1Functions
 import JabinWang.ParticleSquare

@@ -587,6 +587,36 @@ that particle alone. The [Gibbs example](Checks/GibbsChaos.lean)
 checks the rate with correlations. The [line distribution example](Checks/SingularChaos.lean)
 checks both conclusions with $\sigma_N=\sigma+1/N$.
 
+### The same representatives for both estimates and all marginals
+
+[**`theorem1_simultaneous`**](JabinWang/Simultaneous.lean) chooses one
+continuous reference for all particle counts and positive particle
+diffusivities. Each selected joint density satisfies (8) on the closed
+interval, the quadratic estimate, and the original estimate whenever
+$\sigma_N\ge\sigma$. The weak gradient is shared with the supplied law.
+For a sequence of systems use [`theorem1_family`](JabinWang/SelectedFamily.lean).
+
+With finite initial relative entropy, the [entropy supremum](JabinWang/TraceSupremum.lean)
+and the [marginal error supremum](JabinWang/TraceMarginal.lean) of these
+representatives on $[0,T]$ equal the corresponding essential suprema
+of the supplied laws. Neither equality requires symmetry. For the
+marginal error, choose the sign of the difference at a target time,
+then pass to that time with this fixed bounded test. This also works
+for a terminal cluster. [Exchangeability](JabinWang/TraceSymmetry.lean)
+almost everywhere in time passes to every selected slice. Thus
+`SelectedFamily.marginalKL` gives (12) at both endpoints as well.
+
+[`corollary1_closed` and `corollary1_closed_rate`](JabinWang/ClosedChaos.lean)
+give convergence and (13) with ordinary time suprema for these
+representatives. The [terminal label example](Checks/TerminalLabels.lean)
+explains the role of this selection. It uses the singular line kernel,
+uniform initial data and equal diffusivities. Changing a single label
+at the last time keeps every law normalized and preserves both
+Definition 2 and almost everywhere exchangeability. The assigned
+one-particle error stays bounded away from zero uniformly in $N$.
+The selected laws are exchangeable at every time and have zero
+marginal error at every order.
+
 ### Growing marginals and sharpness in Remark 4
 
 Under the rate hypotheses of Corollary 1, [`corollary1_growing`](JabinWang/GrowingMarginals.lean)

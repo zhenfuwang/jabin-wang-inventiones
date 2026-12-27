@@ -62,6 +62,7 @@ import Checks.Axioms.Repulsive
 import Checks.Axioms.MarginalKL
 import Checks.Axioms.Corollary1
 import Checks.Axioms.SharpChaos
+import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
