@@ -381,6 +381,46 @@ Its error eventually exceeds $B/N$ for each fixed $B$. The
 [singular shear test](Checks/QuadraticShear.lean) uses the line
 distribution with this sequence and two different reference densities.
 
+#### Sharpness of the quadratic error
+
+The [moving particle example](Checks/HeatTensors.lean) takes $K=0$
+and the [unbounded shear](Checks/Drift/Shear.lean) outside $L^2$.
+Both laws start at the same nonconstant product. The particle and
+reference marginals at time $s$ are $p_\tau$ and $p_\sigma$, where
+
+$$
+p_\tau(s,x)=1+a_\tau(s)\cos(2\pi x_2),\qquad
+a_\tau(s)=\tfrac12 e^{-4\pi^2 \tau s}.
+$$
+
+The [product rule](Checks/MovingProduct.lean) and
+[coordinate projections](Checks/TensorSolution.lean) lift the strong
+one-particle equation, valid almost everywhere, to the joint equation.
+[Testing the weak divergence](Checks/JointField.lean) gives the drift
+in (6). The [logarithmic test](Checks/MovingLog.lean) and
+[time integration](Checks/MovingDissipation.lean) prove equality in
+(8) for every time, including both endpoints.
+
+For $N\ge1$, [`particleKL_tensor`](JabinWang/TensorKL.lean)
+identifies the normalized entropy of two tensor powers with the
+one-particle entropy. This also holds for infinite entropy, by
+[freezing the other coordinates](JabinWang/TensorIntegral.lean).
+The [cosine observation](Checks/HeatObservation.lean) has mean
+$a_\tau(s)/2$ under $p_\tau(s)$. For $0<\tau,\sigma\le M$ the
+[observation bound](JabinWang/TensorObservation.lean) and the
+quadratic estimate give
+
+$$
+\frac{1}{2}\left(\frac{4\pi^2 s\,a_M(s)}{2}\right)^2(\sigma-\tau)^2
+\le H_N(s)\le \frac{L^2 s}{2\tau}(\sigma-\tau)^2.
+$$
+
+In particular, [`heatParticles_rate`](Checks/HeatRate.lean) sets
+$\sigma=1$ and $\tau=1\pm1/(2\sqrt N)$. At every fixed $s>0$
+the entropy lies between positive multiples of $1/N$, even though
+$H_N(0)=0$. The plus sign satisfies the ordering in Theorem 1.
+The example proves sharpness of the diffusivity dependence for $K=0$.
+
 ### Tests on the closed interval
 
 The result [`JabinWang.theorem1`](JabinWang/Theorem1Particle.lean) takes

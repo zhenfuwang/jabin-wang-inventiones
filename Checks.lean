@@ -48,6 +48,7 @@ import Checks.Axioms.Quadratic
 import Checks.Axioms.TerminalSlice
 import Checks.Axioms.SingularTheorem
 import Checks.Axioms.Heat
+import Checks.Axioms.Moving
 import Checks.Axioms.IntegrableKernel
 import Checks.Axioms.AbsoluteInteraction
 import Checks.Axioms.UnboundedInteraction

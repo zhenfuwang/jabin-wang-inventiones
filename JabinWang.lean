@@ -31,6 +31,7 @@ import JabinWang.Theorem1Closed
 import JabinWang.Theorem1Integral
 import JabinWang.QuadraticChaos
 import JabinWang.Noninteracting
+import JabinWang.TensorObservation
 import JabinWang.EntropyFamily
 import JabinWang.Corollary1
 import JabinWang.Theorem1Functions

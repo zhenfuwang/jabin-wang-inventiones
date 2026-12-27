@@ -17,7 +17,7 @@ open scoped ContDiff
 
 variable {N d : ℕ} {t : ℝ}
 
-private theorem uniform_support :
+theorem uniform_support :
     ∀ᵐ x ∂Measure.pi (fun _ : Fin N => torusVolume d), x ∈ Icc (0 : Fin N → Cell d) 1 := by
   have hcell : ∀ᵐ x ∂torusVolume d, x ∈ Icc (0 : Cell d) 1 := by
     unfold torusVolume
