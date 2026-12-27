@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Proposition1Nine
 import Checks.Axioms.Proposition1Ten
 import Checks.Axioms.AllReferences
+import Checks.Axioms.Endpoints
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform
@@ -141,6 +142,7 @@ run_cmd do
       roots := roots ++ data.constNames
       count := count + 1
   unless roots.contains ``JabinWang.theorem1_closed &&
+      roots.contains ``JabinWang.theorem1_endpoints &&
       roots.contains ``JabinWang.theorem1_integral &&
       roots.contains ``JabinWang.Examples.theorem1_uniform &&
       roots.contains ``JabinWang.Checks.heat_line_theorem1 do

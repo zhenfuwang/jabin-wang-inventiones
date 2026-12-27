@@ -33,6 +33,7 @@ import JabinWang.PairOperator
 import JabinWang.SmoothPair
 import JabinWang.UniformPair
 import JabinWang.AllReferences
+import JabinWang.EndpointSolution
 import JabinWang.Theorem1Integral
 import JabinWang.QuadraticChaos
 import JabinWang.Noninteracting

@@ -792,6 +792,44 @@ The [checks](Checks/Interior.lean) apply this construction to an
 unbounded shear and show that changing a terminal value alone cannot
 alter the limiting uniform law.
 
+#### The endpoint term in (6)
+
+[**`theorem1_endpoints`**](JabinWang/EndpointSolution.lean) starts with
+Definition 2 and finite initial entropy. For the same representative
+$q$ used in all reference comparisons it proves, for $0\le s<T$,
+
+$$
+\int q(s)\varphi(s) = \int \rho_N(0)\varphi(0)
++ \int_0^s\!\int \rho_N
+  \left(\partial_u \varphi + \sigma_N\Delta\varphi
+       + \sum_i F(x_i)\cdot\nabla_i\varphi\right)
++ \mathcal I_{K,s}(\varphi).
+$$
+
+The [formula](JabinWang/PrefixEquation.lean) allows every smooth
+space-time test periodic in the particle positions. It includes
+finiteness of the regular integral and convergence of the off-diagonal
+regularizations defining $\mathcal I_{K,s}$. The initial law and both
+space-time actions use the input density. Only the endpoint pairing
+uses $q$. Smooth stationary tests determine that law uniquely.
+
+At $s=T$ this formulation is [equivalent](JabinWang/CurrentEquation.lean)
+to $\int_0^T\!\int \rho_N |F(x_i)|<\infty$ for each label $i$.
+Necessity follows by isolating one coordinate and using sine and cosine
+tests. Under this condition every selected terminal law is the
+[essential limit](JabinWang/CurrentTraces.lean) and $q$ is continuous
+against all bounded measurable observables on $[0,T]$.
+
+Two sufficient conditions are $F\in L^{d+1}$, including the bounded
+case of Proposition 1, and a [bounded divergence potential for the
+centered speed](JabinWang/PotentialCurrent.lean). The latter argument
+also works for a majorant of the speed up to an additive constant.
+The [power estimate](JabinWang/PowerCurrent.lean) uses the Fisher
+bound for a single marginal. Neither condition enters the relative
+entropy bound. In the [inverse square root shear example](Checks/EndpointLabels.lean),
+a normalized density with a biased last slice satisfies Definition 2
+and fails the terminal formula. The selected law satisfies it.
+
 ### First-order interaction estimate
 
 The proof uses a different integration by parts for the matrix term.
