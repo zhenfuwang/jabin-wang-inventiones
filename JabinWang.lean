@@ -9,6 +9,17 @@ import JabinWang.GaussianMoment
 import JabinWang.Proposition3
 import JabinWang.Partition
 import JabinWang.EmpiricalDiagonal
+import JabinWang.PairRelabel
+import JabinWang.PairBlocks
+import JabinWang.WordIntegral
+import JabinWang.BinomialScale
+import JabinWang.SupportScale
+import JabinWang.PartitionCoefficient
+import JabinWang.PartitionSeries
+import JabinWang.PartitionRate
+import JabinWang.PairedWords
+import JabinWang.PartitionLower
+import JabinWang.PartitionLimit
 import JabinWang.EmpiricalTest
 import JabinWang.EmpiricalTrace
 import JabinWang.EmpiricalChaos

@@ -2744,6 +2744,45 @@ adds $a$ to the diagonal almost everywhere under $\mu$, then
 For an atomless law on $\mathbb R$, the [diagonal example](Checks/Empirical.lean)
 is doubly centered and gives $Z_N=e^a$ at every positive particle count.
 
+### A quantitative limit in (27)
+
+[**`theorem4_partition_limit`**](JabinWang/PartitionLimit.lean) gives
+an additional consequence of the hypotheses of Theorem 4. The paper
+discusses the limit in Section 2.2. The proof here uses the word
+expansion, with no continuity assumption on the interaction. It also
+works with an envelope $g$ of growth coefficient $B$ whenever
+$r=4e^2B<1$.
+
+For order $p$, let $P_p$ consist of pairs of words $I,J$ of length
+$p$ on $p$ labels such that each label occurs exactly twice among the
+$2p$ endpoints. A self-interaction uses two endpoints. With independent
+$X_i$ of law $\mu$, the series below converges absolutely.
+
+$$
+Z_\infty=\sum_{p\ge0}\frac{1}{(p!)^2}
+\sum_{(I,J)\in P_p}\mathbb E\!\left[\prod_{j=1}^p
+K(X_{I_j},X_{J_j})\right],
+\qquad
+|Z_N-Z_\infty|\le\frac{2+2r+8r^2}{N(1-r)^3}.
+$$
+
+- [Group words by their support](JabinWang/WordIntegral.lean).
+  Double cancellation leaves at most $p$ labels. The contribution
+  using $q$ labels has a factor $\binom Nq$ from choosing the labels.
+- [Control the lower orders](JabinWang/SupportScale.lean) by comparing
+  binomial coefficients at $N$ and $2p^2+1$. In the leading order,
+  full support forces [a pairing](JabinWang/PairedWords.lean).
+  The two factorials come from the Taylor expansion and the
+  ordering of the labels.
+- [Integrate the signed exponential series](JabinWang/PartitionSeries.lean).
+  The [error at order $p$](JabinWang/PartitionCoefficient.lean) is at
+  most $(6p^2+2)r^p/N$. [Summing it](JabinWang/PartitionRate.lean)
+  gives the displayed bound.
+- [Jensen's inequality](JabinWang/PartitionLower.lean) gives
+  $Z_N,Z_\infty\ge\exp(\int K(x,x)\,d\mu(x))$.
+  [The diagonal calculation](Checks/Partition.lean) verifies that the
+  pairing series recovers $e^a$ for the atomless example above.
+
 ### An empirical consequence of Theorem 1
 
 [**`corollary1_empirical`**](JabinWang/EmpiricalChaos.lean) gives uniform

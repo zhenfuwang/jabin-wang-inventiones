@@ -82,6 +82,7 @@ import Checks.Axioms.Vortex
 import Checks.Axioms.DualNorm
 import Checks.Axioms.Proposition2
 import Checks.Axioms.Empirical
+import Checks.Axioms.Partition
 import Checks.Axioms.Delort
 import Checks.Axioms.Inviscid
 import Checks.Axioms.LogHessian
@@ -185,6 +186,10 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.partitionFunction_rate &&
+      roots.contains ``JabinWang.partitionLimit_pairings &&
+      roots.contains ``JabinWang.theorem4_partition_limit &&
+      roots.contains ``JabinWang.Checks.Empirical.diagonal_limit &&
       roots.contains ``JabinWang.proposition3 &&
       roots.contains ``JabinWang.theorem4_empirical &&
       roots.contains ``JabinWang.Checks.Empirical.diagonal_partition &&
