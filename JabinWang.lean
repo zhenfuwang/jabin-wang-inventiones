@@ -27,6 +27,14 @@ import JabinWang.PopulationEntropy
 import JabinWang.DeviationMinimum
 import JabinWang.Deviation
 import JabinWang.BoundedDeviation
+import JabinWang.FairSign
+import JabinWang.GaussianTransform
+import JabinWang.SignTilt
+import JabinWang.SignMinimum
+import JabinWang.SignProfile
+import JabinWang.SignGaussian
+import JabinWang.SignSubcritical
+import JabinWang.SignCritical
 import JabinWang.EmpiricalTest
 import JabinWang.EmpiricalTrace
 import JabinWang.EmpiricalChaos

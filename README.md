@@ -2413,6 +2413,27 @@ $$
   [The diagonal calculation](Checks/Partition.lean) verifies that the
   pairing series recovers $e^a$ for the atomless example above.
 
+### The threshold for a sign interaction
+
+Let $K(x,y)=b\varphi(x)\varphi(y)$ with $b\ge0$ and
+$\varphi$ a symmetric sign. The [torus example](Checks/SignPartition.lean)
+uses the two half cells. Both cancellations hold and $|K|=b$.
+[A biased sign](JabinWang/SignTilt.lean) of mean $a$ has entropy
+$((1+a)\log(1+a)+(1-a)\log(1-a))/2$ and interaction $ba^2$.
+For $b>1/2$ a sufficiently small bias gives
+[a strictly negative variational value](JabinWang/SignMinimum.lean).
+Together with the lower bound above, $m_0=0$ exactly for $b\le1/2$.
+
+The [Gaussian representation](JabinWang/SignGaussian.lean) gives
+$\sqrt\pi Z_N=\int_{\mathbb R} e^{-t^2}\cosh(2t\sqrt{b/N})^N\,dt$.
+
+- For $0\le b<1/2$, [the exact limit](JabinWang/SignSubcritical.lean)
+  is $1/\sqrt{1-2b}$ and is an upper bound at each positive $N$.
+  Where the pairing series applies it sums to the same value.
+- For $b\ge1/2$, [the partition functions tend to infinity](JabinWang/SignCritical.lean).
+  At $b=1/2$ the lower bound $2e^{-1}N^{1/4}/\sqrt\pi$ holds even
+  though the variational minimum is zero.
+
 ### An empirical consequence of Theorem 1
 
 [**`corollary1_empirical`**](JabinWang/EmpiricalChaos.lean) gives uniform
