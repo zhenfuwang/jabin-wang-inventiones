@@ -61,7 +61,8 @@ theorem JointScore.relative (h : JointScore μ u e) (i l : Fin N) (hil : i ≠ l
   rw [one_mul]
   exact (relative_partial hil j hψ z.2).symm
 
-private theorem relative_product [IsFiniteMeasure μ] (h : JointScore μ u e)
+/-- Weight a relative-coordinate test by a smooth function of the full configuration. -/
+theorem JointScore.relative_product [IsFiniteMeasure μ] (h : JointScore μ u e)
     {i l : Fin N} (hil : i ≠ l) (j : Fin d) (hu : MemLp (u i) 2 μ)
     {g : (Fin N → Cell d) → ℝ} (hg : JointPeriodicTest g) :
     RelativeCoordinate μ i l j (fun z => g z.2)
@@ -155,7 +156,7 @@ theorem JointScore.relativeTests [IsFiniteMeasure μ] (h : JointScore μ u e)
       (e (finProdFinEquiv.symm k).2)
     exact (ha.mul_of_top_left (joint_memLp_top (hg i _))).add
       ((joint_memLp_top (partial_joint (hg i _) i _)).integrable le_top)
-  · have hrel := relative_product h hil (finProdFinEquiv.symm k).2 (hu i)
+  · have hrel := h.relative_product hil (finProdFinEquiv.symm k).2 (hu i)
       (hg i (finProdFinEquiv.symm k).1) ψ hψ
     refine Eq.trans (integral_congr_ae ?_) (hrel.trans (congrArg Neg.neg (integral_congr_ae ?_)))
     · filter_upwards [hgrad i (finProdFinEquiv.symm k).1] with z hz

@@ -6,7 +6,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
-The project covers the [energy estimate in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
+The project covers the [estimates in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
 Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
@@ -75,6 +75,57 @@ The existence assertion of Proposition 1 for general initial densities
 is separate. The estimates use finite initial entropy. The strict
 negative entropy hypothesis printed in the preprint is impossible for
 probability densities relative to the unit-volume torus.
+
+### The two-particle product in (10)
+
+[**`proposition1_ten`**](JabinWang/Proposition1Ten.lean) takes the
+same hypotheses as (9) and assumes exchangeability almost everywhere
+in time. For any two distinct labels, let $\rho_{N,2}$ denote their
+ordered marginal. Write $J_s(\varphi)$ for
+
+$$
+\int_0^s\!\int_{\Pi^{2d}}\varphi(u,x,y)\,K(x-y)\,
+\rho_{N,2}(u,x,y)\,dx\,dy\,du.
+$$
+
+The [test class](JabinWang/PairSobolev.lean) uses periodic measurable
+lifts with weak first-position derivatives. Both $|\varphi|$ and
+$|\nabla_x\varphi|$ must be bounded almost everywhere by a common
+time envelope $M$ with $\int_0^T M^2\le 1$. The estimate needs no
+derivatives in $y$. With the Frobenius convention for matrix potentials,
+
+$$
+|J_s(\varphi)|\le
+\|K\|_{\dot W^{-1,\infty}}
+\left(1+s+\frac{2S(\rho_N(0))}{N\sigma}
++\frac{s\|\operatorname{div} K\|_{\dot W^{-1,\infty}}^2}{\sigma^2}
++\frac{2s\|\operatorname{div} F\|_{L^\infty}}{\sigma}\right).
+$$
+
+The proof [smooths the spatial test on each slice](JabinWang/PairSliceTest.lean),
+then constructs a [weighted displacement density](JabinWang/PairDisplacement.lean)
+in $W^{1,1}$. [The product](JabinWang/PairProduct.lean) uses the
+original marginal law. Every [admissible smooth kernel approximation](JabinWang/CanonicalRegularization.lean)
+gives the same limit. When the kernel has an integrable density and
+the weighted product is integrable, this agrees with the ordinary
+integral. For the [singular line example](Checks/LinePair.lean)
+and the test $\cos(2\pi(x_2-y_2))/(2\pi)$, the vector at time one
+is exactly $(1/(2\pi),0)$.
+
+[**`proposition1_ten_average`**](JabinWang/PairAverage.lean) defines
+the product for every pair without any permutation hypothesis. Choose
+one partner different from each particle. The same bound holds for
+the average of the lengths over those $N$ ordered pairs. Exchangeability
+makes the marginal laws identical, which gives (10) for each pair.
+
+[**`proposition1_operator`**](JabinWang/PairOperator.lean) extends
+(10) to the [linear space of tests](JabinWang/PairTestSpace.lean)
+with finite $L^2$ time envelope. The right hand side is multiplied
+by the [seminorm](JabinWang/PairSeminorm.lean) obtained by taking the
+infimum of $\|M\|_{L^2}$ over all such envelopes. The map respects
+almost everywhere equality on the time-space cylinder. Its
+[construction and linearity](JabinWang/PairLinearity.lean) hold even
+without exchangeability.
 
 ## Theorem 1 and Section 2
 

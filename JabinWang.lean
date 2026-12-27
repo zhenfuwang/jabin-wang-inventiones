@@ -29,6 +29,9 @@ import JabinWang.Theorem1Extended
 import JabinWang.Theorem1Compact
 import JabinWang.Theorem1Closed
 import JabinWang.UniformRigidity
+import JabinWang.PairOperator
+import JabinWang.SmoothPair
+import JabinWang.UniformPair
 import JabinWang.Theorem1Integral
 import JabinWang.QuadraticChaos
 import JabinWang.Noninteracting
