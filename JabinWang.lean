@@ -134,6 +134,11 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.LabelObservation
+import JabinWang.TaylorGreenMoment
+import JabinWang.TaylorGreenInverse
+import JabinWang.TaylorGreenCriterion
+import JabinWang.TaylorGreenRates
 import JabinWang.ParticleKLChange
 import JabinWang.InviscidEqualRate
 import JabinWang.TaylorGreenUniform

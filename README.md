@@ -1656,6 +1656,24 @@ $\delta_N=1/N+(\sigma-\tau_N)^2$ for the entropy, empirical risk and
 tested velocity and vorticity errors. Marginal orders can grow subject
 to $m_N\delta_N\to0$.
 
+The converse holds for this interacting example. The [single-label
+inequality](JabinWang/LabelObservation.lean) applies (12) to the first
+marginal. The [exact Fourier moment](JabinWang/TaylorGreenMoment.lean)
+of $s_1s_2$ is $e^{-2 k^2\sigma t}/8$. Comparing this signal for the
+two reference viscosities gives an [inverse estimate](JabinWang/TaylorGreenInverse.lean)
+for the same correlated particle law.
+
+For $T>0$ and fixed $\sigma\ge0$, take **any** sequence of these
+product-initialized particle solutions with $\tau_N>0$. Then
+
+* [Entropy convergence](JabinWang/TaylorGreenCriterion.lean) at $T$ or
+  uniformly on $[0,T]$ is equivalent to $\tau_N\to\sigma$.
+* [The rate criterion](JabinWang/TaylorGreenRates.lean) holds for every
+  $\delta_N\to0$ eventually at least $1/N$. Either entropy is
+  $O(\delta_N)$ exactly when $(\tau_N-\sigma)^2=O(\delta_N)$.
+  In particular, $O(1/N)$ holds exactly when
+  $|\tau_N-\sigma|=O(1/\sqrt N)$.
+
 #### A localized vortex with external shear
 
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
