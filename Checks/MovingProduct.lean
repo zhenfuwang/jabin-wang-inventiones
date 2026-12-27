@@ -1,3 +1,4 @@
+import JabinWang.JointSections
 import Checks.MovingDissipation
 import JabinWang.SmoothReferenceFlux
 
@@ -23,20 +24,7 @@ theorem periodic_product (ha : PeriodicTest a) (N : ℕ) :
   · intro b x
     exact prod_congr rfl fun i _ => ha.2 (b i) (x i)
 
-noncomputable def otherFactors (a : Cell d → ℝ) (x : Fin N → Cell d) (i : Fin N) :=
-  ∏ k ∈ Finset.univ.erase i, a (x k)
-
-theorem product_at (a : Cell d → ℝ) (x : Fin N → Cell d) (i : Fin N) :
-    a (x i) * otherFactors a x i = productDensity N a x :=
-  mul_prod_erase _ (fun k => a (x k)) (Finset.mem_univ i)
-
-theorem product_update (a : Cell d → ℝ) (x : Fin N → Cell d) (i : Fin N) :
-    (fun y => productDensity N a (Function.update x i y)) =
-      fun y => a y * otherFactors a x i := by
-  funext y
-  rw [← product_at a (Function.update x i y) i, Function.update_self]
-  refine congrArg (a y * ·) (prod_congr rfl fun k hk => ?_)
-  rw [Function.update_of_ne (mem_erase.mp hk).1]
+export JabinWang (otherFactors product_at product_update)
 
 private theorem partial_factor (ha : PeriodicTest a) (j : Fin d) (b : ℝ) :
     cellPartial j (fun x => a x * b) = fun x => cellPartial j a x * b := by

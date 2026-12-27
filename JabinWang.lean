@@ -38,6 +38,8 @@ import JabinWang.CommonTraces
 import JabinWang.Theorem1Initial
 import JabinWang.FisherChaos
 import JabinWang.FisherRigidity
+import JabinWang.GrowingSobolev
+import JabinWang.UniformSobolevRate
 import JabinWang.Theorem1Integral
 import JabinWang.QuadraticChaos
 import JabinWang.Noninteracting

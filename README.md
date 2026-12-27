@@ -550,6 +550,58 @@ of $\mathcal F_N$. Product initial data then give
 The [heat tensor check](Checks/FisherHeat.lean) also treats unequal
 diffusivities in an unbounded shear.
 
+#### Spatial weak derivatives of marginals
+
+The following are consequences of the dissipative estimate beyond
+the density convergence in Corollary 1. For an ordered selection $a$
+of $k$ distinct labels write $p_a$ for the marginal and $R_k=r^{\otimes k}$.
+[**`theorem1_marginal_fisher`**](JabinWang/Theorem1MarginalFisher.lean)
+starts with finite initial relative entropy. It obtains the distributional
+derivatives of $p_a$ by [integrating those of the joint density](JabinWang/MarginalGradient.lean).
+The [tensor derivative](JabinWang/TensorGradient.lean) is
+$R_k\nabla\log r(x_i)$ on each observed coordinate. Both constructions
+apply directly to the almost everywhere data of the weak equations.
+
+For each coordinate, averaging over the omitted labels decreases the
+[relative Fisher cost](JabinWang/FisherProjection.lean). The proof
+subtracts the [variance of the conditional score](JabinWang/FisherBarycenter.lean)
+and handles zero density explicitly. For exchangeable laws, every
+selection satisfies $\mathcal F_k(p_a;s)\le\mathcal F_N(s)$ at once
+for $0\le s\le t$, with both sides normalized per particle. The
+[permutation argument](JabinWang/MarginalFisher.lean) uses uniqueness
+of weak gradients, so no symmetry of the chosen witness is assumed.
+
+Let $B_k$ bound the essential supremum in time of the marginal $L^1$
+error over all $a$, and let $L=dG/c$ bound the reference score.
+Set $E_a=p_a-R_k$ and integrate the norms below in space and time.
+The [derivative estimate](JabinWang/GradientError.lean) and
+[sum over observed labels](JabinWang/MarginalSobolev.lean) give
+$$
+\begin{aligned}
+\sup_{a,i}\|\nabla_i E_a\|_1 &\le \sqrt{t\mathcal F_N(t)}+t B_k L,\\
+\sup_a\bigl(\|E_a\|_1+\textstyle\sum_i\|\nabla_i E_a\|_1\bigr)
+&\le t B_k+k\bigl(\sqrt{t\mathcal F_N(t)}+t B_k L\bigr).
+\end{aligned}
+$$
+[`corollary1_sobolev`](JabinWang/SobolevChaos.lean) gives convergence
+in $L^1_t W^{1,1}_x$ for fixed $k$ and uniform convergence of the
+normalized Fisher integrals over all orders and all time prefixes.
+In the [rate estimate](JabinWang/SobolevChaosRate.lean) substitute
+$B_k=\sqrt{2kC/N}$ from the quadratic entropy bound and the $O(1/N)$
+bound on $\mathcal F_N$ above. For
+[growing orders](JabinWang/GrowingSobolev.lean), $k/N\to0$ suffices
+for the largest single derivative and $k^3/N\to0$ suffices for the sum.
+
+At [uniform reference density](JabinWang/UniformGradient.lean) the score
+vanishes. This removes the $tB_kL$ term, giving
+[an upper bound of order $k/\sqrt N$](JabinWang/UniformSobolevRate.lean)
+for the summed norm. In the [biased heat example](Checks/SharpGradientRate.lean),
+a [sine test](Checks/SharpGradientTest.lean) bounds each derivative
+from below by $t\pi e^{-4\pi^2t}/(2\sqrt N)$ for every $1\le k\le N$.
+Thus in this family the summed norm tends to zero
+[if and only if](Checks/SharpSobolev.lean) $k^2/N\to0$. All constants
+are independent of the choice of distributional gradient in Definition 2.
+
 #### Sharpness of the quadratic error
 
 The [moving particle example](Checks/HeatTensors.lean) takes $K=0$
