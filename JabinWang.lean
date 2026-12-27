@@ -145,6 +145,8 @@ import JabinWang.RepulsiveBalance
 import JabinWang.RepulsiveDrift
 import JabinWang.RepulsiveEntropy
 import JabinWang.RepulsiveRate
+import JabinWang.ExchangeablePair
+import JabinWang.VariationDeficit
 import JabinWang.VortexStability
 import JabinWang.FluidMeanConservation
 import JabinWang.FluidFrame

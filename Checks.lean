@@ -68,6 +68,7 @@ import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
 import Checks.Axioms.Reversible
 import Checks.Axioms.Repulsion
+import Checks.Axioms.RepulsionChaos
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -222,6 +223,17 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.ExchangeableDensity.pair_eq,
+    ``JabinWang.ExchangeableDensity.scaled_pair_marginal,
+    ``JabinWang.variation_deficit_sq,
+    ``JabinWang.Checks.Repulsion.projection,
+    ``JabinWang.Checks.Repulsion.distance_lower,
+    ``JabinWang.Checks.Repulsion.marginal_lower,
+    ``JabinWang.Checks.Repulsion.interval_bounds,
+    ``JabinWang.Checks.Repulsion.slice_iff,
+    ``JabinWang.Checks.Repulsion.interval_iff,
+    ``JabinWang.Checks.Repulsion.order_iff,
+    ``JabinWang.Checks.Repulsion.product_order,
     ``JabinWang.RepulsivePotential.square_le,
     ``JabinWang.RepulsivePotential.force_lower,
     ``JabinWang.RepulsivePotential.balance,

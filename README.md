@@ -1526,8 +1526,38 @@ density against a sum of centered modes and controls its
 time gives the lower bound for the essential supremum. For this one
 family, `order_iff` proves convergence exactly when $m_N/N\to 0$.
 This demonstrates worst-case sharpness under the permitted initial bias.
-It leaves open the corresponding question with initial law exactly
-equal to the reference product and equal diffusivities.
+
+#### Growing marginals with zero initial error
+
+[`product_order`](Checks/RepulsionSharp.lean) proves that the same
+condition $k/N\to0$ is necessary in general even for exactly matched
+product data and identical positive diffusivities. The
+[repulsive interaction](#why-the-finite-particle-term-is-necessary)
+and the particle solutions are chosen before the marginal orders and
+observation times. At **each fixed positive time**, convergence of the
+largest $L^1$ error over all choices of $k$ labels is equivalent to
+$k/N\to0$. The [same equivalence](Checks/RepulsionChaos.lean) holds
+for the supremum on $[0,T]$ and the essential supremum.
+
+Write $U_k$ for the centered pair potential on the observed labels.
+For every choice of $1\le k\le N$ with $N\ge2$,
+[exchangeability](JabinWang/ExchangeablePair.lean) gives the exact
+[projection identity](Checks/RepulsionProjection.lean)
+$$
+\mathbb E_{P_{s,k}} U_k=\frac{k-1}{N-1}\mathbb E_{P_s}U_N.
+$$
+The diagonal contributes nothing to the centered expectation.
+Applying the [one-sided variation bound](JabinWang/VariationDeficit.lean)
+to $1-U_k$ and using Pinsker for the upper bound gives
+$$
+4c_\sigma\min(s,1)^2\left(\frac{k-1}{N}\right)^2
+\le \|p_{s,k}-1\|_1
+\le \min(s,1)\sqrt{2C_\sigma k/N}.
+$$
+These [bounds](Checks/RepulsionMarginal.lean) determine the convergence
+threshold. For moving times $s_N$ the exact condition is
+$(k/N)\min(s_N,1)^2\to0$. In particular the full joint error converges
+to zero when $s_N\to0$.
 
 ### Wasserstein distance in Remark 5
 
