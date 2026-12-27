@@ -54,18 +54,23 @@ theorem fisherCost_bound {a L : ℝ} (ha : 0 ≤ a) (v b : E) (hb : ‖b‖ ≤ 
     nlinarith only [hv, sq_nonneg (‖a⁻¹ • v‖ - L)]
   exact (mul_le_mul_of_nonneg_left hsq ha).trans_eq (by ring)
 
-theorem GradientSlab.cost_integrable (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
-    (hc : 0 < c) (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
-    (hM : 0 ≤ M) (i : Fin N) :
+theorem GradientSlab.cost_integrable_of_score (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
+    (hc : 0 < c) (hs : ScoreSlab r t c M) (i : Fin N) :
     Integrable (coordinateCost ρ w e r i) (configurationMeasure (torusVolume d) N t) := by
-  let L := (d : ℝ) * (FirstOrder.size r t / c)
+  let L := (d : ℝ) * (M / c)
   have hi := ((h.fisher.fisher i).add (h.probability.integrable.mul_const (L ^ 2))).const_mul (2 : ℝ)
   refine hi.mono' ((h.data i).cost_measurable
     (canonicalScore_stronglyMeasurable e hs.measurable i).aestronglyMeasurable) ?_
-  filter_upwards [h.probability.nonneg_prefix le_rfl, canonicalScore_bound he hc hs hM i]
+  filter_upwards [h.probability.nonneg_prefix le_rfl, hs.bound he hc i]
     with z hz hb
   rw [coordinateCost, Real.norm_of_nonneg (fisherCost_nonneg hz _ _)]
   exact fisherCost_bound hz _ _ hb
+
+theorem GradientSlab.cost_integrable (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
+    (hc : 0 < c) (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
+    (hM : 0 ≤ M) (i : Fin N) :
+    Integrable (coordinateCost ρ w e r i) (configurationMeasure (torusVolume d) N t) :=
+  GradientSlab.cost_integrable_of_score h he hc (hs.score hM) i
 
 theorem coordinateInformation_congr {i : Fin N}
     (hρ : Function.uncurry ρ =ᵐ[configurationMeasure (torusVolume d) N t] Function.uncurry q)

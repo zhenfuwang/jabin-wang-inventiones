@@ -19,7 +19,8 @@ variable {d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace SelectedFamily
 
-theorem tendsto (h : SelectedFamily ρ q r v e F f κ t σ c τ)
+theorem tendsto {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ t σ c τ Regular)
     (hlim : Tendsto τ atTop (𝓝 σ))
     (h0 : Tendsto (fun N => particleKL (torusVolume d) (ρ N 0) (r 0)) atTop (𝓝 0)) :
     Tendsto (fun N => intervalKL (q N) v t) atTop (𝓝 0) ∧
@@ -46,7 +47,8 @@ theorem tendsto (h : SelectedFamily ρ q r v e F f κ t σ c τ)
   exact h.marginal_bound hn hi.ne (he N hn) hk
 
 /-- Apply any inverse particle count entropy estimate to varying orders. -/
-theorem growing (h : SelectedFamily ρ q r v e F f κ t σ c τ)
+theorem growing {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ t σ c τ Regular)
     (he : ∀ N, 0 < N → ExchangeableOn (ρ N) t)
     (hfin : ∀ᶠ N in atTop, particleKL (torusVolume d) (ρ N 0) (r 0) ≠ ∞)
     (hC : 0 ≤ C) (hu : ∀ᶠ N in atTop, intervalKL (q N) v t ≤ ENNReal.ofReal (C / N))
@@ -57,7 +59,8 @@ theorem growing (h : SelectedFamily ρ q r v e F f κ t σ c τ)
   filter_upwards [eventually_gt_atTop 0, hp, hfin, hu] with N hn hpos hi hb
   exact h.marginal_rate hn hi (he N hn) hC hb (m N) hpos
 
-theorem quadratic_rate (h : SelectedFamily ρ q r v e F f κ t σ c τ)
+theorem quadratic_rate {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ t σ c τ Regular)
     (hθ : 0 < θ) (hτ : ∀ N, 0 < N → θ ≤ τ N)
     (hH : 0 ≤ H) (hS : 0 ≤ S)
     (h0 : ∀ N, 0 < N → particleKL (torusVolume d) (ρ N 0) (r 0) ≤ ENNReal.ofReal (H / N))

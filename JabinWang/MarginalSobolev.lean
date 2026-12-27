@@ -49,24 +49,47 @@ theorem marginalSobolevError_le (hp : ProbabilityData ρ t) (ht : 0 ≤ t)
     simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       using Finset.sum_le_sum h
 
+theorem GradientSlab.marginalDerivativeError_le_of_score (e : OrthonormalBasis (Fin d) ℝ E)
+    (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c) (ht : 0 ≤ t)
+    (hs : ScoreSlab r t c M) (hv : ReferenceVersion r v t c) (hB : 0 ≤ B)
+    (hu : essentialMarginalError k ρ r t ≤ ENNReal.ofReal B) (hi : fisherIntegral ρ w e r t ≤ I) :
+    marginalDerivativeError k w e r t ≤
+      ENNReal.ofReal (√t * √I + t * B * (d * (M / c))) := by
+  haveI := FiniteDimensional.of_fintype_basis e.toBasis
+  haveI := FiniteDimensional.complete ℝ E
+  refine iSup₂_le fun a i => ?_
+  have ha := h.project a
+  have hq := hs.tensor e.orthonormal hc ht hv k
+  have hi' := (h.marginalInformation_le_of_score e hex hc hs a i).trans hi
+  have he := ha.derivativeError_le_of_score e.orthonormal hc ht hs hv hB (marginal_l1_ae a hu) i
+  rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm
+    ((ha.data i).gradient.sub (hq.data i).gradient)]
+  exact ENNReal.ofReal_le_ofReal (he.trans
+    (add_le_add (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hi') (Real.sqrt_nonneg _)) le_rfl))
+
 theorem GradientSlab.marginalDerivativeError_le (e : OrthonormalBasis (Fin d) ℝ E)
     (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c) (ht : 0 ≤ t)
     (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
     (hM : 0 ≤ M) (hv : ReferenceVersion r v t c) (hB : 0 ≤ B)
     (hu : essentialMarginalError k ρ r t ≤ ENNReal.ofReal B) (hi : fisherIntegral ρ w e r t ≤ I) :
     marginalDerivativeError k w e r t ≤
-      ENNReal.ofReal (√t * √I + t * B * (d * (FirstOrder.size r t / c))) := by
-  haveI := FiniteDimensional.of_fintype_basis e.toBasis
-  haveI := FiniteDimensional.complete ℝ E
-  refine iSup₂_le fun a i => ?_
-  have ha := h.project a
-  have hq := hs.tensor hM e.orthonormal hc ht hv k
-  have hi' := (h.marginalInformation_le e hex hc hs hM a i).trans hi
-  have he := ha.derivativeError_le e.orthonormal hc ht hs hM hv hB (marginal_l1_ae a hu) i
-  rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm
-    ((ha.data i).gradient.sub (hq.data i).gradient)]
-  exact ENNReal.ofReal_le_ofReal (he.trans
-    (add_le_add (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hi') (Real.sqrt_nonneg _)) le_rfl))
+      ENNReal.ofReal (√t * √I + t * B * (d * (FirstOrder.size r t / c))) :=
+  GradientSlab.marginalDerivativeError_le_of_score e h hex hc ht (hs.score hM) hv hB hu hi
+
+theorem GradientSlab.marginalSobolevError_le_of_score (e : OrthonormalBasis (Fin d) ℝ E)
+    (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c) (ht : 0 ≤ t)
+    (hs : ScoreSlab r t c M) (hv : ReferenceVersion r v t c) (hB : 0 ≤ B)
+    (hu : essentialMarginalError k ρ r t ≤ ENNReal.ofReal B) (hi : fisherIntegral ρ w e r t ≤ I) :
+    marginalSobolevError k ρ w e r t ≤
+      ENNReal.ofReal (t * B + k * (√t * √I + t * B * (d * (M / c)))) := by
+  have hL : 0 ≤ (d : ℝ) * (M / c) :=
+    mul_nonneg (Nat.cast_nonneg _) (div_nonneg hs.nonneg hc.le)
+  have hb := h.marginalDerivativeError_le_of_score e hex hc ht hs hv hB hu hi
+  have hq := hv.tensor_probability ht hs.measurable k
+  refine (JabinWang.marginalSobolevError_le h.probability ht hq hB hu).trans ?_
+  rw [ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_mul (Nat.cast_nonneg k),
+    ENNReal.ofReal_natCast]
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hb (zero_le _))
 
 theorem GradientSlab.marginalSobolevError_le (e : OrthonormalBasis (Fin d) ℝ E)
     (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c) (ht : 0 ≤ t)
@@ -74,14 +97,7 @@ theorem GradientSlab.marginalSobolevError_le (e : OrthonormalBasis (Fin d) ℝ E
     (hM : 0 ≤ M) (hv : ReferenceVersion r v t c) (hB : 0 ≤ B)
     (hu : essentialMarginalError k ρ r t ≤ ENNReal.ofReal B) (hi : fisherIntegral ρ w e r t ≤ I) :
     marginalSobolevError k ρ w e r t ≤
-      ENNReal.ofReal (t * B + k * (√t * √I + t * B * (d * (FirstOrder.size r t / c)))) := by
-  have hL : 0 ≤ (d : ℝ) * (FirstOrder.size r t / c) :=
-    mul_nonneg (Nat.cast_nonneg _) (div_nonneg (firstOrderSize_nonneg _ _ _) hc.le)
-  have hb := h.marginalDerivativeError_le e hex hc ht hs hM hv hB hu hi
-  have hq := hv.tensor_probability ht hs.measurable k
-  refine (JabinWang.marginalSobolevError_le h.probability ht hq hB hu).trans ?_
-  rw [ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_mul (Nat.cast_nonneg k),
-    ENNReal.ofReal_natCast]
-  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hb (zero_le _))
+      ENNReal.ofReal (t * B + k * (√t * √I + t * B * (d * (FirstOrder.size r t / c)))) :=
+  GradientSlab.marginalSobolevError_le_of_score e h hex hc ht (hs.score hM) hv hB hu hi
 
 end JabinWang

@@ -38,18 +38,22 @@ theorem information_permute (e : OrthonormalBasis (Fin d) ℝ E)
   filter_upwards [hex, h.probability.probability] with s hs hp
   exact hs.marginal_permute hp.2 a π
 
-theorem information_project {e : Fin d → E} (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
-    (hc : 0 < c) (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
-    (hM : 0 ≤ M) (a : Fin k ↪ Fin N) (i : Fin k) :
+theorem information_project_of_score {e : Fin d → E} (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
+    (hc : 0 < c) (hs : ScoreSlab r t c M) (a : Fin k ↪ Fin N) (i : Fin k) :
     marginalInformation ρ w e r t a i ≤ coordinateInformation ρ w e r t (a i) := by
   have hb := (canonicalScore_stronglyMeasurable e hs.measurable i).aestronglyMeasurable
     (μ := configurationMeasure (torusVolume d) k t)
-  exact ((h.data (a i)).cost_projection (a := a) hb (h.cost_integrable he hc hs hM (a i))).2
+  exact ((h.data (a i)).cost_projection (a := a) hb (h.cost_integrable_of_score he hc hs (a i))).2
 
-theorem marginalInformation_le (e : OrthonormalBasis (Fin d) ℝ E)
-    (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c)
-    (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
+theorem information_project {e : Fin d → E} (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
+    (hc : 0 < c) (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
     (hM : 0 ≤ M) (a : Fin k ↪ Fin N) (i : Fin k) :
+    marginalInformation ρ w e r t a i ≤ coordinateInformation ρ w e r t (a i) :=
+  information_project_of_score h he hc (hs.score hM) a i
+
+theorem marginalInformation_le_of_score (e : OrthonormalBasis (Fin d) ℝ E)
+    (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c)
+    (hs : ScoreSlab r t c M) (a : Fin k ↪ Fin N) (i : Fin k) :
     marginalInformation ρ w e r t a i ≤ fisherIntegral ρ w e r t := by
   have hn : 0 < N := (a i).pos
   rw [fisherIntegral_coordinates h.probability, le_div_iff₀' (Nat.cast_pos.mpr hn)]
@@ -58,22 +62,37 @@ theorem marginalInformation_le (e : OrthonormalBasis (Fin d) ℝ E)
     let π := Equiv.swap (a i) j
     rw [← h.information_permute e hex r a π i]
     have hj : (a.trans π.toEmbedding) i = j := Equiv.swap_apply_left _ _
-    exact (h.information_project e.orthonormal hc hs hM (a.trans π.toEmbedding) i).trans_eq
+    exact (h.information_project_of_score e.orthonormal hc hs (a.trans π.toEmbedding) i).trans_eq
       (congrArg _ hj)
   simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     using Finset.sum_le_sum hu
 
+theorem marginalInformation_le (e : OrthonormalBasis (Fin d) ℝ E)
+    (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c)
+    (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
+    (hM : 0 ≤ M) (a : Fin k ↪ Fin N) (i : Fin k) :
+    marginalInformation ρ w e r t a i ≤ fisherIntegral ρ w e r t :=
+  marginalInformation_le_of_score e h hex hc (hs.score hM) a i
+
 /-- The Fisher analogue of (12), in the per-particle normalization. -/
+theorem marginalFisher_le_of_score (e : OrthonormalBasis (Fin d) ℝ E)
+    (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c)
+    (hs : ScoreSlab r t c M) (hk : 0 < k) (a : Fin k ↪ Fin N) :
+    fisherIntegral (marginalFlow (torusVolume d) a ρ) (marginalGradient (torusVolume d) a w)
+      e r t ≤ fisherIntegral ρ w e r t := by
+  rw [fisherIntegral_coordinates (h.probability.marginal a), div_le_iff₀' (Nat.cast_pos.mpr hk)]
+  have hu := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+    h.marginalInformation_le_of_score e hex hc hs a i
+  simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    marginalInformation] using hu
+
 theorem marginalFisher_le (e : OrthonormalBasis (Fin d) ℝ E)
     (h : GradientSlab ρ w e t) (hex : ExchangeableOn ρ t) (hc : 0 < c)
     (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
     (hM : 0 ≤ M) (hk : 0 < k) (a : Fin k ↪ Fin N) :
     fisherIntegral (marginalFlow (torusVolume d) a ρ) (marginalGradient (torusVolume d) a w)
-      e r t ≤ fisherIntegral ρ w e r t := by
-  rw [fisherIntegral_coordinates (h.probability.marginal a), div_le_iff₀' (Nat.cast_pos.mpr hk)]
-  have hu := Finset.sum_le_sum (s := Finset.univ) fun i _ => h.marginalInformation_le e hex hc hs hM a i
-  simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-    marginalInformation] using hu
+      e r t ≤ fisherIntegral ρ w e r t :=
+  marginalFisher_le_of_score e h hex hc (hs.score hM) hk a
 
 end GradientSlab
 end JabinWang

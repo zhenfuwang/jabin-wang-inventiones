@@ -73,6 +73,7 @@ import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.Theorem1Energy
 import Checks.Axioms.Theorem1W1
 import Checks.Axioms.FirstOrderChaos
+import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -213,6 +214,19 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.theorem1_w1_marginal_fisher &&
+      roots.contains ``JabinWang.corollary1_w1 &&
+      roots.contains ``JabinWang.theorem1_w1_information_uniform &&
+      roots.contains ``JabinWang.corollary1_w1_fisher &&
+      roots.contains ``JabinWang.corollary1_w1_sobolev &&
+      roots.contains ``JabinWang.GradientSlab.euclidean_sobolev_rate &&
+      roots.contains ``JabinWang.corollary1_w1_sobolev_rate &&
+      roots.contains ``JabinWang.corollary1_w1_sobolev_growing &&
+      roots.contains ``JabinWang.theorem1_w1_family &&
+      roots.contains ``JabinWang.corollary1_w1_closed &&
+      roots.contains ``JabinWang.theorem1_w1_product &&
+      roots.contains ``JabinWang.W1ProductFamily.limit &&
+      roots.contains ``JabinWang.W1ProductFamily.rate &&
       roots.contains ``JabinWang.W1Theorem1.law &&
       roots.contains ``JabinWang.corollary1_w1_rate &&
       roots.contains ``JabinWang.corollary1_w1_continuous_rate &&

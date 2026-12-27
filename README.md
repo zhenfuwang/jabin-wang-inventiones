@@ -784,6 +784,35 @@ the ordinary supremum of the selected continuous curves. The integrated
 relative Fisher information also has an $O(1/N)$ bound for every
 gradient witness in Definition 2.
 
+The [qualitative limit](JabinWang/Theorem1W1Chaos.lean) only uses
+convergence of the initial normalized entropy to zero and convergence
+of $\tau_N$ to a positive $\sigma$. The [same selected
+curves](JabinWang/Theorem1W1Family.lean) work for all marginal orders
+and all times. With bounded $F$, [Proposition 1 supplies such a
+family](JabinWang/Theorem1W1Product.lean) with independent initial
+particles, exchangeability and zero initial error.
+
+#### Three norms for the weak gradients of growing marginals
+
+[Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires
+only the weak first derivatives, a positive lower bound and a bound on
+the score. It applies to every injection of the $k$ labels. If the
+entropy and relative information are both $O(1/N)$, the [derivative
+estimates](JabinWang/Theorem1W1SobolevRate.lean) give the following
+[sufficient conditions](JabinWang/Theorem1W1Growing.lean).
+
+| Error measured over time and all positions | Upper bound | Condition for convergence |
+| --- | --- | --- |
+| Largest individual derivative error in $L^1$ | $O(\sqrt{k/N})$ | $k/N\to0$ |
+| Density error plus the $L^1$ norm of the Euclidean gradient error | $O(k/\sqrt N)$ | $k^2/N\to0$ |
+| Density error plus the sum of the $k$ derivative errors in $L^1$ | $O(k^{3/2}/\sqrt N)$ | $k^3/N\to0$ |
+
+The [Euclidean estimate](JabinWang/EuclideanGradient.lean) takes the
+norm in the product Hilbert space before integrating. The squared norm
+of the relative score is the sum of the coordinate costs after weighting
+by the density. This gives a factor $\sqrt{k}$ for the full gradient
+and keeps the vacuum convention from Definition 2.
+
 #### An example outside the second-order hypothesis
 
 The [first-order chaos example](Examples/FirstOrderChaos.lean) on the

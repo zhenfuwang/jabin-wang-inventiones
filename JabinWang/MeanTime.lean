@@ -27,7 +27,8 @@ noncomputable def essentialRMSError (k : ℕ) (u : ℝ → (Fin N → Cell d) �
 
 namespace SelectedFamily
 
-variable (h : SelectedFamily ρ q r v e F f κ T σ c τ)
+variable {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ T σ c τ Regular)
 include h
 
 theorem cover_bound {ι : Type*} [Fintype ι] {l : ℕ} {A : ι → Fin k ↪ Fin N}

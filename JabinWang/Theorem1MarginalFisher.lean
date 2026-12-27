@@ -52,6 +52,28 @@ structure MarginalGradientEstimates (ρ : ℝ → (Fin N → Cell d) → ℝ)
     marginalSobolevError k ρ w e r t ≤
       ENNReal.ofReal (t * B + k * (√t * √I + t * B * (d * (FirstOrder.size r t / c))))
 
+theorem GradientSlab.marginal_estimates {v : ℝ → Cell d → ℝ}
+    (e : OrthonormalBasis (Fin d) ℝ E) (h : GradientSlab ρ w e t) (ht : 0 ≤ t) (hc : 0 < c)
+    (hs : ScoreSlab r t c (FirstOrder.size r t)) (hv : ReferenceVersion r v t c) :
+    MarginalGradientEstimates ρ w e r t c := by
+  haveI := FiniteDimensional.of_fintype_basis e.toBasis
+  haveI := FiniteDimensional.complete ℝ E
+  refine ⟨h, hs.tensor e.orthonormal hc ht hv, fun a => h.project a, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k a i s hst
+    exact (h.restrict hst.2).information_project_of_score e.orthonormal hc (hs.prefix hst.2) a i
+  · intro hex k a i s hst
+    have ha' : ExchangeableOn ρ s :=
+      ae_restrict_of_ae_restrict_of_subset (Icc_subset_Icc_right hst.2) hex
+    exact (h.restrict hst.2).marginalInformation_le_of_score e ha' hc (hs.prefix hst.2) a i
+  · intro hex k hpos a s hst
+    have ha' : ExchangeableOn ρ s :=
+      ae_restrict_of_ae_restrict_of_subset (Icc_subset_Icc_right hst.2) hex
+    exact (h.restrict hst.2).marginalFisher_le_of_score e ha' hc (hs.prefix hst.2) hpos a
+  · intro hex k B I
+    exact h.marginalDerivativeError_le_of_score e hex hc ht hs hv
+  · intro hex k B I
+    exact h.marginalSobolevError_le_of_score e hex hc ht hs hv
+
 theorem theorem1_marginal_fisher {F : Cell d → E} {f : Cell d → ℝ} {κ : KernelDistribution d}
     {P : Set ℝ} (hN : 0 < N) (ht : 0 < t) (hσN : 0 < σN) (hc : 0 < c)
     (e : OrthonormalBasis (Fin d) ℝ E)
@@ -60,27 +82,11 @@ theorem theorem1_marginal_fisher {F : Cell d → E} {f : Cell d → ℝ} {κ : K
     (heq : CompactFluxEquation κ F r e σ t)
     (hsol : CompactEntropySolution ρ w e F f κ σN t)
     (h0 : particleKL (torusVolume d) (ρ 0) (r 0) ≠ ∞) : MarginalGradientEstimates ρ w e r t c := by
-  haveI := FiniteDimensional.of_fintype_basis e.toBasis
-  haveI := FiniteDimensional.complete ℝ E
   obtain ⟨v, hv⟩ := theorem1_quadratic_uniform ht hc e hk hd hF hr hp heq
   have hv' := hv.toReferenceVersion
   have ha := (hv'.initial_kl ht.le hN hsol.toProbabilityData).1.mp h0
   have h := hsol.gradientSlab ht hσN e hk hd hF ha
   obtain ⟨M, hM, hs⟩ := hr.canonical_slab hp ht e.orthonormal hk hd hF heq
-  refine ⟨h, hs.tensor hM e.orthonormal hc ht.le hv', fun a => h.project a, ?_, ?_, ?_, ?_, ?_⟩
-  · intro k a i s hst
-    exact (h.restrict hst.2).information_project e.orthonormal hc (hs.prefix hst.2) hM a i
-  · intro hex k a i s hst
-    have ha' : ExchangeableOn ρ s :=
-      ae_restrict_of_ae_restrict_of_subset (Icc_subset_Icc_right hst.2) hex
-    exact (h.restrict hst.2).marginalInformation_le e ha' hc (hs.prefix hst.2) hM a i
-  · intro hex k hpos a s hst
-    have ha' : ExchangeableOn ρ s :=
-      ae_restrict_of_ae_restrict_of_subset (Icc_subset_Icc_right hst.2) hex
-    exact (h.restrict hst.2).marginalFisher_le e ha' hc (hs.prefix hst.2) hM hpos a
-  · intro hex k B I
-    exact h.marginalDerivativeError_le e hex hc ht.le hs hM hv'
-  · intro hex k B I
-    exact h.marginalSobolevError_le e hex hc ht.le hs hM hv'
+  exact h.marginal_estimates e ht.le hc (hs.score hM) hv'
 
 end JabinWang

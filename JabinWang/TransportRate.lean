@@ -45,7 +45,8 @@ def TransportRate (ρ q : ∀ N : ℕ, ℝ → (Fin N → Cell d) → ℝ) (r v 
       Tendsto (fun N => intervalTransport p (m N) (q N) v t) atTop (𝓝 0) ∧
       Tendsto (fun N => essentialTransport p (m N) (ρ N) r t) atTop (𝓝 0))
 
-theorem SelectedFamily.transportRate (h : SelectedFamily ρ q r v e F f κ t σ c τ)
+theorem SelectedFamily.transportRate {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ t σ c τ Regular)
     (hex : ∀ N, 0 < N → ExchangeableOn (ρ N) t)
     (hf : ∀ N, 0 < N → particleKL (torusVolume d) (ρ N 0) (r 0) ≠ ∞)
     (hu : ∀ N, 0 < N → intervalKL (q N) v t ≤ ENNReal.ofReal (C / N))

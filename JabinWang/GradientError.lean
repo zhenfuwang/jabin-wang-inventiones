@@ -35,6 +35,33 @@ theorem derivativeError_split (w : Fin N → ℝ × (Fin N → Cell d) → E)
   simp only [dist_eq_norm, tensorGradient, ← sub_smul, norm_smul] at h
   exact h.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hb (norm_nonneg _)))
 
+theorem GradientSlab.derivativeError_le_of_score (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
+    (hc : 0 < c) (ht : 0 ≤ t)
+    (hs : ScoreSlab r t c M) (hv : ReferenceVersion r v t c) (hB : 0 ≤ B)
+    (hu : ∀ᵐ s ∂volume.restrict (Icc 0 t),
+      eLpNorm (ρ s - productDensity N (r s)) 1 (Measure.pi fun _ => torusVolume d) ≤ ENNReal.ofReal B)
+    (i : Fin N) :
+    derivativeError w e r t i ≤ √t * √(coordinateInformation ρ w e r t i) +
+      t * B * (d * (M / c)) := by
+  let L := (d : ℝ) * (M / c)
+  have hL : 0 ≤ L := mul_nonneg (Nat.cast_nonneg _)
+    (div_nonneg hs.nonneg hc.le)
+  have hq := hs.tensor he hc ht hv N
+  have hi := ((h.data i).gradient.sub (hq.data i).gradient).norm
+  have hj := (h.probability.integrable.sub hq.probability.integrable).norm
+  obtain ⟨ha, hb⟩ := (h.data i).residual_le (b := canonicalScore N e r i)
+    (h.cost_integrable_of_score he hc hs i)
+  have hl := h.probability.l1_integral_le hq.probability ht hB hu
+  have heq : (∫ z, Function.uncurry ρ z ∂configurationMeasure (torusVolume d) N t) = t :=
+    h.probability.integral_eq_time ht
+  rw [heq] at hb
+  refine (integral_mono_ae hi (ha.add (hj.mul_const L)) ?_).trans ?_
+  · filter_upwards [hs.bound he hc i] with z hz
+    exact derivativeError_split w e r i z (ρ z.1 z.2) hz
+  · simp only [Pi.add_apply]
+    rw [integral_add ha (hj.mul_const L), integral_mul_const]
+    exact add_le_add hb (mul_le_mul_of_nonneg_right hl hL)
+
 theorem GradientSlab.derivativeError_le (h : GradientSlab ρ w e t) (he : Orthonormal ℝ e)
     (hc : 0 < c) (ht : 0 ≤ t)
     (hs : SobolevSlab r (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
@@ -43,24 +70,7 @@ theorem GradientSlab.derivativeError_le (h : GradientSlab ρ w e t) (he : Orthon
       eLpNorm (ρ s - productDensity N (r s)) 1 (Measure.pi fun _ => torusVolume d) ≤ ENNReal.ofReal B)
     (i : Fin N) :
     derivativeError w e r t i ≤ √t * √(coordinateInformation ρ w e r t i) +
-      t * B * (d * (FirstOrder.size r t / c)) := by
-  let L := (d : ℝ) * (FirstOrder.size r t / c)
-  have hL : 0 ≤ L := mul_nonneg (Nat.cast_nonneg _)
-    (div_nonneg (firstOrderSize_nonneg _ _ _) hc.le)
-  have hq := hs.tensor hM he hc ht hv N
-  have hi := ((h.data i).gradient.sub (hq.data i).gradient).norm
-  have hj := (h.probability.integrable.sub hq.probability.integrable).norm
-  obtain ⟨ha, hb⟩ := (h.data i).residual_le (b := canonicalScore N e r i)
-    (h.cost_integrable he hc hs hM i)
-  have hl := h.probability.l1_integral_le hq.probability ht hB hu
-  have heq : (∫ z, Function.uncurry ρ z ∂configurationMeasure (torusVolume d) N t) = t :=
-    h.probability.integral_eq_time ht
-  rw [heq] at hb
-  refine (integral_mono_ae hi (ha.add (hj.mul_const L)) ?_).trans ?_
-  · filter_upwards [canonicalScore_bound he hc hs hM i] with z hz
-    exact derivativeError_split w e r i z (ρ z.1 z.2) hz
-  · simp only [Pi.add_apply]
-    rw [integral_add ha (hj.mul_const L), integral_mul_const]
-    exact add_le_add hb (mul_le_mul_of_nonneg_right hl hL)
+      t * B * (d * (FirstOrder.size r t / c)) :=
+  GradientSlab.derivativeError_le_of_score h he hc ht (hs.score hM) hv hB hu i
 
 end JabinWang

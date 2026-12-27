@@ -15,13 +15,17 @@ open scoped ENNReal Topology
 
 variable {N d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- A common reference representative with one selected law for each
+positive particle count. The regularity predicate distinguishes the
+original hypotheses from the first-order variant. -/
 structure SelectedFamily (ρ q : ∀ N : ℕ, ℝ → (Fin N → Cell d) → ℝ)
     (r v : ℝ → Cell d → ℝ) (e : Fin d → E) (F : Cell d → E)
-    (f : Cell d → ℝ) (κ : KernelDistribution d) (t σ c : ℝ) (τ : ℕ → ℝ) : Prop
+    (f : Cell d → ℝ) (κ : KernelDistribution d) (t σ c : ℝ) (τ : ℕ → ℝ)
+    (Regular : (ℝ → Cell d → ℝ) → Prop := fun p => TorusReference p t c) : Prop
     extends ReferenceVersion r v t c where
   time : 0 < t
   diffusion : 0 < σ
-  regularity : TorusReference v t c
+  regularity : Regular v
   equation : SpaceTimeFluxEquation κ F v e σ t
   law : ∀ N, 0 < N → SelectedLaw (ρ N) (q N) r v e F f κ t σ (τ N) c
 
@@ -48,7 +52,8 @@ theorem theorem1_family
 
 namespace SelectedFamily
 
-variable (h : SelectedFamily ρ q r v e F f κ t σ c τ)
+variable {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ t σ c τ Regular)
 include h
 
 theorem entropyFamily (hτ : ∀ N, 0 < N → σ ≤ τ N) :

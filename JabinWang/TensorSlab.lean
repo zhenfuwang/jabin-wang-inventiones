@@ -37,26 +37,31 @@ theorem tensorGradient_fisher_eq (N : ℕ) (e : Fin d → E) (r : ℝ → Cell d
   · simp [hz]
   · field_simp
 
-theorem SobolevSlab.tensor (hs : SobolevSlab r
-    (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
-    (hM : 0 ≤ M) (he : Orthonormal ℝ e) (hc : 0 < c) (ht : 0 ≤ t)
+theorem ScoreSlab.tensor (hs : ScoreSlab r t c M) (he : Orthonormal ℝ e) (hc : 0 < c) (ht : 0 ≤ t)
     (hv : ReferenceVersion r v t c) (N : ℕ) :
     GradientSlab (tensorFlow N r) (tensorGradient N e r) e t := by
   have hp := hv.tensor_probability ht hs.measurable N
   have hm (i : Fin N) : StronglyMeasurable (tensorGradient N e r i) :=
     hp.measurable.stronglyMeasurable.smul (canonicalScore_stronglyMeasurable e hs.measurable i)
   refine ⟨hp, ⟨fun i => (hm i).aestronglyMeasurable, fun i => ?_, fun i => ?_⟩,
-    hs.tensor_joint he hc N⟩
+    hs.toCanonicalPartials.tensor_joint he hc N⟩
   · exact ae_of_all _ fun z hz => by rw [tensorGradient, hz, zero_smul]
-  · let L := (d : ℝ) * (FirstOrder.size r t / c)
+  · let L := (d : ℝ) * (M / c)
     simp_rw [tensorGradient_fisher_eq]
     have hb := (canonicalScore_stronglyMeasurable e hs.measurable i).norm
     refine (hp.integrable.mul_const (L ^ 2)).mono' ?_ ?_
     · simp only [sq]
       exact hp.measurable.aestronglyMeasurable.mul (hb.mul hb).aestronglyMeasurable
-    · filter_upwards [hp.nonneg_prefix le_rfl, canonicalScore_bound he hc hs hM i] with z hz h
+    · filter_upwards [hp.nonneg_prefix le_rfl, hs.bound he hc i] with z hz h
       rw [Real.norm_of_nonneg (mul_nonneg hz (sq_nonneg _))]
       exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) h 2) hz
+
+theorem SobolevSlab.tensor (hs : SobolevSlab r
+    (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
+    (hM : 0 ≤ M) (he : Orthonormal ℝ e) (hc : 0 < c) (ht : 0 ≤ t)
+    (hv : ReferenceVersion r v t c) (N : ℕ) :
+    GradientSlab (tensorFlow N r) (tensorGradient N e r) e t :=
+  ScoreSlab.tensor (hs.score hM) he hc ht hv N
 
 theorem tensor_fisher_zero (hp : ProbabilityData (tensorFlow N r) t) (e : Fin d → E) :
     fisherIntegral (tensorFlow N r) (tensorGradient N e r) e r t = 0 := by

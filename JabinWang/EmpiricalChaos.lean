@@ -19,7 +19,8 @@ variable {N d : ℕ} {T σ σN c θ : ℝ} {E : Type*} [NormedAddCommGroup E] [I
 
 namespace SelectedFamily
 
-variable (h : SelectedFamily ρ q r v e F f κ T σ c τ)
+variable {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ T σ c τ Regular)
 include h
 
 theorem empirical_eq (hN : 0 < N) (h0 : particleKL (torusVolume d) (ρ N 0) (r 0) ≠ ∞) :

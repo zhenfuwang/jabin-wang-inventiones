@@ -40,7 +40,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {t s σ c C : ℝ} {τ : ℕ → ℝ}
 
 /-- Apply either of the two rate theorems to any ordered selection. -/
-theorem SelectedFamily.euclidean_rate (h : SelectedFamily ρ q r v e F f κ t σ c τ)
+theorem SelectedFamily.euclidean_rate {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ t σ c τ Regular)
     (hu : TransportRate ρ q r v t C) (hp : 0 < p) (hn : 0 < N) (hk : 0 < k)
     (a : Fin k ↪ Fin N) (hs : s ∈ Icc 0 t) :
     wasserstein p (((torusLaw (q N s)).map (fun x => x ∘ a)).map toEuclideanTorus)

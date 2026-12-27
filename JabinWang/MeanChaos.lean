@@ -17,7 +17,8 @@ variable {N d : ℕ} {T σ σN c θ : ℝ} {E : Type*} [NormedAddCommGroup E] [I
 
 /-- With no symmetry assumption, Corollary 1 controls a uniformly
 sampled ordered marginal, in root mean square over the labels. -/
-theorem SelectedFamily.rms_tendsto (h : SelectedFamily ρ q r v e F f κ T σ c τ)
+theorem SelectedFamily.rms_tendsto {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ T σ c τ Regular)
     (hlim : Tendsto τ atTop (𝓝 σ))
     (h0 : Tendsto (fun N => particleKL (torusVolume d) (ρ N 0) (r 0)) atTop (𝓝 0))
     (hk : 0 < k) :

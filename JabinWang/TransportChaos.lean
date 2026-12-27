@@ -29,7 +29,8 @@ theorem tendsto_transportBound {ι : Type*} {l : Filter ι} {δ : ι → ℝ≥0
 
 namespace SelectedFamily
 
-variable (h : SelectedFamily ρ q r v e F f κ t σ c τ)
+variable {Regular : (ℝ → Cell d → ℝ) → Prop}
+    (h : SelectedFamily ρ q r v e F f κ t σ c τ Regular)
 include h
 
 theorem transport_limit {m : ℕ → ℕ} (hp : 0 < p)

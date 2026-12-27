@@ -51,19 +51,24 @@ theorem tensorGradient_inner (he : Orthonormal ℝ e) (i : Fin N) (j : Fin d)
   have hne : r s (x i) ≠ 0 := hx.ne'
   field_simp
 
-theorem SobolevSlab.tensor_joint (hs : SobolevSlab r
-    (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
+theorem CanonicalPartials.tensor_joint (hs : CanonicalPartials r t c)
     (he : Orthonormal ℝ e) (hc : 0 < c) (N : ℕ) :
     ∀ᵐ s ∂volume.restrict (Icc 0 t), JointGradient (tensorFlow N r) (tensorGradient N e r) e s := by
   filter_upwards [hs.spatial, hs.lower] with s hσ hρ
   intro i j φ hφ
   have hw : TorusPartial (r s) (canonicalGrad r s j) j :=
-    (torusPartial_iff hσ.density (hσ.grad j)).mpr (hσ.weak.1 j)
+    (hσ.2 j).2
   have hp : ∀ᵐ y ∂torusVolume d, 0 < r s y :=
-    ae_restrict_of_ae (hρ.mono fun _ hx => hc.trans_le hx)
-  refine (hw.tensor hσ.density.first.1 (hσ.grad j).first.1 i hφ).trans ?_
+    hρ.mono fun _ hx => hc.trans_le hx
+  refine (hw.tensor hσ.1 (hσ.2 j).1 i hφ).trans ?_
   exact congrArg Neg.neg (integral_congr_ae
     ((tensorGradient_inner he i j hp).symm.mul (ae_eq_refl φ)))
+
+theorem SobolevSlab.tensor_joint (hs : SobolevSlab r
+    (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
+    (he : Orthonormal ℝ e) (hc : 0 < c) (N : ℕ) :
+    ∀ᵐ s ∂volume.restrict (Icc 0 t), JointGradient (tensorFlow N r) (tensorGradient N e r) e s :=
+  CanonicalPartials.tensor_joint hs.canonical_partials he hc N
 
 theorem SobolevSlab.tensor_distribution (hs : SobolevSlab r
     (kernelFields 0 0 (canonicalGrad r) (canonicalHess r)) t c M)
