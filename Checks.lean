@@ -78,6 +78,7 @@ import Checks.Axioms.Proposition2
 import Checks.Axioms.Delort
 import Checks.Axioms.Inviscid
 import Checks.Axioms.LogHessian
+import Checks.Axioms.Weighted
 import Checks.Axioms.DelortEquation
 import Checks.Axioms.WeakHeat
 import Checks.Axioms.Remark5
@@ -199,6 +200,14 @@ run_cmd do
       roots.contains ``JabinWang.theorem2_hessian &&
       roots.contains ``JabinWang.theorem2_bounded_log &&
       roots.contains ``JabinWang.Checks.VortexWave.comparison &&
+      roots.contains ``JabinWang.Inviscid.WeightedScoreSlice.lower &&
+      roots.contains ``JabinWang.theorem2_quadratic &&
+      roots.contains ``JabinWang.theorem2_weighted &&
+      roots.contains ``JabinWang.remark6 &&
+      roots.contains ``JabinWang.remark6_log &&
+      roots.contains ``JabinWang.remark6_bounded_log &&
+      roots.contains ``JabinWang.Checks.VortexWave.equal_comparison &&
+      roots.contains ``JabinWang.Checks.vanishingMode_no_growth &&
       roots.contains ``JabinWang.theorem2_bounded &&
       roots.contains ``JabinWang.Checks.Corner.corner &&
       roots.contains ``JabinWang.Checks.Corner.comparison &&

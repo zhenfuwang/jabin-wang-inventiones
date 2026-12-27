@@ -82,7 +82,7 @@ import JabinWang.DelortTesting
 import JabinWang.InviscidFree
 import JabinWang.Theorem2Essential
 import JabinWang.Theorem2
-import JabinWang.InviscidPeriodicLipschitz
+import JabinWang.Remark6Log
 import JabinWang.InviscidWeakTest
 import JabinWang.SmoothScore
 import JabinWang.VortexOdd

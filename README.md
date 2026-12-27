@@ -2194,6 +2194,53 @@ assumption for bounded velocities. With an independent positive lower
 bound, [theorem2_hessian](JabinWang/Theorem2Hessian.lean) uses the
 first weak derivative bound on $r$ directly.
 
+### Equal diffusivities and Remark 6
+
+[remark6_log](JabinWang/Remark6Log.lean) starts with nonnegative
+first-order data, the reference equation and the weighted moment bounds
+$G,M$ on the weak gradient and Hessian of $\log r$. If $\tau=\sigma$,
+including $\tau=\sigma=0$, the result is
+
+$$
+H_s+\frac1N\le e^{U R s}\left(H_0+\frac1N\right).
+$$
+
+Here $U$ depends only on $d,B,G,M$. Neither the initial entropy nor
+the external field nor the horizon enters this rate. Bounded kernels
+need only $d,G$ and no Hessian assumption. The
+[quadratic estimate](JabinWang/Theorem2Weighted.lean) keeps the same
+coefficient for $\tau>0$, with an additional term
+$\frac{(\sigma-\tau)^2}{4\tau}D^2s$ inside the parentheses, where
+$D$ bounds the score. The proof computes $D$ from the first-order
+Sobolev data and a positive lower bound depending only on $d,G$.
+
+The argument recovers this lower bound in four steps.
+
+1. [Locality of weak derivatives](JabinWang/WeakPartialLocality.lean)
+   and [truncation of the logarithm](JabinWang/WeakScoreProduct.lean)
+   give $\nabla r=r\,s$ for $s=\nabla\log r$. At zeros the density
+   derivative vanishes. [remark6](JabinWang/Remark6.lean) can also
+   start directly with this integration-by-parts definition of the score.
+2. [Adding a positive constant](JabinWang/RootRegularization.lean)
+   contracts all weighted score moments. For $u=r+\varepsilon$ the
+   [root identity](JabinWang/InviscidRootMoment.lean) gives
+   $\int|\nabla u^{1/n}|^n=n^{-n}\int u|\nabla\log u|^n\le G^n$.
+3. [Local oscillation](JabinWang/InviscidRootOscillation.lean) is at
+   most $1/4$ on balls of a common radius for every $n\ge d+1$.
+   Unit mass supplies a point with $r\ge1/2$.
+   On a [chain of short segments](JabinWang/RootChain.lean),
+   doubling the root order at each step restores the bound $1/2$.
+4. [The resulting floor](JabinWang/RootFloor.lean) is uniform in
+   $\varepsilon$. [WeightedScoreSlice.lower](JabinWang/WeightedScoreSlice.lean)
+   removes the shift and gives the lower bound everywhere on the
+   continuous representative.
+
+[WeightedVortex](Checks/WeightedVortex.lean) checks one coefficient
+simultaneously for all horizons and particle counts for the stationary
+vortex reference. The same file proves that the smooth probability
+density $1-\cos(2\pi x_2)$ admits no finite weighted score growth
+constant.
+
 ### Lemma 5 and the odd singular interaction
 
 [Lemma 5](JabinWang/Lemma5.lean) is used at $q=d+1$. Its pointwise
