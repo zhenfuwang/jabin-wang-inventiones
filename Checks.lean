@@ -196,314 +196,317 @@ run_cmd do
         (`Examples).isPrefixOf mod.module then
       roots := roots ++ data.constNames
       count := count + 1
-  unless roots.contains ``JabinWang.theorem1_closed &&
-      roots.contains ``JabinWang.theorem1_endpoints &&
-      roots.contains ``JabinWang.theorem1_common_traces &&
-      roots.contains ``JabinWang.theorem1_initial &&
-      roots.contains ``JabinWang.theorem1_fisher &&
-      roots.contains ``JabinWang.corollary1_fisher_rate &&
-      roots.contains ``JabinWang.theorem1_marginal_fisher &&
-      roots.contains ``JabinWang.corollary1_sobolev_rate &&
-      roots.contains ``JabinWang.theorem1_hamiltonian &&
-      roots.contains ``JabinWang.theorem1_collision &&
-      roots.contains ``JabinWang.theorem1_gradient &&
-      roots.contains ``JabinWang.potentialSize_iff_test_bound &&
-      roots.contains ``JabinWang.NegSobolev.attained &&
-      roots.contains ``JabinWang.proposition2 &&
-      roots.contains ``JabinWang.proposition2_inverseDistance &&
-      roots.contains ``JabinWang.theorem1_lorentz &&
-      roots.contains ``JabinWang.theorem1_lorentz_functions &&
-      roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
-      roots.contains ``JabinWang.theorem1_biot_savart &&
-      roots.contains ``JabinWang.theorem1_w1_gradient_bound &&
-      roots.contains ``JabinWang.corollary1_w1_gradient_limit &&
-      roots.contains ``JabinWang.corollary1_w1_weighted &&
-      roots.contains ``JabinWang.corollary1_w1_weighted_information &&
-      roots.contains ``JabinWang.Examples.FirstOrderChaos.gradients_exist &&
-      roots.contains ``JabinWang.Examples.FirstOrderChaos.gradients &&
-      roots.contains ``JabinWang.Checks.Lacunary.initial_lower &&
-      roots.contains ``JabinWang.Checks.Lacunary.Slow.order_of_error &&
-      roots.contains ``JabinWang.Checks.Lacunary.Slow.scale_condition &&
-      roots.contains ``JabinWang.Checks.Lacunary.Slow.selected_limit &&
-      roots.contains ``JabinWang.Examples.GrowingGradients.growing &&
-      roots.contains ``JabinWang.Examples.GrowingGradients.slow_inputs &&
-      roots.contains ``JabinWang.Examples.GrowingGradients.existence &&
-      roots.contains ``JabinWang.Examples.GrowingGradients.convergence &&
-      roots.contains ``JabinWang.theorem1_w1_marginal_fisher &&
-      roots.contains ``JabinWang.corollary1_w1 &&
-      roots.contains ``JabinWang.theorem1_w1_information_uniform &&
-      roots.contains ``JabinWang.corollary1_w1_fisher &&
-      roots.contains ``JabinWang.corollary1_w1_sobolev &&
-      roots.contains ``JabinWang.GradientSlab.euclidean_sobolev_rate &&
-      roots.contains ``JabinWang.corollary1_w1_sobolev_rate &&
-      roots.contains ``JabinWang.corollary1_w1_sobolev_growing &&
-      roots.contains ``JabinWang.theorem1_w1_family &&
-      roots.contains ``JabinWang.corollary1_w1_closed &&
-      roots.contains ``JabinWang.theorem1_w1_product &&
-      roots.contains ``JabinWang.W1ProductFamily.limit &&
-      roots.contains ``JabinWang.W1ProductFamily.rate &&
-      roots.contains ``JabinWang.W1Theorem1.law &&
-      roots.contains ``JabinWang.corollary1_w1_rate &&
-      roots.contains ``JabinWang.corollary1_w1_continuous_rate &&
-      roots.contains ``JabinWang.theorem1_w1_information_rate &&
-      roots.contains ``JabinWang.Checks.Lacunary.no_uniform_bound &&
-      roots.contains ``JabinWang.Checks.Lacunary.equation &&
-      roots.contains ``JabinWang.Checks.Lacunary.solution &&
-      roots.contains ``JabinWang.Checks.Lacunary.comparison &&
-      roots.contains ``JabinWang.Checks.Lacunary.rate &&
-      roots.contains ``JabinWang.Checks.Lacunary.limit &&
-      roots.contains ``JabinWang.Examples.FirstOrderChaos.beyond_linear &&
-      roots.contains ``JabinWang.Examples.FirstOrderChaos.assumptions &&
-      roots.contains ``JabinWang.Examples.FirstOrderChaos.quantitative &&
-      roots.contains ``JabinWang.Examples.FirstOrderChaos.convergence &&
-      roots.contains ``JabinWang.SingularFlow.moving_trace &&
-      roots.contains ``JabinWang.SingularFlow.full_reference &&
-      roots.contains ``JabinWang.RoughReference.evolution &&
-      roots.contains ``JabinWang.theorem1_w1_balance &&
-      roots.contains ``JabinWang.theorem1_w1_fisher &&
-      roots.contains ``JabinWang.theorem1_w1_uniform &&
-      roots.contains ``JabinWang.theorem1_w1 &&
-      roots.contains ``JabinWang.theorem1_w1_inequality &&
-      roots.contains ``JabinWang.theorem1_w1_quadratic &&
-      roots.contains ``JabinWang.theorem1_w1_continuous &&
-      roots.contains ``JabinWang.theorem1_energy &&
-      roots.contains ``JabinWang.theorem1_weak_uniqueness &&
-      roots.contains ``JabinWang.theorem1_sobolev_uniqueness &&
-      roots.contains ``JabinWang.theorem1_weak_limit &&
-      roots.contains ``JabinWang.theorem1_weak_continuous_limit &&
-      roots.contains ``JabinWang.Checks.VacuumShear.no_positive_slab &&
-      roots.contains ``JabinWang.Checks.VacuumShear.line_uniqueness &&
-      roots.contains ``JabinWang.Checks.VacuumShear.line_limit &&
-      roots.contains ``JabinWang.integrable_kernel_uniqueness &&
-      roots.contains ``JabinWang.theorem2_weak_uniqueness &&
-      roots.contains ``JabinWang.theorem2_energy &&
-      roots.contains ``JabinWang.theorem2_energy_entropy &&
-      roots.contains ``JabinWang.integrable_kernel_limit &&
-      roots.contains ``JabinWang.integrable_kernel_continuous_limit &&
-      roots.contains ``JabinWang.Checks.VacuumShear.reference &&
-      roots.contains ``JabinWang.Checks.VacuumShear.no_floor &&
-      roots.contains ``JabinWang.Checks.VacuumShear.rough &&
-      roots.contains ``JabinWang.Checks.VacuumShear.flux &&
-      roots.contains ``JabinWang.Checks.VacuumShear.uniqueness &&
-      roots.contains ``JabinWang.Checks.VacuumShear.limit &&
-      roots.contains ``JabinWang.RelativeFlow.identity &&
-      roots.contains ``JabinWang.NegSobolev.convolution_gap &&
-      roots.contains ``JabinWang.RelativeFlow.comparison &&
-      roots.contains ``JabinWang.theorem1_reference_bound &&
-      roots.contains ``JabinWang.Checks.RelativeShear.comparison &&
-      roots.contains ``JabinWang.Checks.RelativeShear.uniqueness &&
-      roots.contains ``JabinWang.SquareGreen.Equation4.stability &&
-      roots.contains ``JabinWang.SquareGreen.Equation4.unique &&
-      roots.contains ``JabinWang.entropy_quadratic &&
-      roots.contains ``JabinWang.LogDensity.square_bounds &&
-      roots.contains ``JabinWang.Inviscid.convolution_square &&
-      roots.contains ``JabinWang.Fluid.Equation5.mean_conserved &&
-      roots.contains ``JabinWang.Fluid.Equation5.galilean &&
-      roots.contains ``JabinWang.Fluid.Equation5.unique_of_curl &&
-      roots.contains ``JabinWang.Fluid.Equation5.unique &&
-      roots.contains ``JabinWang.Fluid.Smooth.maximum &&
-      roots.contains ``JabinWang.Fluid.Equation5.curl_bound &&
-      roots.contains ``JabinWang.Fluid.Equation5.curl_stability &&
-      roots.contains ``JabinWang.Fluid.SmoothVelocity.gradientGap_eq &&
-      roots.contains ``JabinWang.Fluid.Equation5.velocityGap_le &&
-      roots.contains ``JabinWang.Fluid.Equation5.h1_stability &&
-      roots.contains ``JabinWang.Fluid.Equation5.h1_limit &&
-      roots.contains ``JabinWang.Fluid.Equation5.same_initial_rate &&
-      roots.contains ``JabinWang.Fluid.Equation5.euler_rate &&
-      roots.contains ``JabinWang.Checks.TranslatedVortex.unique &&
-      roots.contains ``JabinWang.Checks.TranslatedVortex.euler_rate &&
-      roots.contains ``JabinWang.Inviscid.EssentialKernel.center &&
-      roots.contains ``JabinWang.Inviscid.driftCorrection_one &&
-      roots.contains ``JabinWang.Inviscid.restore_velocity &&
-      roots.contains ``JabinWang.Inviscid.EssentialKernel.solution &&
-      roots.contains ``JabinWang.Inviscid.EssentialKernel.product &&
-      roots.contains ``JabinWang.Inviscid.ClosedFamily.product_limit &&
-      roots.contains ``JabinWang.theorem2_product_limit &&
-      roots.contains ``JabinWang.theorem2_bounded_product_limit &&
-      roots.contains ``JabinWang.Inviscid.ClosedFamily.stability_of_particles &&
-      roots.contains ``JabinWang.Inviscid.ClosedFamily.stability &&
-      roots.contains ``JabinWang.Inviscid.Stability.same &&
-      roots.contains ``JabinWang.theorem2_stability &&
-      roots.contains ``JabinWang.theorem2_uniqueness &&
-      roots.contains ``JabinWang.theorem2_bounded_stability &&
-      roots.contains ``JabinWang.particleMean_gap &&
-      roots.contains ``JabinWang.particleMean_tendsto &&
-      roots.contains ``JabinWang.LogDensity.change_eq &&
-      roots.contains ``JabinWang.LogDensity.change_limit &&
-      roots.contains ``JabinWang.QuadraticEstimate.comparison &&
-      roots.contains ``JabinWang.QuadraticEstimate.convergence &&
-      roots.contains ``JabinWang.QuadraticTheorem1.stability_of_particles &&
-      roots.contains ``JabinWang.QuadraticTheorem1.uniqueness_of_particles &&
-      roots.contains ``JabinWang.ReferenceVersion.product_solutions &&
-      roots.contains ``JabinWang.theorem1_stability_of_particles &&
-      roots.contains ``JabinWang.theorem1_stability &&
-      roots.contains ``JabinWang.theorem1_uniqueness &&
-      roots.contains ``JabinWang.empiricalMSE_product &&
-      roots.contains ``JabinWang.Fluid.pointRisk_product_law &&
-      roots.contains ``JabinWang.TaylorGreen.initial_vorticity &&
-      roots.contains ``JabinWang.TaylorGreen.initial_velocity &&
-      roots.contains ``JabinWang.TaylorGreen.pointwise_velocity &&
-      roots.contains ``JabinWang.tensor_separation &&
-      roots.contains ``JabinWang.productDistance_le_marginalErrors &&
-      roots.contains ``JabinWang.TaylorGreen.marginal_criterion &&
-      roots.contains ``JabinWang.TaylorGreen.maximal_separation &&
-      roots.contains ``JabinWang.Examples.euler_separation &&
-      roots.contains ``JabinWang.Examples.euler_recovery &&
-      roots.contains ``JabinWang.ExchangeableDensity.label_observation &&
-      roots.contains ``JabinWang.TaylorGreen.convergence_criterion &&
-      roots.contains ``JabinWang.TaylorGreen.rate_criterion &&
-      roots.contains ``JabinWang.TaylorGreen.inverse_count_iff &&
-      roots.contains ``JabinWang.particleKL_change &&
-      roots.contains ``JabinWang.TaylorGreen.quadratic_entropy &&
-      roots.contains ``JabinWang.TaylorGreen.approximate_all &&
-      roots.contains ``JabinWang.TaylorGreen.joint_limit &&
-      roots.contains ``JabinWang.Fluid.Equation5.uniform_particles &&
-      roots.contains ``JabinWang.Fluid.ParticleFamily.converges &&
-      roots.contains ``JabinWang.Fluid.Equation5.inviscid_limit &&
-      roots.contains ``JabinWang.SquareGreen.theorem2_product_vorticity &&
-      roots.contains ``JabinWang.SquareGreen.vortex_limit &&
-      roots.contains ``JabinWang.TaylorGreen.equation5 &&
-      roots.contains ``JabinWang.TaylorGreen.density_equation &&
-      roots.contains ``JabinWang.TaylorGreen.particles &&
-      roots.contains ``JabinWang.LogSine.counterexample &&
-      roots.contains ``JabinWang.Checks.logarithmic_gradient_chaos &&
-      roots.contains ``JabinWang.NegSobolev.dirac_coefficient &&
-      roots.contains ``JabinWang.KellerSegel.Remainder.div_mem_iff &&
-      roots.contains ``JabinWang.KellerSegel.obstruction &&
-      roots.contains ``JabinWang.Fluid.Equation5.velocityMSE_eq &&
-      roots.contains ``JabinWang.Fluid.Equation5.particle_estimates &&
-      roots.contains ``JabinWang.Fluid.weak_iff_classical &&
-      roots.contains ``JabinWang.Fluid.vorticity_iff_navier_stokes &&
-      roots.contains ``JabinWang.Fluid.Equation5.weak_vorticity &&
-      roots.contains ``JabinWang.Fluid.Equation5.particles &&
-      roots.contains ``JabinWang.Fluid.pressure_solves &&
-      roots.contains ``JabinWang.Fluid.pressure_unique &&
-      roots.contains ``JabinWang.Fluid.equation4_iff_5 &&
-      roots.contains ``JabinWang.Fluid.Equation5.recover &&
-      roots.contains ``JabinWang.SquareGreen.equation4_shift_iff &&
-      roots.contains ``JabinWang.SquareGreen.SignedData.center &&
-      roots.contains ``JabinWang.SquareGreen.SignedData.normalize &&
-      roots.contains ``JabinWang.SquareGreen.restore_trace &&
-      roots.contains ``JabinWang.SquareGreen.vorticityMSE_eq &&
-      roots.contains ``JabinWang.SquareGreen.corollary1_signed_vorticity &&
-      roots.contains ``JabinWang.SquareGreen.equation4_iff_functionFlux &&
-      roots.contains ``JabinWang.SquareGreen.theorem1_vorticity &&
-      roots.contains ``JabinWang.SquareGreen.theorem1_vorticity_weak &&
-      roots.contains ``JabinWang.SquareGreen.corollary1_vorticity &&
-      roots.contains ``JabinWang.SquareGreen.biot_essential &&
-      roots.contains ``JabinWang.SquareGreen.theorem2_vorticity &&
-      roots.contains ``JabinWang.SquareGreen.kernel_curl &&
-      roots.contains ``JabinWang.SquareGreen.biot_curl &&
-      roots.contains ``JabinWang.SquareGreen.biot_savart_law &&
-      roots.contains ``JabinWang.SquareGreen.correction_curl &&
-      roots.contains ``JabinWang.SquareGreen.isCorrection &&
-      roots.contains ``JabinWang.SquareGreen.kernel_divergence &&
-      roots.contains ``JabinWang.proposition3_subcritical &&
-      roots.contains ``JabinWang.theorem3_subcritical &&
-      roots.contains ``JabinWang.FairSign.empirical_bound_iff &&
-      roots.contains ``JabinWang.FairSign.row_bound_iff &&
-      roots.contains ``JabinWang.FairSign.zero_minimum_iff &&
-      roots.contains ``JabinWang.FairSign.partition_pairing_sum &&
-      roots.contains ``JabinWang.FairSign.critical_lower &&
-      roots.contains ``JabinWang.Checks.Parity.critical &&
-      roots.contains ``JabinWang.Checks.Parity.sign_transition &&
-      roots.contains ``JabinWang.abs_populationInteraction_le &&
-      roots.contains ``JabinWang.finiteKL_double_cancellation &&
-      roots.contains ``JabinWang.theorem4_deviation &&
-      roots.contains ``JabinWang.bounded_deviation_minimum &&
-      roots.contains ``JabinWang.Checks.Empirical.diagonal_minimum &&
-      roots.contains ``JabinWang.partitionFunction_rate &&
-      roots.contains ``JabinWang.partitionLimit_pairings &&
-      roots.contains ``JabinWang.theorem4_partition_limit &&
-      roots.contains ``JabinWang.Checks.Empirical.diagonal_limit &&
-      roots.contains ``JabinWang.proposition3 &&
-      roots.contains ``JabinWang.theorem4_empirical &&
-      roots.contains ``JabinWang.Checks.Empirical.diagonal_partition &&
-      roots.contains ``JabinWang.empiricalMSE_le &&
-      roots.contains ``JabinWang.corollary1_empirical &&
-      roots.contains ``JabinWang.LabelCover.average_KL &&
-      roots.contains ``JabinWang.LabelCover.error_le &&
-      roots.contains ``JabinWang.rmsMarginalError_le &&
-      roots.contains ``JabinWang.ClosedTraces.intervalCoverError_eq &&
-      roots.contains ``JabinWang.corollary1_mean &&
-      roots.contains ``JabinWang.InitialFamily.rms_growing &&
-      roots.contains ``JabinWang.Checks.Labels.exceptional_pair &&
-      roots.contains ``JabinWang.Checks.Labels.counterexample &&
-      roots.contains ``JabinWang.Checks.Labels.action_lower &&
-      roots.contains ``JabinWang.Checks.Labels.moment_eq &&
-      roots.contains ``JabinWang.Checks.Labels.persistence &&
-      roots.contains ``JabinWang.theorem1_from_initial &&
-      roots.contains ``JabinWang.theorem1_family_from_initial &&
-      roots.contains ``JabinWang.InitialFamily.inequality &&
-      roots.contains ``JabinWang.InitialFamily.growing &&
-      roots.contains ``JabinWang.corollary1_from_initial &&
-      roots.contains ``JabinWang.corollary1_product_equal &&
-      roots.contains ``JabinWang.corollary1_biot_savart &&
-      roots.contains ``JabinWang.Checks.Parity.chaos &&
-      roots.contains ``JabinWang.Checks.VortexHeat.product_chaos &&
-      roots.contains ``JabinWang.theorem1_biot_savart_functions &&
-      roots.contains ``JabinWang.Vortex.Correction.no_bounded_skew &&
-      roots.contains ``JabinWang.Checks.VortexHeat.estimate &&
-      roots.contains ``JabinWang.Checks.SharpHeat.sobolev_example &&
-      roots.contains ``JabinWang.remark5_marginal &&
-      roots.contains ``JabinWang.remark5_rate &&
-      roots.contains ``JabinWang.theorem1_integral &&
-      roots.contains ``JabinWang.Examples.theorem1_uniform &&
-      roots.contains ``JabinWang.Checks.heat_line_theorem1 do
-    throwError "The audit did not include all expected Theorem 1 entry points"
-  unless roots.contains ``JabinWang.Inviscid.EnergyPath.estimate15 &&
-      roots.contains ``JabinWang.Inviscid.TestingData.weak_of_current &&
-      roots.contains ``JabinWang.theorem2_essential &&
-      roots.contains ``JabinWang.Inviscid.TestingData.log_test &&
-      roots.contains ``JabinWang.Inviscid.W1Reference.select &&
-      roots.contains ``JabinWang.theorem2_lipschitz_functions &&
-      roots.contains ``JabinWang.Morrey.centered_weak_one &&
-      roots.contains ``JabinWang.lemma5 &&
-      roots.contains ``JabinWang.lemma5_of_memLp &&
-      roots.contains ``JabinWang.Checks.Corner.estimate_all &&
-      roots.contains ``JabinWang.lemma5_cell &&
-      roots.contains ``JabinWang.lemma5_growth &&
-      roots.contains ``JabinWang.Inviscid.LogHessianSlice.scored &&
-      roots.contains ``JabinWang.theorem2 &&
-      roots.contains ``JabinWang.proposition1_exists &&
-      roots.contains ``JabinWang.proposition1 &&
-      roots.contains ``JabinWang.proposition1_exchangeable &&
-      roots.contains ``JabinWang.Checks.Parity.singular &&
-      roots.contains ``JabinWang.Existence.System.exists_evolution &&
-      roots.contains ``JabinWang.Existence.Problem.solve &&
-      roots.contains ``JabinWang.Existence.Balance.exists_solution &&
-      roots.contains ``JabinWang.theorem2_closed &&
-      roots.contains ``JabinWang.theorem2_bounded_closed &&
-      roots.contains ``JabinWang.theorem2_weighted_closed &&
-      roots.contains ``JabinWang.theorem2_gradient_closed &&
-      roots.contains ``JabinWang.Inviscid.WeakSolution.selection &&
-      roots.contains ``JabinWang.Inviscid.ClosedFamily.continuous &&
-      roots.contains ``JabinWang.Checks.VortexWave.terminal &&
-      roots.contains ``JabinWang.Checks.Corner.closed &&
-      roots.contains ``JabinWang.theorem2_odd &&
-      roots.contains ``JabinWang.theorem2_hessian &&
-      roots.contains ``JabinWang.theorem2_bounded_log &&
-      roots.contains ``JabinWang.Checks.VortexWave.comparison &&
-      roots.contains ``JabinWang.Inviscid.WeightedScoreSlice.lower &&
-      roots.contains ``JabinWang.theorem2_quadratic &&
-      roots.contains ``JabinWang.theorem2_weighted &&
-      roots.contains ``JabinWang.remark6 &&
-      roots.contains ``JabinWang.remark6_log &&
-      roots.contains ``JabinWang.remark6_bounded_log &&
-      roots.contains ``JabinWang.Checks.VortexWave.equal_comparison &&
-      roots.contains ``JabinWang.Checks.vanishingMode_no_growth &&
-      roots.contains ``JabinWang.theorem2_bounded &&
-      roots.contains ``JabinWang.Checks.Corner.corner &&
-      roots.contains ``JabinWang.Checks.Corner.comparison &&
-      roots.contains ``JabinWang.Checks.VortexHeat.exceptional_comparison &&
-      roots.contains ``JabinWang.theorem2_smooth &&
-      roots.contains ``JabinWang.theorem2_equal &&
-      roots.contains ``JabinWang.theorem2_joint &&
-      roots.contains ``JabinWang.theorem2_functions &&
-      roots.contains ``JabinWang.Checks.VortexHeat.comparison_zero &&
-      roots.contains ``JabinWang.Checks.VanishingHeat.linear_in_time &&
-      roots.contains ``JabinWang.Checks.VanishingHeat.no_uniform_horizon do
-    throwError "The audit did not include all expected Theorem 2 entry points"
+  let required : Array Name := #[
+    ``JabinWang.theorem1_closed,
+    ``JabinWang.theorem1_endpoints,
+    ``JabinWang.theorem1_common_traces,
+    ``JabinWang.theorem1_initial,
+    ``JabinWang.theorem1_fisher,
+    ``JabinWang.corollary1_fisher_rate,
+    ``JabinWang.theorem1_marginal_fisher,
+    ``JabinWang.corollary1_sobolev_rate,
+    ``JabinWang.theorem1_hamiltonian,
+    ``JabinWang.theorem1_collision,
+    ``JabinWang.theorem1_gradient,
+    ``JabinWang.potentialSize_iff_test_bound,
+    ``JabinWang.NegSobolev.attained,
+    ``JabinWang.proposition2,
+    ``JabinWang.proposition2_inverseDistance,
+    ``JabinWang.theorem1_lorentz,
+    ``JabinWang.theorem1_lorentz_functions,
+    ``JabinWang.Checks.LorentzCompression.endpoint,
+    ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.theorem1_w1_gradient_bound,
+    ``JabinWang.corollary1_w1_gradient_limit,
+    ``JabinWang.corollary1_w1_weighted,
+    ``JabinWang.corollary1_w1_weighted_information,
+    ``JabinWang.Examples.FirstOrderChaos.gradients_exist,
+    ``JabinWang.Examples.FirstOrderChaos.gradients,
+    ``JabinWang.Checks.Lacunary.initial_lower,
+    ``JabinWang.Checks.Lacunary.Slow.order_of_error,
+    ``JabinWang.Checks.Lacunary.Slow.scale_condition,
+    ``JabinWang.Checks.Lacunary.Slow.selected_limit,
+    ``JabinWang.Examples.GrowingGradients.growing,
+    ``JabinWang.Examples.GrowingGradients.slow_inputs,
+    ``JabinWang.Examples.GrowingGradients.existence,
+    ``JabinWang.Examples.GrowingGradients.convergence,
+    ``JabinWang.theorem1_w1_marginal_fisher,
+    ``JabinWang.corollary1_w1,
+    ``JabinWang.theorem1_w1_information_uniform,
+    ``JabinWang.corollary1_w1_fisher,
+    ``JabinWang.corollary1_w1_sobolev,
+    ``JabinWang.GradientSlab.euclidean_sobolev_rate,
+    ``JabinWang.corollary1_w1_sobolev_rate,
+    ``JabinWang.corollary1_w1_sobolev_growing,
+    ``JabinWang.theorem1_w1_family,
+    ``JabinWang.corollary1_w1_closed,
+    ``JabinWang.theorem1_w1_product,
+    ``JabinWang.W1ProductFamily.limit,
+    ``JabinWang.W1ProductFamily.rate,
+    ``JabinWang.W1Theorem1.law,
+    ``JabinWang.corollary1_w1_rate,
+    ``JabinWang.corollary1_w1_continuous_rate,
+    ``JabinWang.theorem1_w1_information_rate,
+    ``JabinWang.Checks.Lacunary.no_uniform_bound,
+    ``JabinWang.Checks.Lacunary.equation,
+    ``JabinWang.Checks.Lacunary.solution,
+    ``JabinWang.Checks.Lacunary.comparison,
+    ``JabinWang.Checks.Lacunary.rate,
+    ``JabinWang.Checks.Lacunary.limit,
+    ``JabinWang.Examples.FirstOrderChaos.beyond_linear,
+    ``JabinWang.Examples.FirstOrderChaos.assumptions,
+    ``JabinWang.Examples.FirstOrderChaos.quantitative,
+    ``JabinWang.Examples.FirstOrderChaos.convergence,
+    ``JabinWang.SingularFlow.moving_trace,
+    ``JabinWang.SingularFlow.full_reference,
+    ``JabinWang.RoughReference.evolution,
+    ``JabinWang.theorem1_w1_balance,
+    ``JabinWang.theorem1_w1_fisher,
+    ``JabinWang.theorem1_w1_uniform,
+    ``JabinWang.theorem1_w1,
+    ``JabinWang.theorem1_w1_inequality,
+    ``JabinWang.theorem1_w1_quadratic,
+    ``JabinWang.theorem1_w1_continuous,
+    ``JabinWang.theorem1_energy,
+    ``JabinWang.theorem1_weak_uniqueness,
+    ``JabinWang.theorem1_sobolev_uniqueness,
+    ``JabinWang.theorem1_weak_limit,
+    ``JabinWang.theorem1_weak_continuous_limit,
+    ``JabinWang.Checks.VacuumShear.no_positive_slab,
+    ``JabinWang.Checks.VacuumShear.line_uniqueness,
+    ``JabinWang.Checks.VacuumShear.line_limit,
+    ``JabinWang.integrable_kernel_uniqueness,
+    ``JabinWang.theorem2_weak_uniqueness,
+    ``JabinWang.theorem2_energy,
+    ``JabinWang.theorem2_energy_entropy,
+    ``JabinWang.integrable_kernel_limit,
+    ``JabinWang.integrable_kernel_continuous_limit,
+    ``JabinWang.Checks.VacuumShear.reference,
+    ``JabinWang.Checks.VacuumShear.no_floor,
+    ``JabinWang.Checks.VacuumShear.rough,
+    ``JabinWang.Checks.VacuumShear.flux,
+    ``JabinWang.Checks.VacuumShear.uniqueness,
+    ``JabinWang.Checks.VacuumShear.limit,
+    ``JabinWang.RelativeFlow.identity,
+    ``JabinWang.NegSobolev.convolution_gap,
+    ``JabinWang.RelativeFlow.comparison,
+    ``JabinWang.theorem1_reference_bound,
+    ``JabinWang.Checks.RelativeShear.comparison,
+    ``JabinWang.Checks.RelativeShear.uniqueness,
+    ``JabinWang.SquareGreen.Equation4.stability,
+    ``JabinWang.SquareGreen.Equation4.unique,
+    ``JabinWang.entropy_quadratic,
+    ``JabinWang.LogDensity.square_bounds,
+    ``JabinWang.Inviscid.convolution_square,
+    ``JabinWang.Fluid.Equation5.mean_conserved,
+    ``JabinWang.Fluid.Equation5.galilean,
+    ``JabinWang.Fluid.Equation5.unique_of_curl,
+    ``JabinWang.Fluid.Equation5.unique,
+    ``JabinWang.Fluid.Smooth.maximum,
+    ``JabinWang.Fluid.Equation5.curl_bound,
+    ``JabinWang.Fluid.Equation5.curl_stability,
+    ``JabinWang.Fluid.SmoothVelocity.gradientGap_eq,
+    ``JabinWang.Fluid.Equation5.velocityGap_le,
+    ``JabinWang.Fluid.Equation5.h1_stability,
+    ``JabinWang.Fluid.Equation5.h1_limit,
+    ``JabinWang.Fluid.Equation5.same_initial_rate,
+    ``JabinWang.Fluid.Equation5.euler_rate,
+    ``JabinWang.Checks.TranslatedVortex.unique,
+    ``JabinWang.Checks.TranslatedVortex.euler_rate,
+    ``JabinWang.Inviscid.EssentialKernel.center,
+    ``JabinWang.Inviscid.driftCorrection_one,
+    ``JabinWang.Inviscid.restore_velocity,
+    ``JabinWang.Inviscid.EssentialKernel.solution,
+    ``JabinWang.Inviscid.EssentialKernel.product,
+    ``JabinWang.Inviscid.ClosedFamily.product_limit,
+    ``JabinWang.theorem2_product_limit,
+    ``JabinWang.theorem2_bounded_product_limit,
+    ``JabinWang.Inviscid.ClosedFamily.stability_of_particles,
+    ``JabinWang.Inviscid.ClosedFamily.stability,
+    ``JabinWang.Inviscid.Stability.same,
+    ``JabinWang.theorem2_stability,
+    ``JabinWang.theorem2_uniqueness,
+    ``JabinWang.theorem2_bounded_stability,
+    ``JabinWang.particleMean_gap,
+    ``JabinWang.particleMean_tendsto,
+    ``JabinWang.LogDensity.change_eq,
+    ``JabinWang.LogDensity.change_limit,
+    ``JabinWang.QuadraticEstimate.comparison,
+    ``JabinWang.QuadraticEstimate.convergence,
+    ``JabinWang.QuadraticTheorem1.stability_of_particles,
+    ``JabinWang.QuadraticTheorem1.uniqueness_of_particles,
+    ``JabinWang.ReferenceVersion.product_solutions,
+    ``JabinWang.theorem1_stability_of_particles,
+    ``JabinWang.theorem1_stability,
+    ``JabinWang.theorem1_uniqueness,
+    ``JabinWang.empiricalMSE_product,
+    ``JabinWang.Fluid.pointRisk_product_law,
+    ``JabinWang.TaylorGreen.initial_vorticity,
+    ``JabinWang.TaylorGreen.initial_velocity,
+    ``JabinWang.TaylorGreen.pointwise_velocity,
+    ``JabinWang.tensor_separation,
+    ``JabinWang.productDistance_le_marginalErrors,
+    ``JabinWang.TaylorGreen.marginal_criterion,
+    ``JabinWang.TaylorGreen.maximal_separation,
+    ``JabinWang.Examples.euler_separation,
+    ``JabinWang.Examples.euler_recovery,
+    ``JabinWang.ExchangeableDensity.label_observation,
+    ``JabinWang.TaylorGreen.convergence_criterion,
+    ``JabinWang.TaylorGreen.rate_criterion,
+    ``JabinWang.TaylorGreen.inverse_count_iff,
+    ``JabinWang.particleKL_change,
+    ``JabinWang.TaylorGreen.quadratic_entropy,
+    ``JabinWang.TaylorGreen.approximate_all,
+    ``JabinWang.TaylorGreen.joint_limit,
+    ``JabinWang.Fluid.Equation5.uniform_particles,
+    ``JabinWang.Fluid.ParticleFamily.converges,
+    ``JabinWang.Fluid.Equation5.inviscid_limit,
+    ``JabinWang.SquareGreen.theorem2_product_vorticity,
+    ``JabinWang.SquareGreen.vortex_limit,
+    ``JabinWang.TaylorGreen.equation5,
+    ``JabinWang.TaylorGreen.density_equation,
+    ``JabinWang.TaylorGreen.particles,
+    ``JabinWang.LogSine.counterexample,
+    ``JabinWang.Checks.logarithmic_gradient_chaos,
+    ``JabinWang.NegSobolev.dirac_coefficient,
+    ``JabinWang.KellerSegel.Remainder.div_mem_iff,
+    ``JabinWang.KellerSegel.obstruction,
+    ``JabinWang.Fluid.Equation5.velocityMSE_eq,
+    ``JabinWang.Fluid.Equation5.particle_estimates,
+    ``JabinWang.Fluid.weak_iff_classical,
+    ``JabinWang.Fluid.vorticity_iff_navier_stokes,
+    ``JabinWang.Fluid.Equation5.weak_vorticity,
+    ``JabinWang.Fluid.Equation5.particles,
+    ``JabinWang.Fluid.pressure_solves,
+    ``JabinWang.Fluid.pressure_unique,
+    ``JabinWang.Fluid.equation4_iff_5,
+    ``JabinWang.Fluid.Equation5.recover,
+    ``JabinWang.SquareGreen.equation4_shift_iff,
+    ``JabinWang.SquareGreen.SignedData.center,
+    ``JabinWang.SquareGreen.SignedData.normalize,
+    ``JabinWang.SquareGreen.restore_trace,
+    ``JabinWang.SquareGreen.vorticityMSE_eq,
+    ``JabinWang.SquareGreen.corollary1_signed_vorticity,
+    ``JabinWang.SquareGreen.equation4_iff_functionFlux,
+    ``JabinWang.SquareGreen.theorem1_vorticity,
+    ``JabinWang.SquareGreen.theorem1_vorticity_weak,
+    ``JabinWang.SquareGreen.corollary1_vorticity,
+    ``JabinWang.SquareGreen.biot_essential,
+    ``JabinWang.SquareGreen.theorem2_vorticity,
+    ``JabinWang.SquareGreen.kernel_curl,
+    ``JabinWang.SquareGreen.biot_curl,
+    ``JabinWang.SquareGreen.biot_savart_law,
+    ``JabinWang.SquareGreen.correction_curl,
+    ``JabinWang.SquareGreen.isCorrection,
+    ``JabinWang.SquareGreen.kernel_divergence,
+    ``JabinWang.proposition3_subcritical,
+    ``JabinWang.theorem3_subcritical,
+    ``JabinWang.FairSign.empirical_bound_iff,
+    ``JabinWang.FairSign.row_bound_iff,
+    ``JabinWang.FairSign.zero_minimum_iff,
+    ``JabinWang.FairSign.partition_pairing_sum,
+    ``JabinWang.FairSign.critical_lower,
+    ``JabinWang.Checks.Parity.critical,
+    ``JabinWang.Checks.Parity.sign_transition,
+    ``JabinWang.abs_populationInteraction_le,
+    ``JabinWang.finiteKL_double_cancellation,
+    ``JabinWang.theorem4_deviation,
+    ``JabinWang.bounded_deviation_minimum,
+    ``JabinWang.Checks.Empirical.diagonal_minimum,
+    ``JabinWang.partitionFunction_rate,
+    ``JabinWang.partitionLimit_pairings,
+    ``JabinWang.theorem4_partition_limit,
+    ``JabinWang.Checks.Empirical.diagonal_limit,
+    ``JabinWang.proposition3,
+    ``JabinWang.theorem4_empirical,
+    ``JabinWang.Checks.Empirical.diagonal_partition,
+    ``JabinWang.empiricalMSE_le,
+    ``JabinWang.corollary1_empirical,
+    ``JabinWang.LabelCover.average_KL,
+    ``JabinWang.LabelCover.error_le,
+    ``JabinWang.rmsMarginalError_le,
+    ``JabinWang.ClosedTraces.intervalCoverError_eq,
+    ``JabinWang.corollary1_mean,
+    ``JabinWang.InitialFamily.rms_growing,
+    ``JabinWang.Checks.Labels.exceptional_pair,
+    ``JabinWang.Checks.Labels.counterexample,
+    ``JabinWang.Checks.Labels.action_lower,
+    ``JabinWang.Checks.Labels.moment_eq,
+    ``JabinWang.Checks.Labels.persistence,
+    ``JabinWang.theorem1_from_initial,
+    ``JabinWang.theorem1_family_from_initial,
+    ``JabinWang.InitialFamily.inequality,
+    ``JabinWang.InitialFamily.growing,
+    ``JabinWang.corollary1_from_initial,
+    ``JabinWang.corollary1_product_equal,
+    ``JabinWang.corollary1_biot_savart,
+    ``JabinWang.Checks.Parity.chaos,
+    ``JabinWang.Checks.VortexHeat.product_chaos,
+    ``JabinWang.theorem1_biot_savart_functions,
+    ``JabinWang.Vortex.Correction.no_bounded_skew,
+    ``JabinWang.Checks.VortexHeat.estimate,
+    ``JabinWang.Checks.SharpHeat.sobolev_example,
+    ``JabinWang.remark5_marginal,
+    ``JabinWang.remark5_rate,
+    ``JabinWang.theorem1_integral,
+    ``JabinWang.Examples.theorem1_uniform,
+    ``JabinWang.Checks.heat_line_theorem1,
+    ``JabinWang.Inviscid.EnergyPath.estimate15,
+    ``JabinWang.Inviscid.TestingData.weak_of_current,
+    ``JabinWang.theorem2_essential,
+    ``JabinWang.Inviscid.TestingData.log_test,
+    ``JabinWang.Inviscid.W1Reference.select,
+    ``JabinWang.theorem2_lipschitz_functions,
+    ``JabinWang.Morrey.centered_weak_one,
+    ``JabinWang.lemma5,
+    ``JabinWang.lemma5_of_memLp,
+    ``JabinWang.Checks.Corner.estimate_all,
+    ``JabinWang.lemma5_cell,
+    ``JabinWang.lemma5_growth,
+    ``JabinWang.Inviscid.LogHessianSlice.scored,
+    ``JabinWang.theorem2,
+    ``JabinWang.proposition1_exists,
+    ``JabinWang.proposition1,
+    ``JabinWang.proposition1_exchangeable,
+    ``JabinWang.Checks.Parity.singular,
+    ``JabinWang.Existence.System.exists_evolution,
+    ``JabinWang.Existence.Problem.solve,
+    ``JabinWang.Existence.Balance.exists_solution,
+    ``JabinWang.theorem2_closed,
+    ``JabinWang.theorem2_bounded_closed,
+    ``JabinWang.theorem2_weighted_closed,
+    ``JabinWang.theorem2_gradient_closed,
+    ``JabinWang.Inviscid.WeakSolution.selection,
+    ``JabinWang.Inviscid.ClosedFamily.continuous,
+    ``JabinWang.Checks.VortexWave.terminal,
+    ``JabinWang.Checks.Corner.closed,
+    ``JabinWang.theorem2_odd,
+    ``JabinWang.theorem2_hessian,
+    ``JabinWang.theorem2_bounded_log,
+    ``JabinWang.Checks.VortexWave.comparison,
+    ``JabinWang.Inviscid.WeightedScoreSlice.lower,
+    ``JabinWang.theorem2_quadratic,
+    ``JabinWang.theorem2_weighted,
+    ``JabinWang.remark6,
+    ``JabinWang.remark6_log,
+    ``JabinWang.remark6_bounded_log,
+    ``JabinWang.Checks.VortexWave.equal_comparison,
+    ``JabinWang.Checks.vanishingMode_no_growth,
+    ``JabinWang.theorem2_bounded,
+    ``JabinWang.Checks.Corner.corner,
+    ``JabinWang.Checks.Corner.comparison,
+    ``JabinWang.Checks.VortexHeat.exceptional_comparison,
+    ``JabinWang.theorem2_smooth,
+    ``JabinWang.theorem2_equal,
+    ``JabinWang.theorem2_joint,
+    ``JabinWang.theorem2_functions,
+    ``JabinWang.Checks.VortexHeat.comparison_zero,
+    ``JabinWang.Checks.VanishingHeat.linear_in_time,
+    ``JabinWang.Checks.VanishingHeat.no_uniform_horizon
+  ]
+  for decl in required do
+    unless roots.contains decl do
+      throwError "Missing declaration in the axiom audit: {decl}"
   let (_, audit) := ((roots.forM CollectAxioms.collect).run env).run {}
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let extra := audit.axioms.filter fun a => !allowed.contains a
