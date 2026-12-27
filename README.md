@@ -858,6 +858,42 @@ paper's bound and the quadratic bound hold there. A
 [check with a line interaction](Checks/CommonHeat.lean) uses the
 same corrected terminal density for every positive heat diffusivity.
 
+#### Strong attainment of the initial law
+
+[**`theorem1_initial`**](JabinWang/Theorem1Initial.lean) also proves
+$$
+ \lim_{s\downarrow 0}\|q(s)-\rho_N^0\|_1 =
+ \operatorname*{ess\,lim}_{s\downarrow 0}\|\rho_N(s)-\rho_N^0\|_1=0
+$$
+and convergence of the corresponding initial relative entropies,
+with finite initial absolute entropy. No positive lower bound on the
+particle density is needed.
+
+Let $D(s)$ be the right side of (8) minus its left side for $q$.
+The [production formula](JabinWang/AbsoluteRate.lean) represents
+the singular divergence using the particle score. It yields a single
+integrable rate $b$ for the absolute entropy ceiling. With
+$A_v$ as above and $H_N(s)$ computed from $q$ and $v$, the
+[exact balance](JabinWang/ClosedRelativeBalance.lean) is
+$$
+ N(H_N(s)-H_N(0))+D(s)=\int_0^s (b(u)-A_v'(u))\,du.
+$$
+The same defect works for every reference. It is nonnegative, upper
+semicontinuous and zero at time zero. Consequently it is continuous
+there. This argument uses only the initial-time inequality in (8).
+
+The [strong trace proof](JabinWang/InitialTrace.lean) uses a
+[quantitative dual estimate](JabinWang/EntropyGap.lean). If $G(p,\varphi)$
+is the difference between entropy and its dual lower bound at a bounded
+test $\varphi$, then
+$\|p-p'\|_1^2\le 4(G(p,\varphi)+G(p',\varphi))$.
+Weak convergence and entropy continuity make a single test effective
+for both densities. The same argument applies at any continuity point
+of $D$ before $T$, and at $T$ with the current condition above.
+A [counterexample](Checks/InitialLabels.lean) changes the assigned
+laws at $1/(n+1)$. Every slice is normalized and exchangeable, yet
+the original densities have no ordinary strong limit at zero.
+
 ### First-order interaction estimate
 
 The proof uses a different integration by parts for the matrix term.

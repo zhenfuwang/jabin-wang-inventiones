@@ -35,6 +35,7 @@ import JabinWang.UniformPair
 import JabinWang.AllReferences
 import JabinWang.EndpointSolution
 import JabinWang.CommonTraces
+import JabinWang.Theorem1Initial
 import JabinWang.Theorem1Integral
 import JabinWang.QuadraticChaos
 import JabinWang.Noninteracting
