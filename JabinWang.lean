@@ -134,6 +134,13 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.AffineSobolev
+import JabinWang.VorticityTime
+import JabinWang.VorticityAffine
+import JabinWang.SignedVorticity
+import JabinWang.VorticityEstimator
+import JabinWang.SignedTrace
+import JabinWang.SignedRate
 import JabinWang.VorticityEquation
 import JabinWang.Theorem1Vorticity
 import JabinWang.Theorem2Vorticity

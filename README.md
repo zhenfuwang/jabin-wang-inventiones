@@ -1502,6 +1502,34 @@ form `VorticityFlux` also works with just first-order regularity.
   Its oddness holds pointwise, and a single geometric constant times
   $|\Gamma|$ bounds each component multiplied by the distance to zero.
 
+**Signed vorticity.** [Adding a constant](JabinWang/SignedVorticity.lean)
+preserves (4) in both directions, including [the initial term](JabinWang/VorticityTime.lean).
+For signed Sobolev data with integrable initial condition,
+`SignedData.normalize` chooses $a>0$ and $b$ so that $v=ar+b$ has unit
+initial mass and lower bound $a$. Its circulation parameter is $\Gamma/a$.
+The [velocity is unchanged](JabinWang/VorticityAffine.lean). The
+[weak derivatives and their bounds](JabinWang/AffineSobolev.lean)
+transform at every finite exponent.
+
+[**`corollary1_signed_vorticity`**](JabinWang/SignedRate.lean) constructs
+the product-initialized particle family at equal positive diffusivities.
+After undoing the normalization, the [continuous signed representative](JabinWang/SignedTrace.lean)
+solves (4) with circulation $\Gamma$ and preserves its total vorticity.
+For every deterministic measurable $|\varphi|\le1$ the
+[empirical estimator](JabinWang/VorticityEstimator.lean) satisfies
+
+$$
+\mathbb E\left[\left(
+  \frac{\mu_N\varphi-b\int\varphi}{a}
+  -\int r(t,x)\varphi(x)\,dx
+\right)^2\right]\le
+\frac{4(C+\log\sqrt{2})}{N a^2}.
+$$
+
+Here $r$ denotes the selected signed representative and $C$ is the
+entropy constant for the normalized equation. The bound holds for every
+$t\in[0,T]$ and every $N\ge1$.
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).
