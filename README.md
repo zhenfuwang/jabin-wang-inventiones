@@ -2154,6 +2154,44 @@ lake env lean Examples/UniformReference.lean
 
 ## Theorem 2 and vanishing viscosity
 
+### Compact tests and essential kernel bounds
+
+[theorem2_essential](JabinWang/Theorem2Essential.lean) is the entry
+point for a smooth positive reference and the kernel assumptions of
+Theorem 2. The [kernel data](JabinWang/EssentialKernel.lean) use
+measurable periodic representatives and a weak divergence identity.
+The size and oddness conditions hold almost everywhere. No value at
+the origin is prescribed. The proof [selects representatives](JabinWang/KernelRepresentative.lean)
+once and uses [absolute continuity of off-diagonal displacements](JabinWang/InviscidNull.lean)
+to preserve the particle equations, the mean field and (8).
+[estimate15_essential](JabinWang/Theorem2Essential.lean) gives the
+corresponding bound on the absolute entropy and Fisher term.
+
+[WeakSolution](JabinWang/InviscidEssential.lean) allows either ordinary
+products or the [full Delort equation](JabinWang/DelortEquation.lean)
+for odd velocities. Both use all joint tests. For a transposition
+$S_{i\ell}$ and a spatial test derivative $b=\partial_{x_{i,j}}\phi$,
+the latter integrates
+
+$$
+\frac12 K_j(x_i-x_\ell)\big(b(X)-b(S_{i\ell}X)\big).
+$$
+
+* [OddVelocity.delort_top](JabinWang/DelortJoint.lean) proves the bound
+  by controlling the [distance after a swap](JabinWang/DelortSwap.lean)
+  on the torus, including across the cell faces.
+* [function_iff_delort](JabinWang/DelortEquation.lean) proves agreement
+  for [exchangeable densities](JabinWang/DelortExchange.lean) with
+  absolutely integrable ordinary products. Restricting the Delort
+  equation to invariant tests requires no separate exchangeability.
+* [ParticleEquation.field](JabinWang/InviscidCurrent.lean) derives
+  integrability of the external field along each coordinate on almost
+  every prefix from the compact tests.
+* The [exceptional vortex](Checks/DelortNull.lean) sets both velocity
+  components and the divergence to one at the pole. The velocity
+  fails pointwise oddness and the divergence has essential bound zero.
+  The uniform particle law still satisfies the full comparison.
+
 ### Time comparison and the two viscosity regimes
 
 [theorem2_joint](JabinWang/Theorem2Joint.lean) proves a finite-horizon

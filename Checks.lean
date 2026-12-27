@@ -77,6 +77,7 @@ import Checks.Axioms.DualNorm
 import Checks.Axioms.Proposition2
 import Checks.Axioms.Delort
 import Checks.Axioms.Inviscid
+import Checks.Axioms.DelortEquation
 import Checks.Axioms.Remark5
 import Checks.Axioms.TransportMetric
 import Checks.Axioms.Functions
@@ -183,6 +184,8 @@ run_cmd do
       roots.contains ``JabinWang.Checks.heat_line_theorem1 do
     throwError "The audit did not include all expected Theorem 1 entry points"
   unless roots.contains ``JabinWang.Inviscid.EnergyPath.estimate15 &&
+      roots.contains ``JabinWang.theorem2_essential &&
+      roots.contains ``JabinWang.Checks.VortexHeat.exceptional_comparison &&
       roots.contains ``JabinWang.theorem2_smooth &&
       roots.contains ``JabinWang.theorem2_equal &&
       roots.contains ``JabinWang.theorem2_joint &&

@@ -80,6 +80,7 @@ import JabinWang.VortexLorentz
 import JabinWang.DelortSpatial
 import JabinWang.DelortTesting
 import JabinWang.InviscidFree
+import JabinWang.Theorem2Essential
 import JabinWang.SmoothScore
 import JabinWang.VortexOdd
 import JabinWang.StripKernel
