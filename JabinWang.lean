@@ -81,7 +81,8 @@ import JabinWang.DelortSpatial
 import JabinWang.DelortTesting
 import JabinWang.InviscidFree
 import JabinWang.Theorem2Essential
-import JabinWang.Theorem2Bounded
+import JabinWang.Theorem2
+import JabinWang.InviscidPeriodicLipschitz
 import JabinWang.InviscidWeakTest
 import JabinWang.SmoothScore
 import JabinWang.VortexOdd

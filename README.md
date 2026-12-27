@@ -20,8 +20,8 @@ the singular interactions and the time traces. See also the
 [strong propagation of chaos result](#corollary-1-and-finite-marginals),
 including [transport on the torus](#wasserstein-distance-in-remark-5).
 The [Theorem 2 section](#theorem-2-and-vanishing-viscosity) covers the
-first-order result for bounded kernels, the smooth comparison for odd
-singular kernels and the dependence on the time horizon.
+weak Sobolev formulation for both classes of kernels, the weighted
+log Hessian bound and the dependence on the time horizon.
 
 ## Build
 
@@ -2154,6 +2154,76 @@ lake env lean Examples/UniformReference.lean
 
 ## Theorem 2 and vanishing viscosity
 
+### Weak Sobolev data for both classes of kernels
+
+[theorem2](JabinWang/Theorem2.lean) proves (16) on a fixed interval
+$[0,T]$ for the two velocity classes and every $\sigma,\tau=\sigma_N\ge0$.
+Let $R=A+L$ be the sum of the velocity and divergence bounds and
+$H_s=H_N(\rho_N\mid r^{\otimes N})(s)$. For almost every $s$,
+
+$$
+H_s\le e^{U R s}
+  \left(H_0+\frac1N+U(1+R s)|\sigma-\tau|\right).
+$$
+
+The explicit positive constant $U$ depends on the dimension, $T$,
+$\sigma$, the essential bound on $\operatorname{div}F$, and three
+uniform spatial bounds on the reference. They are an upper bound $B$
+on $r$, a bound $J$ on the $W^{1,\infty}$ norm of $\log r$, and a
+bound $M$ for the [weighted Hessian moments](JabinWang/InviscidHessian.lean)
+
+$$
+\left\|\sum_{i,j}|\partial_i\partial_j\log r|\right\|_{L^n(r\,dx)}
+  \le n M,\qquad n=1,2,\ldots .
+$$
+
+The derivatives are weak derivatives on almost every time slice.
+All norms are evaluated before choosing $N$, $\tau$ or the particle
+solution. The bound on $\nabla r$ in the first-order Sobolev data
+does not enter $U$. No separate initial entropy bound is used.
+The [time-horizon example](Checks/ViscosityTime.lean) explains the
+dependence on $T$ in the viscosity error.
+
+The density starts with a zero lower bound. Its continuous version
+[has lower bound $e^{-J}$](JabinWang/InviscidLogLower.lean) by unit
+mass and the intermediate value theorem, even with Lean's convention
+$\log 0=0$. [Weak derivative uniqueness](JabinWang/InviscidLogGradient.lean)
+then identifies the density gradient with $r\nabla\log r$.
+[theorem2_bounded_log](JabinWang/Theorem2.lean) drops the Hessian
+assumption for bounded velocities. With an independent positive lower
+bound, [theorem2_hessian](JabinWang/Theorem2Hessian.lean) uses the
+first weak derivative bound on $r$ directly.
+
+### Lemma 5 and the odd singular interaction
+
+[Lemma 5](JabinWang/Lemma5.lean) is used at $q=d+1$. Its pointwise
+version controls the difference of the continuous representative at
+two points by their torus distance times a maximal function based at
+the first point. The proof compares [successive smoothings](JabinWang/MorreyStep.lean)
+at radii $2^{-(d+1)k}$ and [sums the increments](JabinWang/MorreyLocal.lean).
+A [covering estimate](JabinWang/MorreyCover.lean) and
+[local power comparison](JabinWang/MorreyPower.lean) control the
+[distribution of the slope](JabinWang/MorreyDistribution.lean).
+The resulting moment bound grows linearly in the order.
+
+For the score, the proof [constructs continuous representatives](JabinWang/InviscidHessian.lean)
+and [identifies them](JabinWang/InviscidSlopeSlice.lean) with jointly
+measurable limits. No jointly measurable choice of the supplied
+Hessian or of a majorant for the slope is required. The
+[entropy estimate](JabinWang/InviscidEntropyWeight.lean) controls the
+[averaged majorants](JabinWang/InviscidSlopeWeight.lean) under the
+particle law. [Convergence of the odd pairs](JabinWang/InviscidSlopeLimit.lean)
+uses the antisymmetrized sum through both limits in the
+[logarithmic test](JabinWang/InviscidOddLog.lean).
+
+[VortexWave.comparison](Checks/VortexComparison.lean) uses a stationary
+density proportional to $\exp(a|a|)$, where $a=\sin(2\pi x_2)$.
+Its [vertical score has a corner](Checks/VortexProfile.lean).
+The [weak equation](Checks/VortexBalance.lean) follows from transverse
+reflection. Both components of the vortex lie outside $L^2$, and its
+values at the pole violate pointwise oddness. The estimate applies for
+all particle counts at zero viscosity.
+
 ### A first-order reference for bounded velocities
 
 [theorem2_bounded](JabinWang/Theorem2Bounded.lean) proves the finite-horizon
@@ -2239,8 +2309,6 @@ the particle diffusivity $\tau=\sigma_N$, the particle law and its
 initial condition. It applies to both kernel classes and to all
 $\sigma,\tau\ge 0$. The conclusion holds for the supplied law almost
 everywhere in time and allows infinite initial relative entropy.
-For the odd singular branch, passing the antisymmetrized pairings to
-the limit for a rough reference remains a separate step.
 
 The [joint weak equation](JabinWang/InviscidJoint.lean) uses smooth
 periodic permutation invariant tests with compact time support before

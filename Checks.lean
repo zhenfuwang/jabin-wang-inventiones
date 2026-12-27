@@ -77,6 +77,7 @@ import Checks.Axioms.DualNorm
 import Checks.Axioms.Proposition2
 import Checks.Axioms.Delort
 import Checks.Axioms.Inviscid
+import Checks.Axioms.LogHessian
 import Checks.Axioms.DelortEquation
 import Checks.Axioms.WeakHeat
 import Checks.Axioms.Remark5
@@ -190,6 +191,14 @@ run_cmd do
       roots.contains ``JabinWang.Inviscid.TestingData.log_test &&
       roots.contains ``JabinWang.Inviscid.W1Reference.select &&
       roots.contains ``JabinWang.theorem2_lipschitz_functions &&
+      roots.contains ``JabinWang.lemma5_cell &&
+      roots.contains ``JabinWang.lemma5_growth &&
+      roots.contains ``JabinWang.Inviscid.LogHessianSlice.scored &&
+      roots.contains ``JabinWang.theorem2 &&
+      roots.contains ``JabinWang.theorem2_odd &&
+      roots.contains ``JabinWang.theorem2_hessian &&
+      roots.contains ``JabinWang.theorem2_bounded_log &&
+      roots.contains ``JabinWang.Checks.VortexWave.comparison &&
       roots.contains ``JabinWang.theorem2_bounded &&
       roots.contains ``JabinWang.Checks.Corner.corner &&
       roots.contains ``JabinWang.Checks.Corner.comparison &&
