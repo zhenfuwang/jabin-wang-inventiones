@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.TaylorGreenLimit
 import Checks.Axioms.FluidLimit
 import Checks.Axioms.VortexLimit
 import Checks.Axioms.TaylorGreen
@@ -201,6 +202,10 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.particleKL_change &&
+      roots.contains ``JabinWang.TaylorGreen.quadratic_entropy &&
+      roots.contains ``JabinWang.TaylorGreen.approximate_all &&
+      roots.contains ``JabinWang.TaylorGreen.joint_limit &&
       roots.contains ``JabinWang.Fluid.Equation5.uniform_particles &&
       roots.contains ``JabinWang.Fluid.ParticleFamily.converges &&
       roots.contains ``JabinWang.Fluid.Equation5.inviscid_limit &&

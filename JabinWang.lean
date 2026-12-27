@@ -134,6 +134,12 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.ParticleKLChange
+import JabinWang.InviscidEqualRate
+import JabinWang.TaylorGreenUniform
+import JabinWang.TaylorGreenMatching
+import JabinWang.TaylorGreenQuadratic
+import JabinWang.TaylorGreenLimit
 import JabinWang.FluidNormalization
 import JabinWang.FluidObservations
 import JabinWang.FluidLimit

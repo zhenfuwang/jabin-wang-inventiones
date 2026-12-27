@@ -1628,6 +1628,34 @@ estimates against the explicit profiles on $[0,T]$. The bounds include
 $O(1/N)$ mean-square errors for bounded tests of both fields and
 convergence of all marginals of order $o(N)$.
 
+#### A quadratic viscosity error including the Euler limit
+
+[TaylorGreen.quadratic_entropy](JabinWang/TaylorGreenQuadratic.lean)
+compares particle solutions of viscosity $\tau>0$ with **any**
+Taylor–Green reference of viscosity $\sigma\ge0$. For a single growth
+exponent $L\ge0$ independent of $N,T,\sigma,\tau$ it gives
+
+$$
+\sup_{0\le t\le T}H_N(\rho_N(t)\mid r_\sigma(t)^{\otimes N})
+\le \frac{2(e^{LT}-1)}{N}+2(k^2 T)^2(\sigma-\tau)^2.
+$$
+
+[Uniform spatial estimates](JabinWang/TaylorGreenUniform.lean) use
+the amplitude as a parameter on $[0,1]$. The [matching comparison](JabinWang/TaylorGreenMatching.lean)
+first applies Theorem 2 at equal diffusivity and retains the finite
+entropy shift. To change reference, [particleKL_change](JabinWang/ParticleKLChange.lean)
+uses the product of the one-particle density proportional to $q^2/r$.
+If $q,r$ are bounded probability densities bounded below by $c>0$
+and $|q-r|\le D$, the normalized entropy relative to $r^{\otimes N}$
+is at most twice that relative to $q^{\otimes N}$ plus $D^2/c$.
+
+[TaylorGreen.approximate_all](JabinWang/TaylorGreenLimit.lean) constructs
+one particle family before the target viscosity is chosen. For every
+positive $\tau_N\to\sigma\ge0$, the joint limit uses
+$\delta_N=1/N+(\sigma-\tau_N)^2$ for the entropy, empirical risk and
+tested velocity and vorticity errors. Marginal orders can grow subject
+to $m_N\delta_N\to0$.
+
 #### A localized vortex with external shear
 
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
