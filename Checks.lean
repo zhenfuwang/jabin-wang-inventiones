@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
 import Checks.Axioms.TaylorGreenRates
@@ -205,6 +206,18 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.particleMean_gap &&
+      roots.contains ``JabinWang.particleMean_tendsto &&
+      roots.contains ``JabinWang.LogDensity.change_eq &&
+      roots.contains ``JabinWang.LogDensity.change_limit &&
+      roots.contains ``JabinWang.QuadraticEstimate.comparison &&
+      roots.contains ``JabinWang.QuadraticEstimate.convergence &&
+      roots.contains ``JabinWang.QuadraticTheorem1.stability_of_particles &&
+      roots.contains ``JabinWang.QuadraticTheorem1.uniqueness_of_particles &&
+      roots.contains ``JabinWang.ReferenceVersion.product_solutions &&
+      roots.contains ``JabinWang.theorem1_stability_of_particles &&
+      roots.contains ``JabinWang.theorem1_stability &&
+      roots.contains ``JabinWang.theorem1_uniqueness &&
       roots.contains ``JabinWang.empiricalMSE_product &&
       roots.contains ``JabinWang.Fluid.pointRisk_product_law &&
       roots.contains ``JabinWang.TaylorGreen.initial_vorticity &&

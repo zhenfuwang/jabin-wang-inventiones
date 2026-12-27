@@ -296,6 +296,41 @@ continuous reference obtained from the reference equation.
   value. [The parity example](Checks/ParityChaos.lean) gives
   $H_N(0)=(\log 2)/N$ with a vacuum of volume $1/2$.
 
+### Stability of the reference equation through a common particle law
+
+The following consequence compares two regular solutions of (2) with
+the same external field and interaction. Write $u,v$ for their continuous
+representatives and $\tau,\sigma$ for their diffusivities. Assume $\tau>0$.
+Let $b>0$ be the lower bound of the second solution and $G$ its first
+spatial derivative bound. With $D$ denoting the one-particle relative
+entropy and $A=$ `FirstOrder.quadraticGrowth κ τ b G`,
+[theorem1_stability](JabinWang/Theorem1Stability.lean) proves
+$$
+ D(u_t\mid v_t)\le e^{At}\left(D(u_0\mid v_0)
+  +\frac{(\sigma-\tau)^2}{2\tau}(dG/b)^2 t\right),\qquad 0\le t\le T.
+$$
+The theorem uses [Proposition 1](JabinWang/ReferenceParticles.lean)
+to construct a particle family with initial law $u_0^{\otimes N}$.
+This step assumes $F\in L^\infty$. For an existing family,
+`theorem1_stability_of_particles` only needs bounded divergence.
+Its positive diffusivities may converge to $\tau$ from either side,
+and its initial normalized entropy relative to $u_0$ need only tend to zero.
+
+The proof [chooses common traces](JabinWang/ParticleStability.lean) for
+the two estimates. For any joint laws with $H_N(p_N\mid u)\to0$,
+[LogDensity.change_limit](JabinWang/ChaoticReference.lean) gives
+$H_N(p_N\mid v)\to D(u\mid v)$ when both targets have bounded logarithms.
+Indeed the difference of entropies is the expectation of the
+[label average](JabinWang/MeanObservation.lean) of $\log(u/v)$, whose
+squared bias is at most $2\|\log(u/v)\|_\infty^2 H_N(p_N\mid u)$.
+This argument does not use symmetry of the joint laws.
+
+For the same initial law and diffusivity,
+[theorem1_uniqueness](JabinWang/Theorem1Stability.lean) gives equality
+almost everywhere for the input densities. The continuous representatives
+agree pointwise, including at both endpoints. This statement concerns the
+reference equation and makes no uniqueness claim for Definition 2.
+
 ### Theorem 1 from Definition 2
 
 The main entry point is [`JabinWang.theorem1_compact`](JabinWang/Theorem1Compact.lean).

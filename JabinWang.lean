@@ -134,6 +134,13 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.MeanObservation
+import JabinWang.ChaoticReference
+import JabinWang.QuadraticLimit
+import JabinWang.ParticleStability
+import JabinWang.ReferenceUniqueness
+import JabinWang.ReferenceParticles
+import JabinWang.Theorem1Stability
 import JabinWang.EmpiricalSquare
 import JabinWang.FluidPointRisk
 import JabinWang.EmpiricalVariance
