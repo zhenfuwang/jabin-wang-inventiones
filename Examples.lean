@@ -1,4 +1,6 @@
 import Examples.FirstOrderChaos
+import Examples.FirstOrderGradients
+import Examples.GrowingGradients
 import Examples.FluxShear
 import Examples.ReferenceExtension
 import Examples.SobolevFlux

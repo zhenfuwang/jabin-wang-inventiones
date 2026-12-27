@@ -813,6 +813,27 @@ of the relative score is the sum of the coordinate costs after weighting
 by the density. This gives a factor $\sqrt{k}$ for the full gradient
 and keeps the vacuum convention from Definition 2.
 
+#### Marginal orders chosen from the actual errors
+
+[The weighted estimates](JabinWang/Theorem1W1GradientLimit.lean) allow
+arbitrary initial rates. Write $H_N^0$ for the initial normalized
+relative entropy and set $j=1,2,3$ in the order of the rows above.
+For eventually positive orders $k_N$, the three
+[scale conditions](JabinWang/MarginalScale.lean) are
+
+$$
+\frac{k_N^j}{N}\to0,\qquad
+k_N^j H_N^0\to0,\qquad
+k_N^j(\sigma-\tau_N)^2\to0 .
+$$
+
+The initial condition uses extended real numbers, so it ensures finite
+initial entropy for large $N$. The last condition implies
+$\tau_N\to\sigma$. The [weighted Fisher limit](JabinWang/Theorem1W1Weighted.lean)
+holds uniformly on the closed time interval, without exchangeability.
+For marginal convergence it suffices to have exchangeability for all
+sufficiently large $N$.
+
 #### An example outside the second-order hypothesis
 
 The [first-order chaos example](Examples/FirstOrderChaos.lean) on the
@@ -836,6 +857,22 @@ per-particle entropy is at most $8/(49\cdot64^N)$. The mismatch
 has magnitude $1/(2\sqrt N)$ and square $1/(4N)$. Lean checks
 the joint weak equation, entropy dissipation, the quantitative bounds
 and convergence for every sequence of marginal orders $k_N=o(N)$.
+
+The [gradient example](Examples/FirstOrderGradients.lean) applies all
+three bounds to these same particle laws. A [second sequence](Examples/GrowingGradients.lean)
+keeps only $m=\lfloor\log_{4096} N\rfloor$ modes and takes
+$\tau_N=1+8^{-m}$. The [first omitted cosine](Checks/LacunaryOmitted.lean)
+gives the lower bound in
+
+$$
+\frac{1}{128\cdot64^m}\le H_N^0\le\frac{8}{49\cdot64^m},
+\qquad (\sigma-\tau_N)^2=64^{-m},\qquad \sigma=1.
+$$
+
+Both errors have order $N^{-1/2}$. The choice $k_N=2^m$ tends to
+infinity and satisfies $k_N^3/64^m=8^{-m}\to0$.
+Lean verifies all three gradient limits, the uniform marginal limit
+and the uniform decay of $k_N^3 I_N$.
 
 ### Quadratic diffusivity error
 

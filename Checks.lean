@@ -74,6 +74,7 @@ import Checks.Axioms.Theorem1Energy
 import Checks.Axioms.Theorem1W1
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
+import Checks.Axioms.GrowingGradients
 import Checks.Axioms.RelativeFlow
 import Checks.Axioms.FluidRisk
 import Checks.Axioms.TaylorGreenMarginals
@@ -214,6 +215,20 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.theorem1_w1_gradient_bound &&
+      roots.contains ``JabinWang.corollary1_w1_gradient_limit &&
+      roots.contains ``JabinWang.corollary1_w1_weighted &&
+      roots.contains ``JabinWang.corollary1_w1_weighted_information &&
+      roots.contains ``JabinWang.Examples.FirstOrderChaos.gradients_exist &&
+      roots.contains ``JabinWang.Examples.FirstOrderChaos.gradients &&
+      roots.contains ``JabinWang.Checks.Lacunary.initial_lower &&
+      roots.contains ``JabinWang.Checks.Lacunary.Slow.order_of_error &&
+      roots.contains ``JabinWang.Checks.Lacunary.Slow.scale_condition &&
+      roots.contains ``JabinWang.Checks.Lacunary.Slow.selected_limit &&
+      roots.contains ``JabinWang.Examples.GrowingGradients.growing &&
+      roots.contains ``JabinWang.Examples.GrowingGradients.slow_inputs &&
+      roots.contains ``JabinWang.Examples.GrowingGradients.existence &&
+      roots.contains ``JabinWang.Examples.GrowingGradients.convergence &&
       roots.contains ``JabinWang.theorem1_w1_marginal_fisher &&
       roots.contains ``JabinWang.corollary1_w1 &&
       roots.contains ``JabinWang.theorem1_w1_information_uniform &&
