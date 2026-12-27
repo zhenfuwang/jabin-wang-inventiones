@@ -3,8 +3,8 @@ import JabinWang.SobolevAverage
 /-!
 # The cost on the enlarged cell in the covering estimate
 
-A ball of radius five around the origin meets at most eleven unit
-cells in each coordinate. Translating the zero extension from the
+An integer-radius ball lies in the union of at most twice the
+radius plus one cells in each coordinate. Translating the zero extension from the
 fundamental cell gives a nonnegative integrable majorant.
 -/
 
@@ -13,10 +13,10 @@ open MeasureTheory Set Metric
 
 variable {d : ℕ} {F : Cell d → ℝ}
 
-theorem enlarged_cost (hp : ∀ b : Fin d → ℤ, Function.Periodic F (fun j => (b j : ℝ)))
+theorem periodic_ball_cost (m : ℕ) (hp : ∀ b : Fin d → ℤ, Function.Periodic F (fun j => (b j : ℝ)))
     (hi : Integrable F (torusVolume d)) (hn : ∀ x, 0 ≤ F x) :
-    (∫ x in closedBall 0 5, F x) ≤ 11^d * ∫ x, F x ∂torusVolume d := by
-  let I := Fin d → Icc (-5 : ℤ) 5
+    (∫ x in closedBall 0 m, F x) ≤ (2 * (m : ℝ) + 1)^d * ∫ x, F x ∂torusVolume d := by
+  let I := Fin d → Icc (-(m : ℤ)) (m : ℤ)
   let Q : Set (Cell d) := univ.pi fun _ => Ico 0 1
   have hQ : MeasurableSet Q := MeasurableSet.univ_pi fun _ => measurableSet_Ico
   let v := fun a : I => fun j => ((a j).val : ℝ)
@@ -34,13 +34,13 @@ theorem enlarged_cost (hp : ∀ b : Fin d → ℤ, Function.Periodic F (fun j =>
   refine (integral_mono_of_nonneg (ae_of_all _ (indicator_nonneg (fun y _ => hn y)))
     (integrable_finset_sum Finset.univ hg) ?_).trans_eq ?_
   · filter_upwards with x
-    by_cases hx : x ∈ closedBall (0 : Cell d) 5
-    · have hxb (j : Fin d) : ⌊x j⌋ ∈ Icc (-5 : ℤ) 5 := by
-        have h : |x j| ≤ 5 := (norm_le_pi_norm x j).trans (mem_closedBall_zero_iff.mp hx)
+    by_cases hx : x ∈ closedBall (0 : Cell d) m
+    · have hxb (j : Fin d) : ⌊x j⌋ ∈ Icc (-(m : ℤ)) (m : ℤ) := by
+        have h : |x j| ≤ m := (norm_le_pi_norm x j).trans (mem_closedBall_zero_iff.mp hx)
         obtain ⟨hl,hr⟩ := abs_le.mp h
         constructor
-        · exact Int.le_floor.mpr (by norm_num; exact hl)
-        · exact (Int.floor_mono hr).trans (by norm_num)
+        · exact Int.le_floor.mpr (by simpa using hl)
+        · exact (Int.floor_mono hr).trans (by simp)
       let a : I := fun j => ⟨⌊x j⌋,hxb j⟩
       have hmem : x - v a ∈ Q := fun j _ => ⟨Int.fract_nonneg _, Int.fract_lt_one _⟩
       have he : g a x = F x := by
@@ -53,7 +53,15 @@ theorem enlarged_cost (hp : ∀ b : Fin d → ℤ, Function.Periodic F (fun j =>
     rw [indicator_of_notMem hx]
     exact Finset.sum_nonneg fun i _ => hgn i x
   · rw [integral_finset_sum Finset.univ hg]
-    have he : Fintype.card (Icc (-5 : ℤ) 5) = 11 := by decide
+    have he : Fintype.card (Icc (-(m : ℤ)) (m : ℤ)) = 2*m+1 := by
+      rw [Fintype.card_Icc, Int.card_Icc]
+      omega
     simp [hu, I, he]
+
+theorem enlarged_cost (hp : ∀ b : Fin d → ℤ, Function.Periodic F (fun j => (b j : ℝ)))
+    (hi : Integrable F (torusVolume d)) (hn : ∀ x, 0 ≤ F x) :
+    (∫ x in closedBall 0 5, F x) ≤ 11^d * ∫ x, F x ∂torusVolume d := by
+  simpa only [Nat.cast_ofNat, show (2:ℝ) * 5 + 1 = 11 by norm_num] using
+    periodic_ball_cost 5 hp hi hn
 
 end JabinWang.Morrey

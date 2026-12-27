@@ -78,6 +78,7 @@ import Checks.Axioms.Proposition2
 import Checks.Axioms.Delort
 import Checks.Axioms.Inviscid
 import Checks.Axioms.LogHessian
+import Checks.Axioms.Morrey
 import Checks.Axioms.Weighted
 import Checks.Axioms.DelortEquation
 import Checks.Axioms.WeakHeat
@@ -192,6 +193,10 @@ run_cmd do
       roots.contains ``JabinWang.Inviscid.TestingData.log_test &&
       roots.contains ``JabinWang.Inviscid.W1Reference.select &&
       roots.contains ``JabinWang.theorem2_lipschitz_functions &&
+      roots.contains ``JabinWang.Morrey.centered_weak_one &&
+      roots.contains ``JabinWang.lemma5 &&
+      roots.contains ``JabinWang.lemma5_of_memLp &&
+      roots.contains ``JabinWang.Checks.Corner.estimate_all &&
       roots.contains ``JabinWang.lemma5_cell &&
       roots.contains ``JabinWang.lemma5_growth &&
       roots.contains ``JabinWang.Inviscid.LogHessianSlice.scored &&

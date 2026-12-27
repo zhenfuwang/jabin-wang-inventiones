@@ -2243,10 +2243,21 @@ constant.
 
 ### Lemma 5 and the odd singular interaction
 
-[Lemma 5](JabinWang/Lemma5.lean) is used at $q=d+1$. Its pointwise
-version controls the difference of the continuous representative at
-two points by their torus distance times a maximal function based at
-the first point. The proof compares [successive smoothings](JabinWang/MorreyStep.lean)
+[Lemma 5](JabinWang/Lemma5Real.lean) holds for every real $q>d$
+in positive dimension. The theorem constructs a continuous representative
+from weak derivatives in $L^q$. Its oscillation between two points is
+bounded by their torus distance times the $q$-th root of the
+[centered maximal function](JabinWang/MorreyCentered.lean) of the
+$q$-th power of the gradient size at the first point, with an explicit
+constant depending on $d$ and $q$. The extended inequality holds for
+every pair. The [weak type estimate](JabinWang/MorreyCenteredWeak.lean)
+with constant $44^d$ covers all positive radii on the periodic cover.
+It gives the finite real inequality for almost every first point and
+all second points simultaneously. A [corner profile](Checks/MorreyCorner.lean)
+tests $q=5/2$ in dimension two, including the nondifferentiable point.
+
+For the interaction estimate we use the [special case](JabinWang/Lemma5.lean)
+$q=d+1$. The proof compares [successive smoothings](JabinWang/MorreyStep.lean)
 at radii $2^{-(d+1)k}$ and [sums the increments](JabinWang/MorreyLocal.lean).
 A [covering estimate](JabinWang/MorreyCover.lean) and
 [local power comparison](JabinWang/MorreyPower.lean) control the
