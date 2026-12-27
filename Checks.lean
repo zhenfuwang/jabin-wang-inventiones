@@ -80,6 +80,7 @@ import Checks.Axioms.Inviscid
 import Checks.Axioms.LogHessian
 import Checks.Axioms.Morrey
 import Checks.Axioms.Weighted
+import Checks.Axioms.InviscidClosed
 import Checks.Axioms.DelortEquation
 import Checks.Axioms.WeakHeat
 import Checks.Axioms.Remark5
@@ -201,6 +202,14 @@ run_cmd do
       roots.contains ``JabinWang.lemma5_growth &&
       roots.contains ``JabinWang.Inviscid.LogHessianSlice.scored &&
       roots.contains ``JabinWang.theorem2 &&
+      roots.contains ``JabinWang.theorem2_closed &&
+      roots.contains ``JabinWang.theorem2_bounded_closed &&
+      roots.contains ``JabinWang.theorem2_weighted_closed &&
+      roots.contains ``JabinWang.theorem2_gradient_closed &&
+      roots.contains ``JabinWang.Inviscid.WeakSolution.selection &&
+      roots.contains ``JabinWang.Inviscid.ClosedFamily.continuous &&
+      roots.contains ``JabinWang.Checks.VortexWave.terminal &&
+      roots.contains ``JabinWang.Checks.Corner.closed &&
       roots.contains ``JabinWang.theorem2_odd &&
       roots.contains ``JabinWang.theorem2_hessian &&
       roots.contains ``JabinWang.theorem2_bounded_log &&

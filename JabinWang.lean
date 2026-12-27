@@ -82,6 +82,8 @@ import JabinWang.DelortTesting
 import JabinWang.InviscidFree
 import JabinWang.Theorem2Essential
 import JabinWang.Theorem2
+import JabinWang.Theorem2Closed
+import JabinWang.InviscidRawTraces
 import JabinWang.Remark6Log
 import JabinWang.InviscidWeakTest
 import JabinWang.SmoothScore

@@ -21,7 +21,8 @@ the singular interactions and the time traces. See also the
 including [transport on the torus](#wasserstein-distance-in-remark-5).
 The [Theorem 2 section](#theorem-2-and-vanishing-viscosity) covers the
 weak Sobolev formulation for both classes of kernels, the weighted
-log Hessian bound and the dependence on the time horizon.
+log Hessian bound, [closed-interval estimates](#theorem-2-at-every-time)
+and the dependence on the time horizon.
 
 ## Build
 
@@ -2193,6 +2194,40 @@ then identifies the density gradient with $r\nabla\log r$.
 assumption for bounded velocities. With an independent positive lower
 bound, [theorem2_hessian](JabinWang/Theorem2Hessian.lean) uses the
 first weak derivative bound on $r$ directly.
+
+### Theorem 2 at every time
+
+[theorem2_closed](JabinWang/Theorem2Closed.lean) chooses a continuous
+reference before the particle number or diffusivity is specified.
+For finite initial absolute entropy, apply
+[ClosedFamily.apply](JabinWang/InviscidClosedFamily.lean) to a weak
+solution. It supplies jointly measurable probability densities with
+the same initial law and the same laws at almost every time. These
+densities satisfy the original equation and (8), (15) and (16) at
+**every** time in $[0,T]$. The comparison also retains the quadratic
+viscosity error when $\tau>0$ and the equal-diffusivity estimate when
+$\tau=\sigma$, including zero. The first-order bounded case and the
+weighted versions are in the same file.
+
+The [particle selection](JabinWang/InviscidSelection.lean) is independent
+of the reference. [ClosedFamily.bounds](JabinWang/InviscidClosedFamily.lean)
+works with any such selection. Both entropy and marginal error suprema
+on $[0,T]$ equal the corresponding original essential suprema.
+For ordinary and transposed interactions,
+[time cutoffs](JabinWang/InviscidJointSource.lean) give the essential
+setwise limits on $[0,T)$. The last law is an essential cluster law.
+The [energy argument](JabinWang/InviscidClosedEnergy.lean) uses the
+continuity of both integrated divergence and weighted Fisher information
+up to $T$. At zero diffusivity it requires no finite Fisher integral.
+
+[ClosedFamily.continuous](JabinWang/InviscidRawTraces.lean) gives the
+bounds for the original values when the reference is continuous and
+the particle law is weakly continuous. A [heat flow against a corner
+profile](Checks/CornerClosed.lean) tests this case. In a [singular
+vortex example](Checks/VortexTerminal.lean), changing the last density
+to a product of normalized entropy two preserves the compact equation
+and almost everywhere dissipation. The selection recovers the uniform
+law even at $T$.
 
 ### Equal diffusivities and Remark 6
 
