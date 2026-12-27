@@ -1583,6 +1583,41 @@ mean-zero test on the vortex locations. This order of integration
 matters because the kernel is singular and the components have infinite
 second moment under the uniform law.
 
+#### A decaying Taylor–Green vortex
+
+[**`TaylorGreen.equation5`**](JabinWang/TaylorGreenPressure.lean)
+checks (5) for a nonconstant pressure. Put $k=2\pi$,
+$A=e^{-2k^2\sigma t}$, $s_i=\sin(kx_i)$ and $c_i=\cos(kx_i)$.
+With the pressure sign of (5), the solution is
+
+$$
+u=A(s_1c_2,-c_1s_2),\qquad
+p=\tfrac12 A^2(s_1^2s_2^2-c_1^2c_2^2),\qquad
+\omega=2kAs_1s_2.
+$$
+
+The [four modes](JabinWang/TaylorGreenProfiles.lean) give
+$\partial_t u=\sigma\Delta u$ and $(u\cdot\nabla)u=\nabla p$ separately.
+The [velocity](JabinWang/TaylorGreenVelocity.lean) is incompressible,
+has zero spatial mean and agrees with the convolution of the periodic
+Biot–Savart kernel with $\omega$. The pressure equals the normalized
+pressure reconstructed from the momentum residual.
+
+For $\sigma\ge0$ the [probability density](JabinWang/TaylorGreenDensity.lean)
+$r=1+\omega/(8\pi)$ takes values in $[1/2,3/2]$ on $t\ge0$.
+It has mass one and solves (4) with circulation $8\pi$. At the center
+$(1/4,1/4)$ its value [decreases strictly](JabinWang/TaylorGreenDecay.lean)
+for positive viscosity. At zero viscosity the whole profile is stationary.
+
+[**`TaylorGreen.particles`**](JabinWang/TaylorGreenParticles.lean)
+constructs a particle family for every $\sigma,T>0$ and every $N\ge1$.
+The same laws satisfy the entropy, marginal, vorticity and velocity
+estimates against the explicit profiles on $[0,T]$. The bounds include
+$O(1/N)$ mean-square errors for bounded tests of both fields and
+convergence of all marginals of order $o(N)$.
+
+#### A localized vortex with external shear
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).

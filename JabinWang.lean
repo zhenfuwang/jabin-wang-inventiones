@@ -134,6 +134,13 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.TaylorGreenModes
+import JabinWang.TaylorGreenProfiles
+import JabinWang.TaylorGreenVelocity
+import JabinWang.TaylorGreenPressure
+import JabinWang.TaylorGreenDensity
+import JabinWang.TaylorGreenDecay
+import JabinWang.TaylorGreenParticles
 import JabinWang.PeriodicWaves
 import JabinWang.PeriodicProductRule
 import JabinWang.LogSinePotential

@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.TaylorGreen
 import Checks.Axioms.LogSine
 import Checks.Axioms.KellerSegel
 import Checks.Axioms.FluidEstimator
@@ -198,6 +199,9 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.TaylorGreen.equation5 &&
+      roots.contains ``JabinWang.TaylorGreen.density_equation &&
+      roots.contains ``JabinWang.TaylorGreen.particles &&
       roots.contains ``JabinWang.LogSine.counterexample &&
       roots.contains ``JabinWang.Checks.logarithmic_gradient_chaos &&
       roots.contains ``JabinWang.NegSobolev.dirac_coefficient &&

@@ -40,7 +40,7 @@ theorem restore_version (ha : 0 < a) (hv : ReferenceVersion (affine a b r) v T a
   exact ⟨(hv.continuous.sub continuousOn_const).div_const a, he 0 hv.initial,
     hv.agree.mono he⟩
 
-theorem restored_test (hv : TraceReference v T a) (hs : s ∈ Icc 0 T)
+theorem restored_test (hv : TraceReference v T c) (hs : s ∈ Icc 0 T)
     (hψ : Measurable ψ) (hb : ∀ x, |ψ x| ≤ 1) (b : ℝ) :
     (∫ y, restore a b v s y * ψ y ∂torusVolume 2) =
       ((∫ y, ψ y ∂lawOfDensity (torusVolume 2) (v s)) - b * ∫ y, ψ y ∂torusVolume 2) / a := by
@@ -55,12 +55,12 @@ theorem restored_test (hv : TraceReference v T a) (hs : s ∈ Icc 0 T)
     integral_sub hp (ht.const_mul b), integral_const_mul,
     fun y => ENNReal.toReal_ofReal (hv.pos hs y).le, smul_eq_mul]
 
-theorem vorticityMSE_eq (p : (Fin N → Cell 2) → ℝ) (hv : TraceReference v T a)
+theorem vorticityMSE_eq (p : (Fin N → Cell 2) → ℝ) (hv : TraceReference v T c)
     (hs : s ∈ Icc 0 T) (hψ : Measurable ψ) (hb : ∀ x, |ψ x| ≤ 1) (b : ℝ) :
     vorticityMSE a b p (restore a b v s) ψ =
       empiricalMSE (torusVolume 2) p (v s) ψ / a ^ 2 := by
   unfold vorticityMSE empiricalMSE
-  simp only [estimate, restored_test hv hs hψ hb b, empiricalGap, ← sub_div,
+  simp only [estimate, restored_test (a := a) hv hs hψ hb b, empiricalGap, ← sub_div,
     sub_sub_sub_cancel_right, div_pow, ← mul_div_assoc, integral_div]
 
 end
