@@ -134,6 +134,14 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.SmoothCellAverage
+import JabinWang.FluidCalculus
+import JabinWang.FluidVelocity
+import JabinWang.FluidHodge
+import JabinWang.FluidMomentum
+import JabinWang.FluidMean
+import JabinWang.FluidPressure
+import JabinWang.FluidEquivalence
 import JabinWang.AffineSobolev
 import JabinWang.VorticityTime
 import JabinWang.VorticityAffine

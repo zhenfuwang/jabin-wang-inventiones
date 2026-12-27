@@ -1530,6 +1530,29 @@ Here $r$ denotes the selected signed representative and $C$ is the
 entropy constant for the normalized equation. The bound holds for every
 $t\in[0,T]$ and every $N\ge1$.
 
+#### Vorticity and the velocity equation (5)
+
+[**`Fluid.equation4_iff_5`**](JabinWang/FluidEquivalence.lean)
+proves the classical equivalence on $[0,T]$, $T>0$, for smooth periodic
+space-time lifts with zero spatial mean. Here the circulation parameter
+is one, so $\omega=\operatorname{curl}u$. Starting instead with a smooth
+solution of (5) with zero-mean velocity, `Fluid.Equation5.recover`
+recovers the original field from its curl and proves (4).
+
+* [Differentiation under the cell integral](JabinWang/SmoothCellAverage.lean)
+  acts on the smooth factor, even when the fixed weight is merely
+  integrable. This gives [joint smoothness](JabinWang/FluidVelocity.lean)
+  of the induced velocity.
+* The [periodic decomposition](JabinWang/FluidHodge.lean) splits a vector
+  field into its spatial mean, a gradient and the velocity induced by
+  its curl. The mean term explains why the velocity normalization matters.
+* Taking the [curl of the momentum residual](JabinWang/FluidMomentum.lean)
+  gives the scalar transport equation when the velocity is incompressible.
+  The [mean of the residual](JabinWang/FluidMean.lean) vanishes. The
+  [pressure](JabinWang/FluidPressure.lean) is constructed explicitly from
+  the residual and is unique up to an additive function of time.
+  The convention is $+\nabla p$ on the right of (5).
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).
