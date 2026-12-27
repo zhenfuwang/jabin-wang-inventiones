@@ -71,6 +71,7 @@ import Checks.Axioms.CommonTraces
 import Checks.Axioms.Initial
 import Checks.Axioms.Fisher
 import Checks.Axioms.Remark5
+import Checks.Axioms.TransportMetric
 import Checks.Axioms.Functions
 import Checks.Axioms.InfiniteKL
 import Checks.Axioms.Uniform

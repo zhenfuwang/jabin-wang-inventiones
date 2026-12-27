@@ -812,6 +812,11 @@ cell recovers the original densities almost everywhere.
 
 For $p\ge 1$, `wasserstein` is the $p$-th root of the infimum of
 the $p$-th distance moments over [all couplings](JabinWang/TransportPlan.lean).
+The [triangle inequality](JabinWang/TransportTriangle.lean) follows from
+[gluing by conditional kernels](JabinWang/TransportGluing.lean) and
+Minkowski's inequality. Distance zero is equivalent to equality of the
+two laws.
+
 A [coupling of the common density](JabinWang/DensityOverlap.lean)
 $\min(f,g)$ on the diagonal leaves mass $\|f-g\|_1/2$ on each side.
 Couple the remainders independently. Applying Pinsker's inequality gives
@@ -843,6 +848,15 @@ hypotheses of Corollary 1 or the two-sided quadratic viscosity estimate.
 They also prove convergence for $k=o(N)$. For fixed $k$,
 `remark5_convergence` only needs convergence of the initial entropy
 per particle to zero and of the diffusivities to a positive limit.
+
+The [Euclidean product metric](JabinWang/EuclideanTorus.lean) takes
+the square root of the sum of squared shortest circle displacements.
+The [Lipschitz pushforward estimate](JabinWang/TransportMap.lean)
+gives $W_p^{\max}\le W_p^{\mathrm{Eucl}}\le\sqrt{kd}\,W_p^{\max}$.
+Thus for this metric the [explicit estimate](JabinWang/EuclideanTransport.lean)
+is $\tfrac12\sqrt{kd}\,(kC/(2N))^{1/(2p)}$.
+The factor matters for growing orders. The sublinear-order convergence
+above uses the maximum metric.
 
 ### Compactly supported time tests
 
