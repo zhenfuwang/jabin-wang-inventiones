@@ -97,6 +97,7 @@ import JabinWang.Lemma5Real
 import JabinWang.Proposition1
 import JabinWang.IncompressibleChaos
 import JabinWang.VortexChaos
+import JabinWang.MeanChaos
 
 /-!
 # Quantitative propagation of chaos

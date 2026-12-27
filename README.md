@@ -918,6 +918,31 @@ that particle alone. The [Gibbs example](Checks/GibbsChaos.lean)
 checks the rate with correlations. The [line distribution example](Checks/SingularChaos.lean)
 checks both conclusions with $\sigma_N=\sigma+1/N$.
 
+### Sampling labels without a symmetry hypothesis
+
+[**`corollary1_mean`**](JabinWang/MeanChaos.lean) controls the root mean
+square over ordered injections $a$ chosen uniformly without replacement.
+For each fixed $k>0$ this error tends to zero uniformly on the closed
+interval for the selected representatives and in essential supremum
+for the original solutions. The average over labels is taken first.
+
+$$
+\frac{1}{\# A}\sum_{a\in A} H_k(\rho_{N,a}\mid r^{\otimes k})\le H_N,
+\qquad
+\left(\frac{1}{\# A}\sum_{a\in A}
+\|\rho_{N,a}-r^{\otimes k}\|_1^2\right)^{1/2}\le\sqrt{2kH_N}.
+$$
+
+The [finite inequalities](JabinWang/MeanMarginal.lean) hold for any
+family $A$ in which each particle appears the same positive number
+of times. The proof uses [a separate test for each marginal](JabinWang/CoverTests.lean)
+to bound the mean of the entropies. [The time argument](JabinWang/CoverInterval.lean)
+uses simultaneous attainment of the limiting test values.
+`InitialFamily.rms_growing` allows varying orders under the weighted
+initial entropy and viscosity hypotheses. In the [exceptional pair example](Checks/LabelMean.lean),
+one specified pair stays at distance at least $2/5$ while the root
+mean square at order $k$ stays below $\sqrt{2k/N}$.
+
 ### The same representatives for both estimates and all marginals
 
 [**`theorem1_simultaneous`**](JabinWang/Simultaneous.lean) chooses one
