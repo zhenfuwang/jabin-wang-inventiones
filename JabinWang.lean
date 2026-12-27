@@ -94,7 +94,7 @@ import JabinWang.DivergencePerturbation
 import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
-import JabinWang.ExistenceRecovery
+import JabinWang.Proposition1Existence
 
 /-!
 # Quantitative propagation of chaos

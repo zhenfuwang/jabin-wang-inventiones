@@ -6,7 +6,7 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
-The project covers the [estimates in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
+The project covers the [existence and estimates in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
 [Proposition 2](#proposition-2-and-weak-ld-kernels), Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
@@ -46,6 +46,16 @@ outside `propext`, `Classical.choice` and `Quot.sound` fails the test.
 
 ## Proposition 1 and the particle energy estimate
 
+[**`proposition1_exists`**](JabinWang/Proposition1Existence.lean)
+constructs a Definition 2 entropy solution from any measurable probability
+density $p$ on the product torus with finite entropy. Its time-zero value
+is exactly $p$. The theorem assumes $\sigma_N>0$, $F,\operatorname{div} F\in L^\infty$
+and $K,\operatorname{div} K\in\dot W^{-1,\infty}$. No smooth-kernel
+approximation of the solution is required. The preprint prints a
+strictly negative initial entropy in Proposition 1. Such a density
+cannot exist on a unit-volume torus. The finite-entropy formulation
+gives a nonvacuous statement.
+
 [**`proposition1_nine`**](JabinWang/Proposition1Nine.lean) starts from a
 given entropy solution in Definition 2 with finite initial entropy,
 $\sigma_N\ge\sigma>0$, bounded distributional divergence of $F$, and
@@ -75,11 +85,6 @@ solution with uniform initial law stays uniform almost everywhere and
 has zero cumulative Fisher information throughout the closed interval
 on the selected version. [The line kernel](Checks/IncompressibleEnergy.lean)
 has Frobenius negative norm $1/2$ and zero divergence contribution in (9).
-
-The existence assertion of Proposition 1 for general initial densities
-is separate. The estimates use finite initial entropy. The strict
-negative entropy hypothesis printed in the preprint is impossible for
-probability densities relative to the unit-volume torus.
 
 ### A variational construction for Proposition 1
 
@@ -111,6 +116,18 @@ The proof proceeds as follows.
    recovers the equation. [Integration over the time triangle](JabinWang/ExistenceTriangle.lean)
    and [continuous localization](JabinWang/ExistenceSign.lean) then give
    $\int H(p(t))+\int_0^t\int G(p,w)\le S_0$ for almost every $t$.
+
+For the particle system, the [single-test construction](JabinWang/ExistenceSingle.lean)
+takes $p=\exp(\varphi/A)$, $w=\nabla p$, where the smooth test $\varphi$
+vanishes at $T$. The [time contribution](JabinWang/ExistenceTimeIdentity.lean)
+is $\partial_s(A(p-1))$. The initial face is bounded using the tangent
+inequality for $H$. The [spatial chain rule](JabinWang/ExistenceProfile.lean)
+reduces the second-order term to the Hessian of $p$ paired with a
+[translated matrix of zero double divergence](JabinWang/ExistenceMatrix.lean).
+The weak time equation [recovers unit mass](JabinWang/ExistenceMass.lean).
+The [distributional actions](JabinWang/ExistenceRelative.lean)
+identify the [weak equation](JabinWang/ExistenceEquation.lean) and
+[extended dissipation](JabinWang/ExistenceEnergy.lean) in Definition 2.
 
 ### The two-particle product in (10)
 
