@@ -267,6 +267,12 @@ import JabinWang.MarginalScale
 import JabinWang.Theorem1W1GradientBound
 import JabinWang.Theorem1W1GradientLimit
 import JabinWang.Theorem1W1Weighted
+import JabinWang.TensorComparison
+import JabinWang.TensorDerivativeLower
+import JabinWang.TensorComponent
+import JabinWang.PeriodicComparison
+import JabinWang.EuclideanGradientLower
+import JabinWang.TensorTiltLower
 import JabinWang.TangentBalance
 import JabinWang.RelativePaths
 import JabinWang.RelativeSlice

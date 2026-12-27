@@ -813,6 +813,46 @@ of the relative score is the sum of the coordinate costs after weighting
 by the density. This gives a factor $\sqrt{k}$ for the full gradient
 and keeps the vacuum convention from Definition 2.
 
+#### Sharpness for a nonconstant reference
+
+The [two-mode example](Checks/TwoModesSharp.lean) realizes all three
+thresholds with the same family of entropy solutions and with equal
+diffusivities. The drift combines the singular shear and the
+divergence-free line kernel. Both are tangent to the level sets of
+the two heat profiles. For $T>0$ the reference and the one-particle
+factor of the product law are
+
+$$
+r_s(x)=1+w_0(s)\cos(2\pi x_2),\qquad
+p_{a,s}(x)=r_s(x)+a\,w_1(s)\cos(8\pi x_2),\qquad
+w_n(s)=\frac{e^{-(4^n 2\pi)^2s}}{4\cdot 8^n}.
+$$
+
+The [normalized initial relative entropy](Checks/TwoModesEntropy.lean)
+is at most $a^2$. The proof applies to any weak gradient from
+Definition 2. For $0<a\le 1$ and $1\le k\le N$, put
+$L=C_T\min(\sqrt{k}\,a,1)$, with $C_T=T\pi w_0(T) w_1(T)/8>0$.
+The [three lower bounds](Checks/TwoModesBounds.lean) in the order of
+the table above are $L$, $\sqrt{k}\,L$ and $kL$.
+
+- [Averaging with a translation](Checks/TwoModesProjection.lean)
+  by half a period removes the first mode and preserves the second.
+  The [scalar comparison for all weights](JabinWang/TensorComparison.lean)
+  passes to arbitrary products. Reducing the amplitude to the smaller
+  of its value and $1/\sqrt{k}$ extends the
+  [product lower bound](JabinWang/TensorTiltLower.lean) to every scale.
+- [Testing one derivative](Checks/TwoModesDerivative.lean) against
+  the first sine mode leaves the distance of the two product laws
+  on the other $k-1$ labels. The second mode handles $k=1$.
+  Cauchy–Schwarz over the labels gives the Euclidean lower bound
+  with the norm taken before integration.
+
+For $a_N=N^{-1/2}$, each sufficient condition in the table is also
+necessary for convergence in this example. More generally, for
+$N^{-1/2}\le a_N\le1$, the [exact criterion](Checks/TwoModesFamily.lean)
+is $k_N^j a_N^2\to0$ for $j=1,2,3$, respectively. These are worst-case
+thresholds. Special reference solutions can give faster convergence.
+
 #### Marginal orders chosen from the actual errors
 
 [The weighted estimates](JabinWang/Theorem1W1GradientLimit.lean) allow
