@@ -1457,6 +1457,31 @@ Only the extension of $R$ outside the square uses a cutoff. The
 Cauchy–Riemann equations give divergence zero and curl $-2\pi\alpha$
 for $R$ throughout the square.
 
+The [distributional curl](JabinWang/GreenCurl.lean) of this full kernel is
+$2\pi\alpha(\delta_0-1)$. To check the pole, subtract the value of the test
+at zero. This [supplies one power of the distance](JabinWang/GreenTest.lean)
+and makes each tested singular partial integrable. On almost every
+[coordinate section](JabinWang/GreenFlux.lean) the field is smooth, and
+the [boundary values cancel](JabinWang/GreenParts.lean). Adding back the
+constant identifies the Dirac mass without integrating a nonintegrable
+derivative on its own.
+
+The paper uses the same symbol in (3) and the curl formula following it.
+With the ordinary planar curl and unit torus, the circulation is
+$\Gamma=2\pi\alpha$. Accordingly, `SquareGreen.biot` takes the circulation
+as its argument. For any signed $\omega\in L^p$, $1\le p\le\infty$,
+[**`SquareGreen.biot_savart_law`**](JabinWang/GreenVelocity.lean) gives
+an integrable mean-zero velocity $u=K_\Gamma*\omega$ satisfying
+
+$$
+\operatorname{div} u=0,\qquad
+\operatorname{curl} u=\Gamma\left(\omega-\int_{\mathbb T^2}\omega\right)
+$$
+
+in distributions. [The convolution argument](JabinWang/CellL1Convolution.lean)
+uses only $L^1$ integrability of each factor, including for the Fubini
+step and the bound on the $L^1$ norm of the velocity.
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).

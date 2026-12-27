@@ -134,6 +134,12 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.CellL1Convolution
+import JabinWang.GreenTest
+import JabinWang.GreenFlux
+import JabinWang.GreenParts
+import JabinWang.GreenCurl
+import JabinWang.GreenVelocity
 import JabinWang.GreenPole
 import JabinWang.GreenImages
 import JabinWang.GreenProfile
