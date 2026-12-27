@@ -19,6 +19,8 @@ the singular interactions and the time traces. See also the
 [uniform estimate](#uniformity-in-the-particle-count) and the
 [strong propagation of chaos result](#corollary-1-and-finite-marginals),
 including [transport on the torus](#wasserstein-distance-in-remark-5).
+The [Theorem 2 section](#theorem-2-and-vanishing-viscosity) covers the
+spatial interaction estimate and the dependence on the time horizon.
 
 ## Build
 
@@ -2148,6 +2150,79 @@ remain available. To check either specialization separately, run the correspondi
 lake env lean Examples/UnboundedField.lean
 lake env lean Examples/UniformReference.lean
 ```
+
+## Theorem 2 and vanishing viscosity
+
+### The spatial estimate in Section 2.7
+
+[PairBounds.spatial](JabinWang/DelortSpatial.lean) controls the sum of the
+two interaction terms in (43) at each time. Write $r$ for the reference
+density, $s$ for its score, and $D$ for the distributional divergence of
+$K$. The observable is
+
+$$
+V(x,z)= K(x-z)\cdot s(x)+D(x-z),\qquad
+W(x,z)=V(x,z)-\int V(x,y)r(y)\,dy.
+$$
+
+For a joint density $p$ with finite entropy relative to $r^{\otimes N}$,
+the estimate is
+
+$$
+\left|\frac{1}{N^2}\int p(X)\sum_{i,j} W(x_i,x_j)\,dX\right|
+\le 48e^2((d+1)B+1)(A+L)\bigl(H_N+1/N\bigr).
+$$
+
+It includes absolute integrability and a separate bound on the integral
+of the absolute value of the sum. No permutation invariance of $p$ is
+needed. The sum includes the diagonal. Taking $K(0)=D(0)=0$ removes
+self-interactions from the uncentered term and retains the full
+mean-field subtraction.
+
+* [VelocityBound.kernel](JabinWang/DelortKernel.lean) derives integrability
+  from a component bound $A$ or an inverse-distance bound $A$ in dimension
+  $d>1$. In both cases $L$ bounds $|D|$. The mean of $K$ is unrestricted.
+* [ScoreSlice.cancellation](JabinWang/DelortSlice.lean) requires $r$ and
+  its weak gradient $rs$ to be bounded. It uses
+  [translated integration by parts](JabinWang/DelortParts.lean) against
+  the distributional divergence. The identity $\int V(x,z)r(x)\,dx=0$
+  gives both cancellations for $W$.
+* For (44), $B$ bounds the integer $L^p(r\,dx)$ norms of the sum of the
+  absolute values of the score components divided by $p$. For (45), $K$
+  is odd and the same growth bound applies to a function $g$ with
+  $|s_j(x)-s_j(z)|\le g(x)\,\mathrm{dist}(x,z)$ for almost every $x$
+  and all $z,j$. The distance is the maximum circle distance.
+  [Symmetrization](JabinWang/PairSymmetry.lean) preserves the ordered sum.
+  The [first moment](JabinWang/SymmetricPairEstimate.lean) controls the
+  extra column mean after symmetrization. [Smooth positive
+  references](JabinWang/SmoothScore.lean) satisfy both moment conditions.
+* The [Delort pairing](JabinWang/DelortTesting.lean) controls an
+  antisymmetrized test on a two-point law. It agrees with ordinary
+  integration for exchangeable laws whenever the product is integrable.
+  The [vortex check](Checks/DelortVortex.lean) uses a nonuniform stationary
+  solution of (2) with nonzero induced velocity and both components of the
+  localized vortex outside $L^2$.
+
+### Dependence on the time horizon in (16)
+
+The preprint's display (16) has a factor $1+\|K\|_\infty t$ multiplying
+the viscosity error. The proof after (43) has a term proportional to
+$t|\sigma-\sigma_N|$ at $\sigma=0$. The distinction matters if the
+displayed constant must work for every time horizon.
+
+[VanishingHeat.no_uniform_horizon](Checks/ViscosityTime.lean) rules out
+that uniform interpretation even for smooth data with $F=K=0$.
+The limiting reference is $1+\cos(2\pi x_2)/2$ at every time.
+The [particle solution](Checks/VanishingHeat.lean) is the product of
+heat flows with the same initial density and diffusivity $1/N$.
+The normalized initial absolute entropy is finite and independent of
+$N$, and the initial relative entropy is zero. At all times in
+$[N,2N]$, the cosine observation gives a strictly positive lower bound
+independent of $N$. For each fixed $M$ the proposed upper bound
+$(1+M)/N$ is eventually smaller, even if the comparison is required
+only almost everywhere. This example concerns uniformity in the time
+horizon. On a fixed interval $[0,T]$, the viscosity term in (43) can
+be bounded using $T$.
 
 ## Section 3
 

@@ -75,6 +75,7 @@ import Checks.Axioms.Applications
 import Checks.Axioms.Vortex
 import Checks.Axioms.DualNorm
 import Checks.Axioms.Proposition2
+import Checks.Axioms.Delort
 import Checks.Axioms.Remark5
 import Checks.Axioms.TransportMetric
 import Checks.Axioms.Functions
