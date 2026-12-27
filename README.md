@@ -2717,6 +2717,52 @@ one. Each label used by an effective word occupies at least two positions,
 so the support has size at most $\lfloor p/2\rfloor$. The final bound in
 (49) uses real powers and also covers odd lengths.
 
+## Section 2.2 and Proposition 3
+
+[**`proposition3`**](JabinWang/Proposition3.lean) gives the universal
+constants $C_1=4$ and $C_2=\sqrt{2}$. For any probability law $\mu$,
+$N>0$ and measurable test $|\varphi|\le1$ almost everywhere for $\mu$,
+
+$$
+\mathbb E_{\mu^{\otimes N}}
+\exp\left(\frac{N}{4}(\mu_N(\varphi)-\mu(\varphi))^2\right)
+\le\sqrt{2}.
+$$
+
+The proof combines Hoeffding's lemma, independence and
+[a Gaussian integral](JabinWang/GaussianMoment.lean). The sampling law
+determines which representatives of the test are equivalent. This
+matters for atomic laws. [The empirical measure](JabinWang/Empirical.lean)
+counts repeated observations with their multiplicities.
+
+[**`theorem4_empirical`**](JabinWang/Partition.lean) expresses Theorem 4
+as the bound on $Z_N$ in (27). A measurable interaction is integrable
+against each empirical product law. All $N^2$ ordered pairs enter.
+If two kernels agree almost everywhere under $\mu\otimes\mu$ and one
+adds $a$ to the diagonal almost everywhere under $\mu$, then
+[the partition function gains a factor $e^a$](JabinWang/EmpiricalDiagonal.lean).
+For an atomless law on $\mathbb R$, the [diagonal example](Checks/Empirical.lean)
+is doubly centered and gives $Z_N=e^a$ at every positive particle count.
+
+### An empirical consequence of Theorem 1
+
+[**`corollary1_empirical`**](JabinWang/EmpiricalChaos.lean) gives uniform
+convergence for bounded empirical tests under the hypotheses of
+Corollary 1 without symmetry. In detail, [the entropy inequality](JabinWang/EmpiricalTest.lean)
+and Proposition 3 give
+
+$$
+\sup_{|\varphi|\le1}
+\mathbb E_{\rho_N}\left[(\mu_N(\varphi)-\bar\rho(\varphi))^2\right]
+\le 4\left(H_N+\frac{\log\sqrt{2}}{N}\right).
+$$
+
+The test is deterministic and may vary with time and $N$. The supremum
+over tests is outside the expectation. [The closed interval supremum](JabinWang/EmpiricalTrace.lean)
+equals the original essential supremum in time for finite initial
+entropy. The bound $H_N\le C/N$ gives a uniform mean square rate of
+$4(C+\log\sqrt{2})/N$.
+
 ## Theorem 3 and Section 4
 
 Let $X_1,\ldots,X_N$ be independent with common probability law $\mu$.

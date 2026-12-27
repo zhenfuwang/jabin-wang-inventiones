@@ -4,6 +4,14 @@ import JabinWang.EffectiveBound
 import JabinWang.Theorem3AE
 import JabinWang.RightWordEstimate
 import JabinWang.Theorem4
+import JabinWang.Empirical
+import JabinWang.GaussianMoment
+import JabinWang.Proposition3
+import JabinWang.Partition
+import JabinWang.EmpiricalDiagonal
+import JabinWang.EmpiricalTest
+import JabinWang.EmpiricalTrace
+import JabinWang.EmpiricalChaos
 import JabinWang.Theorem1
 import JabinWang.Theorem1Fields
 import JabinWang.Theorem1Weak
