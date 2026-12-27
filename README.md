@@ -1559,6 +1559,33 @@ threshold. For moving times $s_N$ the exact condition is
 $(k/N)\min(s_N,1)^2\to0$. In particular the full joint error converges
 to zero when $s_N\to0$.
 
+#### Higher order cancellation in square-integrable densities
+
+The following projection estimate is an extension of the marginal
+analysis. Let $p$ be an exchangeable square-integrable density relative
+to a product probability $\mu^{\otimes N}$. Suppose every marginal of
+order strictly below $r$ has density one. For any list of $k$ distinct
+labels, [`marginal_square`](JabinWang/MarginalSquare.lean) gives
+$$
+\binom{N}{r}\int (p_k-1)^2\,d\mu^{\otimes k}
+\le \binom{k}{r}\int (p-1)^2\,d\mu^{\otimes N}.
+$$
+The proof [resamples the unobserved labels](JabinWang/Resample.lean).
+The [gain in squared norm](JabinWang/ProjectionEnergy.lean) from adding
+one observation is itself a squared projection norm. By induction the
+[sum of the losses](JabinWang/ProjectionOrder.lean) from deleting one
+observed label at a time is at least $r$ times the current squared
+norm. [Exchangeability](JabinWang/ExchangeableProjection.lean) makes
+these losses equal. [Identifying the projection with (7)](JabinWang/ProjectionMarginal.lean)
+then gives the stated binomial factor.
+
+In particular, if the one-particle law is exactly $\mu$ and
+$\|p-1\|_2\le A$, [`marginal_rates`](JabinWang/MarginalSquareRate.lean)
+bounds the marginal $L^1$ error by $Ak/N$ and the **unnormalized**
+relative entropy by $(Ak/N)^2$ for $N\ge2$. These conclusions require
+square integrability of the joint density. The entropy assumptions of
+Corollary 1 alone do not provide this bound.
+
 ### Wasserstein distance in Remark 5
 
 [Remark 5](JabinWang/Remark5.lean) uses the laws on the quotient

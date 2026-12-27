@@ -69,6 +69,7 @@ import Checks.Axioms.Proposition1
 import Checks.Axioms.Reversible
 import Checks.Axioms.Repulsion
 import Checks.Axioms.RepulsionChaos
+import Checks.Axioms.MarginalSquare
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -223,6 +224,15 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.CoordinateProjection.nested,
+    ``JabinWang.CoordinateProjection.energy_diff,
+    ``JabinWang.CoordinateProjection.sum_loss,
+    ``JabinWang.CoordinateProjection.binomial_bound,
+    ``JabinWang.CoordinateProjection.marginal_memLp,
+    ``JabinWang.ExchangeableDensity.marginal_square,
+    ``JabinWang.ExchangeableDensity.marginal_chiSquare,
+    ``JabinWang.ExchangeableDensity.marginal_square_rate,
+    ``JabinWang.ExchangeableDensity.marginal_rates,
     ``JabinWang.ExchangeableDensity.pair_eq,
     ``JabinWang.ExchangeableDensity.scaled_pair_marginal,
     ``JabinWang.variation_deficit_sq,

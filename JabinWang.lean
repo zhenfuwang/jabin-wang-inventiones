@@ -147,6 +147,13 @@ import JabinWang.RepulsiveEntropy
 import JabinWang.RepulsiveRate
 import JabinWang.ExchangeablePair
 import JabinWang.VariationDeficit
+import JabinWang.Resample
+import JabinWang.ProjectionEnergy
+import JabinWang.ProjectionOrder
+import JabinWang.ExchangeableProjection
+import JabinWang.ProjectionMarginal
+import JabinWang.MarginalSquare
+import JabinWang.MarginalSquareRate
 import JabinWang.VortexStability
 import JabinWang.FluidMeanConservation
 import JabinWang.FluidFrame
