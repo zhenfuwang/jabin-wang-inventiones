@@ -35,6 +35,11 @@ import JabinWang.SignProfile
 import JabinWang.SignGaussian
 import JabinWang.SignSubcritical
 import JabinWang.SignCritical
+import JabinWang.GaussianUpper
+import JabinWang.SharpEmpirical
+import JabinWang.ShiftedSquare
+import JabinWang.SharpRow
+import JabinWang.OptimalSquares
 import JabinWang.EmpiricalTest
 import JabinWang.EmpiricalTrace
 import JabinWang.EmpiricalChaos

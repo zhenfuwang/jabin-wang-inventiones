@@ -2886,6 +2886,29 @@ works on any probability space. The argument uses a different count from (53)–
    $\mathbb E[Z_a^k]/k!\le ((eB)^2)^k$. [Integrate the exponential series](JabinWang/ExponentialMoment.lean)
    using this summable majorant.
 
+### Exact uniform constants
+
+The following refinements hold for every probability law and every $N\ge1$.
+
+* For $|\varphi|\le1$ almost everywhere and $0\le b<1/2$,
+  [Proposition 3 with variable exponent](JabinWang/SharpEmpirical.lean) bounds
+  $\mathbb E\exp(bN(\mu_N\varphi-\mu\varphi)^2)$ by $1/\sqrt{1-2b}$.
+* For $2B^2<1$, [Theorem 3 with variable bound](JabinWang/SharpRow.lean)
+  bounds (22) by $1/\sqrt{1-2B^2}$, with the almost-everywhere hypotheses
+  below. Conditional on the distinguished sample, the diagonal term is a
+  fixed shift $d$. [Averaging the two signs](JabinWang/ShiftedSquare.lean)
+  bounds its contribution by $\cosh(td)\le\exp(t^2d^2/2)$. Hoeffding's
+  bound handles the other $N-1$ terms. A [Gaussian integral](JabinWang/GaussianUpper.lean)
+  converts the resulting estimate into a bound on the exponential square.
+
+Both ranges and both constants are [optimal](JabinWang/OptimalSquares.lean)
+for each fixed law admitting a measurable fair sign $\varphi$. Indeed, the
+test $\varphi$ and the row $\psi(x,y)=B\varphi(y)$ recover the sign
+partition functions with parameters $b$ and $B^2$, respectively.
+[The torus checks](Checks/OptimalSquares.lean) give the two equivalences
+for Haar probability on the two-torus, including the optimal constant
+$\sqrt2$ at $b=1/4$ in Proposition 3.
+
 ### Almost-everywhere bounds and self-interaction
 
 [`theorem3_eq22`](JabinWang/Theorem3AE.lean) recovers the constant in (22)

@@ -85,6 +85,7 @@ import Checks.Axioms.Empirical
 import Checks.Axioms.Partition
 import Checks.Axioms.Deviation
 import Checks.Axioms.Sign
+import Checks.Axioms.OptimalSquares
 import Checks.Axioms.Delort
 import Checks.Axioms.Inviscid
 import Checks.Axioms.LogHessian
@@ -188,6 +189,10 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.proposition3_subcritical &&
+      roots.contains ``JabinWang.theorem3_subcritical &&
+      roots.contains ``JabinWang.FairSign.empirical_bound_iff &&
+      roots.contains ``JabinWang.FairSign.row_bound_iff &&
       roots.contains ``JabinWang.FairSign.zero_minimum_iff &&
       roots.contains ``JabinWang.FairSign.partition_pairing_sum &&
       roots.contains ``JabinWang.FairSign.critical_lower &&
