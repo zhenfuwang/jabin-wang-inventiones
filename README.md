@@ -1553,6 +1553,21 @@ recovers the original field from its curl and proves (4).
   the residual and is unique up to an additive function of time.
   The convention is $+\nabla p$ on the right of (5).
 
+For a smooth periodic scalar field of zero spatial mean on $[0,T]$,
+[**`Fluid.vorticity_iff_navier_stokes`**](JabinWang/FluidWeak.lean)
+allows the distributional formulation of (4) on the left. The
+[test argument](JabinWang/FluidTest.lean) pairs the scalar residual
+with itself times a smooth time cutoff. Continuity extends the resulting
+identity to both endpoints.
+
+[**`Fluid.Equation5.particles`**](JabinWang/FluidParticles.lean) starts
+with a smooth periodic solution of (5), zero-mean velocity and $\sigma>0$.
+It constructs entropy solutions for every $N\ge 1$, with product initial
+density built from $1+a\operatorname{curl}u(0,\cdot)$ and kernel
+circulation $1/a$ for a common $a>0$. The empirical vorticity has
+mean-square error at most $C/N$ against every measurable test bounded
+in absolute value by one, uniformly on $[0,T]$.
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).

@@ -134,6 +134,9 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.FluidTest
+import JabinWang.FluidWeak
+import JabinWang.FluidParticles
 import JabinWang.SmoothCellAverage
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity

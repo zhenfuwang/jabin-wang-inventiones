@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.FluidWeak
 import Checks.Axioms.Fluid
 import Checks.Axioms.SignedVorticity
 import Checks.Axioms.Vorticity
@@ -194,6 +195,10 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.Fluid.weak_iff_classical &&
+      roots.contains ``JabinWang.Fluid.vorticity_iff_navier_stokes &&
+      roots.contains ``JabinWang.Fluid.Equation5.weak_vorticity &&
+      roots.contains ``JabinWang.Fluid.Equation5.particles &&
       roots.contains ``JabinWang.Fluid.pressure_solves &&
       roots.contains ``JabinWang.Fluid.pressure_unique &&
       roots.contains ``JabinWang.Fluid.equation4_iff_5 &&
