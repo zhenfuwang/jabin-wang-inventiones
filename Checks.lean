@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.Vorticity
 import Checks.Axioms.GreenCurl
 import Checks.Axioms.GreenCorrection
 import Checks.Axioms.InitialChaos
@@ -191,6 +192,12 @@ run_cmd do
       roots.contains ``JabinWang.theorem1_lorentz_functions &&
       roots.contains ``JabinWang.Checks.LorentzCompression.endpoint &&
       roots.contains ``JabinWang.theorem1_biot_savart &&
+      roots.contains ``JabinWang.SquareGreen.equation4_iff_functionFlux &&
+      roots.contains ``JabinWang.SquareGreen.theorem1_vorticity &&
+      roots.contains ``JabinWang.SquareGreen.theorem1_vorticity_weak &&
+      roots.contains ``JabinWang.SquareGreen.corollary1_vorticity &&
+      roots.contains ``JabinWang.SquareGreen.biot_essential &&
+      roots.contains ``JabinWang.SquareGreen.theorem2_vorticity &&
       roots.contains ``JabinWang.SquareGreen.kernel_curl &&
       roots.contains ``JabinWang.SquareGreen.biot_curl &&
       roots.contains ``JabinWang.SquareGreen.biot_savart_law &&

@@ -1482,6 +1482,26 @@ in distributions. [The convolution argument](JabinWang/CellL1Convolution.lean)
 uses only $L^1$ integrability of each factor, including for the Fubini
 step and the bound on the $L^1$ norm of the velocity.
 
+#### The vorticity equation (4)
+
+[**`SquareGreen.Equation4`**](JabinWang/VorticityEquation.lean) tests
+$\partial_t r=\sigma\Delta r-(K_\Gamma*r)\cdot\nabla r$ against smooth
+space-time functions, including the initial pairing. On the Sobolev
+slices of Theorem 1, `equation4_iff_functionFlux` proves equivalence
+with (2) for $F=0$ using the ordinary convolution. The conservative
+form `VorticityFlux` also works with just first-order regularity.
+
+* [**`theorem1_vorticity` and `theorem1_vorticity_weak`**](JabinWang/Theorem1Vorticity.lean)
+  start from (4) and handle the two formulations of the particle
+  interaction. The circulation determines the entire kernel.
+  In the same file `corollary1_vorticity` constructs the particle family
+  from product initial data and proves the closed-time entropy and
+  marginal bounds, including convergence for $k=o(N)$.
+* [**`theorem2_vorticity`**](JabinWang/Theorem2Vorticity.lean) applies
+  Theorem 2 to the same periodic kernel, including the case $\sigma=0$.
+  Its oddness holds pointwise, and a single geometric constant times
+  $|\Gamma|$ bounds each component multiplied by the distance to zero.
+
 The [localized example](JabinWang/VortexCutoff.lean) keeps the singular
 velocity on the disk of radius $1/4$ and vanishes near the faces.
 Its [periodic extension is smooth off the integer lattice](JabinWang/VortexSmooth.lean).
