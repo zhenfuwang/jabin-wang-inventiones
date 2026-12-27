@@ -6,7 +6,8 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
-The project covers Lemmas 6–11 and the exponential estimates in
+The project covers the [energy estimate in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
+Lemmas 6–11 and the exponential estimates in
 [Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
 The statements specify how self-interactions are controlled. The numbering
 follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Compact.lean)
@@ -37,6 +38,43 @@ with the library, checks boundary cases and prints the [dependencies of
 the main results](Checks/Axioms). It audits the transitive axioms of all
 declarations in these modules, including private lemmas. Any dependency
 outside `propext`, `Classical.choice` and `Quot.sound` fails the test.
+
+## Proposition 1 and the particle energy estimate
+
+[**`proposition1_nine`**](JabinWang/Proposition1Nine.lean) starts from a
+given entropy solution in Definition 2 with finite initial entropy,
+$\sigma_N\ge\sigma>0$, bounded distributional divergence of $F$, and
+the two negative Sobolev conditions. It proves (9) almost everywhere
+for the input laws and at every time for a [representative selected
+from the particle equation alone](JabinWang/ParticleSelection.lean).
+This representative also satisfies (8) everywhere. Write
+$S(p)=\int p\log p$ and let $I_N(s)$ denote the integral of the sum
+of the Fisher informations over $[0,s]$. For the selected law $q$,
+
+$$
+S(q(s))+\frac{\sigma_N}{2}I_N(s)\le S(\rho_N(0))+
+\frac{Ns}{2\sigma}\|\operatorname{div} K\|_{\dot W^{-1,\infty}}^2+
+Ns\|\operatorname{div} F\|_{L^\infty}.
+$$
+
+The [extended formulation](JabinWang/Proposition1Energy.lean) also
+applies to the representatives of Theorem 1. The [divergence bound](JabinWang/DivergenceBudget.lean)
+uses the Euclidean length of the vector potential in Definition 1.
+[Equivalence of norm conventions](JabinWang/FrobeniusSize.lean)
+compares the Frobenius norm of a potential with the entrywise bound
+used for Theorem 1. The proof takes an infimum over all admissible
+potentials. No minimizing potential is assumed.
+
+For [incompressible drifts](JabinWang/UniformRigidity.lean), any entropy
+solution with uniform initial law stays uniform almost everywhere and
+has zero cumulative Fisher information throughout the closed interval
+on the selected version. [The line kernel](Checks/IncompressibleEnergy.lean)
+has Frobenius negative norm $1/2$ and zero divergence contribution in (9).
+
+The existence assertion of Proposition 1 for general initial densities
+is separate. The estimates use finite initial entropy. The strict
+negative entropy hypothesis printed in the preprint is impossible for
+probability densities relative to the unit-volume torus.
 
 ## Theorem 1 and Section 2
 

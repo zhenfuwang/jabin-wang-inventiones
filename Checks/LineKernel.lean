@@ -1,3 +1,4 @@
+import JabinWang.FrobeniusSize
 import Checks.Drift.ShearField
 import JabinWang.DivergenceFreeKernel
 import JabinWang.PeriodicJump
@@ -84,9 +85,9 @@ private theorem lineKernel_action {φ : Cell 2 → ℝ} (hφ : PeriodicTest φ) 
   exact integral_congr_ae (ae_of_all _ (vertical_pairing hφ))
 
 /-- The vertical sawtooth provides a primitive of norm at most 1/2. -/
-theorem lineKernel_size : PotentialSize lineKernel (1 / 2) := by
+theorem lineKernel_frobenius_size : FrobeniusSize lineKernel (1 / 2) := by
   let V := fun (i j : Fin 2) (x : Cell 2) => if i = 0 ∧ j = 1 then periodicJump (x 1) else 0
-  refine ⟨by norm_num, V, ?_, ?_⟩
+  refine ⟨V, by norm_num, ?_, ?_, ?_, ?_⟩
   · intro i φ hφ
     fin_cases i
     · simpa [V, Fin.sum_univ_two] using lineKernel_action hφ
@@ -94,11 +95,17 @@ theorem lineKernel_size : PotentialSize lineKernel (1 / 2) := by
   · intro i j
     by_cases h : i = 0 ∧ j = 1
     · simp only [V, if_pos h]
-      refine ⟨(measurable_pi_apply 1).neg.fract.sub_const _, fun b x => ?_, ae_of_all _ fun x => ?_⟩
-      · simp only [periodicJump, Pi.add_apply, neg_add, ← sub_eq_add_neg, Int.fract_sub_intCast]
-      · simpa only [Real.norm_eq_abs] using periodicJump_bound (x 1)
+      exact (measurable_pi_apply 1).neg.fract.sub_const _
     · simp only [V, if_neg h]
-      exact ⟨measurable_const, fun _ _ => rfl, by norm_num⟩
+      exact measurable_const
+  · intro i j b x
+    simp only [V, periodicJump, Pi.add_apply, neg_add, ← sub_eq_add_neg, Int.fract_sub_intCast]
+  · intro x
+    simpa [V, Fin.sum_univ_two] using
+      pow_le_pow_left₀ (norm_nonneg _) (periodicJump_bound (x 1)) 2
+
+theorem lineKernel_size : PotentialSize lineKernel (1 / 2) :=
+  lineKernel_frobenius_size.choose_spec.size
 
 theorem lineKernel_mem : NegSobolev lineKernel := ⟨_, lineKernel_size⟩
 
