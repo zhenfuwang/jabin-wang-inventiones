@@ -73,6 +73,7 @@ import Checks.Axioms.MarginalSquare
 import Checks.Axioms.JointConvolution
 import Checks.Axioms.PeriodicGrowth
 import Checks.Axioms.PeriodicMarginals
+import Checks.Axioms.RepulsionMatched
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -227,6 +228,18 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.test_variation_square,
+    ``JabinWang.variation_of_moment,
+    ``JabinWang.Checks.Repulsion.fourth_moment,
+    ``JabinWang.Checks.Repulsion.signal_lower,
+    ``JabinWang.Checks.Repulsion.marginal_square_upper,
+    ``JabinWang.Checks.Repulsion.marginal_entropy_lower,
+    ``JabinWang.Checks.Repulsion.marginal_entropy,
+    ``JabinWang.Checks.Repulsion.linear,
+    ``JabinWang.Checks.Repulsion.linear_error,
+    ``JabinWang.Checks.Repulsion.linear_interval,
+    ``JabinWang.Checks.Repulsion.matched_rates,
+    ``JabinWang.Checks.Repulsion.fixed_not_little_o,
     ``JabinWang.PeriodicFlow.Equation.translate_bound,
     ``JabinWang.PeriodicFlow.Equation.stability,
     ``JabinWang.PeriodicFlow.Equation.unique,

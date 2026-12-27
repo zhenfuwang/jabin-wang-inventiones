@@ -35,20 +35,19 @@ theorem interval_eq_essential (k : ℕ) :
 
 include he hσ hp
 
-theorem marginal_lower (hN : 1 < N) (hs : s ∈ Icc 0 T) (hk : 0 < k)
+theorem signal_lower (hN : 1 < N) (hs : s ∈ Icc 0 T) (hk : 0 < k)
     (b : Fin k ↪ Fin N) :
-    ENNReal.ofReal (4 * lowerRate σ * (min s 1)^2 * (((k:ℝ)-1) / N)^2) ≤
-      eLpNorm (marginalDensity (torusVolume d) b (ρ s) - productDensity k (fun _ => 1)) 1
-        (base k d) := by
+    let m := marginalDensity (torusVolume d) b (ρ s)
+    0 ≤ mean m (potential j) ∧
+    16 * lowerRate σ * (min s 1)^2 * (((k:ℝ)-1) / N)^2 ≤ (mean m (potential j))^2 := by
+  dsimp only
   obtain ⟨_,h⟩ := mode hN j
   have hz := h.mean_nonneg he hσ hp hs
   have hn : 0 < (N:ℝ)-1 := sub_pos.mpr (by exact_mod_cast hN)
   have ht : 0 ≤ (k:ℝ)-1 := sub_nonneg.mpr (by exact_mod_cast hk)
   have heq := projection (symmetric hp hs) (hp.mass s hs) hN hk b j
   have hq := (mul_nonneg (div_nonneg ht hn.le) hz).trans_eq heq.symm
-  have hi := marginalDensity_nonneg (μ := torusVolume d) b (ae_of_all _ (hp.nonneg s))
-  refine le_trans (ENNReal.ofReal_le_ofReal ?_)
-    (distance_lower hk hi (marginalDensity_mass b (hp.mass s hs)) hq)
+  refine ⟨hq,?_⟩
   rw [heq,mul_pow]
   have hd := (h.gain_linear hσ hs.1).trans (h.mean_lower he hσ hp hs)
   have ha := h.strength
@@ -56,10 +55,21 @@ theorem marginal_lower (hN : 1 < N) (hs : s ∈ Icc 0 T) (hk : 0 < k)
   have hu := hs.1
   have hl := pow_le_pow_left₀ (by positivity) hd 2
   have hv := div_le_div_of_nonneg_left ht hn (sub_le_self _ zero_le_one)
-  refine le_trans ?_ (div_le_div_of_nonneg_right (mul_le_mul
-    (pow_le_pow_left₀ (by positivity) hv 2) hl (sq_nonneg _) (sq_nonneg _)) (by norm_num))
+  refine le_trans ?_ (mul_le_mul (pow_le_pow_left₀ (by positivity) hv 2) hl
+    (sq_nonneg _) (sq_nonneg _))
   unfold lowerRate lowerConstant
   exact le_of_eq (by ring)
+
+theorem marginal_lower (hN : 1 < N) (hs : s ∈ Icc 0 T) (hk : 0 < k)
+    (b : Fin k ↪ Fin N) :
+    ENNReal.ofReal (4 * lowerRate σ * (min s 1)^2 * (((k:ℝ)-1) / N)^2) ≤
+      eLpNorm (marginalDensity (torusVolume d) b (ρ s) - productDensity k (fun _ => 1)) 1
+        (base k d) := by
+  obtain ⟨hq,hl⟩ := signal_lower he hσ hp hN hs hk b
+  have hi := marginalDensity_nonneg (μ := torusVolume d) b (ae_of_all _ (hp.nonneg s))
+  refine le_trans (ENNReal.ofReal_le_ofReal ?_)
+    (distance_lower hk hi (marginalDensity_mass b (hp.mass s hs)) hq)
+  linarith only [hl]
 
 theorem marginal_upper (hN : 1 < N) (hs : s ∈ Icc 0 T) (hk : 0 < k) :
     marginalError (torusVolume d) k (ρ s) (fun _ => 1) ≤

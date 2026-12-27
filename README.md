@@ -1649,6 +1649,45 @@ The [repulsive case](JabinWang/RepulsiveMarginals.lean) uses
 $r^2(V-1)$ in place of the divergence moment. Here the uniform
 one-site identity is a conclusion of the equation.
 
+#### Exact marginal orders for the repulsive cosine
+
+[**`matched_rates`**](Checks/RepulsionMatched.lean) constructs a single
+family satisfying Proposition 1 and Theorem 1 with the uniform initial
+product, $F=0$, and $\sigma_N=\sigma>0$. For $N\ge 2$, any
+$1\le k\le N$, any ordered selection of distinct labels and
+$0\le t\le T$, put
+$$
+a_{N,k}(t)=\min(t,1)\frac{k-1}{N}.
+$$
+There are explicit positive constants independent of $N,k,d,t$ such that
+$$
+c_{\sigma,T} a_{N,k}(t)\le \|p_{t,k}-1\|_1\le C_T a_{N,k}(t),
+$$
+$$
+c_{\sigma}a_{N,k}(t)^2\le \int p_{t,k}\log p_{t,k}
+\le \int (p_{t,k}-1)^2\le C_T^2 a_{N,k}(t)^2.
+$$
+The [variation estimates](Checks/RepulsionLinear.lean) also hold for
+the ordinary and essential time suprema with $a_{N,k}(T)$. The
+[entropy lower bound](Checks/RepulsionMarginalEntropy.lean) is
+independent of $T$. For fixed $k\ge2$ and any fixed positive time,
+`fixed_not_little_o` formally excludes an $o(1/N)$ variation error.
+For $k=1$ both errors vanish. These are the exact orders for this
+interaction. The biased initial data permitted by (13) can still
+produce an error of order $N^{-1/2}$ at fixed $k$.
+
+For the lower bound, the [fourth moment](Checks/RepulsionFourth.lean)
+of $1-U_k$ is at most $384 e^8$ by the moment estimate in Theorem 3
+applied to the sine and cosine sums. The argument uses
+[the inequality](JabinWang/VariationMoment.lean)
+$$
+\left|\int f g\right|^2\le \|f\|_1\,\|f\|_2\,\|g\|_4^2
+$$
+with $f=p_{t,k}-1$ and $g=1-U_k$. The exact projection identity gives
+the signal, and [second-order contraction](Checks/RepulsionLinearScale.lean)
+controls $\|f\|_2$ at the same scale. A separate one-sided entropy
+estimate yields the lower bound for the unnormalized relative entropy.
+
 ### Wasserstein distance in Remark 5
 
 [Remark 5](JabinWang/Remark5.lean) uses the laws on the quotient

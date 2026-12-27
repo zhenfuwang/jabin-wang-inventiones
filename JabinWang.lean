@@ -147,6 +147,7 @@ import JabinWang.RepulsiveEntropy
 import JabinWang.RepulsiveRate
 import JabinWang.ExchangeablePair
 import JabinWang.VariationDeficit
+import JabinWang.VariationMoment
 import JabinWang.Resample
 import JabinWang.ProjectionEnergy
 import JabinWang.ProjectionOrder
