@@ -3707,9 +3707,9 @@ For the same data, with *m* > 2, $0\le a,b<m$ and positive viscosity,
 [**`Shear.existence_iff`**](JabinWang/ShearTheorem1.lean) proves
 ```math
 \begin{aligned}
-\text{finite speed moment at time zero} &\iff a+b<m,\\[2pt]
-\text{probability solution of (6) on }[0,T] &\iff a+b<m+2,\\[2pt]
-\text{entropy solution of Definition 2 on }[0,T] &\iff a+b<m+2.
+\text{finite speed moment at time zero} &\;\Longleftrightarrow\; a+b < m,\\[2pt]
+\text{probability solution of (6) on }[0,T] &\;\Longleftrightarrow\; a+b < m+2,\\[2pt]
+\text{entropy solution of Definition 2 on }[0,T] &\;\Longleftrightarrow\; a+b < m+2.
 \end{aligned}
 ```
 The [first line](JabinWang/ShearInitialMoment.lean) holds at every
