@@ -113,6 +113,7 @@ import Checks.Axioms.Theorem2Energy
 import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.Theorem1Energy
 import Checks.Axioms.Theorem1W1
+import Checks.Axioms.SkewReference
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -261,6 +262,23 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Skew.Potential.divergenceFree,
+    ``JabinWang.Skew.Potential.work,
+    ``JabinWang.Skew.Potential.of_bound,
+    ``JabinWang.Skew.Potential.of_top,
+    ``JabinWang.Skew.Potential.log_divergence,
+    ``JabinWang.Skew.Potential.average,
+    ``JabinWang.Skew.Potential.log_path,
+    ``JabinWang.Skew.Potential.action_split,
+    ``JabinWang.Skew.Potential.heat_limit,
+    ``JabinWang.Skew.Principle.balance,
+    ``JabinWang.Skew.ReferenceEquation.select,
+    ``JabinWang.Skew.InteriorReference.heat_balance,
+    ``JabinWang.Skew.zero_reference_iff,
+    ``JabinWang.Skew.tangent_reference,
+    ``JabinWang.Checks.SkewStrip.distribution,
+    ``JabinWang.Checks.SkewStrip.singular,
+    ``JabinWang.Checks.SkewStrip.reference,
     ``JabinWang.Shear.test_cost_lap,
     ``JabinWang.Shear.planar_cost,
     ``JabinWang.Shear.planar_peak,

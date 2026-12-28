@@ -1190,6 +1190,35 @@ and all times. With bounded $F$, [Proposition 1 supplies such a
 family](JabinWang/Theorem1W1Product.lean) with independent initial
 particles, exchangeability and zero initial error.
 
+#### Adding a distributional drift to the reference equation
+
+A separate extension adds $D_j=\sum_k\partial_k A_{jk}$ to $F_j$,
+where $A$ is a time-independent bounded skew matrix on the torus.
+Its [periodic representative](JabinWang/SkewRepresentative.lean)
+can be chosen everywhere skew without increasing the essential bound.
+The [distributional divergence](JabinWang/SkewFlux.lean) of $D$ is zero.
+
+The weak action of $D$ on a density $r$ and a smooth test $\psi$ is
+$\int\nabla r\cdot A\nabla\psi$. The [compact reference equation](JabinWang/SkewReferenceFlux.lean)
+therefore uses the flux $(\sigma I+A)\nabla r$. It
+[reduces to the original equation](JabinWang/SkewReferenceZero.lean)
+when $A=0$. A positive spatial $W^{1,\infty}$ solution still admits a
+[continuous representative](JabinWang/SkewReferenceTrace.lean).
+
+[Division by the density](JabinWang/SkewLogParts.lean) leaves the same
+quadratic term $\sigma |\nabla\log r|^2$ because $v\cdot Av=0$.
+[Time averages](JabinWang/SkewAverage.lean) commute with the matrix.
+In the [weak limit](JabinWang/SkewHeatLimit.lean), the pairing of the
+heat operator of the smoothed logarithm and the skew action of the
+particle gradient converge together. The resulting
+[comparison principle](JabinWang/SkewClosure.lean) passes a smooth
+comparison through both approximations.
+
+In the [two-interface example](Checks/SkewStrip.lean) the added velocity
+is the difference of two horizontal line measures and has no $L^1$
+density. The [nonconstant reference](Checks/SkewReference.lean) also
+has a singular interaction and an unbounded ordinary external velocity.
+
 #### Three norms for the weak gradients of growing marginals
 
 [Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires
