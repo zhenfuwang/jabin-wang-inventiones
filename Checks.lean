@@ -116,6 +116,7 @@ import Checks.Axioms.Theorem1W1
 import Checks.Axioms.SkewReference
 import Checks.Axioms.SkewParticle
 import Checks.Axioms.SkewEstimate
+import Checks.Axioms.SkewExistence
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -264,6 +265,25 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Skew.Potential.variation_integrand,
+    ``JabinWang.Skew.Potential.variation_relabel,
+    ``JabinWang.Skew.Potential.variation_witness,
+    ``JabinWang.Skew.Potential.single,
+    ``JabinWang.Skew.Potential.balance,
+    ``JabinWang.Skew.Potential.symmetric_balance,
+    ``JabinWang.Skew.Potential.exists_evolution,
+    ``JabinWang.Skew.Potential.variation_integral,
+    ``JabinWang.Skew.Evolution.compact_equation,
+    ``JabinWang.Skew.Evolution.solution,
+    ``JabinWang.Skew.exists_solution_of_multiplier,
+    ``JabinWang.Skew.Selected.constructed,
+    ``JabinWang.Skew.exists_constructed,
+    ``JabinWang.Skew.Selected.compare,
+    ``JabinWang.Skew.Constructed.compare,
+    ``JabinWang.Skew.Constructed.compare_sobolev,
+    ``JabinWang.theorem1_skew_from_initial_of_multiplier,
+    ``JabinWang.theorem1_skew_from_initial,
+    ``JabinWang.Checks.SkewStrip.prescribed,
     ``JabinWang.LogTestClosure.test_add,
     ``JabinWang.RoughReference.Slab.centering,
     ``JabinWang.RoughReference.Step.identity,

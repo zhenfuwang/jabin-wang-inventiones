@@ -1280,6 +1280,35 @@ the original `Theorem1` statement at $A=0$. The
 [two-interface test](Checks/SkewEstimate.lean) uses a lacunary heat
 profile outside the second-order regularity class.
 
+#### Constructing the particles with a distributional velocity
+
+[**`theorem1_skew_from_initial_of_multiplier`**](JabinWang/Theorem1SkewInitial.lean)
+starts from any finite-entropy initial probability density. The
+ordinary part of the velocity satisfies the field multiplier condition,
+which includes bounded velocities. The [constructed law](JabinWang/SkewConstruction.lean)
+has a strong initial trace and solves the weak equation on every closed
+prefix. It preserves exchangeability when present. Fixing this law and
+its weak gradient first gives the estimates for every admissible
+reference solution and every $0<\sigma\le\sigma_N$.
+
+For a test $u$, the [extra term](JabinWang/SkewVariation.lean) in the
+separation argument is
+$$
+  \sum_{i=1}^N w_i\cdot A(x_i)\nabla_i u.
+$$
+On the exponential trial $p=\exp(u/b(t))$ one has
+$w_i=\nabla_i p=(p/b(t))\nabla_i u$. Each summand is zero pointwise.
+The [symmetric construction](JabinWang/SkewFeasibility.lean) averages
+the test before forming the exponential. The [weak equation](JabinWang/SkewExistence.lean)
+then follows for the signed derivatives of the selected state.
+No derivative of $A$ is needed in this construction.
+
+In the [prescribed-data example](Checks/SkewInitial.lean) the ordinary
+speed has infinite expectation at time zero. Its short-time averages
+diverge as the interval shrinks to zero, yet its spacetime integral
+is finite. The same particles admit the estimates against the lacunary
+reference in the presence of both interfaces and the line interaction.
+
 #### Three norms for the weak gradients of growing marginals
 
 [Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires
