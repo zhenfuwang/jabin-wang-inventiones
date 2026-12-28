@@ -3860,6 +3860,46 @@ automatic finiteness in the plane, divergence at the critical bias in
 three transverse dimensions, and invariance under a change of the
 longitudinal dependence that preserves the transverse marginals.
 
+#### Which speeds work for every finite-entropy initial law?
+
+For the perturbed shears above, write
+$W_g(y)=\int |g(x)|G_m(x,y)\,dx$ when $m\ge2$.
+[**`Shear.transverse_universal_iff`**](JabinWang/ShearUniversalSolvability.lean)
+gives the following characterization at **any one** fixed positive
+particle count, diffusivity and horizon. Every finite-entropy initial
+density admits a solution with the estimates of Theorem 1 if and only if
+$$
+\int \exp(t W_g(y))\,dy < \infty \quad\text{for some }t>0.
+$$
+The same equivalence holds for entropy solutions. Under the site bound,
+it also holds for weak probability solutions. This classification is
+an extension of the paper's conditional entropy estimate.
+
+[The exponential moment](JabinWang/ShearAutomaticCost.lean) is automatic
+for $m\le2$ and follows from a quadratic form bound on $g$ in every
+dimension. In particular the criterion applies at critical weak
+$L^{m/2}$ for $m>2$. For a speed comparable to an integrable power
+of order $a$, the [exact threshold](JabinWang/ShearUniversalCost.lean)
+is $a\le2$.
+
+The [entropy duality argument](JabinWang/EntropyExponentialDual.lean)
+works on any probability space. If no positive exponential moment exists,
+[truncated exponential tests](JabinWang/EntropyTailBlock.lean) contribute
+one unit of expectation each. Their masses and entropy costs admit
+[summable bounds](JabinWang/EntropySeriesCost.lean). After adding a
+constant and normalizing, the [density](JabinWang/EntropyExceptionalLaw.lean)
+has arbitrarily small entropy, a lower bound arbitrarily close to one,
+and infinite expectation. [Randomizing one label](JabinWang/ShearNearUniform.lean)
+gives exchangeable joint densities with the same failure at every label.
+
+The [exceptional family](JabinWang/ShearUniversalFailure.lean) can be fixed
+before choosing a horizon, a positive viscosity or an interaction.
+It converges to the uniform product in total entropy and $L^1$.
+Consequently even [existence on an unbounded subsequence](JabinWang/ShearUniversalFamily.lean)
+for each such family forces the exponential moment.
+[Regression tests](Checks/ExponentialCost.lean) cover the critical and
+supercritical powers with compression.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs

@@ -105,6 +105,7 @@ import Checks.Axioms.TransverseMotion
 import Checks.Axioms.MixedShear
 import Checks.Axioms.StableShear
 import Checks.Axioms.GreenCost
+import Checks.Axioms.ExponentialCost
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -259,6 +260,31 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.EntropyTests.block_exists,
+    ``JabinWang.EntropyTests.Series.augmented_entropy,
+    ``JabinWang.EntropyTests.exceptional_density,
+    ``JabinWang.EntropyTests.exponential_iff_small,
+    ``JabinWang.EntropyTests.exponential_iff,
+    ``JabinWang.EntropyTests.expectation_bound,
+    ``JabinWang.Shear.ExponentialCost.finite,
+    ``JabinWang.Shear.ExponentialCost.bound,
+    ``JabinWang.Shear.exponential_cost_iff,
+    ``JabinWang.Shear.exceptional_labels,
+    ``JabinWang.Shear.exponential_iff_near,
+    ``JabinWang.Shear.exponential_low,
+    ``JabinWang.Shear.exponential_form,
+    ``JabinWang.Shear.exponential_weak,
+    ``JabinWang.Shear.exponential_power_iff,
+    ``JabinWang.Shear.exponential_admissible_iff,
+    ``JabinWang.Shear.transverse_universal_iff,
+    ``JabinWang.Shear.transverse_near_iff,
+    ``JabinWang.Shear.universal_failure,
+    ``JabinWang.Shear.ExponentialCost.family,
+    ``JabinWang.Shear.exponential_subsequence_iff,
+    ``JabinWang.Checks.ShearBoundary.critical_exponential,
+    ``JabinWang.Checks.ShearBoundary.supercritical_exponential,
+    ``JabinWang.Checks.ShearBoundary.near_failure,
+    ``JabinWang.Checks.ShearBoundary.family_failure,
     ``JabinWang.Shear.Green.pair_mono,
     ``JabinWang.Shear.Green.mass_upper,
     ``JabinWang.Shear.Green.energy_symm,
