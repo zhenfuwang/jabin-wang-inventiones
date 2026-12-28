@@ -42,6 +42,33 @@ theorem ParticleVersion.labels (hv : ParticleVersion ρ q t)
   exact particleLaw_projectLabels hs.1 hv.measurable' hp
     (fun u hu => hn u (Icc_subset_Icc_right hs.2 hu)) a
 
+/-- Any score budget controls the projected pair products. The law may
+be specified by a version, so an exceptional time cannot affect the
+claim. -/
+theorem ParticleTestingData.pair_average {e : Fin d → E} {R : ℝ}
+    (hp : ParticleTestingData q w e F t) (hv : ParticleVersion ρ q t)
+    (hN : 0 < N) (he : Orthonormal ℝ e)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) (hφ : PairSobolev φ D M t)
+    (hs : s ∈ Icc 0 t) (hf : FisherData q w s)
+    (hb : scoreEnergy (particleLaw (Measure.pi fun _ => torusVolume d) q s)
+      (densityScore q w) / N ≤ R) :
+    0 ≤ 1 + s + R ∧ (∀ a : Fin 2 ↪ Fin N, PairProduct (marginalLaw ρ s a) φ κ) ∧
+      ∀ A : Fin N → (Fin 2 ↪ Fin N), (∀ i, A i 0 = i) →
+        (∑ i, pairKernelNorm (marginalLaw ρ s (A i)) φ κ) / N ≤
+          frobeniusNegativeNorm κ * (1 + s + R) := by
+  let m := Measure.pi (fun _ : Fin N => torusVolume d)
+  have hall (a : Fin 2 ↪ Fin N) := hp.pair_product he hs hf hk hd hφ a
+    (hv.labels hp.nonneg hp.mass hs a)
+  refine ⟨add_nonneg (add_nonneg zero_le_one hs.1)
+    ((div_nonneg (scoreEnergy_nonneg _ _) (Nat.cast_nonneg N)).trans hb),
+    fun a => (hall a).1, ?_⟩
+  intro A ha
+  refine average_bound hN (I := fun i => ∫ z, ‖densityScore q w i z‖ ^ 2 ∂particleLaw m q s)
+    (frobeniusNegativeNorm_nonneg _) hb fun i => ?_
+  have hi := (hall (A i)).2
+  rw [ha i] at hi
+  exact hi
+
 /-- Every pair admits the product. For a family of pairs, average
 over the first label and choose its partner arbitrarily. -/
 theorem proposition1_ten_average (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hle : σ ≤ σN)
@@ -68,16 +95,6 @@ theorem proposition1_ten_average (hN : 0 < N) (ht : 0 < t) (hσ : 0 < σ) (hle :
   change scoreEnergy (particleLaw m q s) (densityScore q w) / N ≤
     fisherBudget N (logPairing m (q 0) (q 0)) κ f σ s at hb
   rw [he] at hb
-  have hall (a : Fin 2 ↪ Fin N) := hp.pair_product e.orthonormal hs hf hk hd hφ a
-    (hv.labels hq.nonneg hq.mass hs a)
-  refine ⟨add_nonneg (add_nonneg zero_le_one hs.1)
-    ((div_nonneg (scoreEnergy_nonneg _ _) (Nat.cast_nonneg N)).trans hb),
-    fun a => (hall a).1, ?_⟩
-  intro A ha
-  refine average_bound hN (I := fun i => ∫ z, ‖densityScore q w i z‖ ^ 2 ∂particleLaw m q s)
-    (frobeniusNegativeNorm_nonneg _) hb fun i => ?_
-  have hi := (hall (A i)).2
-  rw [ha i] at hi
-  exact hi
+  exact hp.pair_average hv hN e.orthonormal hk hd hφ hs hf hb
 
 end JabinWang

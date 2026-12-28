@@ -28,19 +28,19 @@ noncomputable def fisherBudget (N : ℕ) (S₀ : ℝ) (κ : KernelDistribution d
   2 / (N * σ) * S₀ + s * frobeniusNegativeNorm (kernelDiv κ) ^ 2 / σ ^ 2 +
     s * (2 * divergenceSize f / σ)
 
-theorem ClosedEntropySolution.score_bound (h : ClosedEntropySolution ρ w e F f κ σN t)
+/-- The score bound uses the endpoint dissipation, independently of the
+transport equation used to obtain it. -/
+theorem ParticleTestingData.score_bound (h : ParticleTestingData ρ w e F t)
     (hN : 0 < N) (hσ : 0 < σ) (hle : σ ≤ σN) (he : Orthonormal ℝ e)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) (hF : BoundedDivergence F f e)
-    (h0 : absoluteKL (Measure.pi fun _ => torusVolume d) (ρ 0) ≠ ∞) (hs : s ∈ Icc 0 t) :
+    (hs : s ∈ Icc 0 t) (hu : DissipationAt ρ w e f κ σN s) :
     let m := Measure.pi (fun _ : Fin N => torusVolume d)
     scoreEnergy (particleLaw m ρ s) (densityScore ρ w) / N ≤
       fisherBudget N (logPairing m (ρ 0) (ρ 0)) κ f σ s := by
   intro m
   let I := scoreEnergy (particleLaw m ρ s) (densityScore ρ w)
   let S := logPairing m (ρ 0) (ρ 0)
-  have hu := h.finiteAt h0 s hs
-  have hp := h.testing (hσ.trans_le hle) he h0 h.nonneg h.mass
-  have hb := hp.production hs hσ hle he hk hd hF hu.fisher hu.dissipation
+  have hb := h.production hs hσ hle he hk hd hF hu.fisher hu.dissipation
   have hz : 0 ≤ logPairing m (ρ s) (ρ s) :=
     ENNReal.toReal_nonneg.trans_eq (absoluteKL_formula (ae_of_all _ (h.nonneg s)) (h.mass s hs)).2
   have hi : 0 ≤ I := scoreEnergy_nonneg _ _
@@ -53,6 +53,16 @@ theorem ClosedEntropySolution.score_bound (h : ClosedEntropySolution ρ w e F f 
     _ = σ / 2 * I := by change (N : ℝ) * (σ / 2) * (I / N) = _; field_simp
     _ ≤ _ := hi'
     _ = _ := by unfold fisherBudget productionRate S; field_simp; ring
+
+theorem ClosedEntropySolution.score_bound (h : ClosedEntropySolution ρ w e F f κ σN t)
+    (hN : 0 < N) (hσ : 0 < σ) (hle : σ ≤ σN) (he : Orthonormal ℝ e)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) (hF : BoundedDivergence F f e)
+    (h0 : absoluteKL (Measure.pi fun _ => torusVolume d) (ρ 0) ≠ ∞) (hs : s ∈ Icc 0 t) :
+    let m := Measure.pi (fun _ : Fin N => torusVolume d)
+    scoreEnergy (particleLaw m ρ s) (densityScore ρ w) / N ≤
+      fisherBudget N (logPairing m (ρ 0) (ρ 0)) κ f σ s :=
+  (h.testing (hσ.trans_le hle) he h0 h.nonneg h.mass).score_bound hN hσ hle he hk hd hF hs
+    (h.finiteAt h0 s hs)
 
 /-- Formula (9) with the original initial density on the right. All
 displayed real integrals are finite by the accompanying data. -/

@@ -118,6 +118,7 @@ import Checks.Axioms.SkewParticle
 import Checks.Axioms.SkewEstimate
 import Checks.Axioms.SkewExistence
 import Checks.Axioms.SkewRepresentation
+import Checks.Axioms.SkewBounds
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -266,6 +267,25 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.ParticleTestingData.score_bound,
+    ``JabinWang.ParticleTestingData.pair_average,
+    ``JabinWang.ExchangeableOn.pair_of_average,
+    ``JabinWang.initial_logPairing_congr,
+    ``JabinWang.ParticleTestingData.nine,
+    ``JabinWang.ParticleTestingData.ten,
+    ``JabinWang.proposition1_nine,
+    ``JabinWang.proposition1_ten_average,
+    ``JabinWang.proposition1_ten,
+    ``JabinWang.Skew.Constructed.proposition1,
+    ``JabinWang.Skew.Proposition1Solution.original,
+    ``JabinWang.Skew.Proposition1Solution.regroup,
+    ``JabinWang.Skew.Proposition1Solution.ordinary,
+    ``JabinWang.proposition1_skew_of_multiplier,
+    ``JabinWang.proposition1_skew,
+    ``JabinWang.proposition1_from_skew,
+    ``JabinWang.Checks.SkewStrip.entropy_ceiling,
+    ``JabinWang.Checks.SkewStrip.estimates,
+    ``JabinWang.ParticleTestingData.probabilityData,
     ``JabinWang.Skew.Potential.diff_kernel,
     ``JabinWang.Skew.SameDrift.zero,
     ``JabinWang.Skew.Represents.divergence,

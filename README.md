@@ -1343,6 +1343,34 @@ integrable periodic profile $u$, the [centered shear](JabinWang/SkewShear.lean)
 $(u(x_j)-\int_0^1 u)\,e_i$ has a skew potential whose entries are
 bounded by $\int_0^1 |u|$.
 
+#### Proposition 1 with a distributional velocity
+
+[**`proposition1_skew`**](JabinWang/Proposition1Skew.lean)
+gives the entropy solution and estimates (9) and (10) for a bounded
+ordinary velocity plus the divergence of a bounded skew potential.
+The ordinary velocity can again satisfy the weaker multiplier
+hypothesis. At the zero matrix this gives an independent construction
+of the solution in Proposition 1.
+
+Both versions use the same proofs of the
+[entropy and pair estimates](JabinWang/Proposition1.lean).
+The [score estimate](JabinWang/Proposition1Nine.lean) follows from
+dissipation on one prefix. A score budget controls the
+[average over first labels](JabinWang/PairAverage.lean), and
+[exchangeability](JabinWang/Proposition1Ten.lean) then gives the
+individual bound, including when the interaction norm is zero.
+[Moving a velocity component](JabinWang/SkewBounds.lean) between
+the ordinary and matrix terms preserves both estimates.
+
+In the [interface example](Checks/SkewBounds.lean), the initial density
+is outside $L^2$ and has entropy at most $1-\log 2$. Both divergence
+terms in (9) vanish. The negative norm of the interaction in (10)
+is exactly $1/2$, so each normalized test at an ordered pair has
+product norm bounded by
+$$
+ \frac12\left(1+t+\frac{2(1-\log 2)}{N\sigma}\right).
+$$
+
 #### Three norms for the weak gradients of growing marginals
 
 [Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires

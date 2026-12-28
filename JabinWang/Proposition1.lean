@@ -50,6 +50,66 @@ structure Proposition1Solution (p : (Fin N → Cell d) → ℝ)
   ten : ∀ {φ : ℝ → (Fin 2 → Cell d) → ℝ} {D : Fin d → ℝ → (Fin 2 → Cell d) → ℝ}
     {M : ℝ → ℝ}, PairSobolev φ D M T → ∀ s ∈ Icc 0 T, ParticlePairBounds p ρ κ f σ s φ
 
+theorem initial_logPairing_congr {q : (Fin N → Cell d) → ℝ}
+    (hp : q =ᵐ[Measure.pi fun _ => torusVolume d] p) :
+    let m := Measure.pi (fun _ : Fin N => torusVolume d)
+    logPairing m q q = logPairing m p p := by
+  intro m
+  apply integral_congr_ae
+  filter_upwards [hp] with x hx using congrArg (fun r => r * Real.log r) hx
+
+/-- The entropy and Fisher estimate follows from the endpoint data
+without testing the transport equation again. -/
+theorem ParticleTestingData.nine
+    {ρ : ℝ → (Fin N → Cell d) → ℝ} {w : Fin N → ℝ × (Fin N → Cell d) → E}
+    {e : Fin d → E} {s : ℝ}
+    (h : ParticleTestingData ρ w e F T) (hσ : 0 < σ) (hle : σ ≤ σN)
+    (he : Orthonormal ℝ e) (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e)
+    (hp : ρ 0 =ᵐ[Measure.pi fun _ => torusVolume d] p)
+    (hs : s ∈ Icc 0 T) (hu : DissipationAt ρ w e f κ σN s) :
+    let m := Measure.pi (fun _ : Fin N => torusVolume d)
+    (∫ x, ρ s x * Real.log (ρ s x) ∂m) +
+      σN / 2 * (∑ i, ∫ z, ‖w i z‖ ^ 2 / ρ z.1 z.2 ∂(volume.restrict (Ioc 0 s)).prod m) ≤
+    (∫ x, p x * Real.log (p x) ∂m) +
+      N * s * frobeniusNegativeNorm (kernelDiv κ) ^ 2 / (2 * σ) + N * s * divergenceSize f := by
+  intro m
+  have hb := h.production hs hσ hle he hk hd hF hu.fisher hu.dissipation
+  dsimp only at hb
+  rw [scoreEnergy_densityScore h.measurable h.nonneg] at hb
+  refine hb.trans_eq ?_
+  rw [initial_logPairing_congr hp, productionRate, mul_add, ← mul_div_assoc, ← add_assoc]
+  rfl
+
+theorem ParticleTestingData.probabilityData
+    {ρ : ℝ → (Fin N → Cell d) → ℝ} {w : Fin N → ℝ × (Fin N → Cell d) → E}
+    {e : Fin d → E} (h : ParticleTestingData ρ w e F T) (hT : 0 ≤ T) : ProbabilityData ρ T :=
+  ⟨h.measurable,⟨ae_of_all _ (h.nonneg 0),h.mass 0 (left_mem_Icc.mpr hT)⟩,
+    (ae_restrict_mem measurableSet_Icc).mono fun s hs =>
+      ⟨ae_of_all _ (h.nonneg s),h.mass s hs⟩⟩
+
+/-- One endpoint Fisher bound suffices for all the products in (10).
+Exchangeability enters only for the individual estimate. -/
+theorem ParticleTestingData.ten
+    {φ : ℝ → (Fin 2 → Cell d) → ℝ} {D : Fin d → ℝ → (Fin 2 → Cell d) → ℝ} {M : ℝ → ℝ}
+    {ρ : ℝ → (Fin N → Cell d) → ℝ} {w : Fin N → ℝ × (Fin N → Cell d) → E}
+    {e : Fin d → E} {s : ℝ}
+    (h : ParticleTestingData ρ w e F T) (hN : 0 < N) (hσ : 0 < σ) (hle : σ ≤ σN)
+    (he : Orthonormal ℝ e) (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e)
+    (hp : ρ 0 =ᵐ[Measure.pi fun _ => torusVolume d] p)
+    (hT : 0 ≤ T)
+    (hx : ExchangeableDensity (torusVolume d) p → ExchangeableOn ρ T)
+    (hφ : PairSobolev φ D M T) (hs : s ∈ Icc 0 T) (hu : DissipationAt ρ w e f κ σN s) :
+    ParticlePairBounds p ρ κ f σ s φ := by
+  have hv : ParticleVersion ρ ρ T :=
+    ⟨h.measurable,h.measurable,ae_eq_refl _,ae_of_all _ fun _ => ae_eq_refl _⟩
+  have hb := h.score_bound hN hσ hle he hk hd hF hs hu
+  dsimp only at hb
+  rw [initial_logPairing_congr hp] at hb
+  obtain ⟨hr,hu',ha⟩ := h.pair_average hv hN he hk hd hφ hs hu.fisher hb
+  exact ⟨hu',ha,fun hh => (hx hh).pair_of_average (h.probabilityData hT) hs hr ha⟩
+
 /-- Recover (9) and (10) from a given solution with traces on the closed
 interval. The boundedness of the external velocity used for constructing
 a solution is unnecessary for this implication. -/
@@ -68,32 +128,18 @@ theorem ClosedEntropySolution.proposition1
     (hl : JointLimit ρ ρ T)
     (heq : ∀ s ∈ Icc 0 T, ParticleEquationAt ρ ρ e F κ σN s) :
     Proposition1Solution p ρ w e F f κ σ σN T := by
-  let m := Measure.pi (fun _ : Fin N => torusVolume d)
-  have hi : absoluteKL m (ρ 0) ≠ ∞ := (densityKL_congr hp (ae_eq_refl _)).trans_ne h₀
-  have he : logPairing m (ρ 0) (ρ 0) = logPairing m p p := by
-    apply integral_congr_ae
-    filter_upwards [hp] with x hx' using congrArg (fun r => r * Real.log r) hx'
+  have hi : absoluteKL (Measure.pi fun _ => torusVolume d) (ρ 0) ≠ ∞ :=
+    (densityKL_congr hp (ae_eq_refl _)).trans_ne h₀
+  have ht := h.testing (hσ.trans_le hle) e.orthonormal hi h.nonneg h.mass
+  have hsym (he : ExchangeableDensity (torusVolume d) p) : ExchangeableOn ρ T :=
+    (ae_restrict_mem measurableSet_Icc).mono fun t ht => hx he t ht
   refine ⟨h,hp,hx,htr,hl,heq,?_,?_⟩
   · intro _ s hs
     have hu := h.finiteAt hi s hs
-    have ht := h.testing (hσ.trans_le hle) e.orthonormal hi h.nonneg h.mass
-    have hb' := ht.production hs hσ hle e.orthonormal hk hd hF hu.fisher hu.dissipation
-    dsimp only at hb'
-    rw [scoreEnergy_densityScore h.measurable h.nonneg] at hb'
-    refine ⟨hu, hb'.trans_eq ?_⟩
-    rw [he, productionRate, mul_add, ← mul_div_assoc, ← add_assoc]
-    rfl
+    exact ⟨hu,ht.nine hσ hle e.orthonormal hk hd hF hp hs hu⟩
   intro φ D M hφ s hs
-  have hρ : EntropySolution ρ e F f κ σN T := ⟨w,h.toCompactEntropySolution⟩
-  obtain ⟨_,hp',ha⟩ := proposition1_ten_average hN hT hσ hle e hk hd hF hi hρ hφ hs
-  rw [he] at ha
-  refine ⟨hp',ha,fun hx' a => ?_⟩
-  have hsym : ExchangeableOn ρ T :=
-    (ae_restrict_mem measurableSet_Icc).mono fun t ht => hx hx' t ht
-  have hd' := (proposition1_ten hT hσ hle e hk hd hF hi hρ hsym hφ hs a).2
-  unfold logPairing at he
-  rw [he] at hd'
-  exact hd'
+  exact ht.ten hN hσ hle e.orthonormal hk hd hF hp hT.le hsym hφ hs
+    (h.finiteAt hi s hs)
 
 /-- Existence with the initial law prescribed up to volume-null sets.
 No measurability assumption is needed beyond normalization. -/

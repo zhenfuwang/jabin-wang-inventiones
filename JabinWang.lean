@@ -337,6 +337,8 @@ import JabinWang.SkewPlane
 import JabinWang.SkewShear
 import JabinWang.SkewTranslation
 import JabinWang.SkewRepartition
+import JabinWang.SkewBounds
+import JabinWang.Proposition1Skew
 import JabinWang.Theorem1W1Law
 import JabinWang.Theorem1W1Rate
 import JabinWang.JointVector
