@@ -67,8 +67,13 @@ theorem separation (h : Problem D C) :
   obtain ⟨u, hu, hh⟩ := h.single y
   exact ⟨⟨u, hu⟩, hh⟩
 
-theorem solve [IsFiniteMeasure μ] [Nonempty Y] (h : Problem D C) :
-    ∃ q : State μ J, q.FiniteCost ∧ D q ∧ ∀ y, C y q ≤ 0 := by
+/-- Keep the approximating trials as well as the exact limit. This lets
+different problems share a single compactness argument. -/
+theorem approach [IsFiniteMeasure μ] [Nonempty Y] (h : Problem D C) :
+    ∃ (q : State μ J) (V : Ultrafilter (Trial μ J)),
+      q.FiniteCost ∧ D q ∧ (∀ y, C y q ≤ 0) ∧
+      Converges μ V Trial.toState q ∧ (∀ᶠ u in (V : Filter (Trial μ J)), D u.toState) ∧
+      ∀ y ε, 0 < ε → ∀ᶠ u in (V : Filter (Trial μ J)), C y u.toState ≤ ε := by
   let X := {u : Trial μ J // D u.toState}
   haveI : Nonempty X := by
     obtain ⟨u,hu,_⟩ := h.single (Classical.arbitrary Y)
@@ -80,8 +85,13 @@ theorem solve [IsFiniteMeasure μ] [Nonempty Y] (h : Problem D C) :
   have hd : ∀ᶠ u in (V : Filter (Trial μ J)), D u.toState := by
     change ∀ᶠ u in (U : Filter X), D u.val.toState
     exact Eventually.of_forall (fun u => u.property)
-  exact ⟨q, hf, h.domain.closed hc hd, fun y =>
-    ((h.functional y).lower hc).nonpos (hu y)⟩
+  exact ⟨q, V, hf, h.domain.closed hc hd, (fun y =>
+    ((h.functional y).lower hc).nonpos (hu y)), hc, hd, hu⟩
+
+theorem solve [IsFiniteMeasure μ] [Nonempty Y] (h : Problem D C) :
+    ∃ q : State μ J, q.FiniteCost ∧ D q ∧ ∀ y, C y q ≤ 0 := by
+  obtain ⟨q,_,hf,hd,hy,_⟩ := h.approach
+  exact ⟨q,hf,hd,hy⟩
 
 end Problem
 

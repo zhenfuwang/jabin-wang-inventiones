@@ -134,6 +134,13 @@ import JabinWang.ReferenceFlux
 import JabinWang.WeakReferenceExtension
 import JabinWang.Lemma5Real
 import JabinWang.Proposition1
+import JabinWang.ExistenceNestedLimits
+import JabinWang.ExistenceCluster
+import JabinWang.ExistencePopulationLimit
+import JabinWang.ExistenceSystemLimit
+import JabinWang.ExistenceFieldCut
+import JabinWang.ExistenceProjectedPair
+import JabinWang.ExistenceProjectedLimit
 import JabinWang.EntropyDeficit
 import JabinWang.JointScorePrefix
 import JabinWang.ReversibleInteraction

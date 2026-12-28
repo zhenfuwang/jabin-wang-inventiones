@@ -22,25 +22,35 @@ theorem remove_shift {A B : ℝ} (h : ∀ b : ℝ, 0 < b → A + b * B ≤ 0) : 
 
 namespace Balance
 
-theorem solve (h : Balance S P D R) :
-    ∃ q : State (slab μ T) J, q.FiniteCost ∧ D q ∧ (∀ y, R y q = 0) ∧
-      ∀ w : TimeWeight T, P.penalty S w q ≤ 0 := by
+theorem approach (h : Balance S P D R) :
+    ∃ (q : State (slab μ T) J) (V : Ultrafilter (Trial (slab μ T) J)),
+      q.FiniteCost ∧ D q ∧ (∀ y, R y q = 0) ∧
+      (∀ w : TimeWeight T, P.penalty S w q ≤ 0) ∧
+      Converges (slab μ T) V Trial.toState q ∧ (∀ᶠ u in (V : Filter (Trial (slab μ T) J)), D u.toState) ∧
+      ∀ y w ε, 0 < ε → ∀ᶠ u in (V : Filter (Trial (slab μ T) J)),
+        R y u.toState + P.penalty S w u.toState ≤ ε := by
   obtain ⟨y₀, hy₀⟩ := h.mass 0
   haveI : Nonempty (Y × TimeWeight T) :=
     ⟨(y₀, TimeWeight.constant T le_rfl zero_lt_one)⟩
-  obtain ⟨q,hq,hd,hc⟩ := h.problem.solve
+  obtain ⟨q,V,hq,hd,hc,hv,ha,he⟩ := h.problem.approach
   have hn (y : Y) : R y q ≤ 0 := by
     apply remove_shift (B := (∫ z, P.value q z ∂slab μ T) - S)
     intro b hb
     rw [← P.penalty_zero S hq hb]
     exact hc (y, TimeWeight.constant T le_rfl hb)
-  refine ⟨q,hq,hd,fun y => le_antisymm (hn y) ?_,fun w => ?_⟩
+  refine ⟨q,V,hq,hd,(fun y => le_antisymm (hn y) ?_),(fun w => ?_),hv,ha,fun y w => he (y,w)⟩
   · obtain ⟨t, ht⟩ := h.mul y (-1)
     have hh := hn t
     rw [ht, neg_one_mul] at hh
     exact neg_nonpos.mp hh
   have hh : R y₀ q + P.penalty S w q ≤ 0 := hc (y₀,w)
   rwa [hy₀, zero_mul, zero_add] at hh
+
+theorem solve (h : Balance S P D R) :
+    ∃ q : State (slab μ T) J, q.FiniteCost ∧ D q ∧ (∀ y, R y q = 0) ∧
+      ∀ w : TimeWeight T, P.penalty S w q ≤ 0 := by
+  obtain ⟨q,_,hf,hd,hr,hp,_⟩ := h.approach
+  exact ⟨q,hf,hd,hr,hp⟩
 
 end Balance
 

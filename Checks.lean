@@ -66,6 +66,7 @@ import Checks.Axioms.ClosedChaos
 import Checks.Axioms.Existence
 import Checks.Axioms.ParticleExistence
 import Checks.Axioms.Proposition1
+import Checks.Axioms.ExistenceLimit
 import Checks.Axioms.Reversible
 import Checks.Axioms.Repulsion
 import Checks.Axioms.RepulsionChaos
@@ -242,6 +243,24 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Existence.Problem.approach,
+    ``JabinWang.Existence.Balance.approach,
+    ``JabinWang.Existence.Balance.restrict_mass,
+    ``JabinWang.Existence.tendsto_of_bind,
+    ``JabinWang.Existence.Balance.cluster,
+    ``JabinWang.Existence.System.mass_of_time,
+    ``JabinWang.Existence.System.Estimates.dissipation,
+    ``JabinWang.Existence.PopulationLimit.integral,
+    ``JabinWang.Existence.PopulationLimit.projection,
+    ``JabinWang.Existence.PopulationLimit.mass,
+    ``JabinWang.Existence.System.conditional_balance,
+    ``JabinWang.Existence.System.cluster,
+    ``JabinWang.Existence.truncate_tail,
+    ``JabinWang.Existence.projected_integrable,
+    ``JabinWang.Existence.projected_bound,
+    ``JabinWang.Existence.PopulationLimit.projected,
+    ``JabinWang.Existence.PopulationLimit.projected_varying,
+    ``JabinWang.Existence.PopulationLimit.truncated,
     ``JabinWang.Shear.waveC_lap,
     ``JabinWang.Shear.waveS_lap,
     ``JabinWang.Shear.decay,

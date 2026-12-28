@@ -18,13 +18,22 @@ namespace System
 variable (L : System d E)
   {P : Initial N d} {v : Population N d T}
 
-namespace Evolution
+/-- The estimates needed for entropy dissipation. They can be
+preserved in a limit even when the external drift changes. -/
+structure Estimates (P : Initial N d) (T : ℝ) (v : Population N d T) : Prop where
+  finite : v.FiniteCost
+  gradient : Gradient v
+  mass : ∀ᵐ s ∂volume.restrict (Ioc 0 T), slice (base N d) v.p s = 1
+  energy : ∀ᵐ s ∂volume.restrict (Ioc 0 T), slice (base N d) v.H s +
+    (∫ r in Ioc 0 s, slice (base N d) ((L.production N T).value v) r) ≤ P.S
+
+namespace Estimates
 variable {L}
 
-theorem probability (h : L.Evolution P T v) : ProbabilityData (density P v) T :=
+theorem probability (h : L.Estimates P T v) : ProbabilityData (density P v) T :=
   density_probability P v h.mass
 
-theorem kernel_inequality (h : L.Evolution P T v) (hs : s ∈ Ioc 0 T)
+theorem kernel_inequality (h : L.Estimates P T v) (hs : s ∈ Ioc 0 T)
     (hm : slice (base N d) v.p s = 1)
     (he : slice (base N d) v.H s +
       (∫ r in Ioc 0 s, slice (base N d) ((L.production N T).value v) r) ≤ P.S) :
@@ -42,7 +51,7 @@ theorem kernel_inequality (h : L.Evolution P T v) (hs : s ∈ Ioc 0 T)
   rw [hh, hi, L.fisher_identity P h.finite hs.2, density_law P v s]
   linarith only [he]
 
-theorem dissipation (h : L.Evolution P T v) :
+theorem dissipation (h : L.Estimates P T v) :
     ∀ᵐ s ∂volume.restrict (Icc 0 T),
       ExtendedDissipation (density P v) (L.vector v) L.f L.κ L.σ s := by
   rw [← restrict_Ioc_eq_restrict_Icc]
@@ -63,6 +72,29 @@ theorem dissipation (h : L.Evolution P T v) :
   rw [← (absoluteKL_formula hn hmass).1, (entropy_formula hn hmass).1,
     density_positive_time _ _ hs.1]
   exact hi
+
+end Estimates
+
+namespace Evolution
+variable {L}
+
+theorem estimates (h : L.Evolution P T v) : L.Estimates P T v :=
+  ⟨h.finite,h.gradient,h.mass,h.energy⟩
+
+theorem probability (h : L.Evolution P T v) : ProbabilityData (density P v) T :=
+  h.estimates.probability
+
+theorem kernel_inequality (h : L.Evolution P T v) (hs : s ∈ Ioc 0 T)
+    (hm : slice (base N d) v.p s = 1)
+    (he : slice (base N d) v.H s +
+      (∫ r in Ioc 0 s, slice (base N d) ((L.production N T).value v) r) ≤ P.S) :
+    KernelDissipation (density P v) (L.vector v) L.f L.κ L.σ s :=
+  h.estimates.kernel_inequality hs hm he
+
+theorem dissipation (h : L.Evolution P T v) :
+    ∀ᵐ s ∂volume.restrict (Icc 0 T),
+      ExtendedDissipation (density P v) (L.vector v) L.f L.κ L.σ s :=
+  h.estimates.dissipation
 
 end Evolution
 

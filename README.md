@@ -175,6 +175,30 @@ recovers the divergence of $F$ in the spatial cancellation. In the
 gradient and finite Fisher cost recover the actual integrable product
 with $F(x_i)$. The argument works for the symmetric construction too.
 
+[**`Existence.System.cluster`**](JabinWang/ExistenceSystemLimit.lean)
+also treats families of equations with common initial data and entropy
+production. It selects exact evolutions with a weak limit satisfying
+the common entropy, mass and gradient conditions, including symmetry
+for exchangeable initial laws. The proof [combines the trial
+ultrafilters](JabinWang/ExistenceCluster.lean) before taking limits.
+This retains the bounds from the mass tests even for a limit with
+vacuum. The equation itself still requires passage to the limit in
+the varying coefficients.
+
+For this step, let $M_n$ denote the space-time laws and suppose that
+their pushforwards by a measurable map $r$ are a fixed measure $\nu$.
+[The limit law](JabinWang/ExistencePopulationLimit.lean) $M$ has the
+same pushforward. For an essentially bounded test $b$ and
+$g_n\to g$ in $L^1(\nu)$,
+[**`PopulationLimit.projected_varying`**](JabinWang/ExistenceProjectedLimit.lean)
+proves along the selected ultrafilter that
+$$
+\int g_n(r(z)) b(z)\,dM_n(z)
+\longrightarrow \int g(r(z)) b(z)\,dM(z).
+$$
+The proof truncates $g$ and controls the error uniformly by its
+[$L^1$ tail](JabinWang/ExistenceFieldCut.lean) under $\nu$.
+
 ### The two-particle product in (10)
 
 [**`proposition1_ten`**](JabinWang/Proposition1Ten.lean) takes the
