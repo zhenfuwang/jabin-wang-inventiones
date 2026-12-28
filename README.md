@@ -1,5 +1,8 @@
 # Jabin and Wang on quantitative propagation of chaos
 
+[![Stable release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue)](https://github.com/zhenfuwang/jabin-wang-inventiones/releases/tag/v1.0.0 "View the v1.0.0 release")
+[![lake test passed for v1.0.0](https://img.shields.io/badge/lake%20test-passed-brightgreen)](logs/lake-test-bdf24c1.log "View the full lake test log for v1.0.0")
+
 This Lean 4 project formalizes results from Pierre-Emmanuel Jabin and Zhenfu Wang,
 “Quantitative estimates of propagation of chaos for stochastic systems with
 $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591.
