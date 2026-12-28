@@ -3676,6 +3676,44 @@ The [endpoint example](Checks/ShearWeak.lean) uses $m=3$ and
 $r^{-2}$, which belongs to weak $L^{3/2}$ and fails strong $L^{3/2}$.
 It gives the full terminal equation for the compressible interaction.
 
+#### Comparing transverse occupation under bounded drift
+
+The following extension of the shear analysis allows the transverse
+law to change. Let $m\ge2$, let $\nu$ be a common initial probability
+law, and write $\mu,\tau$ for two transverse occupation measures with
+densities. The [transport inequalities](JabinWang/GreenTransport.lean)
+require a mass bound $T$ and, for every smooth nonnegative periodic $u$,
+$$
+\int (-\sigma\Delta u-B|\nabla u|_1)\,d\mu
+\le \int u\,d\nu
+\le \int \big(\sigma|\Delta u|+B(|\nabla u|_1+u)\big)\,d\mu.
+$$
+The second measure may have different parameters $T',\sigma',B'$.
+Both viscosities must be positive.
+[**`Shear.Green.comparison`**](JabinWang/GreenComparison.lean)
+gives constants $A,D>0$ depending only on $m$ and the two parameter
+triples such that $\mu\le A\,dy+D\tau$. Interchanging the measures
+gives the reverse estimate with its own constants.
+
+The proof uses [regularized periodic potentials](JabinWang/GreenPotential.lean)
+of order $s=m/2-1$, including the logarithm at $m=2$.
+An auxiliary potential of order $s-1/4$ controls the
+[lower order errors](JabinWang/GreenTransportTests.lean) in the
+Laplacian and the drift. A [two-sided bound](JabinWang/GreenChargeComparison.lean)
+then compares the integrals of translated kernels
+$m\delta(\delta+Q)^{-m/2-1}$ against the two measures. Their
+[normalized convolutions](JabinWang/GreenLimit.lean) recover periodic
+test functions as $\delta\downarrow0$. Finally, one sequence of
+[smooth indicator approximations](JabinWang/GreenIndicators.lean)
+works for both densities.
+
+Thus every $g\in L^1(dy)$ is integrable against one occupation
+exactly when it is integrable against the other. With $\tau$ fixed,
+the [truncation tails](JabinWang/GreenIntegrability.lean) tend to zero
+uniformly in $\mu$. A [uniform initial marginal](JabinWang/GreenUniformStart.lean)
+even gives $\mu\le C\,dy$. The [check in three transverse dimensions](Checks/GreenComparison.lean)
+uses $r^{-5/2}$, beyond the quadratic form threshold.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs

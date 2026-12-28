@@ -100,6 +100,7 @@ import Checks.Axioms.FormExistence
 import Checks.Axioms.ShiftedMoments
 import Checks.Axioms.FormCritical
 import Checks.Axioms.FormSeparation
+import Checks.Axioms.GreenComparison
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -254,6 +255,26 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.Green.potential_lap,
+    ``JabinWang.Shear.Green.slope_bound,
+    ``JabinWang.Shear.Green.lap_charge,
+    ``JabinWang.Shear.Green.main_test,
+    ``JabinWang.Shear.Green.bulk_estimate,
+    ``JabinWang.Shear.Green.charge_estimate,
+    ``JabinWang.Shear.Green.charge_comparison,
+    ``JabinWang.Shear.Green.charge_mass,
+    ``JabinWang.Shear.Green.kernel_limit,
+    ``JabinWang.Shear.Green.blur_integral,
+    ``JabinWang.Shear.Green.probe_integral,
+    ``JabinWang.Shear.Green.test_comparison,
+    ``JabinWang.Shear.Green.indicator_tests,
+    ``JabinWang.Shear.Green.comparison,
+    ``JabinWang.Shear.Green.Transport.integrable_iff,
+    ``JabinWang.Shear.Green.uniform_tail,
+    ``JabinWang.Shear.Green.volume_transport,
+    ``JabinWang.Shear.Green.uniform_start,
+    ``JabinWang.Shear.Green.integrable_uniform_start,
+    ``JabinWang.Checks.ShearBoundary.supercritical_transport,
     ``JabinWang.InfinitesimalForm.multiplier,
     ``JabinWang.FormApproximable.infinitesimal,
     ``JabinWang.EnergyTest.high_cost,
