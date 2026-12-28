@@ -1309,6 +1309,40 @@ diverge as the interval shrinks to zero, yet its spacetime integral
 is finite. The same particles admit the estimates against the lacunary
 reference in the presence of both interfaces and the line interaction.
 
+#### Independence of the skew potential
+
+[**`Skew.simultaneous`**](JabinWang/SkewInvariantEstimate.lean)
+allows the particle equation and the reference equation to use different
+bounded skew matrices. If their row divergences agree on periodic tests,
+a single choice of traces satisfies the estimates for every such matrix.
+This statement assumes finite initial entropy. No pointwise or almost
+everywhere equality of the matrices is needed.
+
+More generally suppose that $D=\operatorname{div}(A-A')$ is represented
+by an integrable periodic field. Moving $D$ into $F$ preserves the
+[reference equation](JabinWang/SkewReferenceInvariance.lean), and
+preserves the [particle equation](JabinWang/SkewRegroup.lean) if
+$D(x_i)$ is integrable against the particle law. A
+[multiplier bound](JabinWang/SkewOrdinary.lean) on $\lVert D\rVert$
+suffices to derive this integrability from finite initial entropy.
+The [selected solution](JabinWang/SkewRepartition.lean) keeps the same
+weak gradients and initial, interior and terminal traces.
+
+The proof pushes the density times each component of the test gradient
+and its weak partial derivatives to the torus. The resulting
+[weighted integration by parts](JabinWang/SkewWeighted.lean) produces a
+[Hessian contraction](JabinWang/SkewContraction.lean) that vanishes by
+skew symmetry. The identity applies on the full configuration and on
+the one-particle cell.
+
+Two checks use the interface drift. The [first](Checks/SkewGauge.lean)
+changes a matrix entry at every point. The [second](Checks/SkewTransfer.lean)
+moves all but the mean of the unbounded ordinary shear into the
+matrix term, leaving a constant ordinary field. For any $i\ne j$ and
+integrable periodic profile $u$, the [centered shear](JabinWang/SkewShear.lean)
+$(u(x_j)-\int_0^1 u)\,e_i$ has a skew potential whose entries are
+bounded by $\int_0^1 |u|$.
+
 #### Three norms for the weak gradients of growing marginals
 
 [Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires
