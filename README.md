@@ -6,18 +6,19 @@ $W^{-1,\infty}$ kernels,” *Inventiones Mathematicae* **214** (2018), 523–591
 
 [Journal article](https://doi.org/10.1007/s00222-018-0808-y) · [Preprint](https://arxiv.org/abs/1706.09564v3)
 
-The project covers the [existence and estimates in Proposition 1](#proposition-1-and-the-particle-energy-estimate),
-[Proposition 2](#proposition-2-and-weak-ld-kernels),
-[Proposition 3](#section-22-and-proposition-3), Lemmas 6–11 and the exponential estimates in
-[Theorem 3](JabinWang/Theorem3AE.lean) and [Theorem 4](JabinWang/Theorem4.lean).
-The statements specify how self-interactions are controlled. The numbering
-follows the preprint. The [entropy estimate for Theorem 1](JabinWang/Theorem1Compact.lean)
-uses both negative Sobolev assumptions on the kernel and a bounded
-distributional divergence for the external field. It proves the estimate
-under the paper's finite-exponent Sobolev hypothesis. A separate
-[first-order extension](#theorem-1-with-only-first-spatial-derivatives)
-requires only a positive lower bound and uniform spatial $W^{1,\infty}$
-control of the reference solution. The [weak
+Start with the [guide to the numbered results](PAPER.md) for the four
+theorems, the corollary, the five propositions, the eleven lemmas and
+the three definitions. It links to the proofs and identifies the
+qualifications needed for the statements in the preprint.
+
+The [main entropy estimate](JabinWang/Theorem1Original.lean) includes
+the shift $1/N$, the viscosity error and the two infimum norms from
+Definition 1. The [proof following Section 2.6](JabinWang/Theorem1SplitKL.lean)
+uses the Hessian moment rate displayed in the paper. A
+[first-order argument](JabinWang/Theorem1SplitW1.lean) also handles
+references for which that rate is infinite. Both arguments use a
+positive diffusion floor and control the external field through its
+distributional divergence. The [weak
 formulations](#scope-of-the-weak-formulations) specify the meaning of
 the singular interactions and the time traces. See also the
 [uniform estimate](#uniformity-in-the-particle-count) and the
@@ -4321,6 +4322,98 @@ unchanged. The construction recovers the uniform terminal law. This
 example tests the trace argument separately from the positive-diffusion
 estimate in Theorem 1.
 
+### Initial smoothness and Remarks 1 and 2
+
+The hypotheses on the reference solution in Theorem 1 are genuine
+assumptions. Consider a shear $F=f e_i$ whose integrable, signed
+speed is independent of the $i$th coordinate. Its [distributional
+divergence vanishes](JabinWang/ShearDirection.lean). Start with
+$r_0(x)=1+a\cos(2\pi x_i)$ for $0<a<1$. This smooth positive density
+has unit mass and [a common bound at every Sobolev exponent](JabinWang/ShearRegularity.lean).
+
+* A reference with the regularity of Theorem 1 forces $f\in L^p$ for
+  [every finite exponent](JabinWang/ShearSpeedEstimate.lean). Even the
+  single embedding exponent $d+1$ forces $f\in L^{d+1}$.
+* Finiteness of the displayed Hessian growth rate forces an
+  [exponential moment](JabinWang/ShearCurvatureTest.lean) of $|f|$.
+* At zero viscosity, a single bounded spatial derivative already
+  [forces $f\in L^\infty$](JabinWang/ShearInviscidBound.lean).
+
+These implications allow both negative Sobolev norms of the interaction
+in Theorem 1. On a [common short interval](JabinWang/ShearTraceInterval.lean)
+the density stays within $a/4$ of its initial value. Testing against
+$\sin(2\pi x_i)z(x)$ for smooth transverse $z$ then yields a lower
+bound involving $2\int fz-\int |fz|$. The [mean transport](JabinWang/ShearTransportCost.lean)
+and [viscous action](JabinWang/ShearDiffusionTest.lean) are bounded in
+the dual norm. A [signed truncation](JabinWang/ShearDualCutoff.lean)
+recovers the speed norm without assuming that moment exists.
+
+The [two-dimensional example](Checks/Remark1.lean) takes the inverse
+square root of the fractional part of the second coordinate. The
+constant density solves the same equation for every viscosity.
+The cosine data cannot propagate the required regularity for any
+positive time. This illustrates the qualification about the external
+field in Remark 2.
+
+For zero interaction and positive viscosity, the [same example has a
+weak entropy solution](Checks/Remark1Weak.lean). Every such solution
+fails the second-order hypothesis on every positive initial subinterval.
+[Scalar existence](JabinWang/SingleParticleExistence.lean) follows from
+Proposition 1 for a field satisfying the multiplier condition. With
+one label the interaction sum vanishes. The [change of variables](JabinWang/SingleParticleCell.lean)
+preserves the [terminal weak equation](JabinWang/SingleParticleTrace.lean),
+the [weak gradient](JabinWang/SingleParticleGradient.lean) and the
+[full entropy dissipation](JabinWang/SingleParticleDissipation.lean),
+including the convention on the vacuum set.
+
+### Derivative bounds at every time
+
+[**`reference_sobolev_closed`**](JabinWang/ReferenceSobolevClosed.lean)
+starts from (2) with compact time tests and does not require a particle
+solution. It gives a continuous version $v$ solving the equation for
+arbitrary smooth periodic tests vanishing at the terminal time. The
+[canonical derivatives](JabinWang/CanonicalSobolevSlice.lean) of this
+single version realize every prescribed $W^{2,p}$ bound simultaneously
+on **all** of $[0,T]$. This includes $p=1$ and, when separately assumed,
+$p=\infty$. Every original constant is retained. The bound at time zero
+also applies to the [input initial law](JabinWang/ReferenceSobolevTimes.lean).
+
+For a fixed exponent and a fixed target time, take a sequence of good
+slices for that exponent and for $p=2$. The second bound supplies
+[weak compactness](JabinWang/CellMomentCluster.lean). The first bound
+defines a [closed convex subset of $L^2$](JabinWang/WeakMomentBall.lean),
+so it survives passage to the limit. Passing both
+[weak derivative identities](JabinWang/ClosedSobolevSlice.lean) to the
+limit identifies the witnesses with the canonical spatial derivatives.
+This argument does not intersect uncountably many full-measure sets.
+
+[**`theorem1_sobolev_closed`**](JabinWang/Theorem1SobolevTimes.lean)
+uses this version for the entropy estimate at every time. The
+[terminal-slice example](Checks/ReferenceSobolevTimes.lean) explains why
+the distinction between the input and the selected version matters. A
+density equal to one before $T$ and zero at $T$ passes the compact weak
+tests. Its continuous reference has terminal value one everywhere.
+
+### Classical spatial gradients and the coefficient in Theorem 1
+
+[**`reference_classical`**](JabinWang/ReferenceClassical.lean) gives a
+version whose spatial derivative is jointly continuous in time and
+position, including both endpoints. The weak derivative formula first
+gives [continuity of the smoothed gradients](JabinWang/GradientIntegral.lean).
+At exponent $d+1$ the [Morrey estimate](JabinWang/GradientMorrey.lean)
+controls the error uniformly over the whole time interval. Convergence
+of the [Fréchet derivatives](JabinWang/GradientUniform.lean) identifies
+each canonical gradient with the [classical one](JabinWang/GradientClassical.lean)
+at every point.
+
+[**`theorem1_classical`**](JabinWang/Theorem1Classical.lean) writes the
+coefficient using the Euclidean length of this gradient at a **single
+point** of $[0,T]\times[0,1]^d$. The [maximum](JabinWang/GradientAttained.lean)
+is exactly the iterated essential supremum of the gradient of the
+original input. It works for all diffusion floors and evaluation times.
+In the [stationary vortex example](Checks/Gradient.lean), no time
+slice of the selected reference is twice continuously differentiable.
+
 ### The continuous reference from Sobolev data
 
 The paper assumes $r\in L^\infty([0,T],W^{2,p}(\mathbb T^d))$ for every
@@ -4946,6 +5039,52 @@ and $K+K^2=3/4$ for the line interaction. The reference is nonconstant,
 the external field is outside $L^2$, and relative entropy is strictly
 positive with a finite upper bound.
 
+### Theorem 1 without a Hessian rate
+
+[Theorem 1 on the given densities](JabinWang/Theorem1Original.lean)
+uses the two Frobenius infimum norms, the compact PDEs, Definition 2
+and the stated Sobolev hypotheses. In fact one finite embedding
+exponent suffices. The result does not assume finite initial entropy.
+It holds at almost every time, and at every time for continuous input
+traces. [The selected versions](JabinWang/Theorem1SplitW1KL.lean)
+satisfy the estimate on the closed interval.
+
+For finite initial entropy the [real comparison](JabinWang/Theorem1SplitW1.lean)
+gives both (42) and the exponential bound. With $H$ the entropy per
+particle, $\mathcal D$ the defect in (8), $I$ the integrated relative
+Fisher information and $K$ the sum of the two kernel norms, the latter
+reads
+
+$$
+ H(s)+\frac{\mathcal D(s)}{N}+\frac{\beta}{2} I(s)+\frac1N
+ \le e^{M(K+K^2)s}
+ \left(H(0)+\frac1N+M(1+s(1+K^2))|\sigma-\sigma_N|\right).
+$$
+
+The same traces work for all $0<\beta\le\sigma_N$. A positive lower
+bound $c$ on the reference and its uniform spatial Lipschitz bound
+suffice. Set $L=\|\nabla\bar\rho\|_\infty/c$, using the Euclidean
+gradient norm. For equal diffusivities, [the coefficient](JabinWang/FirstOrderPolynomial.lean)
+is the maximum of $96e^2d^2L^2$ and $64e^2(d^3 L^2+d)/\beta$.
+As in Remark 2, it is independent of the external field.
+For different diffusivities also take the maximum with
+$2E_0/\beta$, $2L^2+2\|\operatorname{div} F\|_\infty/\beta$ and
+$1/\beta^2$, where $E_0$ is initial Boltzmann entropy per particle.
+
+* [Weak integration by parts](JabinWang/ReferenceScoreObservation.lean)
+  gives zero total mean for the transposed kernel. The [row and column
+  cancellations](JabinWang/ScoreRowsCenter.lean) now depend only on a
+  bounded log gradient and the reversed rows.
+* [The matrix estimate](JabinWang/SignedMatrixRows.lean) uses both
+  concentration theorems. [The velocity estimate](JabinWang/SignedVectorRows.lean)
+  has no scalar remainder. [Their sum](JabinWang/FirstOrderInteraction.lean)
+  controls the absolute value of the actual distributional interaction,
+  and [the time estimate](JabinWang/FirstOrderSlab.lean) uses its
+  original weak representatives.
+* [The lacunary test](Checks/Theorem1SplitW1.lean) proves both the
+  failure of the second-order hypothesis and the quantitative comparison
+  for a time-dependent reference and a singular line interaction.
+
 ### Proof in Lean
 
 | Paper | Lean result | Content |
@@ -5401,6 +5540,71 @@ of these solutions for **any** positive $\tau_N\to\sigma$, including
 $\sigma=0$. Entropy and empirical risk tend to zero uniformly in time.
 The same holds for the marginal error when $m_N\delta_N\to0$.
 
+### Weighted moments in Remark 7
+
+[Theorem 2 under moment assumptions](JabinWang/Theorem2Moments.lean)
+allows different diffusivities, including a zero particle viscosity.
+The [reference data](JabinWang/MomentReference.lean) consist of
+measurability, periodicity, nonnegative probability densities, the weak
+identity $\nabla r=r s$, and two linear moment bounds under $r\,dx$.
+At integer order $n\ge1$ the score has norm at most $nG$ and the
+logarithmic Hessian has norm at most $nM$, with sums of absolute
+values for both fields. The time slices need only satisfy these
+hypotheses almost everywhere.
+
+* [Weighted Jensen inequality](JabinWang/ScoreAveragePower.lean).
+  Mollify the density and add a positive constant. For every integer
+  order the integral of the power of the new score against the new
+  density is at most the original one. The extra constant acts as
+  weight at score zero. No division by the input density is needed.
+* [Density bounds](JabinWang/ScoreDensityRange.lean).
+  Apply the root estimates to the smooth positive densities and take
+  limits. Both the positive floor and the ceiling depend only on $d,G$.
+* [Gradient bound](JabinWang/ScoreLogBound.lean).
+  The floor transfers Hessian moments to volume. The periodic derivative
+  of $\log r$ has mean zero, so integration of the one-sided inequality
+  of Lemma 5 bounds this derivative everywhere for its continuous
+  representative. [Exponentiation](JabinWang/ScoreExponential.lean)
+  gives the weak density gradient.
+
+Consequently the constants in `theorem2_moments` and
+`theorem2_moments_closed` depend on the reference only through $G,M$.
+The corollary `remark7_torus` uses the weak logarithmic derivatives
+of a nonnegative Lipschitz reference. The [vortex check](Checks/VortexScoreMoments.lean)
+permits a corner in the score, a singular velocity and all particle
+viscosities. The [corresponding Theorem 1](JabinWang/Theorem1ScoreMoments.lean)
+uses the full negative Sobolev kernel assumptions and a positive
+particle diffusion floor. The constants from the moments can be large.
+These results concern the torus, where the argument for the density
+floor uses compactness.
+
+### Comparing the two reference hypotheses
+
+[The equivalence](JabinWang/TorusReferenceMomentsIff.lean) concerns a
+normalized reference density. There exist finite weighted score and
+logarithmic Hessian growth rates precisely when the following hold.
+
+* The density has a positive essential lower bound.
+* It satisfies the spatial Sobolev hypothesis in Theorem 1.
+* The uniform Hessian rate $\sup_{p\ge1} \|D^2r\|_{L^\infty_t L^p_x}/p$
+  is finite.
+
+The two directions use a [weak product rule](JabinWang/TorusWeakProduct.lean)
+and [weak differentiation of the logarithm and reciprocal](JabinWang/TorusWeakChain.lean).
+In the forward direction, the [rate estimate](JabinWang/MomentTorusRegularity.lean)
+uses the canonical Hessian. The proof passes from integer moments
+to each real exponent and allows separate exceptional time sets.
+Conversely, the [weighted estimate](JabinWang/DensityLogCurvature.lean)
+uses the positive floor to control the reciprocal. In the presence of
+equation (2), `momentReference_iff_flux` derives conservation of mass
+and uses just one Sobolev exponent with the componentwise Hessian rate.
+
+The [stationary vortex check](Checks/VortexCurvature.lean) applies both
+proofs of Theorem 1 to the same pair of laws at every time. The KL
+divergence is strictly positive, the logarithmic gradient has a corner,
+and neither component of the velocity is square integrable. The two
+bounds can be combined by taking their minimum.
+
 ### Equal diffusivities and Remark 6
 
 [remark6_log](JabinWang/Remark6Log.lean) starts with nonnegative
@@ -5470,6 +5674,18 @@ A [covering estimate](JabinWang/MorreyCover.lean) and
 [local power comparison](JabinWang/MorreyPower.lean) control the
 [distribution of the slope](JabinWang/MorreyDistribution.lean).
 The resulting moment bound grows linearly in the order.
+
+The dependence on $q$ in Lemma 5 is necessary.
+The [two-dimensional examples](JabinWang/Lemma5Sharp.lean) are sums of
+$n$ nested periodic cones. They have oscillation $n$, yet the
+[gradient integral](JabinWang/MorreyNearCritical.lean) of order $q$ is
+at most $128n$ for $2\le q\le2+1/(n+2)$. The weak type bound supplies
+an anchor where the maximal function is small, even if one discards an
+arbitrary null set. Consequently [every admissible constant](JabinWang/MorreyConstantLower.lean)
+satisfies $(q-2)^{-1}<3+10^6 C_q^2$ for $q>2$, and no finite constant
+works for $q=2$. The numerical factor is a coarse bound. The interaction
+argument already fixes $q=d+1$ and needs no uniformity as $q$ decreases
+to $d$.
 
 For the score, the proof [constructs continuous representatives](JabinWang/InviscidHessian.lean)
 and [identifies them](JabinWang/InviscidSlopeSlice.lean) with jointly
@@ -5804,6 +6020,63 @@ constant $2$ obtained by substituting $B=0$ in (22). [Checks.lean](Checks.lean)
 verifies this example and explains why a choice of representative matters.
 
 ## Theorem 4 and Section 5
+
+### Row suprema for Borel kernels
+
+[**`theorem4_torus`**](JabinWang/Theorem4Density.lean) proves (24)–(25)
+in half-open coordinates. Both means and the final integral use the given
+density directly. Nonnegativity almost everywhere and mass one suffice.
+The statement includes integrability of the exponential times the product
+density. The [probability-law version](JabinWang/Theorem4Borel.lean) works
+on any standard Borel space. It requires joint Borel measurability, the
+two cancellations, the single inequality $\gamma<1$ and $N>0$.
+
+* [The row envelope](JabinWang/BorelSupremum.lean) takes its supremum in
+  $[0,\infty]$. A strict upper level set is the projection of a Borel
+  set. [Universal measurability of analytic sets](JabinWang/AnalyticMeasure.lean)
+  for finite measures follows by descending through Baire-space cylinders
+  in measurable hulls. The proof uses countably many hull inclusions at
+  each level. This supplies the measurable version needed for integration.
+* [The extended rate](JabinWang/BorelRowRate.lean) controls the first
+  absolute moment. The smallness inequality therefore ensures that almost
+  every row is bounded over **all** second arguments. It also supplies
+  the hypotheses for [Section 2.2](JabinWang/BorelPartition.lean), including
+  uniqueness of the minimizer and the error estimate for the partition limit.
+* [The exceptional-row test](Checks/Theorem4Borel.lean) permits an infinite
+  supremum on one row and a nonzero diagonal. Conversely, in a
+  [counterexample on the unit interval](Checks/RowFailure.lean), a kernel
+  zero almost everywhere for the product law has partition function $e^2$
+  for every positive particle count. Taking Lean's default real supremum
+  of an unbounded row would give a spurious upper bound of $2$.
+
+### Which values of a kernel matter
+
+[**`theorem4_ae`**](JabinWang/Theorem4AE.lean) permits each cancellation
+outside its own null set. It requires measurability up to null sets for
+the product law and separately for $x\mapsto\varphi(x,x)$. It uses the
+same constant as (25) with the smaller row size
+
+$$
+ G(x) = \max\left(\mathop{\mathrm{ess\,sup}}_{z\sim\mu}
+ |\varphi(x,z)|,\ |\varphi(x,x)|\right).
+$$
+
+[The minimum theorem](JabinWang/SampledMinimum.lean) shows that a single
+Borel representative realizes $G$ as its pointwise row supremum almost
+everywhere and is centered for **every** fixed argument. It minimizes all
+the row moments at once. The proof [clips the entries](JabinWang/SampledClipping.lean)
+to the measured size and discards the exceptional rows and columns.
+[Theorem 3](JabinWang/Theorem3Completed.lean) and
+[the estimates in Section 2.2 and Propositions 4–5](JabinWang/Theorem4SampledPartition.lean)
+also allow the two completed sampling laws. The
+[finite empirical table formula](JabinWang/EmpiricalEntries.lean) applies to
+any function on a space with measurable singletons.
+
+The [countable-column example](Checks/SampledRates.lean) has an infinite
+pointwise supremum on almost every row and a finite, arbitrarily small
+measured rate. A [second example](Checks/SampledAxes.lean) allows arbitrary
+prescriptions on a row and a column. Both pointwise cancellations can fail
+while both exponential estimates hold.
 
 ### Exponential bound
 

@@ -17,6 +17,11 @@ variable {N d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E
   {κ : KernelDistribution d} {W : Fin d → Fin d → Cell d → ℝ}
   {U L : Fin d → Cell d → ℝ} {K B G c M β s T : ℝ}
   {b ψ r : Cell d → ℝ} {g : Fin d → Cell d → ℝ}
+
+theorem ParticleSection.slice_change (h : ParticleSection ρ u e s)
+    (hr : RelativeFlow.State r g c G) : SliceChange ρ s r :=
+  ⟨hr.probability,fun f => (h.change hr f).1⟩
+
 namespace ParticleSection
 
 variable {m : ℕ} {φ : Cell d → Cell d → ℝ}
@@ -27,12 +32,8 @@ theorem pair_expansion (h : ParticleSection ρ u e s) (hr : RelativeFlow.State r
     (he : ∀ x, meanInteraction φ x = ∑ i, ∑ k, a i k (s,x))
     (hi : ∀ i k, Integrable (a i k) (particleSlice ρ s)) :
     pairAverage (law r) (density ρ s r) φ =
-      (∑ i, ∑ k, ∫ z, a i k z ∂particleSlice ρ s) / N := by
-  unfold pairAverage
-  simp_rw [he]
-  rw [(h.change hr (fun z => ∑ i, ∑ k, a i k z)).1,
-    integral_finset_sum univ (fun i _ => integrable_finset_sum univ (fun k _ => hi i k))]
-  simp_rw [fun i => integral_finset_sum univ (fun k _ => hi i k)]
+      (∑ i, ∑ k, ∫ z, a i k z ∂particleSlice ρ s) / N :=
+  (h.slice_change hr).pair_expansion he hi
 
 theorem score_expansion (h : ParticleSection ρ u e s) (hr : RelativeFlow.State r g c G)
     (hv : ∀ k, Measurable (Function.uncurry (V k))) (hb : ∀ k x y, |V k x y| ≤ K)
@@ -40,15 +41,8 @@ theorem score_expansion (h : ParticleSection ρ u e s) (hr : RelativeFlow.State 
     (hi : ∀ i k, Integrable (a i k) (particleSlice ρ s)) :
     scoreFluctuation (law r) (density ρ s r)
         (fun i x => sliceResidual u e r g i (s,x)) A V =
-      (∑ i, ∑ k, ∫ z, a i k z * fluct r (V k) i z ∂particleSlice ρ s) / N := by
-  haveI := hr.probability
-  unfold scoreFluctuation
-  simp_rw [he]
-  congr 1
-  refine sum_congr rfl fun i _ => ?_
-  refine (h.change hr (fun z => ∑ k, a i k z * fluct r (V k) i z)).1.trans ?_
-  exact integral_finset_sum univ (fun k _ => (weighted_centered_row (law r) (hi i k)
-    (hv k) (hb k) i).1)
+      (∑ i, ∑ k, ∫ z, a i k z * fluct r (V k) i z ∂particleSlice ρ s) / N :=
+  (h.slice_change hr).score_expansion hv hb (fun i k x => he i k (s,x)) hi
 
 /-- For either decomposition the score term costs one quarter of the
 relative Fisher information. Both signs of the remaining pair term are

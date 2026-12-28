@@ -1,4 +1,4 @@
-import JabinWang.EmpiricalTransfer
+import JabinWang.SliceChange
 
 /-!
 # Particle-slice formulas for normalized averages
@@ -14,16 +14,6 @@ open scoped RealInnerProductSpace
 
 variable {N d m : ℕ} {D : InteractionFields (Cell d) d} {r : Cell d → ℝ}
   {ρ : ℝ → (Fin N → Cell d) → ℝ} {s c G K : ℝ}
-
-/-- The relative density at a fixed time. -/
-noncomputable def density (ρ : ℝ → (Fin N → Cell d) → ℝ) (s : ℝ) (r : Cell d → ℝ)
-    (x : Fin N → Cell d) : ℝ :=
-  ρ s x / productDensity N r x
-
-/-- The empirical row after subtracting the reference convolution. -/
-noncomputable def fluct (r : Cell d → ℝ) (V : Cell d → Cell d → ℝ)
-    (i : Fin N) (z : ℝ × (Fin N → Cell d)) : ℝ :=
-  empiricalRowMean (rowFluctuation (law r) V) i z.2
 
 /-- Expansion of the original curvature kernel. -/
 theorem curvature_average (D : InteractionFields (Cell d) d) (r : Cell d → ℝ)
@@ -70,18 +60,18 @@ theorem change_slice (h : Slice D r c G) (hm : Measurable (ρ s)) (hp : ∀ x, 0
   exact (ratio_change (ae_of_all _ fun x => (hpos x).le) (integral_productDensity N h.mass)
     (ae_of_all _ fun x hx => ((hpos x).ne' hx).elim) (fun x => g (s, x))).1
 
+theorem sliceChange (h : Slice D r c G) (hm : Measurable (ρ s)) (hp : ∀ x, 0 ≤ ρ s x) :
+    SliceChange ρ s r :=
+  ⟨h.probability,h.change_slice hm hp⟩
+
 theorem pair_expansion (h : Slice D r c G) (hm : Measurable (ρ s)) (hp : ∀ x, 0 ≤ ρ s x)
     {φ : Cell d → Cell d → ℝ}
     {g : Fin N → Fin m → ℝ × (Fin N → Cell d) → ℝ}
     (he : ∀ x, meanInteraction φ x = ∑ i, ∑ k, g i k (s, x))
     (hi : ∀ i k, Integrable (g i k) (particleSlice ρ s)) :
     pairAverage (law r) (density ρ s r) φ =
-      (∑ i, ∑ k, ∫ z, g i k z ∂particleSlice ρ s) / N := by
-  unfold pairAverage
-  simp_rw [he]
-  rw [h.change_slice hm hp (fun z => ∑ i, ∑ k, g i k z),
-    integral_finset_sum univ (fun i _ => integrable_finset_sum univ (fun k _ => hi i k))]
-  simp_rw [fun i => integral_finset_sum univ (fun k _ => hi i k)]
+      (∑ i, ∑ k, ∫ z, g i k z ∂particleSlice ρ s) / N :=
+  (h.sliceChange hm hp).pair_expansion he hi
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -93,15 +83,8 @@ theorem score_expansion (h : Slice D r c G) (hm : Measurable (ρ s)) (hp : ∀ x
     (he : ∀ i k x, ⟪u i x, W k (x i)⟫ = g i k (s, x))
     (hi : ∀ i k, Integrable (g i k) (particleSlice ρ s)) :
     scoreFluctuation (law r) (density ρ s r) u W V =
-      (∑ i, ∑ k, ∫ z, g i k z * fluct r (V k) i z ∂particleSlice ρ s) / N := by
-  haveI := h.probability
-  unfold scoreFluctuation
-  simp_rw [he]
-  congr 1
-  refine sum_congr rfl fun i _ => ?_
-  refine (h.change_slice hm hp (fun z => ∑ k, g i k z * fluct r (V k) i z)).trans ?_
-  exact integral_finset_sum univ (fun k _ => (weighted_centered_row (law r) (hi i k)
-    (hv k) (hb k) i).1)
+      (∑ i, ∑ k, ∫ z, g i k z * fluct r (V k) i z ∂particleSlice ρ s) / N :=
+  (h.sliceChange hm hp).score_expansion hv hb he hi
 
 end Slice
 end JabinWang.FirstOrder
