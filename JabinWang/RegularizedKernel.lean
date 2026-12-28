@@ -93,6 +93,21 @@ private theorem reflectedBump_partial (hm : Measurable k)
   simp_rw [he, mul_neg, integral_neg]
   rw [cellPartial, smoothSeq, fderiv_mollify _ (potential_local hm hb)]
 
+/-- Regularization commutes with the divergence of any bounded potential.
+No condition on the other rows or on a second divergence is needed. -/
+theorem regularizedAction_of_potential {ι : Type*} {A : CellAction d ι} {a : ι}
+    {V : Fin d → Cell d → ℝ}
+    (ha : ∀ φ, PeriodicTest φ → A a φ =
+      -(∑ j, ∫ y, V j y * cellPartial j φ y ∂torusVolume d))
+    (hm : ∀ j, Measurable (V j))
+    (hp : ∀ j, ∀ b : Fin d → ℤ, Function.Periodic (V j) (fun l => (b l : ℝ)))
+    (hb : ∀ j x, |V j x| ≤ K) (n : ℕ) (x : Cell d) :
+    regularizedAction A a n x =
+      ∑ j, cellPartial j (smoothSeq volume (V j) n) x := by
+  change A a (periodized (reflectedBump n x)) = _
+  rw [ha _ (periodized_smooth (reflectedBump_smooth n x) (reflectedBump_compact n x))]
+  simp_rw [fun j => reflectedBump_partial (hm j) (hp j) (hb j) n x j, Finset.sum_neg_distrib, neg_neg]
+
 variable {κ : KernelDistribution d} {W : Fin d → Fin d → Cell d → ℝ}
   {U : Fin d → Cell d → ℝ}
 
@@ -111,10 +126,7 @@ theorem KernelSplit.regularized (hk : KernelSplit κ W U K) (i : Fin d) (n : ℕ
 the same vector potential, independently of the matrix potential. -/
 theorem KernelSplit.regularized_div (hk : KernelSplit κ W U K) (n : ℕ) (x : Cell d) :
     regularizedAction (kernelDiv κ) () n x =
-      ∑ j, cellPartial j (smoothSeq volume (U j) n) x := by
-  change kernelDiv κ () (periodized (reflectedBump n x)) = _
-  rw [hk.divergence _ (periodized_smooth (reflectedBump_smooth n x) (reflectedBump_compact n x))]
-  simp_rw [fun j => reflectedBump_partial (hk.vector_meas j) (hk.vector_per j)
-    (hk.vector_bound j) n x j, Finset.sum_neg_distrib, neg_neg]
+      ∑ j, cellPartial j (smoothSeq volume (U j) n) x :=
+  regularizedAction_of_potential hk.divergence hk.vector_meas hk.vector_per hk.vector_bound n x
 
 end JabinWang

@@ -4804,6 +4804,45 @@ removes the divergence and viscosity terms for solenoidal kernels.
 kernel has no integrable representative and the second derivative of the
 reference lacks a uniform bound up to the initial time.
 
+### Lemma 4 for a bounded interaction with distributional divergence
+
+[`lemma4_sobolev`](JabinWang/Lemma4Sobolev.lean) estimates the sum $I$
+of the two signed terms in Lemma 2 at a fixed time. Write $B$ for a
+bound on the Euclidean length of $L$ and $D$ for the infimum norm
+of $\mathrm{div}\,L$ from Definition 1. Suppose the reference probability
+density has a positive lower bound $c$ and its weak gradient has
+essential Euclidean bound $M$. For every $\beta>0$,
+
+$$
+|I|\le \frac{\beta}{4}F_N +
+32 e^2\left((B+D)\frac{M}{c}+\frac{d}{\beta} D^2\right)
+\left(H_N+\frac{1}{N}\right).
+$$
+
+Here $F_N$ is the instantaneous relative Fisher information per
+particle. The particle law requires [a square integrable score and
+finite entropy](JabinWang/ParticleSection.lean). No evolution equation
+or exchangeability is needed. The spatial assumptions cover the case
+of Lemma 4 with finite displayed coefficient. Membership in every
+finite $W^{1,p}$ alone would not bound the gradient in $L^\infty$.
+[The choice of representative](JabinWang/SectionRepresentative.lean)
+leaves the estimate unchanged, and `ParticleTestingData.lemma4` gives
+the almost everywhere in time version with the derivatives of Lemma 2.
+
+The [exact decomposition](JabinWang/BoundedTransfer.lean) uses any
+bounded potential $U$ for the divergence. The difference $L-U$ is
+[solenoidal](JabinWang/SolenoidalRemainder.lean), which gives the
+column cancellation after testing against the reference log gradient.
+The score term involves $U$ alone. [Taking the infimum](JabinWang/DiagonalPotential.lean)
+keeps the Euclidean norm and requires no minimizing potential.
+Neither a zero mean for $L$ nor a density for its divergence is assumed.
+
+[The two-particle check](Checks/Lemma4.lean) uses a uniform reference
+and the correlated density $1-\cos(2\pi(x_1^2-x_2^2))/(2\pi)$.
+The divergence is a line measure minus area measure. It has
+[no integrable density and exact negative norm $1/2$](Checks/JumpDivergence.lean).
+The signed interaction equals $1/(4\pi)$.
+
 ### Proof in Lean
 
 | Paper | Lean result | Content |

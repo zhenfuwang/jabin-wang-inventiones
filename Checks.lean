@@ -122,6 +122,7 @@ import Checks.Axioms.SkewBounds
 import Checks.Axioms.SkewCritical
 import Checks.Axioms.ReducedWord
 import Checks.Axioms.Lemma2
+import Checks.Axioms.Lemma4
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -270,6 +271,37 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.lemma4,
+    ``JabinWang.lemma4_sobolev,
+    ``JabinWang.lemma4_of_potential,
+    ``JabinWang.ParticleTestingData.lemma4,
+    ``JabinWang.ParticleTestingData.sections,
+    ``JabinWang.ParticleSection.estimate,
+    ``JabinWang.ParticleSection.tilted_fisher,
+    ``JabinWang.ParticleSection.bounded_transfer,
+    ``JabinWang.regularizedAction_of_potential,
+    ``JabinWang.NegSobolev.diagonal_bound,
+    ``JabinWang.DiagonalPotential.empirical,
+    ``JabinWang.DiagonalPotential.convolution,
+    ``JabinWang.DiagonalDensity.empirical,
+    ``JabinWang.DiagonalDensity.convolution,
+    ``JabinWang.DiagonalDensity.remainder,
+    ``JabinWang.DiagonalDensity.cancellation,
+    ``JabinWang.DiagonalDensity.remainder_bound,
+    ``JabinWang.DiagonalDensity.div_size,
+    ``JabinWang.boundedKernelDensity_of_function,
+    ``JabinWang.ScoreObservation.weighted_mean,
+    ``JabinWang.FirstOrder.ScoredLaw.potential_row,
+    ``JabinWang.FirstOrder.ScoredLaw.density_row,
+    ``JabinWang.GradientSize.representative,
+    ``JabinWang.JointPeriodicTest.particleSection,
+    ``JabinWang.sliceFisher_eq,
+    ``JabinWang.sliceFisher_congr,
+    ``JabinWang.signedInteraction_congr,
+    ``JabinWang.Checks.Jump.singular,
+    ``JabinWang.Checks.Jump.divergence_norm,
+    ``JabinWang.Checks.Jump.signed,
+    ``JabinWang.Checks.Jump.estimate,
     ``JabinWang.lemma2Coefficient_mul,
     ``JabinWang.ScoreEvolution.linear_remainder,
     ``JabinWang.ScoreSlab.log_bound,
