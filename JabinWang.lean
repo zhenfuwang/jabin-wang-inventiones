@@ -464,6 +464,12 @@ import JabinWang.PeriodicCoordinateTransfer
 import JabinWang.PeriodicSingleCurrent
 import JabinWang.PeriodicSingleWellPosed
 import JabinWang.PeriodicProjectedInitial
+import JabinWang.RandomLabel
+import JabinWang.RandomLabelMoment
+import JabinWang.RandomLabelTranslation
+import JabinWang.RandomLabelEnergy
+import JabinWang.MomentTrace
+import JabinWang.MomentAverage
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

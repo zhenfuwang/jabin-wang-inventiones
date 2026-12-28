@@ -1868,6 +1868,56 @@ admits any finite-entropy initial density in the active coordinates.
 preserves the total initial entropy exactly. The sharp rates in the
 following section use the special choice $u=1$.
 
+#### Infinite initial drift moments and convergence on growing time intervals
+
+In two dimensions take the repulsive cosine in the vertical direction,
+add the horizontal [line distribution](Checks/RepulsionSingular.lean),
+and let $F(x,y)=(y^{-1/2},0)$ on $0<y<1$, extended periodically with
+value zero at integers. Its distributional divergence is zero. Draw one
+particle from the [density](Checks/InitialShearDensity.lean)
+$u(x,y)=1/(2\sqrt y)$, the rest from the uniform distribution, and
+choose the exceptional label uniformly. The joint density is
+$$
+p_N(X)=\frac1N\sum_{i=1}^N u(x_i,y_i).
+$$
+It is [exchangeable](JabinWang/RandomLabel.lean) and
+$\int p_N\log p_N\le\int u\log u=1-\log 2$. Nevertheless
+$p_N\notin L^2$ and $\int p_N|F(x_i,y_i)|=\infty$ for
+[every label](Checks/InitialShearLaw.lean).
+
+[**`InitialShear.evolution`**](Checks/InitialShearEvolution.lean) supplies
+a joint density and gradient for Proposition 1 and Theorem 1, with
+$r=1$ and $\sigma_N=\sigma>0$. Every Definition 2 solution with these
+data has the same traces and weak gradient. For every label the speed
+has a finite integral over the entire space-time law. Its slice integral
+$m_i(t)=\int \rho_N(t,X)|F(x_i,y_i)|\,dX$ satisfies
+$$
+\mathop{\mathrm{ess\,lim}}_{t\downarrow0} m_i(t)=+\infty,
+\qquad \lim_{s\downarrow0}\frac1s\int_0^s m_i(t)\,dt=+\infty .
+$$
+The [trace argument](JabinWang/MomentTrace.lean) tests bounded
+minorants of the speed. The [average limit](JabinWang/MomentAverage.lean)
+is unchanged by any reassignment of null time slices.
+
+A [translation identity](JabinWang/RandomLabelTranslation.lean) shows
+that the one-site bias preserves the initial expectation of any smooth
+statistic invariant under simultaneous shifts of all particles. The
+centered interaction energy therefore still has mean zero. The
+[free-energy inequality](JabinWang/RandomLabelEnergy.lean) for the
+common smooth comparison gives, with $C_\sigma=1-\log 2+1/\sigma$,
+$$
+\sup_{0\le t\le T} H_N(t)\le \frac{C_\sigma}{N},
+\qquad
+\sup_{0\le t\le T}\|\rho_{N,k}(t)-1\|_1
+\le \sqrt{\frac{2 k C_\sigma}{N}} .
+$$
+These [suprema for the selected law](Checks/InitialShearBounds.lean)
+agree with the essential suprema for the original solutions, with the
+marginal error maximized over all choices of labels.
+[**`InitialShear.Family.weak`**](Checks/InitialShearChaos.lean) gives
+strong propagation of chaos for $k_N=o(N)$ on arbitrary positive
+intervals $[0,T_N]$, even when $T_N$ grows without bound.
+
 #### Exact marginal orders for the repulsive cosine
 
 [**`matched_rates`**](Checks/RepulsionMatched.lean) constructs a single

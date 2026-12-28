@@ -82,6 +82,7 @@ import Checks.Axioms.RepulsionUnique
 import Checks.Axioms.CoordinateEntropy
 import Checks.Axioms.CoordinateSolutions
 import Checks.Axioms.SingleCoordinate
+import Checks.Axioms.InitialShear
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -236,6 +237,33 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.randomLabel_entropy,
+    ``JabinWang.randomLabel_particleKL,
+    ``JabinWang.randomLabel_moment,
+    ``JabinWang.randomLabel_square,
+    ``JabinWang.randomLabel_invariant,
+    ``JabinWang.Proposition1Solution.randomLabel_energy,
+    ``JabinWang.Proposition1Solution.randomLabel_kl,
+    ``JabinWang.JointLimit.eventually_moment,
+    ``JabinWang.JointLimit.moment_limit,
+    ``JabinWang.average_atTop_of_trace,
+    ``JabinWang.JointLimit.moment_average,
+    ``JabinWang.Checks.InitialShear.profile_mass,
+    ``JabinWang.Checks.InitialShear.profile_entropy,
+    ``JabinWang.Checks.InitialShear.site,
+    ``JabinWang.Checks.InitialShear.finite,
+    ``JabinWang.Checks.InitialShear.kl,
+    ``JabinWang.Checks.InitialShear.not_square,
+    ``JabinWang.Checks.InitialShear.no_moment,
+    ``JabinWang.Checks.InitialShear.evolution,
+    ``JabinWang.Checks.InitialShear.Evolution.current,
+    ``JabinWang.Checks.InitialShear.Evolution.current_of_solution,
+    ``JabinWang.Checks.InitialShear.Evolution.kl,
+    ``JabinWang.Checks.InitialShear.Evolution.error,
+    ``JabinWang.Checks.InitialShear.Evolution.bounds,
+    ``JabinWang.Checks.InitialShear.family,
+    ``JabinWang.Checks.InitialShear.Family.chaos,
+    ``JabinWang.Checks.InitialShear.Family.weak,
     ``JabinWang.PeriodicFlow.coordinate_profile,
     ``JabinWang.PeriodicFlow.coordinate_pair,
     ``JabinWang.PeriodicFlow.UniformComplement.truncated_pair,
