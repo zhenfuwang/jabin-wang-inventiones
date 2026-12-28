@@ -1726,6 +1726,34 @@ the signal, and [second-order contraction](Checks/RepulsionLinearScale.lean)
 controls $\|f\|_2$ at the same scale. A separate one-sided entropy
 estimate yields the lower bound for the unnormalized relative entropy.
 
+#### The same sharp rates with a line interaction and an unbounded field
+
+[**`singular_matched_rates`**](Checks/RepulsionSingularRates.lean)
+gives a two-dimensional example with identical initial laws and
+diffusivities. Write $(x,y)$ for a point of the unit torus. The
+[interaction and field](Checks/RepulsionSingular.lean) are
+$$
+K=(dx\otimes\delta_0-dx\,dy,\ 4\pi\sin(2\pi y)\,dx\,dy),\qquad
+F=(\{y\}^{-1/2},0)
+$$
+with the shear set to zero at the integers. The horizontal interaction
+has no $L^1$ density. Pairing $\mathrm{div}\,K$ with $-\cos(2\pi y)$
+gives $-4\pi^2$. The shear belongs to $L^1$ and fails to belong to
+$L^2$ under **each** particle projection on every positive time prefix.
+
+[**`simultaneous`**](Checks/RepulsionSimultaneous.lean) chooses a
+single family of solutions before the transverse perturbations are
+specified. It works for [every solenoidal perturbation](Checks/RepulsionTransverse.lean)
+whose component in the direction of the active cosine is zero.
+The [symmetry of the smooth model](Checks/RepulsionSymmetry.lean)
+provides all the weak derivative identities. The same $a_{N,k}$,
+constants and entropy bounds apply to this family, including the
+line and shear above. At fixed positive time neither the normalized
+particle entropy nor the $k$-particle variation for fixed $k\ge 2$
+is $o(1/N)$. For $1\le k_N\le N$, convergence in variation is
+equivalent to $k_N/N\to0$ at any fixed positive time, in the
+closed-interval supremum, and in the essential supremum.
+
 ### Wasserstein distance in Remark 5
 
 [Remark 5](JabinWang/Remark5.lean) uses the laws on the quotient

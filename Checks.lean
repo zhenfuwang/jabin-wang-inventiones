@@ -75,6 +75,7 @@ import Checks.Axioms.PeriodicGrowth
 import Checks.Axioms.PeriodicMarginals
 import Checks.Axioms.RepulsionMatched
 import Checks.Axioms.SolenoidalPerturbation
+import Checks.Axioms.RepulsionSingular
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -229,6 +230,20 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Checks.Repulsion.flat_path,
+    ``JabinWang.Checks.Repulsion.uniform_labels,
+    ``JabinWang.Checks.Repulsion.Transverse.solution,
+    ``JabinWang.Checks.Repulsion.sharp_evolution,
+    ``JabinWang.Checks.Repulsion.simultaneous,
+    ``JabinWang.Checks.Repulsion.shear_line,
+    ``JabinWang.Checks.Repulsion.singular_mem,
+    ``JabinWang.Checks.Repulsion.no_density,
+    ``JabinWang.Checks.Repulsion.singular_divergence,
+    ``JabinWang.Checks.Repulsion.compressible,
+    ``JabinWang.Checks.Repulsion.shear_along_particle,
+    ``JabinWang.Checks.Repulsion.singular_matched_rates,
+    ``JabinWang.Checks.Repulsion.singular_not_little_o,
+    ``JabinWang.Checks.Repulsion.singular_threshold,
     ``JabinWang.ClosedEntropySolution.proposition1,
     ``JabinWang.PotentialSize.add,
     ``JabinWang.DivergenceFreeKernel.regularized,
