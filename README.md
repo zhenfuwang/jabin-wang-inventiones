@@ -3010,6 +3010,44 @@ velocity fails the earlier square-integrability condition. The
 with zero interaction and verifies every hypothesis of the particle
 equation for the uniform product law.
 
+#### External fields that act on densities with integrable derivatives
+
+For an integrable scalar function $k$ on the torus the following
+conditions are [equivalent](JabinWang/AbsoluteMultiplier.lean).
+
+1. $|k|-\int |k|$ is the divergence of a bounded periodic vector field.
+2. There is a constant $C$ such that every smooth periodic test satisfies
+   $$
+   \int |k\varphi| \le C\left(\int|\varphi|+\sum_j\int|\partial_j\varphi|\right).
+   $$
+
+To prove the second condition, test the first with
+[$\sqrt{\varphi^2+\delta^2}$](JabinWang/SmoothMagnitude.lean) and
+send $\delta$ to zero. In the other direction, Poincaré and the
+dual characterization of Definition 1 give bounded potentials for
+both $k-\int k$ and $|k|-\int |k|$. These
+[multipliers](JabinWang/TorusMultiplier.lean) are stable under finite
+sums and domination in absolute value. This includes weak $L^d$ fields
+for $d>1$ and arbitrary $L^1$ profiles in a single coordinate. For
+an orthonormal basis and a field with bounded distributional divergence,
+the [componentwise condition](JabinWang/FieldMultiplier.lean) is
+equivalent to the first condition on $|F|$ alone.
+
+For a finite-cost density $p$ with weak gradient $w$, an observed
+particle $i$, a moving test $b$ and $k=\int k+\operatorname{div} V$,
+the [weak action](JabinWang/ExistenceMultiplier.lean) is
+$$
+\int p b\, k(x_i)=\left(\int k\right)\int p b
+-\sum_j\int (p\,\partial_{ij} b+w_{ij} b)V_j(x_i).
+$$
+The left side exists as an ordinary absolute integral. The proof uses
+[weighted images](JabinWang/MultiplierAction.lean) and the vacuum
+condition for finite Fisher information. The [right side](JabinWang/ExistenceSiteForm.lean)
+involves only bounded coefficients acting on $p,w$ on the finite
+time slab. This criterion concerns constructing the law and extending
+the current through the endpoint. Theorem 1 for a given Definition 2
+solution does not assume it.
+
 ### Definition 2 and exceptional times
 
 [`SingularEntropySolution`](JabinWang/SingularEntropySolution.lean) uses (8)

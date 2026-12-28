@@ -470,6 +470,13 @@ import JabinWang.RandomLabelTranslation
 import JabinWang.RandomLabelEnergy
 import JabinWang.MomentTrace
 import JabinWang.MomentAverage
+import JabinWang.SmoothMagnitude
+import JabinWang.TorusMultiplier
+import JabinWang.AbsoluteMultiplier
+import JabinWang.MultiplierAction
+import JabinWang.FieldMultiplier
+import JabinWang.ExistenceMultiplier
+import JabinWang.ExistenceSiteForm
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

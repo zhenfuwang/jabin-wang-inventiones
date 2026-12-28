@@ -83,6 +83,7 @@ import Checks.Axioms.CoordinateEntropy
 import Checks.Axioms.CoordinateSolutions
 import Checks.Axioms.SingleCoordinate
 import Checks.Axioms.InitialShear
+import Checks.Axioms.Multiplier
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -237,6 +238,24 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.PeriodicTest.magnitude_variation,
+    ``JabinWang.TorusMultiplier.centered,
+    ``JabinWang.TorusMultiplier.potential,
+    ``JabinWang.TorusMultiplier.absolutePotential,
+    ``JabinWang.AbsolutePotential.multiplier,
+    ``JabinWang.torusMultiplier_iff,
+    ``JabinWang.AbsolutePotential.mono,
+    ``JabinWang.LorentzBound.multiplier,
+    ``JabinWang.coordinate_multiplier,
+    ``JabinWang.TorusMultiplier.weighted,
+    ``JabinWang.FieldMultiplier.of_top,
+    ``JabinWang.FieldMultiplier.of_components,
+    ``JabinWang.fieldMultiplier_iff,
+    ``JabinWang.Existence.site_integrable,
+    ``JabinWang.Existence.site_action,
+    ``JabinWang.Existence.siteForm_integral,
+    ``JabinWang.Existence.siteFlux_integrand,
+    ``JabinWang.Existence.siteFlux_integral,
     ``JabinWang.randomLabel_entropy,
     ``JabinWang.randomLabel_particleKL,
     ``JabinWang.randomLabel_moment,
