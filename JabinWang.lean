@@ -363,6 +363,14 @@ import JabinWang.SkewInterfaceTests
 import JabinWang.SkewVelocityLimit
 import JabinWang.SkewInterfaceConcentration
 import JabinWang.SkewInterfaceNorm
+import JabinWang.ReducedWord
+import JabinWang.ReducedSignature
+import JabinWang.CanonicalWord
+import JabinWang.ReducedUniqueness
+import JabinWang.ReducedCancellation
+import JabinWang.ReducedExpansion
+import JabinWang.ReducedOrbit
+import JabinWang.OrbitExpansion
 import JabinWang.Theorem1W1Law
 import JabinWang.Theorem1W1Rate
 import JabinWang.JointVector

@@ -120,6 +120,7 @@ import Checks.Axioms.SkewExistence
 import Checks.Axioms.SkewRepresentation
 import Checks.Axioms.SkewBounds
 import Checks.Axioms.SkewCritical
+import Checks.Axioms.ReducedWord
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -268,6 +269,34 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.reduced_iff,
+    ``JabinWang.Reduced.singleton,
+    ``JabinWang.Reduced.repeated,
+    ``JabinWang.Reduced.unused,
+    ``JabinWang.exists_reduced,
+    ``JabinWang.Reduced.unique_signature,
+    ``JabinWang.Reduced.permute_iff,
+    ``JabinWang.Reduced.unique_iff,
+    ``JabinWang.canonical_iff,
+    ``JabinWang.existsUnique_canonical,
+    ``JabinWang.canonicalWord_eq_iff,
+    ``JabinWang.canonicalWord_idempotent,
+    ``JabinWang.Reduced.rightBlock_eq,
+    ``JabinWang.lemma10,
+    ``JabinWang.lemma11,
+    ``JabinWang.reduced_compatible,
+    ``JabinWang.integral_pairProduct_permute,
+    ``JabinWang.sum_reduced_right,
+    ``JabinWang.integral_pairSum_pow_reduced,
+    ``JabinWang.card_canonical_fiber,
+    ``JabinWang.sum_canonical,
+    ``JabinWang.sum_orbit_sizes,
+    ``JabinWang.integral_pairSum_pow_by_orbits,
+    ``JabinWang.Checks.Reduced.nonunique,
+    ``JabinWang.Checks.Reduced.tie_resolved,
+    ``JabinWang.Checks.Reduced.exactly_two,
+    ``JabinWang.Checks.Reduced.fiber_sizes,
+    ``JabinWang.Checks.Reduced.empty,
     ``JabinWang.Existence.Trial.weighted_field_bound,
     ``JabinWang.Existence.GradientPairing.small_mul,
     ``JabinWang.Existence.MomentBalance.approach,

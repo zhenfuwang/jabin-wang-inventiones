@@ -5678,6 +5678,29 @@ $$
 \le \binom{N}{r} r^p p!\,4^p \le N^p p!\,(4e)^p .
 $$
 
+### Definition 3 and the multiplicity in (60)
+
+[Definition 3](JabinWang/ReducedWord.lean) puts the positive multiplicities
+in increasing order followed by all the zeros. This determines the
+[sorted vector](JabinWang/ReducedSignature.lean). A reduced word is
+[unique in its orbit](JabinWang/ReducedUniqueness.lean) **if and only if**
+the used labels have pairwise distinct multiplicities. In the range of
+Proposition 5, already at $N=4$ and $k=1$, the words $(1,2)$ and $(2,1)$
+are [distinct reduced representatives of the same orbit](Checks/ReducedWord.lean).
+We break ties by [first occurrence](JabinWang/CanonicalWord.lean).
+This gives a unique representative for each orbit and preserves every
+equality between positions in the word.
+
+[Simultaneous relabeling](JabinWang/ReducedExpansion.lean) preserves
+the integral. For a reduced left word $I$, the set $J_{m_I,n_I}$ in
+[Lemmas 10 and 11](JabinWang/ReducedCancellation.lean) is exactly the set
+of compatible right words. With $u=m_I+n_I$ used labels, the
+[orbit size](JabinWang/ReducedOrbit.lean) is $N!/(N-u)!$, the number of
+injections of those labels into the particle set. The
+[regrouped expansion](JabinWang/OrbitExpansion.lean) sums once over
+each canonical left word with this factor and over the entire right
+block. For $N=4$ and length two the two factors are $12$ and $4$.
+
 ### From the count to the exponential integral
 
 [Expand the power](JabinWang/PairExpansion.lean) and remove the incompatible
