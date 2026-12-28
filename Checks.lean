@@ -91,6 +91,7 @@ import Checks.Axioms.ShearExistence
 import Checks.Axioms.ShearSpectrum
 import Checks.Axioms.ShearCriterion
 import Checks.Axioms.ShearChaos
+import Checks.Axioms.JointEntropy
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -245,6 +246,25 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.RandomLabel.corrected,
+    ``JabinWang.RandomLabel.total_tendsto,
+    ``JabinWang.RandomLabel.joint,
+    ``JabinWang.marginalDensity_l1_le,
+    ``JabinWang.marginalError_le_joint,
+    ``JabinWang.joint_uniform_le,
+    ``JabinWang.ClosedEntropySolution.total_dissipation,
+    ``JabinWang.ClosedEntropySolution.total_entropy,
+    ``JabinWang.ClosedEntropySolution.all_marginals,
+    ``JabinWang.joint_incompressible,
+    ``JabinWang.JointEntropyConvergence.marginal,
+    ``JabinWang.Shear.Family.joint,
+    ``JabinWang.Shear.tilted_joint,
+    ``JabinWang.Shear.initial_total,
+    ``JabinWang.Shear.tilted_total,
+    ``JabinWang.Shear.tilted_distance,
+    ``JabinWang.Shear.tilted_no_flow,
+    ``JabinWang.Shear.small_joint_counterexample,
+    ``JabinWang.Checks.ShearBoundary.joint_threshold,
     ``JabinWang.Shear.family_iff,
     ``JabinWang.Shear.Family.laws,
     ``JabinWang.Shear.Family.compare,

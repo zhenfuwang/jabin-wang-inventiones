@@ -3309,6 +3309,42 @@ therefore has propagation of chaos for every $k_N=o(N)$ in its
 entire existence range. A [test with $\sigma_N=N$](Checks/ShearChaos.lean)
 takes $k_N=\lfloor\sqrt N\rfloor$ and the compressible kernel above.
 
+#### Full particle convergence and the solvability threshold
+
+Write $D_N$ for the **unnormalized** relative entropy with respect
+to the uniform product measure. For a probability density $u$ of
+finite entropy, the mixture $p_N(X)=N^{-1}\sum_i u(x_i)$ satisfies
+$$
+D_N(p_N)\le
+\int u\log(1+u/N)\,d\mu-\int\frac{u}{N+u}\,d\mu.
+$$
+The [one-coordinate tangent estimate](JabinWang/RandomLabelTangent.lean)
+retains the correction from the other labels. The first integrand
+is bounded by $u\log u+1$ and tends to zero. Thus
+[the total entropy tends to zero](JabinWang/RandomLabelTotal.lean)
+even if $u$ has no second moment.
+
+For divergence-free external fields and interactions, [inequality (8)](JabinWang/JointEntropy.lean)
+gives $D_N(\rho_N(s))+\sigma_N I_N([0,s])\le D_N(p_N)$,
+where $I_N$ is the total integrated Fisher information.
+[**`joint_incompressible`**](JabinWang/JointEntropyLimit.lean)
+propagates vanishing total entropy and controls the entire joint
+$L^1$ error uniformly in time. [Projection](JabinWang/JointDistance.lean)
+controls all ordered marginals simultaneously, including order $N$.
+The estimate allows $N$-dependent drifts and kernels and requires
+neither exchangeability nor a common positive lower bound on viscosity.
+
+[**`Shear.tilted_joint`**](JabinWang/ShearJointEntropy.lean) applies
+this conclusion throughout $a+b<m+2$ for incompressible parallel
+interactions and arbitrary positive viscosities. On the critical line,
+[**`Shear.small_joint_counterexample`**](JabinWang/ShearJointFailure.lean)
+gives a single divergence-free field of arbitrarily small $L^q$ size
+for $0<q<m/2$, $m>2$. The symmetric initial laws converge in both
+total entropy and joint $L^1$, yet (6) has no probability solution
+for any $N\ge1$ and any parallel interaction.
+[A four-dimensional check](Checks/ShearJoint.lean) uses
+$\sigma_N=1/(N+1)$ and $a=5/2$ on both sides of the threshold.
+
 ### Definition 2 and exceptional times
 
 [`SingularEntropySolution`](JabinWang/SingularEntropySolution.lean) uses (8)

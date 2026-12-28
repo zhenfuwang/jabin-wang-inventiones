@@ -553,6 +553,16 @@ import JabinWang.ShearFamily
 import JabinWang.ShearChaos
 import JabinWang.ShearFamilyRate
 import JabinWang.ShearTiltedChaos
+import JabinWang.RandomLabelTangent
+import JabinWang.RandomLabelTail
+import JabinWang.RandomLabelCorrection
+import JabinWang.RandomLabelTotal
+import JabinWang.JointDistance
+import JabinWang.JointEntropy
+import JabinWang.JointPinsker
+import JabinWang.JointEntropyLimit
+import JabinWang.ShearJointEntropy
+import JabinWang.ShearJointFailure
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge
