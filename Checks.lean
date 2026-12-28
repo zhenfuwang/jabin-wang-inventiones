@@ -79,6 +79,7 @@ import Checks.Axioms.RepulsionSingular
 import Checks.Axioms.PeriodicRigidity
 import Checks.Axioms.ResolvedParticle
 import Checks.Axioms.RepulsionUnique
+import Checks.Axioms.CoordinateEntropy
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -233,6 +234,22 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.density_image,
+    ``JabinWang.DominatedDensities.formula,
+    ``JabinWang.DominatedDensities.pinsker,
+    ``JabinWang.DensityImage.entropy,
+    ``JabinWang.DensityImage.chain,
+    ``JabinWang.DensityImage.loss,
+    ``JabinWang.PeriodicFlow.loss_of_projection,
+    ``JabinWang.PeriodicFlow.DeterminesEntropy.projection,
+    ``JabinWang.PeriodicFlow.retained_iff,
+    ``JabinWang.PeriodicFlow.UniformComplement.flat,
+    ``JabinWang.PeriodicFlow.UniformComplement.invariant,
+    ``JabinWang.PeriodicFlow.UniformComplement.current,
+    ``JabinWang.PeriodicFlow.ResolvedPath.uniformComplement,
+    ``JabinWang.PeriodicFlow.ResolvedPath.coordinate_contraction,
+    ``JabinWang.PeriodicFlow.null_of_coordinates,
+    ``JabinWang.PeriodicFlow.potential_current,
     ``JabinWang.ParticleVersion.essential_error,
     ``JabinWang.ParticleVersion.essential_kl,
     ``JabinWang.interval_error_congr,

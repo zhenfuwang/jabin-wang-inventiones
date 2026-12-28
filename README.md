@@ -1758,6 +1758,30 @@ agreement in the retained directions and the two divergence identities.
 The initial law can be any finite-entropy density $u(PX)$. It need not
 be uniform in the retained coordinates or factor over particle labels.
 
+There is also a [converse](JabinWang/PeriodicCoordinateEntropy.lean)
+for measurable finite-entropy probability densities. If $u$ is the
+density of $PX$ under $p$, then
+$$
+S(p)=S(u)+D_{\rm KL}(p\Vert u\circ P),\qquad
+\|p-u\circ P\|_1^2\le 2(S(p)-S(u)).
+$$
+The [entropy chain rule](JabinWang/ImageEntropy.lean) holds for a
+general measure-preserving map, using the [density of the image
+law](JabinWang/DensityImage.lean). Both densities
+[may vanish](JabinWang/VacuumEntropy.lean). Thus the retained tests
+recover all the entropy exactly when the omitted coordinates are
+independent of the retained ones and have joint uniform law.
+[This property persists at every time](JabinWang/PeriodicCoordinatePath.lean),
+and Jensen–Shannon contraction for two such solutions needs no separate
+condition on the midpoint.
+
+For these densities all the [transverse weak derivatives vanish](JabinWang/PeriodicCoordinateAnnihilation.lean).
+A divergence-free field with zero retained components has [zero action
+on tests](JabinWang/PeriodicCoordinateCurrent.lean) provided its action
+is integrable against the density. The [space-time version](JabinWang/PeriodicCoordinateDynamics.lean)
+uses only first-power integrability under the particle law. It applies
+even when the one-particle marginals are nonuniform.
+
 #### Tangential perturbations of a particle law
 
 [`Proposition1Solution.add_solenoidal`](JabinWang/SolenoidalPerturbation.lean)

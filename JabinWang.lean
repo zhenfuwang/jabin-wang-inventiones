@@ -445,6 +445,14 @@ import JabinWang.PeriodicCoordinates
 import JabinWang.PeriodicCoordinateResolution
 import JabinWang.PeriodicCoordinateModel
 import JabinWang.VersionErrors
+import JabinWang.DensityImage
+import JabinWang.VacuumEntropy
+import JabinWang.ImageEntropy
+import JabinWang.PeriodicCoordinateEntropy
+import JabinWang.PeriodicCoordinateAnnihilation
+import JabinWang.PeriodicCoordinatePath
+import JabinWang.PeriodicCoordinateCurrent
+import JabinWang.PeriodicCoordinateDynamics
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge
