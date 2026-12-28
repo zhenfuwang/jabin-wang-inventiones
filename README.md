@@ -301,6 +301,44 @@ belongs to $L^2$ and fails the first-order multiplier condition.
 The interaction has a transverse component and nonzero divergence.
 The construction works for every finite-entropy initial law.
 
+### Exact criteria for the two approximation procedures
+
+For a measurable periodic $k$, [approximation by bounded potentials](JabinWang/FormUniformSmall.lean)
+in the preceding test norm is equivalent to the following condition.
+For every $\varepsilon>0$ there is a finite $B_\varepsilon\ge0$ with
+$$
+\int |k|\varphi^2
+\le \varepsilon\int(\varphi^2+|\nabla\varphi|^2)
+   +B_\varepsilon\int\varphi^2.
+$$
+The [forward implication](JabinWang/InfinitesimalForm.lean) splits off a
+bounded approximation. In the converse direction a
+[smooth cutoff of the test](JabinWang/EnergyHighTest.lean) has small
+[$L^2$ mass at high levels](JabinWang/EnergyHighBound.lean) relative to the
+original energy. This gives a [uniform estimate](JabinWang/FormHighSplit.lean)
+for the high levels. The low levels only require the integral of the
+error. In dimension one the [line estimate](JabinWang/FormLine.lean) works
+for every integrable potential.
+
+For $d>1$ and bounded distributional divergence, the
+[field criteria](JabinWang/FieldFormCriteria.lean) give exact equivalences.
+
+| Approximation by bounded fields with the same divergence | Condition on $|F|$ |
+| --- | --- |
+| Errors tend to zero in form norm | Infinitesimal form bound as above |
+| Errors tend to zero in $L^1$ and have a uniform form bound | Finite form bound |
+
+For a profile comparable up to bounded terms to a power of order $a$
+in $m$ transverse coordinates, the [first condition](JabinWang/ShearApproximablePower.lean)
+holds exactly for $a<m$ and $a<2$. The second holds exactly for $a<m$
+and $a\le2$. At $a=2<m$ a [weighted gradient estimate](JabinWang/ShearBarrierWeighted.lean)
+and absorption would force the [power of order $m$ to be integrable](JabinWang/ShearHardyEndpoint.lean)
+if an infinitesimal bound held. Adjoining a coordinate
+[preserves the test constants](JabinWang/ShearFormProjection.lean).
+The thresholds survive [additive perturbations](JabinWang/ShearFormPerturbation.lean)
+with infinitesimal form bounds. The [strict separation test](Checks/FormSeparation.lean)
+uses the compressible inverse square example from the weak critical construction.
+
 ### Shifted entropy and uniform integrability of the current
 
 [**`Existence.System.moment_solution`**](JabinWang/MomentSolution.lean)
