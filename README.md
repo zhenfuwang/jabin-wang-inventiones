@@ -461,6 +461,12 @@ probability densities on a strip preserves Definition 2. The assigned
 value gives $H_N(T)=2>1/N$, whereas the selected law is uniform and
 satisfies both inequalities.
 
+For a class of drifts that agree with smooth coefficients on enough
+test functions, [`theorem1_resolved`](JabinWang/Theorem1Resolved.lean)
+upgrades (8) to equality and gives strong time traces. The
+[additional hypotheses](#exact-balance-and-uniqueness-for-particle-solutions)
+are separate from the main theorem.
+
 Both equations act on one smooth space-time test periodic in space with
 [compact time support](JabinWang/CompactTime.lean) in $(-\infty,T)$.
 In [equation (6)](JabinWang/CompactParticle.lean) the regular term is
@@ -1693,6 +1699,53 @@ entropy gap](JabinWang/PeriodicMidpoint.lean). With the full equation,
 gives contraction of Jensen–Shannon divergence for arbitrary initial
 laws satisfying the entropy inequalities. This yields uniqueness with
 finite initial entropy, including densities outside $L^2$.
+
+#### Exact balance and uniqueness for particle solutions
+
+[**`theorem1_resolved`**](JabinWang/Theorem1Resolved.lean) keeps all the
+estimates of Theorem 1 and proves two integral identities under extra
+hypotheses. The initial entropy is finite. A family of smooth periodic
+tests $\mathcal A$ must recover the initial entropy by duality and
+[resolve a smooth drift](JabinWang/PeriodicResolvedEntropy.lean).
+For each test and accuracy, the kernels above must also control the
+oscillation of that test. Their reflected translates and their
+convolutions with arbitrary smooth periodic functions must lie in
+$\mathcal A$.
+
+The [smooth drift](JabinWang/PeriodicSmoothRows.lean) has external
+components $H_j$ and pair components $K_j$, with the diagonal omitted.
+Its two divergences must match those of the original data. For every
+test in $\mathcal A$, [component agreement](JabinWang/PeriodicVisibleDrift.lean)
+is required only along coordinates differentiated nontrivially by the
+test. For the field this means equality almost everywhere, and for the
+kernel it means equality on periodic tests.
+
+The proof uses the weak gradient to [split the Fisher information
+into directional costs](JabinWang/PeriodicDirectionalCost.lean),
+then passes to the [terminal cluster point](JabinWang/PeriodicInteriorTrace.lean)
+without assuming integrability of the current up to $T$.
+Duality and (8) [recover the terminal entropy](JabinWang/PeriodicResolvedEntropy.lean)
+on the same tests on every prefix. Consequently the defect in (8)
+vanishes, and the selected law is [strongly continuous in $L^1$](JabinWang/PeriodicResolvedPath.lean)
+on the closed interval. Both the absolute entropy and the relative
+entropy per particle against any admissible reference are absolutely
+continuous. Their increments equal the integrals of the respective
+rates, with the full Fisher coefficient. The selected law is independent
+of the reference.
+
+[`PeriodicFlow.particle_uniqueness`](JabinWang/PeriodicExactSolution.lean)
+also compares two Definition 2 solutions with the same initial data,
+diffusion, tests and smooth drift, even when the original fields or
+kernels differ. It identifies the weak gradients almost everywhere and
+the laws at every essential trace. Values assigned arbitrarily at
+exceptional times still need a choice of representative.
+
+For a smooth periodic field and a smooth periodic mean-zero interaction,
+[`PeriodicFlow.smooth_well_posed`](JabinWang/PeriodicWellPosed.lean)
+combines this result with Proposition 1. Every finite-entropy initial
+probability density gives a solution, unique in the above sense, with
+exact dissipation. The [negative Sobolev and divergence hypotheses](JabinWang/PeriodicSmoothModel.lean)
+follow from the coefficients themselves.
 
 #### Tangential perturbations of a particle law
 

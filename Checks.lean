@@ -77,6 +77,7 @@ import Checks.Axioms.RepulsionMatched
 import Checks.Axioms.SolenoidalPerturbation
 import Checks.Axioms.RepulsionSingular
 import Checks.Axioms.PeriodicRigidity
+import Checks.Axioms.ResolvedParticle
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -231,6 +232,28 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.tendsto_l1_integral_of_small_gaps,
+    ``JabinWang.theorem1_resolved,
+    ``JabinWang.PeriodicFlow.balance_at_cluster,
+    ``JabinWang.PeriodicFlow.axis_bound,
+    ``JabinWang.PeriodicFlow.axis_total,
+    ``JabinWang.PeriodicFlow.particle_budget,
+    ``JabinWang.PeriodicFlow.particle_production,
+    ``JabinWang.PeriodicFlow.divergence_smooth,
+    ``JabinWang.PeriodicFlow.divergence_work,
+    ``JabinWang.PeriodicFlow.Visible.balance,
+    ``JabinWang.PeriodicFlow.Selected.projected,
+    ``JabinWang.PeriodicFlow.Budget.transfer,
+    ``JabinWang.PeriodicFlow.Budget.recover,
+    ``JabinWang.PeriodicFlow.Budget.observed_contraction,
+    ``JabinWang.PeriodicFlow.ResolvedPath.strong_integral,
+    ``JabinWang.PeriodicFlow.ResolvedPath.limit,
+    ``JabinWang.PeriodicFlow.Selected.defect_formula,
+    ``JabinWang.PeriodicFlow.exact_solution,
+    ``JabinWang.PeriodicFlow.ExactSolution.same_gradient,
+    ``JabinWang.PeriodicFlow.ExactSolution.identifies,
+    ``JabinWang.PeriodicFlow.particle_uniqueness,
+    ``JabinWang.PeriodicFlow.smooth_well_posed,
     ``JabinWang.PeriodicFlow.Averaging.adjoint,
     ``JabinWang.PeriodicFlow.Averaging.entropy_upper,
     ``JabinWang.PeriodicFlow.FisherBound.convolve,

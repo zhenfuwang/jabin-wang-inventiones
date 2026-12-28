@@ -1,5 +1,6 @@
 import JabinWang.PeriodicPath
 import JabinWang.PeriodicFlux
+import JabinWang.PeriodicInteriorTrace
 
 /-!
 # Bounds at a fixed smoothing scale
@@ -39,10 +40,10 @@ noncomputable def speed (φ : Config N d → ℝ) (ρ : ℝ → Config N d → �
 
 /-- Only translates of one reflected test are needed. This permits
 averaging out coordinates carrying an additional singular drift. -/
-theorem path_of_balance (hb : ∀ a, JointPeriodicTest (b a))
+theorem path_of_local (hb : ∀ a, JointPeriodicTest (b a))
     (hp : ∀ s ∈ Icc 0 T, ∀ x, 0 ≤ ρ s x)
     (hm : ∀ s ∈ Icc 0 T, (∫ x, ρ s x ∂base N d) = 1)
-    (hc : JointTraceContinuous ρ T) (hf : JointPeriodicTest φ)
+    (hc : LocalTrace ρ T) (hf : JointPeriodicTest φ)
     (he : ∀ x, BalanceOn ρ b σ T (fun y => φ (x-y))) :
     Path (smoothed φ ρ) (speed φ ρ b σ) T := by
   have hi {s} (hs : s ∈ Icc 0 T) := integrable_of_integral_eq_one (hm s hs)
@@ -50,10 +51,18 @@ theorem path_of_balance (hb : ∀ a, JointPeriodicTest (b a))
       HasDerivAt (fun s => smoothed φ ρ s x) (speed φ ρ b σ t x) t := by
     unfold speed smoothed
     rw [← generator_convolve hf (hi (Ioo_subset_Icc_self ht)) hb]
-    exact (he x).derivative hc hb (hf.reflect x) ht
+    obtain ⟨s,hts,hs⟩ := exists_between ht.2
+    have hu : BalanceOn ρ b σ s (fun y => φ (x-y)) :=
+      fun r hr => he x r (Icc_subset_Icc_right hs.le hr)
+    exact hu.derivative (hc.prefix hs) hb (hf.reflect x) ⟨ht.1,hts⟩
+  have hx (x : Config N d) : ContinuousOn (fun s => smoothed φ ρ s x) (Icc 0 T) := by
+    intro t ht
+    have hT := ht.1.trans ht.2
+    exact (he x).continuous hT (hc.integrable hp hm (right_mem_Icc.mpr hT)
+      (generator_test hb σ (hf.reflect x))) t ht
   have hu (s) (hs : s ∈ Icc 0 T) := convolve_test hf (hi hs)
   refine ⟨hu,fun s hs => forward_test _ (hu _ hs) (current_test hf (hi hs) hb),
-    fun x => hc _ (hf.reflect x),hd,?_⟩
+    hx,hd,?_⟩
   obtain ⟨A,hA⟩ := hf.2.2
   obtain ⟨C,hC⟩ := generator_bound hb σ hf
   refine ⟨max A C,fun s hs x => ⟨(convolve_bound (hp s hs) (hm s hs) hA x).trans
@@ -66,6 +75,14 @@ theorem path_of_balance (hb : ∀ a, JointPeriodicTest (b a))
     exact mul_le_mul_of_nonneg_left (hC x y) (hp s hs y)
   rw [integral_mul_const,hm s hs,one_mul]
   exact le_max_right _ _
+
+theorem path_of_balance (hb : ∀ a, JointPeriodicTest (b a))
+    (hp : ∀ s ∈ Icc 0 T, ∀ x, 0 ≤ ρ s x)
+    (hm : ∀ s ∈ Icc 0 T, (∫ x, ρ s x ∂base N d) = 1)
+    (hc : JointTraceContinuous ρ T) (hf : JointPeriodicTest φ)
+    (he : ∀ x, BalanceOn ρ b σ T (fun y => φ (x-y))) :
+    Path (smoothed φ ρ) (speed φ ρ b σ) T :=
+  path_of_local hb hp hm (local_of_joint hc) hf he
 
 /-- The regularized law and its flux solve the spatially smooth equation
 on the interior of the full time interval. -/

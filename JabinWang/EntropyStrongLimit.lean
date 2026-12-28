@@ -28,22 +28,34 @@ theorem FiniteEntropyDensity.exists_small_gap (hp : FiniteEntropyDensity μ p)
   simp only [div_one, logPairing] at hu
   linarith
 
+/-- It is enough to know convergence on a family of tests approaching
+the entropy dual optimum at the target density. -/
+theorem tendsto_l1_integral_of_small_gaps (hp : FiniteEntropyDensity μ p) (hm : Measurable p)
+    (hq : ∀ᶠ i in l, FiniteEntropyDensity μ (q i) ∧ Measurable (q i))
+    (hw : ∀ ε > (0:ℝ), ∃ φ, BoundedObservable φ ∧ entropyGap μ p φ < ε ∧
+      Tendsto (fun i => ∫ x, q i x * φ x ∂μ) l (𝓝 (∫ x, p x * φ x ∂μ)))
+    (he : Tendsto (fun i => logPairing μ (q i) (q i)) l (𝓝 (logPairing μ p p))) :
+    Tendsto (fun i => ∫ x, ‖(q i - p) x‖ ∂μ) l (𝓝 0) := by
+  refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun _ =>
+    hb.trans_le (integral_nonneg fun _ => norm_nonneg _), fun ε hε => ?_⟩
+  obtain ⟨φ, hφ, hgap, htest⟩ := hw _ (show 0 < ε ^ 2 / 8 by positivity)
+  have ht : Tendsto (fun i => entropyGap μ (q i) φ) l (𝓝 (entropyGap μ p φ)) :=
+    he.sub ((htest.add_const 1).sub_const _)
+  filter_upwards [ht.eventually (gt_mem_nhds hgap), hq] with i hi hi'
+  have hsq := l1_sq_le_entropyGap hi'.1 hp hi'.2 hm hφ
+  change entropyGap μ (q i) φ < ε ^ 2 / 8 at hi
+  exact lt_of_not_ge fun h => by
+    linarith only [hsq, hgap, hi, pow_le_pow_left₀ hε.le h 2]
+
 theorem tendsto_l1_integral_of_entropy (hp : FiniteEntropyDensity μ p) (hm : Measurable p)
     (hq : ∀ᶠ i in l, FiniteEntropyDensity μ (q i) ∧ Measurable (q i))
     (hw : ∀ φ, BoundedObservable φ → Tendsto (fun i => ∫ x, q i x * φ x ∂μ)
       l (𝓝 (∫ x, p x * φ x ∂μ)))
     (he : Tendsto (fun i => logPairing μ (q i) (q i)) l (𝓝 (logPairing μ p p))) :
     Tendsto (fun i => ∫ x, ‖(q i - p) x‖ ∂μ) l (𝓝 0) := by
-  refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun _ =>
-    hb.trans_le (integral_nonneg fun _ => norm_nonneg _), fun ε hε => ?_⟩
-  obtain ⟨φ, hφ, hgap⟩ := hp.exists_small_gap hm (show 0 < ε ^ 2 / 8 by positivity)
-  have ht : Tendsto (fun i => entropyGap μ (q i) φ) l (𝓝 (entropyGap μ p φ)) :=
-    he.sub (((hw φ hφ).add_const 1).sub_const _)
-  filter_upwards [ht.eventually (gt_mem_nhds hgap), hq] with i hi hi'
-  have hsq := l1_sq_le_entropyGap hi'.1 hp hi'.2 hm hφ
-  change entropyGap μ (q i) φ < ε ^ 2 / 8 at hi
-  exact lt_of_not_ge fun h => by
-    linarith only [hsq, hgap, hi, pow_le_pow_left₀ hε.le h 2]
+  refine tendsto_l1_integral_of_small_gaps hp hm hq (fun ε hε => ?_) he
+  obtain ⟨φ,hφ,hgap⟩ := hp.exists_small_gap hm hε
+  exact ⟨_,hφ,hgap,hw φ hφ⟩
 
 theorem tendsto_l1_of_entropy (hp : FiniteEntropyDensity μ p) (hm : Measurable p)
     (hq : ∀ᶠ i in l, FiniteEntropyDensity μ (q i) ∧ Measurable (q i))

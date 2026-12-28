@@ -29,9 +29,9 @@ variable (h : Budget ρ C T) (h' : Budget μ D T)
 include h h'
 
 theorem average_trace (hf : JointPeriodicTest φ) :
-    ContinuousOn (fun s => ∫ x, blend ρ μ s x * φ x ∂base N d) (Icc 0 T) :=
-  (((h.trace φ hf).add (h'.trace φ hf)).div_const 2).congr fun _ hs =>
-    halfSum_test (h.integrable hs) (h'.integrable hs) hf
+    ContinuousOn (fun s => ∫ x, blend ρ μ s x * φ x ∂base N d) (Ico 0 T) :=
+  (((h.localTrace φ hf).add (h'.localTrace φ hf)).div_const 2).congr fun _ hs =>
+    halfSum_test (h.integrable (Ico_subset_Icc_self hs)) (h'.integrable (Ico_subset_Icc_self hs)) hf
 
 theorem average (ht : 0 ≤ T) : Budget (blend ρ μ) (blend C D) T := by
   have hT := right_mem_Icc.mpr ht
@@ -53,8 +53,8 @@ theorem average_pairing (ht : t ∈ Icc 0 T) (hf : JointPeriodicTest φ) :
   have hs : uIcc 0 t ⊆ Icc 0 T := by
     rw [uIcc_of_le ht.1]
     exact Icc_subset_Icc_right ht.2
-  rw [← intervalIntegral.integral_add (((h.trace φ hf).mono hs).intervalIntegrable)
-    (((h'.trace φ hf).mono hs).intervalIntegrable),← intervalIntegral.integral_div]
+  rw [← intervalIntegral.integral_add (h.localTrace.integrable h.nonneg h.mass ht hf)
+    (h'.localTrace.integrable h'.nonneg h'.mass ht hf),← intervalIntegral.integral_div]
   exact intervalIntegral.integral_congr fun _ hi =>
     halfSum_test (h.integrable (hs hi)) (h'.integrable (hs hi)) hf
 

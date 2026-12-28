@@ -50,8 +50,8 @@ theorem contraction :
     (∫ x, ‖(ρ T - μ T) x‖ ∂base N d)^2 / 8 ≤ jensenShannon (ρ T) (μ T) ∧
     jensenShannon (ρ T) (μ T) ≤ jensenShannon (ρ 0) (μ 0) := by
   have ha := h.average h' ht
-  have hv : Equation (blend ρ μ) b σ T := ⟨he.smooth,ha.measurable,ha.nonneg,ha.mass,ha.trace,
-    fun φ hf => h.average_balance h' he.smooth hf (he.balance φ hf) (he'.balance φ hf)⟩
+  have hv : Equation (blend ρ μ) b σ T := ha.equation he.smooth fun φ hf =>
+    h.average_balance h' he.smooth hf (he.balance φ hf) (he'.balance φ hf)
   have hu := (ha.reverse ht hv hσ).2
   have hm := h.average_production h' ht he.smooth σ
   rw [h.average_identity h' ht he.smooth σ] at hu hm
