@@ -93,6 +93,7 @@ import Checks.Axioms.ShearCriterion
 import Checks.Axioms.ShearChaos
 import Checks.Axioms.JointEntropy
 import Checks.Axioms.DivergenceLimit
+import Checks.Axioms.ShearDimension
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -247,6 +248,25 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.logBarrier_source,
+    ``JabinWang.Shear.log_pairing,
+    ``JabinWang.Shear.log_budget,
+    ``JabinWang.Shear.inverse_square,
+    ``JabinWang.Shear.critical_occupation,
+    ``JabinWang.Shear.admissible_critical,
+    ``JabinWang.Shear.critical_solution,
+    ``JabinWang.Shear.universal_iff,
+    ``JabinWang.Shear.visit_ball,
+    ``JabinWang.Shear.domination,
+    ``JabinWang.Shear.planar_visit,
+    ``JabinWang.Shear.admissible_planar,
+    ``JabinWang.Shear.planar_solution,
+    ``JabinWang.Shear.low_potential,
+    ``JabinWang.Shear.low_solution,
+    ``JabinWang.Shear.dimension_iff,
+    ``JabinWang.Checks.ShearBoundary.all_planar,
+    ``JabinWang.Checks.ShearBoundary.planar_example,
+    ``JabinWang.Checks.ShearBoundary.critical_example,
     ``JabinWang.DivergenceEstimate.half_bound,
     ``JabinWang.DivergenceEstimate.row_bound,
     ``JabinWang.DivergenceEstimate.representative,

@@ -3321,6 +3321,46 @@ $K=\cos(2\pi x)e_0$ has [nonzero divergence](Checks/ShearCompressible.lean)
 and $a=5/2$. At $b=2$ the initial speed has infinite expectation but a
 solution exists. At $b=5/2$ there is no probability solution of (6).
 
+#### Critical powers and the dimension threshold
+
+[**`Shear.dimension_iff`**](JabinWang/ShearDimension.lean)
+fixes any admissible parallel interaction, $N\ge1$, positive
+diffusivity and positive horizon. The following are equivalent.
+
+* The spatial dimension $d=m+1$ is at most three.
+* Every shear with bounded distributional divergence zero and every
+  finite-entropy initial law admit a Proposition 1 solution with the
+  estimates of Theorem 1.
+* For any fixed $\varepsilon>0$, every such shear with
+  $\|F\|_1<\varepsilon$ and every finite-entropy initial law admit
+  a probability solution of (6).
+
+For $m>2$, suppose the speed is bounded above and below up to
+multiplicative and additive constants by $r^{-a}$ with $a<m$.
+[**`Shear.universal_iff`**](JabinWang/ShearUniversal.lean)
+proves solvability for *all* finite-entropy initial laws exactly when
+$a\le2$. At $a=2$ [the occupation estimate](JabinWang/ShearInverseSquare.lean)
+uses the initial entropy alone. For $a>2$ the individual law still
+has the exact moment criterion above.
+
+The proof uses [translated logarithmic tests](JabinWang/ShearLogBarrier.lean)
+with $S(y)=\sum_j(1+\cos(2\pi y_j))$ and
+$V_\delta=\log((1+2m)/(\delta+S))$, $0<\delta\le1$.
+The [entropy inequality](JabinWang/ShearLogEntropy.lean) controls
+every translate uniformly since $\exp(V_\delta/2)$ is bounded by an
+integrable inverse distance for $m\ge2$. The [Laplacian estimate](JabinWang/ShearLogBudget.lean)
+retains both $(m-2)/(\delta+S)$ and $2\delta/(\delta+S)^2$.
+The second term bounds the [occupation of every ball](JabinWang/ShearVisitBall.lean)
+by $Cr^2$. For $m=2$, [measure differentiation](JabinWang/ShearBallDensity.lean)
+therefore gives a bounded occupation density and [integrable current](JabinWang/ShearPlanar.lean)
+for every integrable transverse speed. For $m\le1$ a
+[one-coordinate primitive](JabinWang/ShearLowDimension.lean) suffices.
+
+[Checks in dimensions three and four](Checks/ShearCritical.lean)
+cover infinite initial mean speed in dimension three and distinguish
+the powers $2$ and $5/2$ for a fixed compressible interaction in
+dimension four.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs
