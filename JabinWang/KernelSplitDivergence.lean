@@ -1,5 +1,4 @@
-import JabinWang.DivergenceRepresentative
-import JabinWang.KernelAddition
+import JabinWang.KernelAssembly
 
 /-!
 # Separate bounds on the two potentials in the kernel decomposition
@@ -37,23 +36,9 @@ theorem kernel_split_divergence (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv
   let B := 2 * negativeNorm (kernelDiv κ)
   have hB : 0 ≤ B := mul_nonneg zero_le_two (negativeNorm_nonneg _)
   obtain ⟨U,hU,he⟩ := DivergenceEstimate.representative hd
-  have hu : PotentialSize (functionKernel U) B := by
-    choose V hV hper hbound htest using fun i =>
-      exists_periodic_primitive hB (hU.vector_meas i) (hU.vector_per i) (hU.vector_bound i)
-        (hU.mean_zero i)
-    exact ⟨hB,V,htest,fun i j => ⟨hV i j,hper i j,ae_of_all _ (hbound i j)⟩⟩
-  have hz : DivergenceFreeKernel (κ - functionKernel U) := by
-    intro φ hφ
-    rw [kernelDiv_sub,Pi.sub_apply,Pi.sub_apply,he φ hφ,sub_self]
-  obtain ⟨W,hW⟩ := hz.split (hk.attained.sub hu)
-  refine ⟨W,U,⟨hW.matrix_meas,hW.matrix_per,hW.matrix_bound,hW.matrix_zero,
-    hU.vector_meas,hU.vector_per,fun j x =>
-      (hU.vector_bound j x).trans (le_add_of_nonneg_left (negativeNorm_nonneg _)),
-    hU.vector_zero,hU.mean_zero,?_,fun φ hφ => (he φ hφ).trans (hU.divergence φ hφ)⟩,
-    hU.vector_bound⟩
-  intro i φ hφ
-  have h := hW.action i φ hφ
-  simp only [Pi.sub_apply,Pi.zero_apply,zero_mul,integral_zero,functionKernel] at h
-  linarith only [h]
+  have hu := hU.centered_size hB
+  obtain ⟨W,hW⟩ := hU.assemble he (hk.attained.sub hu)
+    (le_add_of_nonneg_left (negativeNorm_nonneg _))
+  exact ⟨W,U,hW,hU.vector_bound⟩
 
 end JabinWang

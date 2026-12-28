@@ -4916,6 +4916,36 @@ current and a sine mode into the exact contributions $0$ and $1/4$.
 The PDE check uses a moving heat profile in an unbounded shear and
 allows either ordering of the two positive diffusivities.
 
+### Equation (42) and Theorem 1 by Section 2.6
+
+[The infimum is attained](JabinWang/FrobeniusAttained.lean) for every
+negative Sobolev action. The proof takes a common weak $L^2$ limit of
+the entries of a sequence of potentials. A [localized quadratic
+inequality](JabinWang/WeakSquareBound.lean) preserves the joint
+Frobenius bound. This gives the [centered decomposition](JabinWang/FrobeniusSplit.lean)
+with bounded part of Euclidean norm at most $2D$ and remainder of
+negative norm at most $K_0+2dD$. Here $K_0$ and $D$ are the infimum
+norms of the original kernel and its divergence.
+
+For $K=K_0+D$, [equation (42)](JabinWang/Equation42.lean) has the single
+coefficient $M(K+K^2)$. The [explicit constant](JabinWang/SplitConstant.lean)
+uses dimension, the diffusion floor, normalized initial Boltzmann
+entropy, the divergence of the drift, the density lower bound, the
+gradient supremum and the Hessian rate. It is independent of the kernel.
+
+* [Theorem 1 with dissipation](JabinWang/Theorem1Split.lean) keeps the
+  shift, the normalized entropy defect and the integrated Fisher term.
+* [The extended KL estimate](JabinWang/Theorem1SplitKL.lean) covers
+  infinite initial relative entropy. It holds for every time of the
+  selected versions and almost every time of the original densities.
+  [Continuous input traces](JabinWang/SplitContinuous.lean) give the
+  bound for the original densities on the whole closed interval.
+
+[The heat profile check](Checks/Theorem1Split.lean) proves $K=1/2$
+and $K+K^2=3/4$ for the line interaction. The reference is nonconstant,
+the external field is outside $L^2$, and relative entropy is strictly
+positive with a finite upper bound.
+
 ### Proof in Lean
 
 | Paper | Lean result | Content |
