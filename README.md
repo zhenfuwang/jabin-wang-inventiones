@@ -4804,6 +4804,48 @@ removes the divergence and viscosity terms for solenoidal kernels.
 kernel has no integrable representative and the second derivative of the
 reference lacks a uniform bound up to the initial time.
 
+### Lemma 3 for a singular interaction with bounded divergence
+
+[$I$ in Lemma 2](JabinWang/OriginalInteraction.lean) has two terms. The
+kernel acts on the reference score, and its divergence acts on the density.
+[The fixed-time estimate](JabinWang/InteractionNorms.lean) bounds the
+absolute value of their signed sum. For $K$ the infimum Frobenius norm of
+a potential of the force and $B$ the essential supremum of its divergence,
+let $c$ be the essential infimum of the reference density, $G$ the essential
+supremum of the Euclidean length of its gradient, and
+$A=\sup_{1\le p<\infty}\|\nabla^2\bar\rho\|_{L^p}/p$. Then
+
+$$
+ |I| \le \frac{\beta}{4} \mathcal I_N +
+  32 e^2 \left(\frac{d^3 G^2 K^2}{\beta c^2} + \frac{K A}{c} + B\right)
+  \left(H_N+\frac1N\right).
+$$
+
+Here $\mathcal I_N$ is normalized relative Fisher information and
+$\beta>0$ is the diffusion lower bound. The proof needs $c>0$ and finite
+$A$ to give a finite estimate. Having every finite Sobolev norm alone does
+not bound their growth. The same file gives the essential norms for Lemma 4.
+
+* [The score derivative](JabinWang/ScoreCoordinate.lean) and
+  [the matrix calculation](JabinWang/ScoreMatrixRow.lean) perform the first
+  integration by parts against the joint law.
+* [The second integration by parts](JabinWang/CurvatureColumn.lean) moves
+  both derivatives to the reference density in each translated column.
+  [Cancellation](JabinWang/CurvatureCancellation.lean) and
+  [the entropy estimate](JabinWang/CurvatureTransfer.lean) then control the
+  Hessian contribution. [Lemma 3](JabinWang/Lemma3.lean) passes to the
+  infimum over potentials.
+* [The Sobolev version](JabinWang/Lemma3Sobolev.lean) works with prescribed
+  weak derivatives and integer moments. It also gives the estimate at
+  almost every time for the original representatives. A spatial exponent
+  of $d+1$ suffices together with the moment condition.
+* [The test force](Checks/LineCompression.lean) has a component supported
+  in part on a line, with no integrable density. Its divergence is
+  $2\pi\cos(2\pi x_2)$. On the same correlated two-particle law as in
+  Lemma 4, [the signed interaction](Checks/LinePressure.lean) equals $1/4$
+  at the uniform reference. [The second example](Checks/Lemma3.lean) uses
+  a nonconstant heat profile with an [exact Hessian maximum](Checks/LineCurvature.lean).
+
 ### Lemma 4 for a bounded interaction with distributional divergence
 
 [`lemma4_sobolev`](JabinWang/Lemma4Sobolev.lean) estimates the sum $I$

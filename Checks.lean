@@ -123,6 +123,7 @@ import Checks.Axioms.SkewCritical
 import Checks.Axioms.ReducedWord
 import Checks.Axioms.Lemma2
 import Checks.Axioms.Lemma4
+import Checks.Axioms.Lemma3
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -271,6 +272,36 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.lemma3,
+    ``JabinWang.lemma3_sobolev,
+    ``JabinWang.lemma3_torus,
+    ``JabinWang.lemma3_of_potential,
+    ``JabinWang.lemma3_smooth,
+    ``JabinWang.ParticleTestingData.lemma3,
+    ``JabinWang.lemma3_norm,
+    ``JabinWang.lemma4_norm,
+    ``JabinWang.PeriodicTest.spatial_fields,
+    ``JabinWang.SpatialSobolev.hessian_power,
+    ``JabinWang.SpatialSobolev.curvature_slice,
+    ``JabinWang.DiagonalPotential.double_column,
+    ``JabinWang.DiagonalPotential.hessian_column,
+    ``JabinWang.KernelDensity.divergence_diagonal,
+    ``JabinWang.FirstOrder.Slice.score_coordinate,
+    ``JabinWang.FirstOrder.Slice.score_relative,
+    ``JabinWang.FirstOrder.Slice.velocity_matrix,
+    ``JabinWang.FirstOrder.Slice.curvature_growth,
+    ``JabinWang.FirstOrder.Slice.curvature_cancellation,
+    ``JabinWang.FirstOrder.Slice.centered_curvature_bound,
+    ``JabinWang.FirstOrder.Slice.curvature_pair,
+    ``JabinWang.FirstOrder.Slice.matrix_transfer,
+    ``JabinWang.Checks.Compression.member,
+    ``JabinWang.Checks.Compression.singular,
+    ``JabinWang.Checks.Compression.density,
+    ``JabinWang.Checks.Compression.pressure_moment,
+    ``JabinWang.Checks.Compression.signed,
+    ``JabinWang.Checks.Compression.curvature_peak,
+    ``JabinWang.Checks.Compression.estimate,
+    ``JabinWang.Checks.Compression.estimate_mode,
     ``JabinWang.lemma4,
     ``JabinWang.lemma4_sobolev,
     ``JabinWang.lemma4_of_potential,
