@@ -42,16 +42,18 @@ theorem FieldCorrection.form_remainder (hv : FieldCorrection V f) (he : Orthonor
   obtain ⟨B,hB⟩ := (TorusMultiplier.of_top (hv.bounded j)).formMultiplier
   exact ⟨C+B,by simpa only [remainder,sub_eq_add_neg] using hc.add hB.neg⟩
 
-/-- Subtract a bounded field carrying the divergence, smooth the
-solenoidal part and then add back the same correction. -/
-theorem BoundedDivergence.uniform_approximation (hF : BoundedDivergence F f e)
-    (he : Orthonormal ℝ e) (hb : FormMultiplier (fun x => ‖F x‖)) :
-    ∃ G, UniformFormApproximation F f e G := by
-  obtain ⟨V,hv⟩ := hF.correction
+/-- Fix the correction explicitly so that componentwise information
+about the smoothing can be retained as well. -/
+theorem FieldCorrection.uniform (hv : FieldCorrection V f)
+    (hF : BoundedDivergence F f e) (he : Orthonormal ℝ e)
+    (hb : FormMultiplier (fun x => ‖F x‖)) :
+    UniformFormApproximation F f e
+      (fun n => PeriodicFlow.smoothField e (FieldCorrection.coefficient F e V n)) := by
   let G := fun n => PeriodicFlow.smoothField e (FieldCorrection.coefficient F e V n)
+  change UniformFormApproximation F f e G
   have hc (n j) : fieldComponent (G n) e j = FieldCorrection.coefficient F e V n j :=
     PeriodicFlow.smooth_component he _ _
-  refine ⟨G,FieldCorrection.divergence hF hv he,fun n j => ?_,fun j => ?_⟩
+  refine ⟨FieldCorrection.divergence hF hv he,fun n j => ?_,fun j => ?_⟩
   · rw [hc]
     exact FieldCorrection.coefficient_top hF hv _ _
   have heq (n x) : fieldComponent (G n) e j x - fieldComponent F e j x =
@@ -67,6 +69,14 @@ theorem BoundedDivergence.uniform_approximation (hF : BoundedDivergence F f e)
   refine ⟨C+C+1,by linarith [hC.nonneg],fun n => ?_,(smoothSeq_torus_L1 hi).integral_norm_sub⟩
   simpa only [sub_eq_add_neg] using
     ((hC.smooth hp n).add hC.neg).bound (le_add_of_nonneg_right zero_le_one)
+
+/-- Subtract a bounded field carrying the divergence, smooth the
+solenoidal part and then add back the same correction. -/
+theorem BoundedDivergence.uniform_approximation (hF : BoundedDivergence F f e)
+    (he : Orthonormal ℝ e) (hb : FormMultiplier (fun x => ‖F x‖)) :
+    ∃ G, UniformFormApproximation F f e G := by
+  obtain ⟨V,hv⟩ := hF.correction
+  exact ⟨_,hv.uniform hF he hb⟩
 
 end
 

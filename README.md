@@ -3747,6 +3747,48 @@ and $H$. The [four-dimensional obstruction](Checks/TransverseMotion.lean)
 persists for a nonparallel compressible interaction and a transverse
 external compression.
 
+#### Existence with transverse motion
+
+For $F(x)=g(y)e_0+H(x)$, the [input assumptions](JabinWang/ShearPerturbationData.lean)
+require bounded distributional divergence of the **sum**, periodicity
+and measurability of $g$, the form bound on $|H|$ and the transverse
+bounds above. The proof recovers integrability of $g$ and the divergence
+of $H$ from these assumptions. Suppose both negative Sobolev conditions
+on $K$ hold, and fix $N>0$, a finite-entropy density $p$, a positive
+diffusivity and a positive time horizon.
+[**`Shear.transverse_criterion`**](JabinWang/ShearMixedExistence.lean)
+proves that each of the following is equivalent to
+`Shear.Admissible p g 1 1`.
+
+* There is a solution with the closed traces and estimates of Theorem 1.
+* There is an entropy solution in the compact formulation with initial
+  law $p$.
+
+For bounded $H$ even [probability solutions of (6)](JabinWang/ShearMixedCriterion.lean)
+give the same criterion. The condition holds automatically for $m\le2$,
+and for $m>2$ it suffices that $g$ lie in weak $L^{m/2}$.
+
+The construction [smooths the background](JabinWang/ShearTransverseCorrection.lean)
+while preserving its divergence and a uniform transverse bound.
+The [occupation measures](JabinWang/ShearVisitMajorants.lean) of the
+approximating systems have a common majorant integrating the speed.
+[Projection and truncation](JabinWang/DominatedProjections.lean)
+give convergence of the shear term. [The two drift terms](JabinWang/ShearMixedChange.lean)
+pass to the limit along the same family, and the
+[compact equation](JabinWang/ShearMixedCompact.lean) retains both.
+
+[Power shears](JabinWang/ShearMixedPower.lean) of order $2<a<m$
+still require exactly the initial moment of order $a-2$ for each label.
+The [four-dimensional tests](Checks/MixedShear.lean) combine a speed of
+order $5/2$, an inverse-square background with compression, a nonparallel
+interaction and any admissible longitudinal distribution. Changing the
+initial bias from $2$ to $5/2$ rules out even an entropy solution.
+[The family theorem](JabinWang/ShearMixedFamily.lean) makes one choice of
+solutions and gradients for all particle counts. With a reference
+solution and the convergence assumptions in Corollary 1, it gives
+uniform entropy convergence and, under initial exchangeability, the
+fixed and growing marginal bounds.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs

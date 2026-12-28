@@ -102,6 +102,7 @@ import Checks.Axioms.FormCritical
 import Checks.Axioms.FormSeparation
 import Checks.Axioms.GreenComparison
 import Checks.Axioms.TransverseMotion
+import Checks.Axioms.MixedShear
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -256,6 +257,28 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Existence.PopulationLimit.dominated_truncations,
+    ``JabinWang.FieldCorrection.uniform,
+    ``JabinWang.Shear.DominatedVisits.mixed_limit,
+    ``JabinWang.Shear.dominated_visits,
+    ``JabinWang.Shear.mixed_equation,
+    ``JabinWang.Shear.mixed_compact,
+    ``JabinWang.Shear.Perturbation.speed,
+    ``JabinWang.Shear.Perturbation.approximation,
+    ``JabinWang.Shear.transverse_existence,
+    ``JabinWang.Shear.transverse_criterion,
+    ``JabinWang.Shear.transverse_probability_iff,
+    ``JabinWang.Shear.transverse_low,
+    ``JabinWang.Shear.transverse_weak,
+    ``JabinWang.Shear.Perturbation.form_iff,
+    ``JabinWang.Shear.transverse_power_criterion,
+    ``JabinWang.Shear.transverse_tilted,
+    ``JabinWang.Shear.transverse_family_iff,
+    ``JabinWang.Shear.corollary1_transverse,
+    ``JabinWang.Checks.ShearBoundary.mixed_input,
+    ``JabinWang.Checks.ShearBoundary.mixed_beyond_form,
+    ``JabinWang.Checks.ShearBoundary.mixed_separation,
+    ``JabinWang.Checks.ShearBoundary.mixed_probability,
     ``JabinWang.InteriorBalance.ae_primitive,
     ``JabinWang.InteriorBalance.forward,
     ``JabinWang.InteriorBalance.backward,
