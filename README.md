@@ -294,6 +294,57 @@ belongs to $L^2$ and fails the first-order multiplier condition.
 The interaction has a transverse component and nonzero divergence.
 The construction works for every finite-entropy initial law.
 
+### Shifted entropy and uniform integrability of the current
+
+[**`Existence.System.moment_solution`**](JabinWang/MomentSolution.lean)
+strengthens the variational construction. Put
+$$
+E_R(s)=(R+s)\log(1+s/R)-s,\qquad S_R(p)=\int E_R(p),\quad R\ge1.
+$$
+For a fixed system, particle count and time horizon there is a
+$\delta>0$ such that for **each** initial probability density $p$ of
+finite entropy one can choose a solution with the following property.
+If $k$ is measurable and $\int |k|\varphi^2\le C\|\varphi\|_{H^1}^2$ for
+smooth periodic tests, $C>0$, then
+$$
+\int_0^T\!\!\int |k(x_i)|\rho_N(t,X)\,dX\,dt
+\le RT\|k\|_1 + \frac{C}{\delta} S_R(p).
+$$
+The [same solution](JabinWang/MomentTransfer.lean) works for every
+$i,k,C,R$. The [choice of coefficient](JabinWang/ShiftedRate.lean)
+only involves the diffusion, horizon and bounds on the external
+divergence and interaction potential in the entropy production.
+It therefore works across a [family of equations](JabinWang/MomentCluster.lean)
+with common production.
+
+The proof inserts [additional linear constraints](JabinWang/MomentConstraint.lean)
+in the separation argument. A finite combination with nonnegative
+weights $c_j$ and shifts $R_j$ leads to the implicit trial
+$$
+\varphi=A(t)\log u+B(t)\sum_j c_j\log(1+u/R_j).
+$$
+Here $A$ is the original tail weight and $B$ is a decreasing exponential.
+[Inversion in logarithmic coordinates](JabinWang/ShiftedInverse.lean)
+gives a positive smooth spatial profile. The
+[time integral](JabinWang/ShiftedTangent.lean) uses the convex conjugate
+of $AH+B\sum_j c_j E_{R_j}$. In the [spatial calculation](JabinWang/ShiftedSpatial.lean),
+$u\nabla\varphi$ is the gradient of
+$Au+B\sum_j c_j(u-R_j\log(1+u/R_j))$.
+This preserves the [matrix cancellation](JabinWang/ShiftedFlux.lean)
+for the distributional kernel. A common [coercive estimate](JabinWang/ShiftedCoercivity.lean)
+leaves a positive multiple of $(u^2+|\nabla u|^2)/(R_j+u)$ for each
+shift. Testing with [$u/\sqrt{R_j+u}$](JabinWang/ShiftedPairing.lean)
+gives the desired moments. [Separation](JabinWang/MomentProblem.lean)
+handles all bounded observables simultaneously, and
+[truncation](JabinWang/MomentPotential.lean) removes the bound.
+
+Since [$S_R(p)\to0$](JabinWang/ShiftedInitial.lean), errors converging
+to zero in $L^1$ with uniformly bounded quadratic forms vanish
+[uniformly under the selected laws](JabinWang/MomentUniform.lean).
+This suffices to [pass to a varying current](JabinWang/MomentCurrent.lean).
+The [inverse square check](Checks/ShiftedMoments.lean) treats a
+singularity in three transverse directions.
+
 ### The two-particle product in (10)
 
 [**`proposition1_ten`**](JabinWang/Proposition1Ten.lean) takes the

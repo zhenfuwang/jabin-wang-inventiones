@@ -97,6 +97,7 @@ import Checks.Axioms.ShearDimension
 import Checks.Axioms.ShearMultiplier
 import Checks.Axioms.Theorem1Form
 import Checks.Axioms.FormExistence
+import Checks.Axioms.ShiftedMoments
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -251,6 +252,36 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Existence.shiftEntropy_support,
+    ``JabinWang.Existence.shiftEntropy_lower,
+    ``JabinWang.Existence.Initial.shifted_limit,
+    ``JabinWang.Existence.ShiftMix.inverse_smooth,
+    ``JabinWang.Existence.ShiftMix.inverse_continuous,
+    ``JabinWang.Existence.ShiftMix.implicit_differentiable,
+    ``JabinWang.Existence.ShiftMix.coercive,
+    ``JabinWang.Existence.ShiftTrial.time_identity,
+    ``JabinWang.Existence.ShiftTrial.temporal_bound,
+    ``JabinWang.Existence.ShiftTrial.hessian,
+    ``JabinWang.Existence.ShiftTrial.flux_cancel,
+    ``JabinWang.Existence.ShiftTrial.spatial_identity,
+    ``JabinWang.Existence.ShiftTrial.local_bound,
+    ``JabinWang.Existence.ShiftTrial.balance,
+    ``JabinWang.Existence.shifted_pairing,
+    ``JabinWang.Existence.ShiftTrial.moment,
+    ``JabinWang.Existence.MomentBatch.single_test,
+    ``JabinWang.Existence.MomentBatch.feasible,
+    ``JabinWang.Existence.System.moment_problem,
+    ``JabinWang.Existence.System.moment_approach,
+    ``JabinWang.Existence.System.moment_cluster,
+    ``JabinWang.Existence.MomentControl.estimate,
+    ``JabinWang.Existence.MomentControl.uniform,
+    ``JabinWang.Existence.MomentControl.tails,
+    ``JabinWang.Existence.PopulationLimit.moment_varying,
+    ``JabinWang.Existence.PopulationLimit.moment_control,
+    ``JabinWang.Existence.System.moment_solution,
+    ``JabinWang.ShiftedControl.congr,
+    ``JabinWang.Checks.ShearBoundary.inverseSquare_form,
+    ``JabinWang.Checks.ShearBoundary.inverseSquare_uniform,
     ``JabinWang.FormApproximation.of_moments,
     ``JabinWang.FormApproximable.of_memLp,
     ``JabinWang.FormBound.smooth,
