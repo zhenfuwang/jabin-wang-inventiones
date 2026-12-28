@@ -3714,6 +3714,39 @@ uniformly in $\mu$. A [uniform initial marginal](JabinWang/GreenUniformStart.lea
 even gives $\mu\le C\,dy$. The [check in three transverse dimensions](Checks/GreenComparison.lean)
 uses $r^{-5/2}$, beyond the quadratic form threshold.
 
+#### The weak equation with bounded transverse motion
+
+[**`Shear.visit_transport`**](JabinWang/ShearTransverseTransport.lean)
+derives both occupation inequalities from (6) and the probability
+conditions alone. The transverse components of $F$ are essentially
+bounded by $A$. Each transverse component of $K$ has a bounded periodic
+density with bound $B$. The longitudinal components do not enter these
+bounds. The [particle action](JabinWang/ShearTransverseRows.lean)
+is evaluated off the diagonal, so the values of these densities at zero
+are immaterial. For every $0<s\le T$ the transport constant is
+$A+B+1/s$. The [time argument](JabinWang/CutoffSourceBounds.lean)
+uses compact tests, almost everywhere nonnegativity and the continuous
+primitive of the generator. It requires no terminal trace.
+The [one-dimensional estimate](JabinWang/GreenLineDensity.lean)
+uses the Green exponent $-1/2$, yielding a
+[comparison in all dimensions](JabinWang/GreenComparisonAll.lean).
+
+For a finite-entropy initial density, [comparison with unit heat](JabinWang/ShearTransportHeat.lean)
+identifies the integrable speeds for each label. Take
+$F(x)=g(y)e_0+H(x)$. If the background $H$ is bounded, the
+[full particle current](JabinWang/ShearTransverseCurrent.lean)
+and the [necessary heat criterion](JabinWang/ShearTransverseNecessity.lean)
+follow already for probability solutions of (6).
+For entropy solutions the longitudinal component of $H$ may itself
+be unbounded, provided $|H|$ satisfies the quadratic form bound and
+the transverse components are bounded.
+[**`Shear.theorem1_transverse`**](JabinWang/ShearTransverseTheorem1.lean)
+recovers the terminal equation together with Theorem 1. Integrability of
+$g$ follows from the two distributional divergence assumptions on $F$
+and $H$. The [four-dimensional obstruction](Checks/TransverseMotion.lean)
+persists for a nonparallel compressible interaction and a transverse
+external compression.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs

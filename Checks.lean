@@ -101,6 +101,7 @@ import Checks.Axioms.ShiftedMoments
 import Checks.Axioms.FormCritical
 import Checks.Axioms.FormSeparation
 import Checks.Axioms.GreenComparison
+import Checks.Axioms.TransverseMotion
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -255,6 +256,40 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.InteriorBalance.ae_primitive,
+    ``JabinWang.InteriorBalance.forward,
+    ``JabinWang.InteriorBalance.backward,
+    ``JabinWang.Inviscid.CutoffSource.shorten,
+    ``JabinWang.Inviscid.CutoffSource.measurable_source,
+    ``JabinWang.Inviscid.CutoffSource.initial_bounds,
+    ``JabinWang.BoundedDivergence.sub,
+    ``JabinWang.ClosedEntropySolution.other_current,
+    ``JabinWang.EndpointSolution.other_current,
+    ``JabinWang.Shear.Green.line_test,
+    ``JabinWang.Shear.Green.line_density,
+    ``JabinWang.Shear.Green.comparison_all,
+    ``JabinWang.Shear.Green.Transport.transfer,
+    ``JabinWang.Shear.TransverseKernel.row_action,
+    ``JabinWang.Shear.TransverseKernel.interaction,
+    ``JabinWang.Shear.observed_source,
+    ``JabinWang.Shear.observed_envelope,
+    ``JabinWang.Shear.transverse_budget,
+    ``JabinWang.Shear.visit_transport,
+    ``JabinWang.Shear.visit_extend_of_transport,
+    ``JabinWang.Shear.unit_transport,
+    ``JabinWang.Shear.visit_comparison,
+    ``JabinWang.Shear.transport_iff,
+    ``JabinWang.Shear.transverse_current,
+    ``JabinWang.Shear.transverse_current_top,
+    ``JabinWang.Shear.transverse_current_iff,
+    ``JabinWang.Shear.transverse_necessary,
+    ``JabinWang.Shear.transverse_necessary_top,
+    ``JabinWang.Shear.speed_of_perturbation,
+    ``JabinWang.Shear.theorem1_transverse,
+    ``JabinWang.Shear.entropy_necessary,
+    ``JabinWang.Checks.ShearBoundary.drift_compression,
+    ``JabinWang.Checks.ShearBoundary.cross_transverse,
+    ``JabinWang.Checks.ShearBoundary.cross_obstruction,
     ``JabinWang.Shear.Green.potential_lap,
     ``JabinWang.Shear.Green.slope_bound,
     ``JabinWang.Shear.Green.lap_charge,
