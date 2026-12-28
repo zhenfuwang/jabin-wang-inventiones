@@ -3900,6 +3900,34 @@ for each such family forces the exponential moment.
 [Regression tests](Checks/ExponentialCost.lean) cover the critical and
 supercritical powers with compression.
 
+#### Solvability beyond the quadratic form condition
+
+[**`Shear.nonform_speed_iff`**](JabinWang/ShearUniversalNonform.lean)
+gives a sharp distinction. Exactly for $m\ge2$, there are nonnegative
+periodic speeds of arbitrarily small $L^1$ norm with the exponential
+moment above and **no** finite constant $C$ in
+$$
+\int |g|u^2\le C\int (u^2+|\nabla u|^2).
+$$
+The [planar test functions](JabinWang/ShearPlanarPeak.lean) have height
+$L$ and energy at most a fixed multiple of $L$. Concentrating smooth
+positive mass near their maxima and [summing over scales](JabinWang/ShearPlanarNonform.lean)
+violates every candidate bound. The exponential moment still follows
+from planar integrability.
+
+[Coordinate projection](JabinWang/ShearCoordinateCost.lean) preserves
+the exponential criterion in both directions. It also preserves
+[each form constant](JabinWang/ShearCoordinateLift.lean). Thus the same
+profile works on any two transverse coordinates. Even a speed dominated
+by a [finite sum](JabinWang/ShearUniversalDomination.lean) of integrable
+planar speeds has the exponential moment, with overlaps allowed.
+
+[**`Shear.transverse_nonform`**](JabinWang/ShearNonformSolvability.lean)
+keeps the prescribed divergence of any allowed background and gives a
+single perturbed field outside the form class for which all finite-entropy
+data admit solutions. The [compressible example](Checks/UniversalNonform.lean)
+includes a critical inverse-square background and transverse interaction.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs

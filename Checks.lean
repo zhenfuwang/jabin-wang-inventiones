@@ -106,6 +106,7 @@ import Checks.Axioms.MixedShear
 import Checks.Axioms.StableShear
 import Checks.Axioms.GreenCost
 import Checks.Axioms.ExponentialCost
+import Checks.Axioms.UniversalNonform
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -260,6 +261,32 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.test_cost_lap,
+    ``JabinWang.Shear.planar_cost,
+    ``JabinWang.Shear.planar_peak,
+    ``JabinWang.Shear.small_series,
+    ``JabinWang.Shear.planar_nonform,
+    ``JabinWang.Shear.coordinates_lap,
+    ``JabinWang.Shear.coordinates_preserving,
+    ``JabinWang.Shear.coordinates_transport,
+    ``JabinWang.Shear.projected_cost_iff,
+    ``JabinWang.Shear.projected_admissible_iff,
+    ``JabinWang.Shear.exponential_coordinates,
+    ``JabinWang.Shear.coordinates_energy,
+    ``JabinWang.Shear.form_restrict,
+    ``JabinWang.Shear.coordinates_multiplier_low,
+    ``JabinWang.Shear.exponential_coordinates_all,
+    ``JabinWang.Shear.speed_form_low,
+    ``JabinWang.Shear.planar_universal,
+    ``JabinWang.Shear.nonform_speed_iff,
+    ``JabinWang.Shear.transverse_nonform,
+    ``JabinWang.Shear.coordinates_bound,
+    ``JabinWang.Shear.coordinates_form,
+    ``JabinWang.Shear.exponential_sum_bound,
+    ``JabinWang.Shear.ExponentialCost.dominated,
+    ``JabinWang.Shear.ExponentialCost.add,
+    ``JabinWang.Shear.exponential_planar_sum,
+    ``JabinWang.Checks.ShearBoundary.universal_compression,
     ``JabinWang.EntropyTests.block_exists,
     ``JabinWang.EntropyTests.Series.augmented_entropy,
     ``JabinWang.EntropyTests.exceptional_density,
