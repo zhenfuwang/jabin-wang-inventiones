@@ -75,6 +75,15 @@ with these hypotheses and finite initial entropy,
 [`selection_of_absolute`](JabinWang/Proposition1Closed.lean) supplies
 a representative with the terminal weak equation and the same gradient.
 
+[**`theorem1_from_initial_of_memLp`**](JabinWang/Theorem1FromForms.lean)
+constructs a solution for arbitrary allowed interaction kernels when
+$d\ge 2$, $F\in L^r$, $r>1$ and $2r\ge d$, with the same bounded
+divergence hypothesis. This includes [the strong critical exponent](JabinWang/Theorem1FromForms.lean)
+$r=d/2$ for $d>2$. The result gives Proposition 1, the current up to
+$T$ and the estimates of Theorem 1 against every regular reference
+for one choice of particle law. The [approximation argument](#existence-by-approximation-of-the-external-field)
+also treats fields specified by a quadratic estimate.
+
 For parallel shear flows, a
 [necessary and sufficient condition on the initial marginals](#existence-with-arbitrary-longitudinal-dependence)
 covers external fields beyond the multiplier class, even with a
@@ -239,6 +248,51 @@ $$
 $$
 The proof truncates $g$ and controls the error uniformly by its
 [$L^1$ tail](JabinWang/ExistenceFieldCut.lean) under $\nu$.
+
+### Existence by approximation of the external field
+
+[**`theorem1_from_initial_of_form`**](JabinWang/Theorem1FromForms.lean)
+uses the following test on $k=|F|$. For every $\varepsilon>0$ there
+is a bounded measurable periodic $g$ such that
+$$
+\int |k-g|\,\varphi^2
+\ \le\ \varepsilon\int (\varphi^2+|\nabla\varphi|^2)
+$$
+for all smooth periodic $\varphi$. One may check this for [each
+coordinate](JabinWang/FieldFormNorm.lean) or use [truncations](JabinWang/FormTails.lean)
+of $k$ itself. Strong $L^r$ integrability in the range above implies
+this condition by [dominated convergence](JabinWang/FormTruncation.lean)
+and the quadratic estimate.
+
+1. A [bounded vector field](JabinWang/FieldCorrection.lean) $V$ with
+   $\operatorname{div}V=f$ exists because $f=\operatorname{div}F$ has
+   zero mean. Set $F_n=V+(F-V)*\eta_n$. The [solenoidal part](JabinWang/FieldPreserving.lean)
+   remains solenoidal, so $\operatorname{div}F_n=f$ for every $n$.
+   [Translation invariance](JabinWang/FormAveraging.lean) preserves the
+   quadratic constant under smoothing. [Approximation by bounded
+   potentials](JabinWang/FormSmoothing.lean) gives convergence in the
+   displayed estimate.
+2. Take the exact evolutions with fields $F_n$ and common interaction
+   potentials. The [single-label bound](JabinWang/ExistenceFormControl.lean)
+   for $|F_n-F|$ holds under **every** approximating space-time law $M_j$.
+   Its constant depends on the initial entropy, diffusion, time, particle
+   count, interaction divergence and $f$. Therefore
+   $\sup_j\int |F_n(x_i)-F(x_i)|\,dM_j\to0$.
+3. [Truncation and Fatou's lemma](JabinWang/ExistenceAbsoluteLimit.lean)
+   pass the same bound to the limit law. [Fixing an intermediate index](JabinWang/ExistenceVaryingLimit.lean)
+   then gives convergence of the diagonal integral. The [residual of the
+   zeroth system](JabinWang/ExistenceFormSystems.lean) handles the fixed
+   terms. The [drift difference](JabinWang/ExistenceDriftLimit.lean)
+   gives the [compact equation](JabinWang/ExistenceFormEquation.lean).
+   The [closed solution](JabinWang/Proposition1Approximation.lean)
+   retains symmetry for exchangeable initial data.
+
+The [four-dimensional check](Checks/FormExistence.lean) uses a shear
+of order $4/3$ in three transverse variables and adds
+$\sin(2\pi x_2)e_2$. Its divergence is nonzero and bounded. The field
+belongs to $L^2$ and fails the first-order multiplier condition.
+The interaction has a transverse component and nonzero divergence.
+The construction works for every finite-entropy initial law.
 
 ### The two-particle product in (10)
 
