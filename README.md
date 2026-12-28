@@ -1371,6 +1371,42 @@ $$
  \frac12\left(1+t+\frac{2(1-\log 2)}{N\sigma}\right).
 $$
 
+#### Approximating a distributional velocity by bounded fields
+
+[**`theorem1_skew_from_initial_of_form_bound`**](JabinWang/Theorem1SkewForm.lean)
+allows the ordinary field $F$ to satisfy the quadratic form estimate
+on $|F|$ together with bounded divergence. For $d>2$ this includes
+$F\in L^{d/2,\infty}$. The distributional part $\operatorname{div} A$
+can be the row divergence of any bounded skew matrix. One choice of
+particle density and weak gradient satisfies (9), (10), all shifted
+moment bounds and the comparisons with every positive first-order
+reference. The [mixed trial](JabinWang/SkewShiftTrial.lean) has a
+gradient parallel to the test gradient. The skew contribution vanishes
+pointwise, so the [moment budget](JabinWang/MomentBalance.lean) and the
+coefficient in the current estimate are unchanged.
+
+[**`Skew.bounded_approximation`**](JabinWang/SkewBoundedApproximation.lean)
+chooses solutions of the original particle problem with ordinary bounded
+fields $G_n+\operatorname{div} A_n$. Their divergence is exactly the
+prescribed $f$. The matrices can be [mollified](JabinWang/SkewMollification.lean)
+independently of the ordinary field. The [weak limit](JabinWang/SkewWeakLimit.lean)
+along any prescribed ultrafilter containing the tails records convergence
+of the particle laws and weak gradients against bounded observables and
+of each term in the equation against smooth moving tests. The two parts
+of the external current converge separately. The proof uses the
+[entropy and Fisher costs](JabinWang/GradientPairing.lean) to control
+the product of the changing gradient and the matrix error when
+$A_n\to A$ in $L^1$ and $\sup_n\|A_n\|_\infty<\infty$.
+
+For a [strip](JabinWang/SkewInterface.lean) the limiting drift charges
+two parallel hyperplanes with opposite signs. For each real threshold
+$K$ the integral of $(|u_n|-K)_+$ has [lower limit at least
+two](JabinWang/SkewInterfaceConcentration.lean) in the affected component
+$u_n$, even in the presence of an integrable background. Consequently
+[every velocity moment of order greater than one diverges](JabinWang/SkewInterfaceNorm.lean).
+The [four-dimensional example](Checks/SkewCritical.lean) combines these
+layers with inverse-square shear, compression and a transverse interaction.
+Its ordinary field lies outside weak $L^2$.
 #### Three norms for the weak gradients of growing marginals
 
 [Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires

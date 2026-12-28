@@ -119,6 +119,7 @@ import Checks.Axioms.SkewEstimate
 import Checks.Axioms.SkewExistence
 import Checks.Axioms.SkewRepresentation
 import Checks.Axioms.SkewBounds
+import Checks.Axioms.SkewCritical
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -267,6 +268,34 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Existence.Trial.weighted_field_bound,
+    ``JabinWang.Existence.GradientPairing.small_mul,
+    ``JabinWang.Existence.MomentBalance.approach,
+    ``JabinWang.Existence.MomentBalance.cluster,
+    ``JabinWang.Existence.System.regular_limit,
+    ``JabinWang.Existence.System.interaction_limit,
+    ``JabinWang.Skew.Potential.variation_shift,
+    ``JabinWang.Skew.Potential.moment_cluster,
+    ``JabinWang.Skew.Potential.Approximation.current_limit,
+    ``JabinWang.Skew.WeakLimit.equation,
+    ``JabinWang.Skew.Potential.critical_equation,
+    ``JabinWang.Skew.Potential.Approximation.compact,
+    ``JabinWang.Skew.Potential.Approximation.select,
+    ``JabinWang.proposition1_skew_of_form_bound,
+    ``JabinWang.theorem1_skew_from_initial_of_form_bound,
+    ``JabinWang.theorem1_skew_from_initial_weak_critical,
+    ``JabinWang.theorem1_form_bound_from_skew,
+    ``JabinWang.Skew.Potential.mollified_approximation,
+    ``JabinWang.Skew.Potential.velocity_represents,
+    ``JabinWang.Skew.WeakLimit.regularized,
+    ``JabinWang.Skew.bounded_approximation,
+    ``JabinWang.Skew.Potential.band_action,
+    ``JabinWang.Skew.Potential.band_singular,
+    ``JabinWang.Skew.Potential.field_limit,
+    ``JabinWang.Skew.Potential.band_concentration,
+    ``JabinWang.Skew.Potential.band_moments,
+    ``JabinWang.Checks.ShearBoundary.layers_singular,
+    ``JabinWang.Checks.ShearBoundary.critical_layers,
     ``JabinWang.ParticleTestingData.score_bound,
     ``JabinWang.ParticleTestingData.pair_average,
     ``JabinWang.ExchangeableOn.pair_of_average,
