@@ -62,7 +62,7 @@ theorem transposed_slice (W U) (q : ℝ → (Fin N → Cell d) → ℝ) (p : ℝ
 weak limit, so no Hessian is paired with a rough particle density. -/
 theorem Profile.transpose (h : Profile r c G)
     (he : Orthonormal ℝ e) (hk : KernelSplit κ W U K)
-    (hsol : UncenteredEntropySolution q w e F f W U τ t) :
+    (hsol : ParticleTestingData q w e F t) :
     ∀ᵐ a ∂volume.restrict (Icc 0 t),
       reducedInteraction (torusVolume d) q r (densityScore q w) e (fields W U r) a =
         transposed W U (Function.uncurry r) (testGradient (Function.uncurry r))

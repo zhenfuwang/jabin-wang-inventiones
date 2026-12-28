@@ -53,6 +53,32 @@ theorem Estimate.fisher (h : Estimate ρ q w e r v κ f T σ τ c) (hτ : 0 < τ
     ((div_le_div_of_nonneg_right hle (by norm_num : (0:ℝ) ≤ 2)).trans
       (half_le_diffusionWeight σ hτ.le))
 
+/-- Restore the original score and entropy data after deriving an
+estimate against a global representative of the reference. -/
+theorem Terminal.estimate {Y : ℝ → ℝ} (hd' : Terminal q w f κ τ T)
+    (hT : 0 < T) (he : Orthonormal ℝ e) (hversion : ParticleVersion ρ q T)
+    (hq : ClosedTraces ρ q (fun _ _ => 1) T Y)
+    (hc : 0 < c) (hr : W1Reference r T c B C) (hv : ReferenceVersion r v T c)
+    (hz : SelectedDensity r p T c B G) (hC : 0 ≤ G)
+    (hbound : ∀ θ ξ η, 0 < θ → Damping σ τ ξ η → θ / 2 ≤ ξ →
+      let H := curve q (entropyCeiling q w f κ τ) (Function.curry p)
+      ∀ s ∈ Icc 0 T, H s + retained q w e p (spatialGradient p) ξ θ s ≤
+        shiftedUpper N (H 0) (quadraticGrowth κ θ c (FirstOrder.size r T))
+          (η * (d * (FirstOrder.size r T / c)) ^ 2) s) :
+    Estimate ρ q w e r v κ f T σ τ c := by
+  have hu := hz.reference hc
+  refine ⟨hd'.fisher hversion hT.le hq.nonneg hz hC hc hr.measurable he,hd'.defect,?_⟩
+  intro θ ξ η hθ hξ hle s hs
+  have hb := hbound θ ξ η hθ hξ hle s hs
+  have hi := left_mem_Icc.mpr hT.le
+  rw [curve_eq (hq.reference_endpoint hu.toTraceReference hs),
+    curve_eq (hq.reference_endpoint hu.toTraceReference hi), hd'.defect.initial, zero_div,
+    add_zero, retained_eq hz hC hr.measurable q w hs e] at hb
+  rw [hv.unique hu hT hs, hversion.fisher_integral hs.2,
+    particleEntropy_congr_law _ hversion.initial,
+    ← particleEntropy_congr_reference (q 0) hu.initial]
+  exact hb
+
 /-- The same upper bound as in the second-order theorem. The
 continuous density is needed only on the left side at a given time.
 Both scores in the integrated term use the original inputs. -/
@@ -69,20 +95,9 @@ theorem estimate (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
   obtain ⟨z, hz, hg⟩ := extend hr hp hC hT
   have he := SingularFlow.transfer hT.le hz heq
   have hd' := terminal hN hT hτ e hk hd hF h0 h
-  have hu := hz.reference hc
-  obtain ⟨_, hq⟩ := h.traces
-  refine ⟨hd'.fisher h.version hT.le hq.nonneg hz hC hc hr.measurable e.orthonormal, hd'.defect, ?_⟩
-  intro θ ξ η hθ hξ hle s hs
-  have hbound := endpoint hN hT hτ e hk hd hF h0 h hz hc hC hg
-    (firstOrderSize_nonneg _ _ _) he hθ hξ hle s hs
-  have hi := left_mem_Icc.mpr hT.le
-  rw [curve_eq (hq.reference_endpoint hu.toTraceReference hs),
-    curve_eq (hq.reference_endpoint hu.toTraceReference hi), hd'.defect.initial, zero_div,
-    add_zero, retained_eq hz hC hr.measurable q w hs e] at hbound
-  rw [hv.unique hu hT hs, h.version.fisher_integral hs.2,
-    particleEntropy_congr_law _ h.version.initial,
-    ← particleEntropy_congr_reference (q 0) hu.initial]
-  exact hbound
+  obtain ⟨_,hq⟩ := h.traces
+  exact hd'.estimate hT e.orthonormal h.version hq hc hr hv hz hC fun _ _ _ hθ hξ hle =>
+    endpoint hN hT hτ e hk hd hF h0 h hz hc hC hg (firstOrderSize_nonneg _ _ _) he hθ hξ hle
 
 end RoughReference
 

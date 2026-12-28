@@ -38,12 +38,12 @@ theorem Profile.heat_integrable (h : Profile r c G) (q : ℝ → (Fin N → Cell
     le_top)).sub (moving_integrable fun i => (h.log_test.lap_integrable ht i).const_mul σ)
 
 set_option maxHeartbeats 650000 in
-theorem Profile.residual_eq {T : LiouvilleTests (Cell d) E N d} {δ : ℝ}
+theorem Profile.residual_eq {T : LiouvilleTests (Cell d) E N d} {δ J : ℝ}
     (h : Profile r c G) (hs : s ∈ Icc 0 t)
     (he : Orthonormal ℝ e) (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
     (hK : 0 ≤ K) (hv : KernelSplit κ W U K) (hF : BoundedDivergence F f e)
     [IsFiniteMeasure (particleLaw (jointVolume N d) q s)]
-    (hstep : Step q r u e (fields W U r) (velocityData W U r e F f) T τ s δ) (σ : ℝ) :
+    (hstep : Step q r u e (fields W U r) (velocityData W U r e F f) T τ s δ J) (σ : ℝ) :
     let p := Function.uncurry r
     residual q r (fields W U r) e (velocityData W U r e F f) σ s =
       error q κ e F f σ p (heatOperator σ (fun z => Real.log (p z))) (testGradient p) s := by
@@ -62,7 +62,7 @@ theorem Profile.residual_eq {T : LiouvilleTests (Cell d) E N d} {δ : ℝ}
   have hc (i : Fin N) : MemLp (vectorCorrection (torusVolume d) r P e i) 2 μ :=
     (hstep.actions.empirical i).sub (hstep.actions.mean i)
   have hA : Integrable A μ :=
-    (hstep.closure.test he hstep.particle hstep.actions.drift hc hV hstep.weak).2.1
+    (hstep.closure.test_add he hstep.particle hstep.actions.drift hc hV hstep.weak).2.1
   have hB : Integrable B μ := hstep.actions.external
   have hD : Integrable D μ := hstep.actions.convolution
   have hZ : Integrable Z μ :=

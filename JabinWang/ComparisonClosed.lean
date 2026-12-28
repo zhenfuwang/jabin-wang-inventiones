@@ -60,23 +60,20 @@ theorem Estimate.shifted (h : Estimate ρ q w e r v κ f T σ τ c) (hτ : 0 < �
   have hi := mul_nonneg (sub_nonneg.mpr hβ) (fisherIntegral_nonneg ρ w e r s)
   exact le_trans (le_add_of_nonneg_right hd) ((le_add_of_nonneg_right hi).trans hb)
 
-theorem conclusions (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
-    (e : OrthonormalBasis (Fin d) ℝ E)
-    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) (hF : BoundedDivergence F f e)
-    (h0 : absoluteKL (Measure.pi fun _ => torusVolume d) (ρ 0) ≠ ∞)
-    (h : EndpointSolution ρ q w e F f κ τ T)
-    (hc : 0 < c) (hr : W1Reference r T c B C) (heq : CompactFluxEquation κ F r e σ T)
-    (hv : ReferenceVersion r v T c) :
+/-- The all-time conclusions depend on the estimates and the two
+balance laws. No extra regularity of the drift is used here. -/
+theorem Estimate.conclusions {A D L : ℝ → ℝ} (hu : Estimate ρ q w e r v κ f T σ τ c)
+    (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
+    (hρ : ProbabilityData ρ T) (h0 : absoluteKL (Measure.pi fun _ => torusVolume d) (ρ 0) ≠ ∞)
+    (hversion : ParticleVersion ρ q T) (hq : ClosedTraces ρ q (fun _ _ => 1) T D)
+    (hc : 0 < c) (hr : W1Reference r T c B C) (hv : ReferenceVersion r v T c)
+    (ha₀ : DissipativeBalance (fun s => logPairing (Measure.pi fun _ => torusVolume d) (q s) (q s))
+      (entropyDefect q w f κ τ) A T)
+    (hb : IntegralBalance (referencePairing q v) L T) :
     Conclusions ρ q w e r v κ f T σ τ c := by
-  have hu := estimate hN hT hτ e hk hd hF h0 h hc hr heq hv
-  obtain ⟨p, hp, hpde⟩ := SingularFlow.select hr hT e.orthonormal hF hk heq
-  have hg := mul_nonneg (Nat.cast_nonneg (α := ℝ) d) hr.gradient_nonneg
-  have hb := log_balance hN hT hτ e hk hd hF h0 h hp hg hc hpde hv
   have ha := hb.ac hT.le
   have hcont := ha.continuousOn
   rw [uIcc_of_le hT.le] at hcont
-  obtain ⟨_, hq⟩ := h.traces
-  have hρ := (h.solution.toCompactEntropySolution.congr h.version.symm).toProbabilityData
   have ht := hu.shifted hτ hq hv.toTraceReference hcont
   have hquad := quadraticEstimate_of_traces hN hT.le hv hρ (fun _ => ht τ hτ le_rfl)
   refine ⟨hu, ha, hquad, ht, fun hσ => ?_⟩
@@ -95,11 +92,11 @@ theorem conclusions (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
     exact ⟨uniformEstimate_of_bound hv hT hN hσ hc hρ (intrinsic hr) hkl, hkl⟩
   have hclosed : ClosedComparison ρ q r v κ f T σ τ c :=
     ⟨hest, ha, fun _ hs _ hcl => hcl.referencePairing_eq hs hv.toTraceReference
-      h.version hq.nonneg hq.mass hcont, hpaper, ht⟩
-  refine hclosed.with_initial hN hT h.version hv hq ?_
+      hversion hq.nonneg hq.mass hcont, hpaper, ht⟩
+  refine hclosed.with_initial hN hT hversion hv hq ?_
   have hrel : DissipativeBalance (fun s => N * particleEntropy (torusVolume d) (q s) (v s))
       (entropyDefect q w f κ τ) _ T :=
-    (h.absolute_balance hN hT hτ e hk hd hF h0).subtract hb (by
+    ha₀.subtract hb (by
       intro s hs
       unfold particleEntropy
       rw [normalizedRelativeEntropy_split (hq.reference_endpoint hv.toTraceReference hs),
@@ -107,6 +104,23 @@ theorem conclusions (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
       rfl)
   simpa only [mul_div_cancel_left₀ _ (Nat.cast_pos.mpr hN : (0 : ℝ) < N).ne'] using
     (hrel.continuous_initial hT.le).div_const (N : ℝ)
+
+theorem conclusions (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) (hF : BoundedDivergence F f e)
+    (h0 : absoluteKL (Measure.pi fun _ => torusVolume d) (ρ 0) ≠ ∞)
+    (h : EndpointSolution ρ q w e F f κ τ T)
+    (hc : 0 < c) (hr : W1Reference r T c B C) (heq : CompactFluxEquation κ F r e σ T)
+    (hv : ReferenceVersion r v T c) :
+    Conclusions ρ q w e r v κ f T σ τ c := by
+  have hu := estimate hN hT hτ e hk hd hF h0 h hc hr heq hv
+  obtain ⟨p, hp, hpde⟩ := SingularFlow.select hr hT e.orthonormal hF hk heq
+  have hg := mul_nonneg (Nat.cast_nonneg (α := ℝ) d) hr.gradient_nonneg
+  have hb := log_balance hN hT hτ e hk hd hF h0 h hp hg hc hpde hv
+  obtain ⟨_,hq⟩ := h.traces
+  exact hu.conclusions hN hT hτ
+    (h.solution.toCompactEntropySolution.congr h.version.symm).toProbabilityData h0 h.version hq
+    hc hr hv (h.absolute_balance hN hT hτ e hk hd hF h0) hb
 
 end RoughReference
 

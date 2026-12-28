@@ -65,7 +65,7 @@ theorem selected_balance (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
   intro t ht
   have hu' := Path.of_endpoint hN ht hτ e hk hd hF h0 h
   have hx := hu'.balance (hu'.signed_rule hk hd hC σ c B C) hv hc hC hp.mass ht.2 hw hb hg hC
-  simpa only [Signed, error, prescribed, sub_self, zero_div, add_zero] using hx
+  simpa only [Signed, SignedPrimitive, prescribed, sub_self, zero_div, add_zero] using hx
 
 theorem balance (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
     (e : OrthonormalBasis (Fin d) ℝ E)

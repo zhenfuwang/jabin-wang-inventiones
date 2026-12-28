@@ -32,7 +32,7 @@ def ComparisonAt (q : ℝ → (Fin N → Cell d) → ℝ) (A : ℝ → ℝ) (r :
 variable {δ J L : ℝ} {T : LiouvilleTests (Cell d) E N d}
 
 set_option maxHeartbeats 800000 in
-theorem Step.comparison (h : Step q r u e P R T τ s δ)
+theorem Step.comparison {Z : ℝ} (h : Step q r u e P R T τ s δ Z)
     (hN : 0 < N) (hJ : 0 ≤ J) (hs : 0 ≤ s) (he : Orthonormal ℝ e)
     (hK : 0 ≤ K) (hm : Measurable (Function.uncurry q)) (hp : ∀ a x, 0 ≤ q a x)
     (hn : ∀ a ∈ Icc 0 s, (∫ x, q a x ∂Measure.pi fun _ => torusVolume d) = 1)
@@ -51,7 +51,7 @@ theorem Step.comparison (h : Step q r u e P R T τ s δ)
     (hred : ∀ᵐ a ∂volume.restrict (Icc 0 s), SpatialEstimate (torusVolume d) q r u e P β K J a)
     (hξ : Damping σ τ ξ η) :
     ComparisonAt q (entropyCeiling q w f κ τ) r u (referenceScore e r P)
-      ξ η β L (J * (K + K ^ 2)) (residual q r P e R σ s) s := by
+      ξ η β L (J * (K + K ^ 2)) (residual q r P e R σ s + Z) s := by
   let m := Measure.pi (fun _ : Fin N => torusVolume d)
   let b := referenceScore (N := N) e r P
   let C := curve q (entropyCeiling q w f κ τ) r
@@ -78,7 +78,7 @@ theorem Step.comparison (h : Step q r u e P R T τ s δ)
   rw [intervalIntegral.integral_sub hI (hf.const_mul β), intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul, ← heq] at hbound
   change C s + (ξ - β) * relativeInformation m q u b s +
-    residual q r P e R σ s / N ≤ C 0 + η * L ^ 2 * s +
+    (residual q r P e R σ s + Z) / N ≤ C 0 + η * L ^ 2 * s +
     A * ∫ a in (0 : ℝ)..s, (C a + 1 / N)
   have h0 : C 0 = particleEntropy (torusVolume d) (q 0) (r 0) := by
     rw [show C 0 = _ from curve_eq (hend 0 hs0) w f κ τ, hz, zero_div, add_zero]

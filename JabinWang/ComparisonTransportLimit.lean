@@ -73,7 +73,7 @@ theorem prescribed_limit (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
     ((hv.norm.pow 2).const_mul σ)
 
 theorem prescribed_integral (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
-    (hpath : Path q w e F f κ W U τ t) (σ : ℝ) :
+    (hpath : Slab q w e F f κ W U τ t) (σ : ℝ) :
     ∀ᵐ s ∂volume.restrict (Icc 0 t), Tendsto
       (fun n => integrated q (prescribed κ e F f σ (vₙ n) (gₙ n)) s)
       atTop (𝓝 (integrated q (prescribed κ e F f σ p g) s)) := by

@@ -65,6 +65,7 @@ theorem steps (h : Profile r c G) (ht : 0 < t)
       (particleLaw m q s) A
       (fun i => ((time_test h.log_test).top H i).integrable le_top)
       (fun i => integrable_inner_of_top (hi i) (h.log_test.vector_top H e i))
+    simp only [add_zero]
     exact (hs.1 _ ⟨0, rfl⟩).trans (congrArg (· - _) ha.symm)
   · rintro _ ⟨n, k, rfl⟩
     exact hs.2 (A.lift N) ⟨0, rfl⟩

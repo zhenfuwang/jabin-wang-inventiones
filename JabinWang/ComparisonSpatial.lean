@@ -1,5 +1,5 @@
 import JabinWang.ComparisonProfile
-import JabinWang.ComparisonInequality
+import JabinWang.ComparisonSlab
 
 /-!
 # A spatial reduction uniform over smooth comparison profiles
@@ -44,14 +44,15 @@ private theorem power (h : Profile r c G) (W U) (a) :
   exact congrArg (· ^ 2) (Finset.sum_congr rfl fun k _ => congrArg abs ((hh k).2 b x))
 
 theorem spatial_data (h : Profile r c G) (he : Orthonormal ℝ e) (hk : KernelSplit κ W U K)
-    (hsol : UncenteredEntropySolution q w e F f W U τ t) :
+    (hsol : ParticleTestingData q w e F t) :
     ∀ᵐ a ∂volume.restrict (Icc 0 t), Slice (fields W U r a) (r a) c G ∧
       PairMatrix (fields W U r a) K ∧ ScoredLaw (particleSlice q a) (densityScore q w) e := by
   let P := fields W U r
   obtain ⟨M, _, hs⟩ := h.slab W U t
   have hb := hk.bounds hs (fun _ => rfl) (fun _ => rfl)
   have hscore := scored_slices hsol.measurable hsol.nonneg hsol.mass
-    (hsol.fisherGradient he) hsol.gradient
+    (fisherGradient_of_joint hsol.measurable hsol.nonneg hsol.mass he hsol.fisher
+      hsol.gradient) hsol.gradient
   filter_upwards [hs.spatial, hb.column, hscore]
     with a ha hcol hsc
   have hmat : PairMatrix (P a) K := by
@@ -66,7 +67,7 @@ theorem spatial_data (h : Profile r c G) (he : Orthonormal ℝ e) (hk : KernelSp
 constant. In particular it can diverge along a smoothing sequence. -/
 theorem reduction (h : Profile r c G) (hN : 0 < N) (hβ : 0 < β)
     (he : Orthonormal ℝ e) (hk : KernelSplit κ W U K) (hK : 0 ≤ K)
-    (hsol : UncenteredEntropySolution q w e F f W U τ t) :
+    (hsol : ParticleTestingData q w e F t) :
     ∀ᵐ a ∂volume.restrict (Icc 0 t), SpatialEstimate (torusVolume d) q r (densityScore q w)
       e (fields W U r) β K (cost d β (G / c)) a := by
   filter_upwards [h.spatial_data he hk hsol, ae_restrict_mem measurableSet_Icc]

@@ -1,4 +1,5 @@
 import JabinWang.WeakScoreIdentity
+import JabinWang.ComparisonLogTerm
 
 /-!
 # The signed error of a comparison density in the entropy identity
@@ -31,24 +32,25 @@ noncomputable def residual (ρ : ℝ → (Fin N → Cell d) → ℝ) (r : ℝ �
     σ * ∫ z, liftRatio N r R.lap z ∂μ
 
 /-- Data from the particle equation and its weak gradient, before
-imposing any evolution on the comparison density. -/
+imposing any evolution on the comparison density. The scalar J is an
+additional velocity action on the logarithmic test family. -/
 structure Step (ρ : ℝ → (Fin N → Cell d) → ℝ) (r : ℝ → Cell d → ℝ)
     (u : Fin N → ℝ × (Fin N → Cell d) → E) (e : Fin d → E)
     (P : ℝ → InteractionFields (Cell d) d) (R : ReferenceEquation (Cell d) E)
-    (T : LiouvilleTests (Cell d) E N d) (τ s δ : ℝ) : Prop where
+    (T : LiouvilleTests (Cell d) E N d) (τ s δ : ℝ) (J : ℝ := 0) : Prop where
   particle : ∀ i, MemLp (u i) 2 (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)
   actions : KernelActions (torusVolume d) ρ r u e P (materialEquation P e R) s δ
   trace : ∀ᵐ z ∂particleLaw (Measure.pi fun _ => torusVolume d) ρ s, ∀ i : Fin N,
     R.lap z.1 (z.2 i) = ∑ j : Fin d, (P z.1).hess (finProdFinEquiv (j, j)) (z.2 i)
   weak : WeakTesting (Measure.pi fun _ => torusVolume d) ρ u τ s T.admissible
-    (liouvilleDrift (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)
-      (torusVolume d) r P e u (materialEquation P e R) T)
+    (fun S => liouvilleDrift (particleLaw (Measure.pi fun _ => torusVolume d) ρ s)
+      (torusVolume d) r P e u (materialEquation P e R) T S + J)
   closure : LogTestClosure (torusVolume d) ρ r P e (materialEquation P e R) T s
   gradient : WeakGradientTesting (particleLaw (Measure.pi fun _ => torusVolume d) ρ s) u T
 
-variable {T : LiouvilleTests (Cell d) E N d} {δ : ℝ}
+variable {T : LiouvilleTests (Cell d) E N d} {δ J : ℝ}
 
-theorem Step.matrix (h : Step ρ r u e P R T τ s δ) (hK : 0 ≤ K)
+theorem Step.matrix (h : Step ρ r u e P R T τ s δ J) (hK : 0 ≤ K)
     (hr : ∀ a ∈ Icc 0 s, (∀ x, 0 < r a x) ∧ Measurable (r a) ∧ (∫ x, r a x ∂torusVolume d) = 1)
     (hP : ∀ a ∈ Icc 0 s, (P a).FirstOrderBounds K G) (i : Fin N) (k : Fin (d*d)) :
     MemLp (matrixFluctuation (torusVolume d) r P i k) ∞
@@ -64,7 +66,7 @@ theorem Step.matrix (h : Step ρ r u e P R T τ s δ) (hK : 0 ≤ K)
 set_option maxHeartbeats 650000 in
 /-- Both the entropy defect and the reference equation error enter
 with coefficient one before normalization. -/
-theorem Step.identity (h : Step ρ r u e P R T τ s δ)
+theorem Step.identity (h : Step ρ r u e P R T τ s δ J)
     (hs : 0 ≤ s) (he : Orthonormal ℝ e) (hK : 0 ≤ K)
     (hm : Measurable (Function.uncurry ρ)) (hp : ∀ a x, 0 ≤ ρ a x)
     (hr : ∀ a ∈ Icc 0 s, (∀ x, 0 < r a x) ∧ Measurable (r a) ∧ (∫ x, r a x ∂torusVolume d) = 1)
@@ -81,13 +83,13 @@ theorem Step.identity (h : Step ρ r u e P R T τ s δ)
     let H := fun a => particleEntropy (torusVolume d) (ρ a) (r a)
     let I := reducedInteraction (torusVolume d) ρ r u e P
     (∀ i, MemLp (b i) 2 μ) ∧ IntervalIntegrable I volume 0 s ∧
-      H s + (D + residual ρ r P e R σ s) / N =
+      H s + (D + (residual ρ r P e R σ s + J)) / N =
         H 0 + (∫ a in (0 : ℝ)..s, I a) + scoreDiffusion μ u b σ τ / N := by
   intro μ b H I
   have hV := h.matrix hK hr hP
   have hc (i : Fin N) : MemLp (vectorCorrection (torusVolume d) r P e i) 2 μ :=
     (h.actions.empirical i).sub (h.actions.mean i)
-  obtain ⟨htest, _, hb, hH⟩ := h.closure.test he h.particle h.actions.drift hc hV h.weak
+  obtain ⟨htest, _, hb, hH⟩ := h.closure.test_add he h.particle h.actions.drift hc hV h.weak
   obtain ⟨_, hparts⟩ := h.closure.laplacian h.particle h.gradient h.trace
   obtain ⟨hi, hint⟩ := integrated_interaction hs he hm hp hr h.particle hb
     h.actions.empirical h.actions.mean hV hH h.actions.empirical_div h.actions.mean_div

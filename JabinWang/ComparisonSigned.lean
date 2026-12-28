@@ -31,17 +31,25 @@ open FirstOrder
 
 variable {μ : Measure (State N d)}
 
+def SignedPrimitive (q : ℝ → (Fin N → Cell d) → ℝ) (w : Fin N → State N d → E) (e : Fin d → E)
+    (F : Cell d → E) (f : Cell d → ℝ) (κ : KernelDistribution d)
+    (W : Fin d → Fin d → Cell d → ℝ) (U : Fin d → Cell d → ℝ)
+    (σ τ t : ℝ) (p : ℝ × Cell d → ℝ) (g : ℝ → Fin d → Cell d → ℝ)
+    (b : ℝ → ℝ) : Prop :=
+  let H := curve q (entropyCeiling q w f κ τ) (Function.curry p)
+  ∀ᵐ s ∂volume.restrict (Icc 0 t), H s - H 0 + (b s -
+      integrated q (prescribed κ e F f σ p g) s) / N =
+    production W U p g (densityScore q w) e σ τ (particleLaw (jointVolume N d) q s)
+
 def Signed (q : ℝ → (Fin N → Cell d) → ℝ) (w : Fin N → State N d → E) (e : Fin d → E)
     (F : Cell d → E) (f : Cell d → ℝ) (κ : KernelDistribution d)
     (W : Fin d → Fin d → Cell d → ℝ) (U : Fin d → Cell d → ℝ)
     (σ τ t : ℝ) (p : ℝ × Cell d → ℝ) (g : ℝ → Fin d → Cell d → ℝ)
     (b : ℝ × Cell d → ℝ) : Prop :=
-  let H := curve q (entropyCeiling q w f κ τ) (Function.curry p)
-  ∀ᵐ s ∂volume.restrict (Icc 0 t), H s - H 0 + error q κ e F f σ p b g s / N =
-    production W U p g (densityScore q w) e σ τ (particleLaw (jointVolume N d) q s)
+  SignedPrimitive q w e F f κ W U σ τ t p g (integrated q b)
 
 theorem Approximation.production_limit (h : Approximation vₙ gₙ p g c B C t)
-    (hpath : Path q w e F f κ W U τ t) (hs : s ∈ Icc 0 t) (σ : ℝ) :
+    (hpath : Slab q w e F f κ W U τ t) (hs : s ∈ Icc 0 t) (σ : ℝ) :
     let μ := particleLaw (jointVolume N d) q s
     let u := densityScore q w
     Tendsto (fun n => production W U (vₙ n) (gₙ n) u e σ τ μ) atTop
@@ -50,6 +58,24 @@ theorem Approximation.production_limit (h : Approximation vₙ gₙ p g c B C t)
   exact (h.transposed_limit hpath.split hpath.probability hs hu e).2.add
     ((diffusion_limit h.scores hpath.basis hpath.probability hs hu σ τ).div_const _)
 
+theorem Approximation.signed_primitive {Y : ℝ → ℝ} (h : Approximation vₙ gₙ p g c B C t)
+    (hpath : Slab q w e F f κ W U τ t)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) {bₙ : ℕ → ℝ → ℝ}
+    (hu : ∀ n, SignedPrimitive q w e F f κ W U σ τ t (vₙ n) (gₙ n) (bₙ n))
+    (hb : ∀ᵐ s ∂volume.restrict (Icc 0 t), Tendsto (fun n => bₙ n s)
+      atTop (𝓝 (Y s))) :
+    SignedPrimitive q w e F f κ W U σ τ t p g Y := by
+  let A := entropyCeiling q w f κ τ
+  have hi := h.curve_limit hpath (left_mem_Icc.mpr hpath.positive.le) A
+  have hl := h.prescribed_integral hk hd hpath σ
+  unfold SignedPrimitive at hu ⊢
+  filter_upwards [ae_all_iff.mpr hu, hb, hl, ae_restrict_mem measurableSet_Icc]
+    with s hs hheat hsrc hst
+  have hh := h.curve_limit hpath hst A
+  exact tendsto_nhds_unique_of_eventuallyEq
+    ((hh.sub hi).add ((hheat.sub hsrc).div_const (N : ℝ)))
+    (h.production_limit hpath hst σ) (Eventually.of_forall hs)
+
 theorem Approximation.signed (h : Approximation vₙ gₙ p g c B C t)
     (hpath : Path q w e F f κ W U τ t)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) {bₙ : ℕ → ℝ × Cell d → ℝ}
@@ -57,16 +83,7 @@ theorem Approximation.signed (h : Approximation vₙ gₙ p g c B C t)
     (hb : ∀ᵐ s ∂volume.restrict (Icc 0 t), Tendsto (fun n => integrated q (bₙ n) s)
       atTop (𝓝 (integrated q b s))) :
     Signed q w e F f κ W U σ τ t p g b := by
-  let A := entropyCeiling q w f κ τ
-  have hi := h.curve_limit hpath (left_mem_Icc.mpr hpath.positive.le) A
-  have hl := h.prescribed_integral hk hd hpath σ
-  unfold Signed at hu ⊢
-  filter_upwards [ae_all_iff.mpr hu, hb, hl, ae_restrict_mem measurableSet_Icc]
-    with s hs hheat hsrc hst
-  have hh := h.curve_limit hpath hst A
-  exact tendsto_nhds_unique_of_eventuallyEq
-    ((hh.sub hi).add ((hheat.sub hsrc).div_const (N : ℝ)))
-    (h.production_limit hpath hst σ) (Eventually.of_forall hs)
+  exact h.signed_primitive hpath.toSlab hk hd (bₙ := fun n => integrated q (bₙ n)) hu hb
 
 end RoughReference
 

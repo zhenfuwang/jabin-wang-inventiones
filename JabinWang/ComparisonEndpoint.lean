@@ -66,6 +66,34 @@ theorem terminal (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
     ht.continuousOn_ceiling hT.le e.orthonormal (kernelSplit_chosen hk hd) hF hf τ,
     (h.absolute_balance hN hT hτ e hk hd hF h0).defect⟩
 
+/-- A bound on each shorter slab reaches every terminal cluster,
+without requiring a global velocity current. -/
+theorem Terminal.endpoint_of_local {Y : ℝ → ℝ} (hu : Terminal q w f κ τ T)
+    (hT : 0 < T) (he : Orthonormal ℝ e) (hq : ClosedTraces ρ q (fun _ _ => 1) T Y)
+    (hp : SelectedDensity r p T c B C) (hc : 0 < c) (hC : 0 ≤ C)
+    (hl : let H := curve q (entropyCeiling q w f κ τ) (Function.curry p)
+          ∀ t ∈ Ioo 0 T, ∀ s ∈ Icc 0 t, H s + retained q w e p (spatialGradient p) ξ θ s ≤
+            shiftedUpper N (H 0) (quadraticGrowth κ θ c G) (η * (d * (G/c)) ^ 2) s) :
+    let H := curve q (entropyCeiling q w f κ τ) (Function.curry p)
+    ∀ s ∈ Icc 0 T, H s + retained q w e p (spatialGradient p) ξ θ s ≤
+      shiftedUpper N (H 0) (quadraticGrowth κ θ c G) (η * (d * (G/c)) ^ 2) s := by
+  intro H
+  let D := retained q w e p (spatialGradient p) ξ θ
+  let A := shiftedUpper N (H 0) (quadraticGrowth κ θ c G) (η * (d * (G/c)) ^ 2)
+  have hv := hp.regular hC
+  have hi (s) (hs : s ∈ Ico 0 T) : H s ≤ A s - D s := by
+    obtain ⟨t,hst,ht⟩ := exists_between hs.2
+    exact le_sub_iff_add_le.mpr (hl t ⟨hs.1.trans_lt hst,ht⟩ s ⟨hs.1,hst.le⟩)
+  have hD : ContinuousOn D (Icc 0 T) := retained_continuous hv hc he hT.le
+    hu.probability hq.nonneg hu.score ξ θ
+  have hA : ContinuousOn A (Icc 0 T) := by unfold A shiftedUpper; fun_prop
+  intro s hs
+  apply le_sub_iff_add_le.mp
+  rcases hs.2.eq_or_lt with hst | hst
+  · subst s
+    exact curve_terminal hq hT.le hu.ceiling (hp.reference hc).toTraceReference (hA.sub hD) hi
+  exact hi s ⟨hs.1, hst⟩
+
 theorem endpoint (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
     (e : OrthonormalBasis (Fin d) ℝ E)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ)) (hF : BoundedDivergence F f e)
@@ -78,31 +106,17 @@ theorem endpoint (hN : 0 < N) (hT : 0 < T) (hτ : 0 < τ)
     let H := curve q (entropyCeiling q w f κ τ) (Function.curry p)
     ∀ s ∈ Icc 0 T, H s + retained q w e p (spatialGradient p) ξ θ s ≤
       shiftedUpper N (H 0) (quadraticGrowth κ θ c G) (η * (d * (G/c)) ^ 2) s := by
-  intro H
-  let D := retained q w e p (spatialGradient p) ξ θ
-  let A := shiftedUpper N (H 0) (quadraticGrowth κ θ c G) (η * (d * (G/c)) ^ 2)
   have hu := terminal hN hT hτ e hk hd hF h0 h
   have hv := hp.regular hC
   obtain ⟨_, hb⟩ := control e hv hC hF hk hd
   have hw := heat_balance hv hC e.orthonormal hF hk hd hb.locally_integrable hT
     (selected_interior hp hC hT.le heq)
-  have hi (s) (hs : s ∈ Ico 0 T) : H s ≤ A s - D s := by
-    obtain ⟨t, hst, ht⟩ := exists_between hs.2
-    have ht' : t ∈ Ioo 0 T := ⟨hs.1.trans_lt hst, ht⟩
-    have hpath := Path.of_endpoint hN ht' hτ e hk hd hF h0 h
-    have href := ((selected_prefix hp ht.le).reference hc).toTraceReference
-    exact le_sub_iff_add_le.mpr (hpath.estimate hk hd hv hc hC hp.mass href ht hw hb
-      hg hG hθ hξ hle s ⟨hs.1, hst.le⟩)
   obtain ⟨_, hq⟩ := h.traces
-  have hD : ContinuousOn D (Icc 0 T) := retained_continuous hv hc e.orthonormal hT.le
-    hu.probability hq.nonneg hu.score ξ θ
-  have hA : ContinuousOn A (Icc 0 T) := by unfold A shiftedUpper; fun_prop
-  intro s hs
-  apply le_sub_iff_add_le.mp
-  rcases hs.2.eq_or_lt with hst | hst
-  · subst s
-    exact curve_terminal hq hT.le hu.ceiling (hp.reference hc).toTraceReference (hA.sub hD) hi
-  exact hi s ⟨hs.1, hst⟩
+  refine hu.endpoint_of_local hT e.orthonormal hq hp hc hC ?_
+  intro H t ht
+  have hpath := Path.of_endpoint hN ht hτ e hk hd hF h0 h
+  have href := ((selected_prefix hp ht.2.le).reference hc).toTraceReference
+  exact hpath.estimate hk hd hv hc hC hp.mass href ht.2 hw hb hg hG hθ hξ hle
 
 end RoughReference
 

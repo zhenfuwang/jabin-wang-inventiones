@@ -28,7 +28,7 @@ variable {p a b : ℝ × Cell d → ℝ} {g : ℝ → Fin d → Cell d → ℝ}
 namespace Approximation
 
 variable (h : Approximation vₙ gₙ p g c B C t)
-  (hpath : Path q w e F f κ W U τ t)
+  (hpath : Slab q w e F f κ W U τ t)
 
 private theorem pairing {y : ℝ × Cell d → ℝ} (q : ℝ → (Fin N → Cell d) → ℝ)
     (hy : ∀ z, 0 < y z) :
@@ -46,7 +46,7 @@ theorem curve_limit (hs : s ∈ Icc 0 t) (A : ℝ → ℝ) :
   have hl := pairing q (y := p) fun z => h.positive.trans_le (h.limit.lower z)
   simp only [curve, hi, hl]
   exact (tendsto_const_nhds.sub (h.logs.observe (ρ := q) hs
-    (hpath.solution.mass s hs))).div_const _
+    (hpath.testing.mass s hs))).div_const _
 
 theorem integral (hs : s ∈ Icc 0 t)
     (hm : ∀ n a, (∫ x, vₙ n (a,x) ∂torusVolume d) = 1)
@@ -70,7 +70,7 @@ theorem integral (hs : s ∈ Icc 0 t)
   · intro n
     simp only [curve, hi, div_eq_mul_inv]
     exact ((hA.aestronglyMeasurable.sub
-      ((hl n).observation_measurable hpath.solution.measurable).aestronglyMeasurable).mul
+      ((hl n).observation_measurable hpath.testing.measurable).aestronglyMeasurable).mul
       aestronglyMeasurable_const).add aestronglyMeasurable_const
   · intro n
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with a has
@@ -78,8 +78,8 @@ theorem integral (hs : s ∈ Icc 0 t)
     refine (norm_add_le _ _).trans (add_le_add ?_ (le_of_eq (Real.norm_of_nonneg (by positivity))))
     rw [curve, hi, norm_div, Real.norm_of_nonneg (Nat.cast_nonneg N)]
     exact div_le_div_of_nonneg_right ((norm_sub_le _ _).trans (add_le_add le_rfl
-      ((hl n).observation_bound hat (ae_of_all _ (hpath.solution.nonneg a))
-        (hpath.solution.mass a hat)))) (Nat.cast_nonneg _)
+      ((hl n).observation_bound hat (ae_of_all _ (hpath.testing.nonneg a))
+        (hpath.testing.mass a hat)))) (Nat.cast_nonneg _)
   · filter_upwards [ae_restrict_mem measurableSet_Ioc] with a has
     exact (h.curve_limit hpath (hsub (Ioc_subset_Icc_self has)) A).add_const _
 

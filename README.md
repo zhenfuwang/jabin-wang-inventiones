@@ -1246,6 +1246,40 @@ law at $T$ in the two-interface example. Compact tests still hold, the
 altered endpoint fails the integrated equation, and the selected law
 recovers the uniform density even at $T$.
 
+#### Theorem 1 with a common distributional velocity
+
+[**`theorem1_skew`**](JabinWang/Theorem1Skew.lean) proves the entropy
+bound when both equations have the additional velocity
+$D_j=\sum_k\partial_k A_{jk}$ described above. The same file proves
+the result under one finite Sobolev exponent or only first-order
+regularity. The [reference](JabinWang/SkewUniform.lean) can be chosen
+before specifying the particle count, the particle law or its
+diffusivity. It satisfies the [moving test identity](JabinWang/SkewReferenceFull.lean)
+with unrestricted endpoint values.
+
+The [logarithmic test](JabinWang/SkewSteps.lean) against a smooth
+comparison profile $v$ contributes the scalar
+$$
+ Z(s)=\sum_i\int_0^s\int\nabla_i\rho_N\cdot
+       A(x_i)\nabla\log v(t,x_i)\,dX\,dt.
+$$
+The [signed identity](JabinWang/SkewComparison.lean) keeps $Z$ together
+with the tested heat operator until the reference approximation has
+converged. These terms cancel the prescribed primitive. In particular
+the entropy growth constant and viscosity error contain no norm of $A$.
+The [production law](JabinWang/SkewLaw.lean) holds through the terminal
+time. The [relative Fisher estimate](JabinWang/SkewEndpoint.lean)
+uses the original weak gradients and the intrinsic essential bound
+on the reference gradient.
+
+[**`Skew.Comparison.inequality`**](JabinWang/SkewResult.lean) gives the
+displayed bound for the input densities almost everywhere. With
+continuous traces the linear and quadratic estimates apply at every
+time. [**`theorem1_from_skew`**](JabinWang/Theorem1Skew.lean) recovers
+the original `Theorem1` statement at $A=0$. The
+[two-interface test](Checks/SkewEstimate.lean) uses a lacunary heat
+profile outside the second-order regularity class.
+
 #### Three norms for the weak gradients of growing marginals
 
 [Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires

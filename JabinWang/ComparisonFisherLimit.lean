@@ -79,7 +79,7 @@ theorem information_limit (hg : GradientLimit gₙ g C t) (he : Orthonormal ℝ 
   (energy_gap_limit hg he hp hs hu).div_const _
 
 theorem Approximation.information (h : Approximation vₙ gₙ p g c B C t)
-    (hpath : Path q w e F f κ W U τ t) (hs : s ∈ Icc 0 t) :
+    (hpath : Slab q w e F f κ W U τ t) (hs : s ∈ Icc 0 t) :
     Tendsto (fun n => relativeInformation (jointVolume N d) q (densityScore q w)
         (sample e (quotientGradient (vₙ n) (gₙ n))) s) atTop
       (𝓝 (relativeInformation (jointVolume N d) q (densityScore q w)
