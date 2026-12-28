@@ -1747,6 +1747,17 @@ probability density gives a solution, unique in the above sense, with
 exact dissipation. The [negative Sobolev and divergence hypotheses](JabinWang/PeriodicSmoothModel.lean)
 follow from the coefficients themselves.
 
+An explicit choice of tests works for [any list of distinct spatial
+coordinates](JabinWang/PeriodicCoordinates.lean), kept for each particle.
+Write $P$ for this projection and take all smooth periodic tests of the
+form $g(PX)$. [Lifting mollifiers from the smaller torus](JabinWang/PeriodicCoordinateResolution.lean)
+gives the required kernels. For this construction each smooth coefficient
+must depend only on the retained coordinates. The [comparison with the
+original system](JabinWang/PeriodicCoordinateModel.lean) only needs velocity
+agreement in the retained directions and the two divergence identities.
+The initial law can be any finite-entropy density $u(PX)$. It need not
+be uniform in the retained coordinates or factor over particle labels.
+
 #### Tangential perturbations of a particle law
 
 [`Proposition1Solution.add_solenoidal`](JabinWang/SolenoidalPerturbation.lean)
@@ -1851,6 +1862,27 @@ particle entropy nor the $k$-particle variation for fixed $k\ge 2$
 is $o(1/N)$. For $1\le k_N\le N$, convergence in variation is
 equivalent to $k_N/N\to0$ at any fixed positive time, in the
 closed-interval supremum, and in the essential supremum.
+
+[**`simultaneous_unique`**](Checks/RepulsionUnique.lean) identifies
+**every** solution of Definition 2 with this family, for the stated
+initial data and diffusion. Only the active coordinate of each particle
+is needed for the [weak equation and entropy recovery](Checks/RepulsionObserved.lean).
+Exchangeability, uniform one-site laws, and all the two-sided estimates
+follow for [every essential trace](Checks/RepulsionSharpTrace.lean) and
+simultaneously for all marginals at almost every time of the input law.
+For the [line and shear system](Checks/RepulsionSingularUnique.lean),
+the weak gradient is unique and (8) is an equality on every prefix for
+the selected law. The drift fails the square integrability test even
+when evaluated on the original space-time law.
+
+The [sequence results](Checks/RepulsionTransverseFamily.lean) allow
+the transverse perturbations and positive time horizons $T_N$ to vary
+with $N$. At trace times $t_N\in[0,T_N]$, the largest $k_N$-label
+variation tends to zero exactly when
+$(k_N/N)\min(t_N,1)^2\to0$. For the closed-interval supremum or the
+[essential supremum of the original laws](JabinWang/VersionErrors.lean)
+use $T_N$ in place of $t_N$. The fixed-time obstruction to $o(1/N)$
+also holds for these solutions.
 
 ### Wasserstein distance in Remark 5
 

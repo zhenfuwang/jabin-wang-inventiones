@@ -78,6 +78,7 @@ import Checks.Axioms.SolenoidalPerturbation
 import Checks.Axioms.RepulsionSingular
 import Checks.Axioms.PeriodicRigidity
 import Checks.Axioms.ResolvedParticle
+import Checks.Axioms.RepulsionUnique
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -232,6 +233,33 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.ParticleVersion.essential_error,
+    ``JabinWang.ParticleVersion.essential_kl,
+    ``JabinWang.interval_error_congr,
+    ``JabinWang.PeriodicFlow.project_measure,
+    ``JabinWang.PeriodicFlow.project_test,
+    ``JabinWang.PeriodicFlow.project_fill,
+    ``JabinWang.PeriodicFlow.fill_test,
+    ``JabinWang.PeriodicFlow.Retained.zero,
+    ``JabinWang.PeriodicFlow.resolving_retained,
+    ``JabinWang.PeriodicFlow.determines_retained,
+    ``JabinWang.PeriodicFlow.DependsOn.partial,
+    ``JabinWang.PeriodicFlow.DriftModel.coordinates,
+    ``JabinWang.PeriodicFlow.DriftModel.single,
+    ``JabinWang.Checks.Repulsion.Transverse.model,
+    ``JabinWang.Checks.Repulsion.Transverse.exact,
+    ``JabinWang.Checks.Repulsion.Transverse.identifies,
+    ``JabinWang.Checks.Repulsion.SharpEvolution.slice,
+    ``JabinWang.Checks.Repulsion.SharpEvolution.congr,
+    ``JabinWang.Checks.Repulsion.SharpEvolution.traces,
+    ``JabinWang.Checks.Repulsion.simultaneous_unique,
+    ``JabinWang.Checks.Repulsion.Transverse.all_solutions,
+    ``JabinWang.Checks.Repulsion.singular_well_posed,
+    ``JabinWang.Checks.Repulsion.TransverseFamily.smooth,
+    ``JabinWang.Checks.Repulsion.TransverseFamily.essential_iff,
+    ``JabinWang.Checks.Repulsion.TransverseFamily.trace_iff,
+    ``JabinWang.Checks.Repulsion.TransverseFamily.interval_iff,
+    ``JabinWang.Checks.Repulsion.TransverseFamily.not_little_o,
     ``JabinWang.tendsto_l1_integral_of_small_gaps,
     ``JabinWang.theorem1_resolved,
     ``JabinWang.PeriodicFlow.balance_at_cluster,

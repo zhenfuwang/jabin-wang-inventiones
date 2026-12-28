@@ -441,6 +441,10 @@ import JabinWang.PeriodicIdentification
 import JabinWang.PeriodicSmoothModel
 import JabinWang.PeriodicWellPosed
 import JabinWang.Theorem1Resolved
+import JabinWang.PeriodicCoordinates
+import JabinWang.PeriodicCoordinateResolution
+import JabinWang.PeriodicCoordinateModel
+import JabinWang.VersionErrors
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge
