@@ -90,6 +90,7 @@ import Checks.Axioms.ShearNonexistence
 import Checks.Axioms.ShearExistence
 import Checks.Axioms.ShearSpectrum
 import Checks.Axioms.ShearCriterion
+import Checks.Axioms.ShearChaos
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -244,6 +245,22 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.family_iff,
+    ``JabinWang.Shear.Family.laws,
+    ``JabinWang.Shear.Family.compare,
+    ``JabinWang.Shear.Family.first_order,
+    ``JabinWang.Shear.Family.corollary1,
+    ``JabinWang.Shear.Family.uniform,
+    ``JabinWang.Shear.uniform_interval,
+    ``JabinWang.Shear.Family.uniform_chaos,
+    ``JabinWang.Shear.Family.rate,
+    ``JabinWang.Shear.Family.sublinear,
+    ``JabinWang.Shear.tilted_KL,
+    ``JabinWang.Shear.tilted_family_iff,
+    ``JabinWang.Shear.tilted_chaos,
+    ``JabinWang.Checks.ShearBoundary.sqrt_sublinear,
+    ``JabinWang.Checks.ShearBoundary.sqrt_grows,
+    ``JabinWang.Checks.ShearBoundary.growing_example,
     ``JabinWang.Shear.speed_of_divergence,
     ``JabinWang.Shear.Truncations.projection,
     ``JabinWang.Shear.Truncations.cluster,

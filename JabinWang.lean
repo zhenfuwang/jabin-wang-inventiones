@@ -549,6 +549,10 @@ import JabinWang.ShearLongitudinal
 import JabinWang.ShearModulatedMarginal
 import JabinWang.ShearTilted
 import JabinWang.ShearTiltedThreshold
+import JabinWang.ShearFamily
+import JabinWang.ShearChaos
+import JabinWang.ShearFamilyRate
+import JabinWang.ShearTiltedChaos
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

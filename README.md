@@ -3285,6 +3285,30 @@ $K=\cos(2\pi x)e_0$ has [nonzero divergence](Checks/ShearCompressible.lean)
 and $a=5/2$. At $b=2$ the initial speed has infinite expectation but a
 solution exists. At $b=5/2$ there is no probability solution of (6).
 
+#### Common particle families for the shear criterion
+
+[**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs
+all the particle laws and gradients before choosing a reference
+density. They work for every comparison in Theorem 1, including the
+first-order variant. [Corollary 1](JabinWang/ShearChaos.lean) gives
+the uniform entropy and fixed marginal limits for converging viscosities
+and vanishing normalized initial relative entropy.
+
+For the uniform reference one can match the comparison diffusivity
+to each particle system. If $\inf_N\sigma_N>0$ and the initial
+**total** relative entropy is bounded independently of $N$,
+[**`Family.rate`**](JabinWang/ShearFamilyRate.lean) gives a common
+constant $D$ such that, uniformly in $s\in[0,T]$,
+$$
+H_N(s)\le D/N,\qquad
+\|\rho_{N,k}(s)-1\|_1\le\sqrt{2kD/N}.
+$$
+The second bound uses exchangeability. There is no viscosity
+convergence requirement. [The modulated power family](JabinWang/ShearTiltedChaos.lean)
+therefore has propagation of chaos for every $k_N=o(N)$ in its
+entire existence range. A [test with $\sigma_N=N$](Checks/ShearChaos.lean)
+takes $k_N=\lfloor\sqrt N\rfloor$ and the compressible kernel above.
+
 ### Definition 2 and exceptional times
 
 [`SingularEntropySolution`](JabinWang/SingularEntropySolution.lean) uses (8)
