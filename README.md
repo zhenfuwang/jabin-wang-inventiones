@@ -3818,6 +3818,48 @@ approaching the uniform product in total entropy and $L^1$.
 One choice works against every bounded measurable background and
 every interaction satisfying the transverse bound.
 
+#### An explicit criterion using only the initial data
+
+For $m\ge2$, define
+$$
+d(x,y)=\sum_{j=1}^m(1-\cos(2\pi(x_j-y_j))),\qquad R=1+2m,\qquad s=m/2-1.
+$$
+The [periodic kernel](JabinWang/GreenPairLimit.lean) is
+$$
+G_m(x,y)=
+\begin{cases}
++\infty & d(x,y)=0,\\
+\log R-\log d(x,y) & d(x,y)>0,\ m=2,\\
+(d(x,y)^{-s}-R^{-s})/s & d(x,y)>0,\ m>2.
+\end{cases}
+$$
+
+Let $\nu_i$ be the transverse marginal of label $i$ under the
+initial probability law. Under the assumptions of the
+[existence theorem](#existence-with-transverse-motion),
+[**`Shear.pair_criterion`**](JabinWang/ShearPairCost.lean)
+replaces the heat test by the following condition for every label.
+$$
+\int\!\!\int |g(x)|\,G_m(x,y)\,dx\,d\nu_i(y)<\infty .
+$$
+This has the same meaning for probability solutions when the
+[site bound](#probability-solutions-and-zero-diffusivity) holds.
+The [energy identity](JabinWang/GreenSingularIntegral.lean) uses
+extended nonnegative integrals, including at coincident points.
+
+The proof [bounds the mass of each regularized charge](JabinWang/GreenMassUpper.lean)
+using stationary volume. The two [normalized comparison estimates](JabinWang/GreenTwoSided.lean)
+pass to the limit on nonnegative tests. This gives a
+[comparison in both directions](JabinWang/GreenRepresentation.lean)
+between the occupation measure and the potential of the starting law
+times volume, up to constants and an additive multiple of volume.
+[Symmetry](JabinWang/GreenEnergyIntegral.lean) transfers the potential
+to the speed. Its [real representative](JabinWang/GreenSpeedPotential.lean)
+is integrable against volume. [Tests](Checks/GreenCost.lean) verify
+automatic finiteness in the plane, divergence at the critical bias in
+three transverse dimensions, and invariance under a change of the
+longitudinal dependence that preserves the transverse marginals.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs

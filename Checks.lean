@@ -104,6 +104,7 @@ import Checks.Axioms.GreenComparison
 import Checks.Axioms.TransverseMotion
 import Checks.Axioms.MixedShear
 import Checks.Axioms.StableShear
+import Checks.Axioms.GreenCost
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -258,6 +259,34 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.Green.pair_mono,
+    ``JabinWang.Shear.Green.mass_upper,
+    ``JabinWang.Shear.Green.energy_symm,
+    ``JabinWang.Shear.Green.energy_volume,
+    ``JabinWang.Shear.Green.profile_integrable,
+    ``JabinWang.Shear.Green.weighted_limit,
+    ``JabinWang.Shear.Green.source_comparison,
+    ``JabinWang.Shear.Green.representation,
+    ``JabinWang.Shear.Green.Transport.weighted_iff,
+    ``JabinWang.Shear.Green.Transport.energy_iff,
+    ``JabinWang.Shear.Green.Transport.cost_iff,
+    ``JabinWang.Shear.Green.singular_self,
+    ``JabinWang.Shear.Green.pair_limit,
+    ``JabinWang.Shear.Green.cost_formula,
+    ``JabinWang.Shear.Green.energy_formula,
+    ``JabinWang.Shear.site_integrable_iff,
+    ``JabinWang.Shear.admissible_energy_iff,
+    ``JabinWang.Shear.admissible_cost_iff,
+    ``JabinWang.Shear.cost_criterion,
+    ``JabinWang.Shear.cost_existence,
+    ``JabinWang.Shear.power_cost_iff,
+    ``JabinWang.Shear.finiteCost_iff,
+    ``JabinWang.Shear.pair_criterion,
+    ``JabinWang.Checks.ShearBoundary.planar_kernel,
+    ``JabinWang.Checks.ShearBoundary.planar_finite,
+    ``JabinWang.Checks.ShearBoundary.cost_threshold,
+    ``JabinWang.Checks.ShearBoundary.cost_diverges,
+    ``JabinWang.Checks.ShearBoundary.cost_unchanged,
     ``JabinWang.Shear.observed_absolute,
     ``JabinWang.Shear.absolute_budget,
     ``JabinWang.Shear.barrier_slope_bound,
