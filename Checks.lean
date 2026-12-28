@@ -89,6 +89,7 @@ import Checks.Axioms.MultiplierExistence
 import Checks.Axioms.ShearNonexistence
 import Checks.Axioms.ShearExistence
 import Checks.Axioms.ShearSpectrum
+import Checks.Axioms.ShearCriterion
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -243,6 +244,39 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.speed_of_divergence,
+    ``JabinWang.Shear.Truncations.projection,
+    ``JabinWang.Shear.Truncations.cluster,
+    ``JabinWang.Shear.advection_integral,
+    ``JabinWang.Shear.advection_limit,
+    ``JabinWang.Shear.Truncations.residual_limit,
+    ``JabinWang.Shear.Truncations.equation,
+    ``JabinWang.Shear.entropy_of_admissible,
+    ``JabinWang.Shear.solution_of_admissible,
+    ``JabinWang.Shear.Admissible.transfer,
+    ``JabinWang.Shear.unit_of_equation,
+    ``JabinWang.Shear.criterion,
+    ``JabinWang.Shear.admissible_of_moment,
+    ``JabinWang.Shear.admissible_moment_iff,
+    ``JabinWang.Shear.power_criterion,
+    ``JabinWang.Shear.profile_moment_iff,
+    ``JabinWang.Shear.modulated_finite,
+    ``JabinWang.Shear.labelled_cosine,
+    ``JabinWang.Shear.lifted_cosine,
+    ``JabinWang.Shear.modulated_not_lifted,
+    ``JabinWang.Shear.modulated_site,
+    ``JabinWang.Shear.tilted_finite,
+    ``JabinWang.Shear.tilted_site,
+    ``JabinWang.Shear.tilted_admissible,
+    ``JabinWang.Shear.tilted_speed,
+    ``JabinWang.Shear.initial_admissible,
+    ``JabinWang.Shear.tilted_threshold,
+    ``JabinWang.Checks.ShearBoundary.compression,
+    ``JabinWang.Checks.ShearBoundary.compressible,
+    ``JabinWang.Checks.ShearBoundary.admissible_kernel,
+    ``JabinWang.Checks.ShearBoundary.modulated_data,
+    ``JabinWang.Checks.ShearBoundary.modulated_thresholds,
+    ``JabinWang.Checks.ShearBoundary.modulated_example,
     ``JabinWang.Existence.Problem.approach,
     ``JabinWang.Existence.Balance.approach,
     ``JabinWang.Existence.Balance.restrict_mass,

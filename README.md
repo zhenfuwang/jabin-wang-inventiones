@@ -75,6 +75,11 @@ with these hypotheses and finite initial entropy,
 [`selection_of_absolute`](JabinWang/Proposition1Closed.lean) supplies
 a representative with the terminal weak equation and the same gradient.
 
+For parallel shear flows, a
+[necessary and sufficient condition on the initial marginals](#existence-with-arbitrary-longitudinal-dependence)
+covers external fields beyond the multiplier class, even with a
+compressible interaction and correlated initial data.
+
 [**`proposition1_exchangeable`**](JabinWang/Proposition1Symmetry.lean)
 constructs a symmetric solution for symmetric initial data. The
 [separation argument](JabinWang/ExistenceSymmetric.lean) averages the
@@ -3236,6 +3241,49 @@ coordinates and a divergence-free parallel interaction,
 also proves sufficiency using the transverse heat solution above.
 The [four-dimensional test](Checks/ShearExposure.lean) recovers
 $b<5/2$ directly for the heat integral.
+
+#### Existence with arbitrary longitudinal dependence
+
+[**`Shear.criterion`**](JabinWang/ShearEquivalence.lean) proves the
+equivalence below for any joint probability density of finite
+entropy. The particle count, viscosity and horizon are positive.
+The kernel is parallel, with $K,\operatorname{div}K\in\dot W^{-1,\infty}$.
+The external field has the form $F(x,y)=g(y)e_0$ with zero weak
+divergence. [The divergence tests](JabinWang/ShearSpeed.lean) already
+give the required measurability, periodicity and integrability of $g$.
+
+* $\int |g|\,d\nu_{i,1,1}<\infty$ for each label.
+* Equation (6) admits a probability solution with the given initial law.
+* Definition 2 admits an entropy solution with that initial law.
+* A [closed-interval solution](JabinWang/ShearGlobal.lean) realizes
+  Proposition 1 and Theorem 1, has integrable external current up to
+  the terminal time and retains exchangeability at every time for
+  exchangeable initial data. The same solution works for all regular
+  reference solutions in Theorem 1, including the uniform reference.
+
+The construction uses the speeds $g\mathbf{1}_{|g|<n}$.
+[All the approximating equations](JabinWang/ShearTruncations.lean)
+have the same entropy production and transverse occupation measures.
+[Weak compactness](JabinWang/ExistenceSystemLimit.lean) gives a limit
+with the entropy inequality. The [external current](JabinWang/ShearAdvection.lean)
+converges by the projected integral estimate. The
+[remaining residual](JabinWang/ShearResidual.lean) includes the
+singular interaction and is a fixed weakly continuous observable.
+This gives the [limiting equation](JabinWang/ShearEntropy.lean).
+The proof gives uniqueness of the transverse marginals almost everywhere
+in time. It leaves uniqueness of the full density open in this generality.
+
+For $2<a<m$ the [two-power criterion](JabinWang/ShearPowerCriterion.lean)
+above now applies to arbitrary joint data. A
+[longitudinal modulation](JabinWang/ShearModulatedMarginal.lean)
+multiplies the bias of the randomly selected particle by
+$1+\tfrac12\cos(2\pi x)$. Every label has longitudinal cosine moment
+$1/(4N)$, and all transverse marginals are unchanged. Thus the
+[sharp threshold](JabinWang/ShearTiltedThreshold.lean) is still
+$a+b<m+2$. In the [four-dimensional example](Checks/ShearGeneral.lean),
+$K=\cos(2\pi x)e_0$ has [nonzero divergence](Checks/ShearCompressible.lean)
+and $a=5/2$. At $b=2$ the initial speed has infinite expectation but a
+solution exists. At $b=5/2$ there is no probability solution of (6).
 
 ### Definition 2 and exceptional times
 
