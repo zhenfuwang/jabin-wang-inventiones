@@ -1649,6 +1649,51 @@ The [repulsive case](JabinWang/RepulsiveMarginals.lean) uses
 $r^2(V-1)$ in place of the divergence moment. Here the uniform
 one-site identity is a conclusion of the equation.
 
+#### Entropy production and uniqueness from a restricted family of tests
+
+[**`PeriodicFlow.Budget.rigidity`**](JabinWang/PeriodicRigidity.lean)
+compares two weak particle laws using only the tests seen by a common
+family of averaging kernels. This is an additional result for the
+models below. It does not assert uniqueness for every kernel in Theorem 1.
+
+Write $S(p)=\int p\log p$ for a probability density. For each particle
+coordinate $a$, let $C_a(t)$ bound the
+[dual Fisher information](JabinWang/PeriodicFisherDual.lean)
+$$
+-2\int p_t\,\partial_a g-\int p_t\,g^2\le C_a(t)
+$$
+for all smooth periodic $g$, almost everywhere in time. Define
+$$
+P(p,C)=S(p_T)+\sigma\int_0^T\sum_a C_a(t)\,dt
++\int_0^T\int p_t\,\mathrm{div}\,b\,dt.
+$$
+Here $b$ is a smooth periodic drift and $\sigma\ge0$. For every
+$\varepsilon>0$ take a smooth symmetric probability kernel $k$ such
+that $b$ varies by at most $\varepsilon$ in each component and
+$\mathrm{div}\,b$ by at most $\varepsilon$ on pairs with $k(x-y)>0$.
+Both laws must satisfy the weak equation with drift $b$ for
+$y\mapsto k(x-y)$ on each time prefix. The kernel may average entire
+coordinates. The [quantitative estimate](JabinWang/PeriodicRigidity.lean)
+is
+$$
+\|p_T-q_T\|_1^2\le 4(P(p,C)+P(q,D)).
+$$
+When (8) gives $P(p,C),P(q,D)\le0$, the terminal laws coincide and
+both inequalities are equalities.
+
+The [regularized entropy estimate](JabinWang/PeriodicBudget.lean) uses
+$k*p+\varepsilon^2$. The [flux error](JabinWang/PeriodicFluxControl.lean)
+is controlled by $\varepsilon$ times an integrable function independent
+of the kernel. Passing to zero recovers [all initial entropy tests
+resolved by the kernels](JabinWang/PeriodicReverseTest.lean).
+Applying this argument to the midpoint uses [linearity of the
+directional bounds](JabinWang/PeriodicMixture.lean) and the [quantitative
+entropy gap](JabinWang/PeriodicMidpoint.lean). With the full equation,
+[**`Budget.contraction`**](JabinWang/PeriodicEntropyContraction.lean)
+gives contraction of Jensen–Shannon divergence for arbitrary initial
+laws satisfying the entropy inequalities. This yields uniqueness with
+finite initial entropy, including densities outside $L^2$.
+
 #### Tangential perturbations of a particle law
 
 [`Proposition1Solution.add_solenoidal`](JabinWang/SolenoidalPerturbation.lean)

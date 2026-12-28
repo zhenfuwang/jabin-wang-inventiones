@@ -37,25 +37,41 @@ noncomputable def speed (φ : Config N d → ℝ) (ρ : ℝ → Config N d → �
     (b : Axis N d → Config N d → ℝ) (σ t : ℝ) :=
   forward σ (smoothed φ ρ t) (current φ (ρ t) b)
 
+/-- Only translates of one reflected test are needed. This permits
+averaging out coordinates carrying an additional singular drift. -/
+theorem path_of_balance (hb : ∀ a, JointPeriodicTest (b a))
+    (hp : ∀ s ∈ Icc 0 T, ∀ x, 0 ≤ ρ s x)
+    (hm : ∀ s ∈ Icc 0 T, (∫ x, ρ s x ∂base N d) = 1)
+    (hc : JointTraceContinuous ρ T) (hf : JointPeriodicTest φ)
+    (he : ∀ x, BalanceOn ρ b σ T (fun y => φ (x-y))) :
+    Path (smoothed φ ρ) (speed φ ρ b σ) T := by
+  have hi {s} (hs : s ∈ Icc 0 T) := integrable_of_integral_eq_one (hm s hs)
+  have hd (t) (ht : t ∈ Ioo 0 T) (x) :
+      HasDerivAt (fun s => smoothed φ ρ s x) (speed φ ρ b σ t x) t := by
+    unfold speed smoothed
+    rw [← generator_convolve hf (hi (Ioo_subset_Icc_self ht)) hb]
+    exact (he x).derivative hc hb (hf.reflect x) ht
+  have hu (s) (hs : s ∈ Icc 0 T) := convolve_test hf (hi hs)
+  refine ⟨hu,fun s hs => forward_test _ (hu _ hs) (current_test hf (hi hs) hb),
+    fun x => hc _ (hf.reflect x),hd,?_⟩
+  obtain ⟨A,hA⟩ := hf.2.2
+  obtain ⟨C,hC⟩ := generator_bound hb σ hf
+  refine ⟨max A C,fun s hs x => ⟨(convolve_bound (hp s hs) (hm s hs) hA x).trans
+    (le_max_left _ _),?_⟩⟩
+  unfold speed smoothed
+  rw [← generator_convolve hf (hi hs) hb, ← Real.norm_eq_abs]
+  refine (norm_integral_le_of_norm_le ((hi hs).mul_const C)
+    (ae_of_all _ fun y => ?_)).trans ?_
+  · rw [norm_mul,Real.norm_of_nonneg (hp s hs y),Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_left (hC x y) (hp s hs y)
+  rw [integral_mul_const,hm s hs,one_mul]
+  exact le_max_right _ _
+
 /-- The regularized law and its flux solve the spatially smooth equation
 on the interior of the full time interval. -/
 theorem Equation.path (h : Equation ρ b σ T) (hf : JointPeriodicTest φ) :
     Path (smoothed φ ρ) (speed φ ρ b σ) T := by
-  have hu (s) (hs : s ∈ Icc 0 T) := convolve_test hf (h.integrable hs)
-  refine ⟨hu,fun s hs => forward_test _ (hu _ hs) (current_test hf (h.integrable hs) h.smooth),
-    fun x => h.trace _ (hf.reflect x),fun _ hs => h.derivative_convolve hf hs,?_⟩
-  obtain ⟨A,hA⟩ := hf.2.2
-  obtain ⟨C,hC⟩ := generator_bound h.smooth σ hf
-  refine ⟨max A C,fun s hs x => ⟨(convolve_bound (h.nonneg s hs) (h.mass s hs) hA x).trans
-    (le_max_left _ _),?_⟩⟩
-  unfold speed smoothed
-  rw [← generator_convolve hf (h.integrable hs) h.smooth, ← Real.norm_eq_abs]
-  refine (norm_integral_le_of_norm_le ((h.integrable hs).mul_const C)
-    (ae_of_all _ fun y => ?_)).trans ?_
-  · rw [norm_mul,Real.norm_of_nonneg (h.nonneg s hs y),Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_left (hC x y) (h.nonneg s hs y)
-  rw [integral_mul_const,h.mass s hs,one_mul]
-  exact le_max_right _ _
+  exact path_of_balance h.smooth h.nonneg h.mass h.trace hf (fun x => h.balance _ (hf.reflect x))
 
 end PeriodicFlow
 

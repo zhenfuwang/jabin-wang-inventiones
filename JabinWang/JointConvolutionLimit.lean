@@ -17,26 +17,11 @@ namespace PeriodicFlow
 theorem swap_bump (hi : Integrable p (base N d)) (hv : Integrable φ (base N d)) (n : ℕ) :
     (∫ x, convolve (bump N d n) p x * φ x ∂base N d) =
       ∫ y, p y * convolve (bump N d n) φ y ∂base N d := by
-  have h := bump_test N d n
-  obtain ⟨C,hC⟩ := h.2.2
-  have hm : Measurable (fun z : Config N d × Config N d => bump N d n (z.1 - z.2)) :=
-    h.1.continuous.measurable.comp (measurable_fst.sub measurable_snd)
-  have ht : Integrable (fun z : Config N d × Config N d =>
-      p z.2 * bump N d n (z.1 - z.2) * φ z.1) ((base N d).prod (base N d)) := by
-    refine ((hv.mul_prod hi).bdd_mul hm.aestronglyMeasurable
-      ⟨C,fun _ => (Real.norm_eq_abs _).trans_le (hC _)⟩).congr (ae_of_all _ fun z => ?_)
-    dsimp only
-    ring
-  simp only [convolve, ← integral_mul_const, ← integral_const_mul]
-  refine (integral_integral_swap ht).trans (integral_congr_ae (ae_of_all _ fun y =>
-    integral_congr_ae (ae_of_all _ fun x => ?_)))
-  dsimp only
-  rw [← bump_even n (x-y), neg_sub]
-  ring
+  exact (bump_averaging N d n).adjoint hi hv
 
 theorem integral_bump (hi : Integrable p (base N d)) (n : ℕ) :
     (∫ x, convolve (bump N d n) p x ∂base N d) = ∫ x, p x ∂base N d := by
-  simpa only [convolve_one, mul_one] using swap_bump hi (integrable_const 1) n
+  exact (bump_averaging N d n).conserve hi
 
 theorem test_limit (hi : Integrable p (base N d)) (hf : JointPeriodicTest φ) :
     Tendsto (fun n => ∫ x, convolve (bump N d n) p x * φ x ∂base N d)

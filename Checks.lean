@@ -76,6 +76,7 @@ import Checks.Axioms.PeriodicMarginals
 import Checks.Axioms.RepulsionMatched
 import Checks.Axioms.SolenoidalPerturbation
 import Checks.Axioms.RepulsionSingular
+import Checks.Axioms.PeriodicRigidity
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -230,6 +231,25 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.PeriodicFlow.Averaging.adjoint,
+    ``JabinWang.PeriodicFlow.Averaging.entropy_upper,
+    ``JabinWang.PeriodicFlow.FisherBound.convolve,
+    ``JabinWang.PeriodicFlow.FisherBound.score_le,
+    ``JabinWang.PeriodicFlow.Path.entropy_balance,
+    ``JabinWang.PeriodicFlow.entropySlope_lower,
+    ``JabinWang.PeriodicFlow.Resolution.lower,
+    ``JabinWang.PeriodicFlow.Budget.regularized,
+    ``JabinWang.PeriodicFlow.Budget.reverse_test,
+    ``JabinWang.PeriodicFlow.Budget.reverse_zero,
+    ``JabinWang.PeriodicFlow.Budget.reverse,
+    ``JabinWang.PeriodicFlow.halfSum_entropy,
+    ``JabinWang.PeriodicFlow.Budget.average,
+    ``JabinWang.PeriodicFlow.Budget.average_production,
+    ``JabinWang.PeriodicFlow.Budget.distance,
+    ``JabinWang.PeriodicFlow.Budget.rigidity,
+    ``JabinWang.PeriodicFlow.Budget.equality,
+    ``JabinWang.PeriodicFlow.Budget.contraction,
+    ``JabinWang.PeriodicFlow.Budget.unique,
     ``JabinWang.Checks.Repulsion.flat_path,
     ``JabinWang.Checks.Repulsion.uniform_labels,
     ``JabinWang.Checks.Repulsion.Transverse.solution,

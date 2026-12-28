@@ -1,4 +1,4 @@
-import JabinWang.JointMollifier
+import JabinWang.PeriodicAveraging
 
 /-!
 # Uniform approximation of smooth tests and the drift commutator
@@ -48,18 +48,7 @@ theorem convolve_approx (hf : JointPeriodicTest φ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∀ x, |convolve (bump N d n) φ x - φ x| ≤ ε := by
   filter_upwards [close_of_bump hf hε] with n hn
   intro x
-  have hh := (bump_test N d n).reflect x
-  have hi := hh.integral
-  have he : (∫ y, φ x * bump N d n (x-y) ∂base N d) = φ x := by
-    rw [integral_const_mul, bump_mass, mul_one]
-  rw [convolve, ← he, ← integral_sub (hf.mul hh).integral (hi.const_mul _), ← Real.norm_eq_abs]
-  refine (norm_integral_le_of_norm_le (hi.const_mul ε) (ae_of_all _ fun y => ?_)).trans_eq
-    (by rw [integral_const_mul,bump_mass,mul_one])
-  dsimp only
-  rw [← sub_mul, norm_mul, Real.norm_of_nonneg (bump_nonneg _ _), Real.norm_eq_abs, abs_sub_comm]
-  by_cases hz : bump N d n (x-y) = 0
-  · rw [hz,mul_zero,mul_zero]
-  exact mul_le_mul_of_nonneg_right (hn x y hz) (bump_nonneg _ _)
+  exact (bump_averaging N d n).approx hf hn x
 
 /-- Positivity of the mollifier makes the flux commutator small relative
 to the smoothed density, without any bound on the unsmoothed density. -/
@@ -69,20 +58,7 @@ theorem flux_error (hf : JointPeriodicTest φ) {ε : ℝ} (hε : 0 < ε) :
         ε * convolve (bump N d n) p x := by
   filter_upwards [close_of_bump hf hε] with n hn
   intro p hi hp x
-  have hh := (bump_test N d n).reflect x
-  have hj := hh.weighted hi
-  have hk : Integrable (p * φ) (base N d) := hf.weighted hi
-  rw [convolve,convolve,← integral_const_mul,← integral_const_mul,
-    ← integral_sub (hh.weighted hk) (hj.const_mul _), ← Real.norm_eq_abs]
-  refine norm_integral_le_of_norm_le (hj.const_mul ε) (ae_of_all _ fun y => ?_)
-  dsimp only [Pi.mul_apply]
-  rw [show p y * φ y * bump N d n (x-y) - φ x * (p y * bump N d n (x-y)) =
-    (φ y - φ x) * (p y * bump N d n (x-y)) by ring]
-  have hm := mul_nonneg (hp y) (bump_nonneg n (x-y))
-  rw [norm_mul, Real.norm_of_nonneg hm, Real.norm_eq_abs, abs_sub_comm]
-  by_cases hz : bump N d n (x-y) = 0
-  · simp [hz]
-  exact mul_le_mul_of_nonneg_right (hn x y hz) hm
+  exact (bump_averaging N d n).flux hf hn hi hp x
 
 end PeriodicFlow
 
