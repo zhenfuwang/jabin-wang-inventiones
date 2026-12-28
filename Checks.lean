@@ -85,6 +85,7 @@ import Checks.Axioms.SingleCoordinate
 import Checks.Axioms.InitialShear
 import Checks.Axioms.Multiplier
 import Checks.Axioms.MultiplierExistence
+import Checks.Axioms.ShearNonexistence
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -239,6 +240,30 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.power_integrable,
+    ``JabinWang.Shear.finite,
+    ``JabinWang.Shear.divergence,
+    ``JabinWang.Shear.cutoff_integral,
+    ``JabinWang.Shear.lap_bound,
+    ``JabinWang.Shear.Parallel.no_action,
+    ``JabinWang.Shear.weak_heat,
+    ``JabinWang.Shear.heat_limit,
+    ``JabinWang.Shear.trace_condition,
+    ``JabinWang.Shear.initial_lower,
+    ``JabinWang.Shear.no_equation,
+    ``JabinWang.Shear.initial_finite,
+    ``JabinWang.Shear.initial_chaos,
+    ``JabinWang.Shear.power_field_mem,
+    ``JabinWang.Shear.NoFlow.no_entropy,
+    ``JabinWang.Shear.no_flow,
+    ``JabinWang.Shear.small_counterexample,
+    ``JabinWang.Shear.NoFlow.not_multiplier,
+    ``JabinWang.Shear.profile_not_multiplier,
+    ``JabinWang.Checks.ShearBoundary.rough,
+    ``JabinWang.Checks.ShearBoundary.obstruction,
+    ``JabinWang.Checks.ShearBoundary.chaos,
+    ``JabinWang.Checks.ShearBoundary.same_system,
+    ``JabinWang.Checks.ShearBoundary.free,
     ``JabinWang.CompactEntropySolution.selection_of_absolute,
     ``JabinWang.proposition1_exists_of_multiplier,
     ``JabinWang.proposition1_exchangeable_of_multiplier,

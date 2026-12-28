@@ -68,7 +68,9 @@ $$
 One can equivalently use the [componentwise test condition](#external-fields-that-act-on-densities-with-integrable-derivatives)
 in [`proposition1_of_multiplier`](JabinWang/Proposition1.lean).
 The current of every label is integrable up to $T$, even if its moment
-under the initial law is infinite. For any given solution of Definition 2
+under the initial law is infinite. A [counterexample](#why-bounded-divergence-alone-does-not-give-existence)
+shows that bounded divergence alone cannot ensure existence for every
+finite-entropy initial law. For any given solution of Definition 2
 with these hypotheses and finite initial entropy,
 [`selection_of_absolute`](JabinWang/Proposition1Closed.lean) supplies
 a representative with the terminal weak equation and the same gradient.
@@ -3088,6 +3090,49 @@ involves only bounded coefficients acting on $p,w$ on the finite
 time slab. This criterion concerns constructing the law and extending
 the current through the endpoint. Theorem 1 for a given Definition 2
 solution does not assume it.
+
+#### Why bounded divergence alone does not give existence
+
+The [nonexistence theorem](JabinWang/ShearNonexistence.lean) concerns
+the distinction between constructing a solution and estimating one.
+Write a position as $(x,y)\in\mathbb T\times\mathbb T^m$ with $m>2$,
+and let $R(y)$ denote the periodic sup distance to the center of the
+transverse cell. Up to values at the pole, take
+$$
+F(x,y)=t R(y)^{-a} e_0,\qquad
+p_N=\frac{1}{N}\sum_{i=1}^N\frac{R(y_i)^{-b}}{\int R^{-b}},
+\qquad t>0,\quad 2<a,b<m.
+$$
+The [field](JabinWang/ShearField.lean) has divergence zero. The
+[initial densities](JabinWang/ShearInitial.lean) are exchangeable,
+with uniformly bounded total entropy and $H_N(0)\le C/N$ relative
+to the constant reference. If $a+b\ge m+2$, **no probability density
+solves (6)** with these data and finite weak drift actions, even on
+an arbitrarily short positive interval. The interaction can be zero
+or any distribution acting only in the longitudinal direction.
+
+For the proof, a test at one label depending only on $y_i$ eliminates
+both drift terms, leaving a [transverse heat identity](JabinWang/ShearWeak.lean).
+Let $\chi_r$ be a [smooth periodic cutoff](JabinWang/ShearCutoff.lean)
+of mass $c_m r^m$ supported within distance $r/4$ of the pole. The
+weak equation gives a finite speed integral on a positive time prefix.
+This dominates the [rescaled heat operator](JabinWang/ShearHeatBound.lean)
+and forces the [necessary initial trace condition](JabinWang/ShearTrace.lean)
+$$
+r^{2-a}\int p_N\chi_r(y_i)\longrightarrow 0.
+$$
+The [lower bound](JabinWang/ShearObstruction.lean) stays positive even
+at equality. This argument requires no use of (8). For every
+$0<q<m/2$, [`small_counterexample`](JabinWang/ShearNonexistence.lean)
+chooses exponents on the critical line with $aq<m$, and scales the
+$L^q$ norm of the drift below any prescribed positive tolerance.
+
+In the [four-dimensional check](Checks/ShearBoundary.lean) both
+exponents equal $5/2$. With $K=0$ the constant reference solves (2),
+and the uniform particle law solves (6), satisfies (8) and realizes
+Theorem 1 for exactly this field. The obstruction concerns the changed
+initial law. It does not apply to weak formulations that replace the
+Lebesgue drift action in (6) by a renormalized pairing.
 
 ### Definition 2 and exceptional times
 
