@@ -49,6 +49,23 @@ the main results](Checks/Axioms). It audits the transitive axioms of all
 declarations in these modules, including private lemmas. Any dependency
 outside `propext`, `Classical.choice` and `Quot.sound` fails the test.
 
+### Full test results
+
+On 28 December 2026, **`lake test` passed** on commit
+[`bdf24c1`](https://github.com/zhenfuwang/jabin-wang-inventiones/commit/bdf24c1618c7726b3b6ea74889520cf10d3485d4).
+The run used Lean 4.24.0 with `LEAN_NUM_THREADS=4` and reused valid Lake
+cache entries. It covered the library, the checks and all nine examples.
+
+| Measure | Result |
+| --- | --- |
+| Time interval (UTC) | 14:37:28–16:10:16 |
+| Elapsed time | 1 h 32 min 48 s |
+| Exit code | `0` |
+| Diagnostics | 0 errors, 0 warnings |
+| Axiom audit | 16,852 declarations across 2,298 modules |
+| Axioms used | `propext`, `Classical.choice`, `Quot.sound` |
+| Declarations depending on `sorryAx` | 0 |
+
 ## Proposition 1 and the particle energy estimate
 
 [**`proposition1`**](JabinWang/Proposition1.lean) gives a single density
