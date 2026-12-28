@@ -24,23 +24,23 @@ variable {m N : ℕ} {T σ θ s t A B C D : ℝ} {g u : Cell m → ℝ}
   {p : State N m → ℝ} {ρ : ℝ → State N m → ℝ} {w : Fin N → Slab N m → E}
   {η : ℝ → ℝ} {μ : Measure (Slab N m)}
 
-theorem transverse_budget (he : Orthonormal ℝ e)
+theorem absolute_budget (he : Orthonormal ℝ e)
     (hF : TransverseField F e A) (hk : TransverseKernel κ K B)
     (hp : ProbabilityData ρ T) (h : CompactParticleEquation ρ e F κ σ T)
-    (hσ : 0 ≤ σ) (hs : 0 < s) (hst : s ≤ T)
+    (hs : 0 < s) (hst : s ≤ T)
     (i : Fin N) (hu : PeriodicTest u) (hn : ∀ y, 0 ≤ u y) :
     let C := A+B+s⁻¹
     (∫ y, lower σ C u y ∂visit ρ s i) ≤ (∫ y, u y ∂site i (ρ 0)) ∧
-    (∫ y, u y ∂site i (ρ 0)) ≤ (∫ y, upper σ C u y ∂visit ρ s i) := by
+    (∫ y, u y ∂site i (ρ 0)) ≤ (∫ y, upper |σ| C u y ∂visit ρ s i) := by
   intro C
   let μ := particleLaw (base N m) ρ s
   let φ := fun z => u (readSite i z)
   let v := observedGenerator e F K σ i u
   haveI : IsFiniteMeasure μ := hp.spacetime_finite hst
   have hsrc := (observed_source he hk hp h i hu).shorten hst
-  have he' := observed_envelope hF hk hσ hs i hn ρ
-  have hi : Integrable (fun z => upper σ C u (readSite i z)) μ :=
-    continuous_particle_integrable ((upper_continuous σ C hu).comp (readSite_continuous m i))
+  have he' := observed_absolute hF hk σ hs i hn ρ
+  have hi : Integrable (fun z => upper |σ| C u (readSite i z)) μ :=
+    continuous_particle_integrable ((upper_continuous |σ| C hu).comp (readSite_continuous m i))
   have hj : Integrable (fun z => lower σ C u (readSite i z)) μ :=
     continuous_particle_integrable ((lower_continuous σ C hu).comp (readSite_continuous m i))
   have hv : Integrable v μ := hi.mono' (hsrc.measurable_source hs) <|
@@ -54,7 +54,7 @@ theorem transverse_budget (he : Orthonormal ℝ e)
   obtain ⟨h₁,h₂⟩ := hsrc.initial_bounds hq hs hφ (fun _ => hn _) hv
   rw [site_moment hp.measurable.of_uncurry_left hp.initial.1 i hu,
     visit_integral ρ s i (lower_continuous σ C hu).measurable,
-    visit_integral ρ s i (upper_continuous σ C hu).measurable]
+    visit_integral ρ s i (upper_continuous |σ| C hu).measurable]
   constructor
   · have hl := integral_mono_ae hj hv.neg (he'.mono fun _ hz => hz.1)
     simp only [Pi.neg_apply,integral_neg] at hl
@@ -63,6 +63,16 @@ theorem transverse_budget (he : Orthonormal ℝ e)
   simp only [Pi.add_apply] at hh
   rw [integral_add hv.abs (hf.const_mul s⁻¹),integral_const_mul] at hh
   exact h₂.trans hh
+
+theorem transverse_budget (he : Orthonormal ℝ e)
+    (hF : TransverseField F e A) (hk : TransverseKernel κ K B)
+    (hp : ProbabilityData ρ T) (h : CompactParticleEquation ρ e F κ σ T)
+    (hσ : 0 ≤ σ) (hs : 0 < s) (hst : s ≤ T)
+    (i : Fin N) (hu : PeriodicTest u) (hn : ∀ y, 0 ≤ u y) :
+    let C := A+B+s⁻¹
+    (∫ y, lower σ C u y ∂visit ρ s i) ≤ (∫ y, u y ∂site i (ρ 0)) ∧
+    (∫ y, u y ∂site i (ρ 0)) ≤ (∫ y, upper σ C u y ∂visit ρ s i) := by
+  simpa only [abs_of_nonneg hσ] using absolute_budget he hF hk hp h hs hst i hu hn
 
 end Shear
 

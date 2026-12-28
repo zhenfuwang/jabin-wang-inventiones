@@ -34,13 +34,13 @@ theorem upper_continuous (σ A : ℝ) (hu : PeriodicTest u) : Continuous (upper 
   (continuous_const.mul (lap_continuous hu.1).abs).add
     (continuous_const.mul ((slope_continuous hu).add hu.1.continuous))
 
-theorem observed_envelope (hF : TransverseField F e A) (hk : TransverseKernel κ K B)
-    (hσ : 0 ≤ σ) (hT : 0 < T) (i : Fin N) (hu : ∀ y, 0 ≤ u y)
+theorem observed_absolute (hF : TransverseField F e A) (hk : TransverseKernel κ K B)
+    (σ : ℝ) (hT : 0 < T) (i : Fin N) (hu : ∀ y, 0 ≤ u y)
     (ρ : ℝ → State N m → ℝ) :
     ∀ᵐ z ∂particleLaw (base N m) ρ T,
       let y := readSite i z
       let v := observedGenerator e F K σ i u z
-      lower σ (A+B+T⁻¹) u y ≤ -v ∧ |v| + T⁻¹ * u y ≤ upper σ (A+B+T⁻¹) u y := by
+      lower σ (A+B+T⁻¹) u y ≤ -v ∧ |v| + T⁻¹ * u y ≤ upper |σ| (A+B+T⁻¹) u y := by
   filter_upwards [observed_error hF hk σ i u ρ T] with z hz
   intro y v
   change |v - σ * lap u y| ≤ (A+B) * Green.slope u y at hz
@@ -48,12 +48,21 @@ theorem observed_envelope (hF : TransverseField F e A) (hk : TransverseKernel κ
   constructor
   · unfold lower
     linarith only [hc,(abs_le.mp hz).2]
-  have he : |v| ≤ (A+B) * Green.slope u y + σ * |lap u y| := by
+  have he : |v| ≤ (A+B) * Green.slope u y + |σ| * |lap u y| := by
     have hab := abs_add_le (v - σ * lap u y) (σ * lap u y)
-    rw [sub_add_cancel,abs_mul,abs_of_nonneg hσ] at hab
+    rw [sub_add_cancel,abs_mul] at hab
     exact hab.trans (add_le_add hz le_rfl)
   unfold upper
   linarith only [he,hc,mul_nonneg (add_nonneg hF.nonneg hk.nonneg) (hu y)]
+
+theorem observed_envelope (hF : TransverseField F e A) (hk : TransverseKernel κ K B)
+    (hσ : 0 ≤ σ) (hT : 0 < T) (i : Fin N) (hu : ∀ y, 0 ≤ u y)
+    (ρ : ℝ → State N m → ℝ) :
+    ∀ᵐ z ∂particleLaw (base N m) ρ T,
+      let y := readSite i z
+      let v := observedGenerator e F K σ i u z
+      lower σ (A+B+T⁻¹) u y ≤ -v ∧ |v| + T⁻¹ * u y ≤ upper σ (A+B+T⁻¹) u y := by
+  simpa only [abs_of_nonneg hσ] using observed_absolute hF hk σ hT i hu ρ
 
 end Shear
 

@@ -103,6 +103,7 @@ import Checks.Axioms.FormSeparation
 import Checks.Axioms.GreenComparison
 import Checks.Axioms.TransverseMotion
 import Checks.Axioms.MixedShear
+import Checks.Axioms.StableShear
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -257,6 +258,31 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.observed_absolute,
+    ``JabinWang.Shear.absolute_budget,
+    ``JabinWang.Shear.barrier_slope_bound,
+    ``JabinWang.Shear.barrier_upper_power,
+    ``JabinWang.Shear.occupation_trace,
+    ``JabinWang.Shear.SiteBound.of_top,
+    ``JabinWang.Shear.SiteBound.of_relative,
+    ``JabinWang.Shear.SiteBound.of_sign,
+    ``JabinWang.Shear.SiteBound.dominates,
+    ``JabinWang.Shear.SiteBound.prefix,
+    ``JabinWang.Shear.SiteBound.necessary,
+    ``JabinWang.Shear.SiteBound.occupation,
+    ``JabinWang.Shear.SiteBound.moment,
+    ``JabinWang.Shear.SiteBound.inviscid,
+    ``JabinWang.Shear.SiteBound.no_flow,
+    ``JabinWang.Shear.site_probability_iff,
+    ``JabinWang.Shear.transverse_no_flow_iff,
+    ``JabinWang.Shear.inviscid_threshold,
+    ``JabinWang.Shear.tilted_transverse_failure,
+    ``JabinWang.Shear.tilted_bounded_failure,
+    ``JabinWang.Shear.small_stable_failure,
+    ``JabinWang.Checks.ShearBoundary.compression_bound,
+    ``JabinWang.Checks.ShearBoundary.critical_probability,
+    ``JabinWang.Checks.ShearBoundary.critical_no_flow,
+    ``JabinWang.Checks.ShearBoundary.critical_viscosity,
     ``JabinWang.Existence.PopulationLimit.dominated_truncations,
     ``JabinWang.FieldCorrection.uniform,
     ``JabinWang.Shear.DominatedVisits.mixed_limit,

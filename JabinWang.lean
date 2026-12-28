@@ -755,6 +755,13 @@ import JabinWang.ShearMixedExistence
 import JabinWang.ShearMixedCriterion
 import JabinWang.ShearMixedFamily
 import JabinWang.ShearMixedPower
+import JabinWang.ShearBarrierEnvelope
+import JabinWang.ShearOccupationTrace
+import JabinWang.ShearSiteBound
+import JabinWang.ShearPowerTrace
+import JabinWang.ShearSiteCriterion
+import JabinWang.ShearSiteLowerBounds
+import JabinWang.ShearStableFailure
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

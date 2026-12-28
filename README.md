@@ -3789,6 +3789,35 @@ solution and the convergence assumptions in Corollary 1, it gives
 uniform entropy convergence and, under initial exchangeability, the
 fixed and growing marginal bounds.
 
+#### Probability solutions and zero diffusivity
+
+The [site bound](JabinWang/ShearSiteBound.lean) means that
+$|g(y)|\le C+D|F(x)|$ almost everywhere. This allows
+[unbounded backgrounds](JabinWang/ShearSiteLowerBounds.lean), for
+example a longitudinal component of the same sign as $g$.
+[**`Shear.site_probability_iff`**](JabinWang/ShearSiteCriterion.lean)
+then gives the same existence criterion for probability solutions
+as for entropy solutions.
+
+For arbitrary real diffusivity, a bound of this kind on the transverse
+power of order $2<a\le m$ forces the initial moment of order $a-2$.
+The [proof](JabinWang/ShearPowerTrace.lean) uses only a positive
+prefix, probability data, the compact equation and the transverse
+bounds. In particular, [`Shear.transverse_no_flow_iff`](JabinWang/ShearSiteCriterion.lean)
+characterizes failure at **every** diffusivity and positive horizon
+when the shear also has the matching upper bound and $2<a<m$.
+
+At zero diffusivity the [barrier](JabinWang/ShearBarrierEnvelope.lean)
+costs just one derivative. For $a>1$ this gives the stronger necessary
+moment of order $a-1$. In the [four-dimensional example](Checks/StableShear.lean)
+the bias $2$ works at every positive diffusivity and fails at zero.
+The bias $5/2$ fails at all diffusivities. The
+[small counterexample](JabinWang/ShearStableFailure.lean) allows
+arbitrarily small shear in $L^q$ for $0<q<m/2$ and initial laws
+approaching the uniform product in total entropy and $L^1$.
+One choice works against every bounded measurable background and
+every interaction satisfying the transverse bound.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs
