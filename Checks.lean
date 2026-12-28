@@ -98,6 +98,7 @@ import Checks.Axioms.ShearMultiplier
 import Checks.Axioms.Theorem1Form
 import Checks.Axioms.FormExistence
 import Checks.Axioms.ShiftedMoments
+import Checks.Axioms.FormCritical
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -252,6 +253,36 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.BoundedDivergence.uniform_approximation,
+    ``JabinWang.Existence.UniformDrift.componentChange_limit,
+    ``JabinWang.Existence.UniformDrift.driftChange_limit,
+    ``JabinWang.Existence.System.change_iff,
+    ``JabinWang.Existence.System.critical_equation,
+    ``JabinWang.kernel_split_divergence,
+    ``JabinWang.particleRow_ceiling,
+    ``JabinWang.currentCoefficient_pos,
+    ``JabinWang.Existence.System.current_envelope,
+    ``JabinWang.UniformFormApproximation.compact,
+    ``JabinWang.proposition1_compact_of_form_bound,
+    ``JabinWang.ShiftedControl.current,
+    ``JabinWang.proposition1_of_form_bound,
+    ``JabinWang.theorem1_from_initial_of_form_bound,
+    ``JabinWang.theorem1_from_initial_of_weak_tail,
+    ``JabinWang.theorem1_from_initial_weak_critical,
+    ``JabinWang.proposition1_family_of_form_bound,
+    ``JabinWang.CriticalLaws.theorem1,
+    ``JabinWang.InitialLaws.compare,
+    ``JabinWang.theorem1_family_from_relative_of_form_bound,
+    ``JabinWang.corollary1_from_initial_of_form_bound,
+    ``JabinWang.WeakTail.memLp_below,
+    ``JabinWang.Shear.power_weak_iff,
+    ``JabinWang.Shear.field_mem_iff,
+    ``JabinWang.Checks.ShearBoundary.endpoint_speed,
+    ``JabinWang.Checks.ShearBoundary.endpoint_existence,
+    ``JabinWang.Checks.ShearBoundary.criticalCompression_div,
+    ``JabinWang.Checks.ShearBoundary.criticalCompression_form,
+    ``JabinWang.Checks.ShearBoundary.criticalCompression_outside,
+    ``JabinWang.Checks.ShearBoundary.inverseSquare_existence,
     ``JabinWang.Existence.shiftEntropy_support,
     ``JabinWang.Existence.shiftEntropy_lower,
     ``JabinWang.Existence.Initial.shifted_limit,

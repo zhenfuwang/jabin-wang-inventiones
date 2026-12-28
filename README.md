@@ -84,6 +84,13 @@ $T$ and the estimates of Theorem 1 against every regular reference
 for one choice of particle law. The [approximation argument](#existence-by-approximation-of-the-external-field)
 also treats fields specified by a quadratic estimate.
 
+[**`theorem1_from_initial_weak_critical`**](JabinWang/Theorem1FormBound.lean)
+reaches weak $L^{d/2}$ for $d>2$. More generally, a
+[finite quadratic bound on the speed](#existence-at-the-weak-critical-exponent)
+gives one solution satisfying the shifted estimates, the full current
+condition and the comparison estimates. This applies to
+[whole families of initial laws](JabinWang/CriticalLaws.lean).
+
 For parallel shear flows, a
 [necessary and sufficient condition on the initial marginals](#existence-with-arbitrary-longitudinal-dependence)
 covers external fields beyond the multiplier class, even with a
@@ -344,6 +351,66 @@ to zero in $L^1$ with uniformly bounded quadratic forms vanish
 This suffices to [pass to a varying current](JabinWang/MomentCurrent.lean).
 The [inverse square check](Checks/ShiftedMoments.lean) treats a
 singularity in three transverse directions.
+
+### Existence at the weak critical exponent
+
+[**`theorem1_from_initial_of_form_bound`**](JabinWang/Theorem1FormBound.lean)
+takes an initial probability density of finite entropy, positive
+diffusion $\sigma_N\ge\sigma>0$, both negative Sobolev bounds on the
+kernel and $\operatorname{div} F\in L^\infty$. Its hypothesis on the
+speed is a single finite bound
+$$
+\int |F|\varphi^2 \le C\int (\varphi^2+|\nabla\varphi|^2)
+$$
+on smooth periodic tests. There is no smallness assumption on $C$.
+For $d>2$ the [weak critical case](JabinWang/Theorem1FormBound.lean)
+allows $|\{|F|\ge t\}|\le (B/t)^{d/2}$ for all $t>0$.
+The same construction applies in two dimensions with any weak
+exponent strictly above one.
+
+The [bounded approximations](JabinWang/UniformFormApproximation.lean)
+preserve the divergence exactly. The component errors have uniformly
+bounded quadratic forms and converge to zero in $L^1$.
+The [shifted entropy estimates](#shifted-entropy-and-uniform-integrability-of-the-current)
+control these errors under all the approximating laws. Splitting the
+[residual](JabinWang/ExistenceCriticalEquation.lean) at one fixed
+bounded approximation leaves a [varying current](JabinWang/ExistenceCriticalDrift.lean)
+whose convergence follows from that control. The interaction is the
+original distribution throughout. The [compact solution](JabinWang/CriticalCompact.lean)
+has the prescribed measurable initial value. The
+[closed representative](JabinWang/Proposition1FormBound.lean) keeps
+the initial law, symmetry when present and all the moment inequalities.
+
+An [explicit choice](JabinWang/CurrentEnvelope.lean) of coefficient in
+the shifted estimate is
+$$
+\delta=e^{-4(1+A)T}\min(1,\sigma_N/2),\qquad
+A=N\|\operatorname{div}F\|_\infty+
+\frac{Nd}{2\sigma_N}
+\left(\frac{N-1}{N}\,2\|\operatorname{div}K\|_{\dot W^{-1,\infty}}\right)^2 .
+$$
+Here the negative norm uses the entrywise convention. A
+[separate bound on the vector potential](JabinWang/KernelSplitDivergence.lean)
+removes the solenoidal part of the interaction from $A$. The factor
+$(N-1)/N$ uses the zero diagonal. The coefficient is uniform in the
+initial density at fixed $N$ and can decay with $N$.
+
+[**`CriticalLaws`**](JabinWang/CriticalLaws.lean) selects all particle
+laws and gradients before the reference is specified.
+[**`corollary1_from_initial_of_form_bound`**](JabinWang/CriticalChaos.lean)
+gives uniform convergence of the normalized relative entropy and, under
+eventual symmetry, of the fixed marginals. The conclusion includes
+growing orders under the weighted initial entropy and diffusivity
+conditions. The reference regularity need only include the single
+finite exponent used by Theorem 1.
+
+The [four-dimensional checks](Checks/FormCritical.lean) use a kernel
+with nonzero divergence and a component transverse to the shear.
+One drift lies in weak $L^2$ but has infinite second moment. The second
+combines an inverse square singularity in three transverse variables
+with a smooth compressing component. Its speed lies outside weak $L^2$
+and still satisfies the quadratic bound. Both give the conclusions
+above at each positive particle count.
 
 ### The two-particle product in (10)
 

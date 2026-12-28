@@ -678,6 +678,17 @@ import JabinWang.MomentUniform
 import JabinWang.MomentCurrent
 import JabinWang.MomentTransfer
 import JabinWang.MomentSolution
+import JabinWang.UniformFormApproximation
+import JabinWang.ExistenceCriticalDrift
+import JabinWang.ExistenceCriticalEquation
+import JabinWang.KernelSplitDivergence
+import JabinWang.CurrentEnvelope
+import JabinWang.CriticalCompact
+import JabinWang.Proposition1FormBound
+import JabinWang.Theorem1FormBound
+import JabinWang.CriticalLaws
+import JabinWang.CriticalChaos
+import JabinWang.ShearWeakPower
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge
