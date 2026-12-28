@@ -1820,6 +1820,34 @@ uses the zero-divergence case. [Recovery of (9) and (10)](JabinWang/Proposition1
 for the new system uses the new kernel norms and does not require an
 essential bound on $G$.
 
+#### Nonuniform initial laws and the exact current criterion
+
+[**`PeriodicFlow.coordinate_well_posed`**](JabinWang/PeriodicCoordinateWellPosed.lean)
+starts with smooth periodic $H,K$ depending only on the retained
+coordinates and with $\int K=0$. Choose a probability density $u(PX)$
+of finite entropy, with arbitrary correlations in the retained
+configuration. The [comparison evolution](JabinWang/PeriodicCoordinateSolution.lean)
+is fixed before the [transverse field $G$ and kernel $L$](JabinWang/PeriodicCoordinateCoefficients.lean)
+are specified. Both additions have zero divergence and zero components
+in the retained directions, and $L\in\dot W^{-1,\infty}$.
+
+Every Definition 2 solution with these data agrees with the comparison
+evolution. In particular the initial law alone determines the solution
+and its gradient for a fixed comparison system. The [existence
+criterion](JabinWang/PeriodicCoordinateCriteria.lean) is
+$$
+\int_0^s\int \rho_t(X)\,|G(x_i)|\,dX\,dt<\infty
+\quad\text{for every }i\text{ and }0<s<T,
+$$
+where $\rho$ is the comparison evolution. The proof [recovers compact
+tests](JabinWang/CompactOfPrefixes.lean) using only such prefixes.
+For the full conclusion of Proposition 1 the criterion is the same
+integrability up to $s=T$. One sufficient condition is that $|G|$
+have a bounded divergence potential after centering. In that case the
+[perturbation theorem](JabinWang/PeriodicCoordinatePerturbation.lean)
+gives the same law, gradient, estimates and exact dissipation for all
+the perturbed systems.
+
 #### Exact marginal orders for the repulsive cosine
 
 [**`matched_rates`**](Checks/RepulsionMatched.lean) constructs a single

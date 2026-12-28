@@ -21,7 +21,7 @@ variable {k g : Config N d → ℝ}
 variable {m : ℕ} {c : Fin m ↪ Fin d} {u v : Config N m → ℝ}
   {ε : ℝ} {i : Fin N} {j : Fin d}
 
-private theorem bounded_pair_zero (hi : Integrable φ (base N d))
+theorem zero_on_bounded_projection (hi : Integrable φ (base N d))
     (hn : ∀ v : Config N m → ℝ, JointPeriodicTest v →
       (∫ x, φ x * v (project c x) ∂base N d) = 0)
     (hu : BoundedObservable u) :
@@ -48,7 +48,7 @@ theorem UniformComplement.pair_zero_of_integrable (h : UniformComplement c p)
     refine ⟨hm.min measurable_const,n,fun y => ?_⟩
     rw [abs_of_nonneg (show 0 ≤ g n y from le_min (hp _) (by positivity))]
     exact min_le_right _ _
-  have hz (n) := bounded_pair_zero (c := c) hf
+  have hz (n) := zero_on_bounded_projection (c := c) hf
     (fun _ hv => hn _ (project_test c hv) (project_retained c _)) (hu n)
   have hv : Integrable (fun x => u (project c x) * φ x) (base N d) :=
     hw.congr (he.mul (ae_eq_refl φ))

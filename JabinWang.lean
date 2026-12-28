@@ -453,6 +453,12 @@ import JabinWang.PeriodicCoordinateAnnihilation
 import JabinWang.PeriodicCoordinatePath
 import JabinWang.PeriodicCoordinateCurrent
 import JabinWang.PeriodicCoordinateDynamics
+import JabinWang.CompactOfPrefixes
+import JabinWang.PeriodicCoordinateCoefficients
+import JabinWang.PeriodicCoordinateSolution
+import JabinWang.PeriodicCoordinatePerturbation
+import JabinWang.PeriodicCoordinateCriteria
+import JabinWang.PeriodicCoordinateWellPosed
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

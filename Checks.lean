@@ -80,6 +80,7 @@ import Checks.Axioms.PeriodicRigidity
 import Checks.Axioms.ResolvedParticle
 import Checks.Axioms.RepulsionUnique
 import Checks.Axioms.CoordinateEntropy
+import Checks.Axioms.CoordinateSolutions
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -234,6 +235,21 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.compact_of_prefixes,
+    ``JabinWang.PeriodicFlow.zero_on_bounded_projection,
+    ``JabinWang.PeriodicFlow.TransverseDrift.tangent,
+    ``JabinWang.PeriodicFlow.CoordinateCoefficients.model_add,
+    ``JabinWang.PeriodicFlow.coordinate_solution,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.identifies,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.stable,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.equation,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.compact,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.proposition,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.of_potential,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.necessary,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.existence_iff,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.proposition_iff,
+    ``JabinWang.PeriodicFlow.coordinate_well_posed,
     ``JabinWang.density_image,
     ``JabinWang.DominatedDensities.formula,
     ``JabinWang.DominatedDensities.pinsker,
