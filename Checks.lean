@@ -114,6 +114,7 @@ import Checks.Axioms.Theorem1Stability
 import Checks.Axioms.Theorem1Energy
 import Checks.Axioms.Theorem1W1
 import Checks.Axioms.SkewReference
+import Checks.Axioms.SkewParticle
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -262,6 +263,30 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Skew.current_integral,
+    ``JabinWang.Skew.zero_particle_iff,
+    ``JabinWang.Skew.zero_solution_iff,
+    ``JabinWang.Skew.tangent_solution,
+    ``JabinWang.Skew.flat_iff,
+    ``JabinWang.Skew.equation_iff,
+    ``JabinWang.Skew.Solution.prepare,
+    ``JabinWang.Skew.Prepared.balance_of_current,
+    ``JabinWang.Skew.Solution.selection,
+    ``JabinWang.Skew.Selected.finiteAt,
+    ``JabinWang.Skew.Selected.dissipation,
+    ``JabinWang.Skew.Selected.production,
+    ``JabinWang.Skew.Selected.absolute_balance,
+    ``JabinWang.Skew.Selected.equation_at,
+    ``JabinWang.Skew.Selected.equation_before,
+    ``JabinWang.Skew.zero_equationAt_iff,
+    ``JabinWang.Skew.flat_equationAt_iff,
+    ``JabinWang.Skew.Selected.equation_iff_current,
+    ``JabinWang.Skew.Selected.jointLimit_of_current,
+    ``JabinWang.Skew.Selected.identify,
+    ``JabinWang.Skew.Selected.closed_of_current,
+    ``JabinWang.Skew.Selected.closed_of_absolute,
+    ``JabinWang.Checks.SkewStrip.particles,
+    ``JabinWang.Checks.SkewStrip.selected,
     ``JabinWang.Skew.Potential.divergenceFree,
     ``JabinWang.Skew.Potential.work,
     ``JabinWang.Skew.Potential.of_bound,

@@ -1219,6 +1219,33 @@ is the difference of two horizontal line measures and has no $L^1$
 density. The [nonconstant reference](Checks/SkewReference.lean) also
 has a singular interaction and an unbounded ordinary external velocity.
 
+#### Particle traces with a distributional external drift
+
+In the [particle equation](JabinWang/SkewParticle.lean) the additional
+term on $[0,s]$ is
+$$
+\sum_i\int_0^s\int \nabla_i\rho_N\cdot A(x_i)\nabla_i\varphi\,dX\,dt.
+$$
+The weak density gradient appears with respect to volume. There is
+no product of a measure-valued velocity with a pointwise value of the
+density. The divergence in (8) is still $f=\operatorname{div}F$.
+
+Starting from finite initial entropy, [the Fisher bound](JabinWang/SkewFisher.lean)
+holds up to $T$. The [selected representative](JabinWang/SkewSelection.lean)
+satisfies [the entropy inequality at every time](JabinWang/SkewDissipation.lean)
+and the [weak particle equation](JabinWang/SkewPrefix.lean) on every
+$[0,s]$ with $s<T$. At $T$ the [exact condition](JabinWang/SkewTerminal.lean)
+for testing up to both endpoints is integrability of $F(x_i)$ against
+the space-time law for every $i$. Under this condition the law is
+[continuous against bounded measurable observables](JabinWang/SkewClosed.lean)
+on the closed interval. A bounded divergence potential for the centered
+function $|F|$ suffices.
+
+The [terminal slice test](Checks/SkewSelected.lean) changes one particle's
+law at $T$ in the two-interface example. Compact tests still hold, the
+altered endpoint fails the integrated equation, and the selected law
+recovers the uniform density even at $T$.
+
 #### Three norms for the weak gradients of growing marginals
 
 [Fisher projection](JabinWang/Theorem1W1MarginalFisher.lean) requires
