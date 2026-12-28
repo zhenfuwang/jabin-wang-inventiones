@@ -2252,6 +2252,58 @@ entropy bound. In the [inverse square root shear example](Checks/EndpointLabels.
 a normalized density with a biased last slice satisfies Definition 2
 and fails the terminal formula. The selected law satisfies it.
 
+#### A quadratic bound for the terminal current
+
+[**`theorem1_form`**](JabinWang/Theorem1Form.lean) starts from a
+Definition 2 solution with finite initial entropy. Suppose the speed
+$k=\|F\|$ has a [quadratic form bound](JabinWang/FormBound.lean)
+with constant $C$ on the unit torus. This means that $k$ is integrable
+and every smooth periodic real $u$ satisfies
+
+$$
+\int |k|u^2\le C\int\bigl(u^2+|\nabla u|^2\bigr).
+$$
+
+The conclusion includes the full current, a joint limit, (6) at every
+endpoint and the simultaneous estimates of Theorem 1. The same law
+works for every reference. These additional speed conditions concern
+the terminal equation. The entropy comparison itself still uses only
+the hypotheses of [Theorem 1 from Definition 2](#theorem-1-from-definition-2).
+
+* Every $W^{1,1}$ multiplier has such a
+  [quadratic bound](JabinWang/FormComparison.lean) by testing on $u^2$.
+* For $d\ge2$, weak $L^r$ suffices when $r>1$ and $2r\ge d$.
+  [**`theorem1_weak_critical`**](JabinWang/Theorem1Form.lean)
+  specializes this to weak $L^{d/2}$ for $d>2$.
+  The [distribution estimate](JabinWang/WeakDistribution.lean)
+  uses real exponents, including half-integers.
+* For any other periodic observable $k$ with the same type of form
+  bound, [**`ClosedEntropySolution.form_estimate`**](JabinWang/FormEstimate.lean)
+  bounds the mean over labels of
+  $\int_0^t\!\int |k(x_i)|\rho_N$ by
+  $C(t+\mathrm{fisherBudget}(t)/4)$, with the budget from (9).
+  This holds on every prefix and requires no exchangeability.
+
+The [dyadic argument](JabinWang/EnergyPairing.lean) uses levels
+$U_a=\{|u|\ge a\}$ and weights $w(a)=a^2 |U_a|^{1-1/r}$.
+A smooth cutoff $b_a$ of height $a$ rises between $a$ and $2a$.
+The [one-step estimate](JabinWang/EnergyLevels.lean) gives
+$w(2a)\le w(a)/2+C_{d,r}\|b_a\|_{H^1}^2$.
+If the level measure drops sufficiently fast, the first term suffices.
+Otherwise the [support estimate](JabinWang/EnergySupport.lean)
+controls the next level. The [sum of the costs](JabinWang/EnergyBudget.lean)
+is bounded uniformly over the number of levels, since the derivative
+bands are disjoint. Sending the smallest height to zero gives the form bound.
+
+To apply it to a weak solution, [project the law and its score](JabinWang/TorusScore.lean)
+and smooth both with a nonnegative periodic kernel. Cauchy–Schwarz
+controls the squared derivative of the smoothed density by that
+density times the smoothed second moment of the score. Testing on
+[the square root with a positive shift](JabinWang/FormDensity.lean)
+and removing the shift retains the coefficient $1/4$ even on the
+vacuum. [Fatou's lemma](JabinWang/FormIntegration.lean) recovers the
+absolute integral under the original law.
+
 #### Material log balance at the last time
 
 [**`theorem1_common_traces`**](JabinWang/CommonTraces.lean) makes
@@ -3386,6 +3438,33 @@ Choosing $b=m-a$ excludes every $1<a<m$.
 small positive multiples of $r^{-3/2}$ in dimension three. In
 dimension four a single compressible kernel exhibits all three regimes
 at powers $1$, $2$ and $5/2$.
+
+#### Optimal weak integrability for arbitrary shear speeds
+
+[**`Shear.weak_iff`**](JabinWang/ShearWeakThreshold.lean) fixes
+$N\ge1$, positive time, positive diffusion, an admissible parallel
+interaction, $q\ge1$ and $\varepsilon>0$. For shears with bounded
+distributional divergence zero, the following are equivalent.
+
+* $2q\ge m$.
+* Every transverse speed in weak $L^q$ gives a solution with the
+  Theorem 1 estimates for every finite-entropy initial law.
+* Every field with strong $L^q$ norm below $\varepsilon$ gives a
+  probability solution of (6) for every such initial law.
+
+The [quadratic form bound lifts](JabinWang/ShearFormLift.lean) from
+$m$ to $m+1$ dimensions with the same constant. Testing it on the free
+particle evolution establishes the [initial-law criterion](JabinWang/ShearFormSolution.lean)
+for arbitrary speeds at the weak endpoint when $m>2$. The low-dimensional
+result above covers $m\le2$.
+
+For speeds comparable to $r^{-a}$, the [exact quadratic threshold](JabinWang/ShearFormThreshold.lean)
+is $a<m$ and $a\le2$. Necessity follows from the [weighted moments](JabinWang/ShearFormMoment.lean)
+of a form-bounded speed. Thus for this class of integrable speeds,
+[the quadratic bound is equivalent to universal solvability](JabinWang/ShearWeakEndpoint.lean).
+The [endpoint example](Checks/ShearWeak.lean) uses $m=3$ and
+$r^{-2}$, which belongs to weak $L^{3/2}$ and fails strong $L^{3/2}$.
+It gives the full terminal equation for the compressible interaction.
 
 #### Common particle families for the shear criterion
 
