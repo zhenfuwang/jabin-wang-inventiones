@@ -129,6 +129,42 @@ has zero cumulative Fisher information throughout the closed interval
 on the selected version. [The line kernel](Checks/IncompressibleEnergy.lean)
 has Frobenius negative norm $1/2$ and zero divergence contribution in (9).
 
+### A total entropy estimate using the divergence of the interaction
+
+For the uniform comparison set $D_N(s)=\int\rho_N(s)\log\rho_N(s)$,
+and let $I_N(s)$ be the total Fisher integral from $0$ to $s$. Write
+$L=\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$ using the entrywise
+potential norm and $A=8d L^2/\sigma_N$. For every $s\in[0,T]$,
+[**`DivergenceEstimate.bound`**](JabinWang/DivergenceInterval.lean) gives
+$$
+D_N(s)+\frac{\sigma_N}{2}I_N(s)+\frac12
+\le e^{As}\left(D_N(0)+\frac12+Ns\|\operatorname{div} F\|_\infty\right).
+$$
+This estimate complements (9). For $\operatorname{div}F=0$ the
+right side has no explicit factor of $N$, even for a compressible
+interaction. The solenoidal component of $K$ does not enter $A$.
+
+* [A bounded vector field](JabinWang/DivergenceRepresentative.lean)
+  represents the same divergence with every component bounded by $2L$.
+  Its mean and diagonal value are zero.
+* [Theorem 3 and the entropy inequality](JabinWang/DivergenceFluctuation.lean)
+  bound a single empirical row. Summing the [squared Euclidean norms](JabinWang/DivergenceEnergy.lean)
+  of these rows costs at most $16dL^2(D_N+1/2)$.
+* [Integration by parts](JabinWang/DivergenceIntegrated.lean) and Young's
+  inequality use half the diffusion. A [continuous upper bound](JabinWang/DivergenceCeiling.lean)
+  permits Grönwall's inequality without differentiating the entropy.
+
+Starting from [Definition 2](JabinWang/DivergenceDefinition.lean), take
+$D_N(0)\to0$, $L_N^2/\sigma_N\to0$ and
+$N\|\operatorname{div}F_N\|_\infty\to0$. Then the full joint entropy,
+the viscosity-weighted Fisher integral and the joint and marginal
+$L^1$ errors vanish. The selected laws give genuine time suprema. For
+the [original input densities](JabinWang/DivergenceEssential.lean),
+the [essential suprema coincide](JabinWang/JointEntropyTraces.lean)
+whenever the initial entropy is finite. This includes all sufficiently
+large particle counts. A [compressible shear example](Checks/ShearLogarithmic.lean)
+uses $\sigma_N=\log(N+1)$.
+
 ### A variational construction for Proposition 1
 
 [**`Existence.Balance.exists_solution`**](JabinWang/ExistenceRecovery.lean)

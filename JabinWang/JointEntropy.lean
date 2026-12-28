@@ -24,6 +24,8 @@ noncomputable def intervalJointError (ρ : ℝ → (Fin N → Cell d) → ℝ) (
 
 namespace ClosedEntropySolution
 
+section
+
 variable (h : ClosedEntropySolution ρ w e F 0 κ σ T)
 include h
 
@@ -38,6 +40,11 @@ theorem total_entropy (hd : DivergenceFreeKernel κ) (hT : 0 ≤ T) :
     intervalAbsoluteKL ρ T = absoluteKL ν (ρ 0) := by
   exact le_antisymm (iSup₂_le fun s hs => (le_add_right le_rfl).trans
     (h.total_dissipation hd hs)) (le_iSup₂_of_le 0 (left_mem_Icc.mpr hT) le_rfl)
+
+end
+
+variable {f : Cell d → ℝ} (h : ClosedEntropySolution ρ w e F f κ σ T)
+include h
 
 theorem joint_bound (hN : 0 < N) :
     intervalJointError ρ T ≤ (2 * intervalAbsoluteKL ρ T) ^ (1 / 2 : ℝ) := by

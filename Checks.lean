@@ -92,6 +92,7 @@ import Checks.Axioms.ShearSpectrum
 import Checks.Axioms.ShearCriterion
 import Checks.Axioms.ShearChaos
 import Checks.Axioms.JointEntropy
+import Checks.Axioms.DivergenceLimit
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -246,6 +247,27 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.DivergenceEstimate.half_bound,
+    ``JabinWang.DivergenceEstimate.row_bound,
+    ``JabinWang.DivergenceEstimate.representative,
+    ``JabinWang.DivergenceEstimate.action,
+    ``JabinWang.DivergenceEstimate.spatial,
+    ``JabinWang.DivergenceEstimate.integrated,
+    ``JabinWang.DivergenceEstimate.budget,
+    ``JabinWang.DivergenceEstimate.estimate,
+    ``JabinWang.DivergenceEstimate.bound,
+    ``JabinWang.DivergenceEstimate.interval,
+    ``JabinWang.DivergenceEstimate.growth_formula,
+    ``JabinWang.DivergenceEstimate.limit,
+    ``JabinWang.DivergenceEstimate.select,
+    ``JabinWang.DivergenceEstimate.compact,
+    ``JabinWang.DivergenceEstimate.essential,
+    ``JabinWang.DivergenceEstimate.large_viscosity,
+    ``JabinWang.EssentialCluster.total_entropy,
+    ``JabinWang.EssentialCluster.joint_error,
+    ``JabinWang.ClosedTraces.joint_suprema,
+    ``JabinWang.Shear.tilted_large_viscosity,
+    ``JabinWang.Checks.ShearBoundary.logarithmic_threshold,
     ``JabinWang.RandomLabel.corrected,
     ``JabinWang.RandomLabel.total_tendsto,
     ``JabinWang.RandomLabel.joint,
