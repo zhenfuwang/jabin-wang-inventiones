@@ -87,6 +87,7 @@ import Checks.Axioms.Multiplier
 import Checks.Axioms.MultiplierExistence
 import Checks.Axioms.ShearNonexistence
 import Checks.Axioms.ShearExistence
+import Checks.Axioms.ShearSpectrum
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -241,6 +242,39 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.Shear.waveC_lap,
+    ``JabinWang.Shear.waveS_lap,
+    ``JabinWang.Shear.decay,
+    ``JabinWang.Shear.measure_fourier,
+    ``JabinWang.Shear.map_eq_of_waves,
+    ``JabinWang.Shear.spectrum,
+    ``JabinWang.Shear.Spectrum.marginals,
+    ``JabinWang.Shear.Spectrum.occupation_moment,
+    ``JabinWang.Shear.Spectrum.visits,
+    ``JabinWang.Shear.multiplier_summable,
+    ``JabinWang.Shear.coeff_unique,
+    ``JabinWang.Shear.series_pair,
+    ``JabinWang.Shear.reconstruct,
+    ``JabinWang.Shear.Spectrum.smoothing,
+    ``JabinWang.Shear.Spectrum.visit_extend,
+    ``JabinWang.Shear.Spectrum.current_extend,
+    ``JabinWang.Shear.terminal_current,
+    ``JabinWang.Shear.Spectrum.required,
+    ``JabinWang.Shear.selection,
+    ``JabinWang.Shear.heatDensity_measurable,
+    ``JabinWang.Shear.heatMeasure_apply,
+    ``JabinWang.Shear.Spectrum.representation,
+    ``JabinWang.Shear.Spectrum.visit_eq,
+    ``JabinWang.Shear.Spectrum.current_iff,
+    ``JabinWang.Shear.admissible_of_equation,
+    ``JabinWang.Shear.lifted_iff,
+    ``JabinWang.Shear.heatDensity_bound,
+    ``JabinWang.Shear.heatMeasure_bound,
+    ``JabinWang.Shear.heatMeasure_rescale,
+    ``JabinWang.Shear.heatMeasure_integrable_iff,
+    ``JabinWang.Shear.admissible_iff,
+    ``JabinWang.Checks.ShearBoundary.exposure,
+    ``JabinWang.Checks.ShearBoundary.distinct,
     ``JabinWang.randomLabel_pairing,
     ``JabinWang.UniformReference.regular,
     ``JabinWang.UniformReference.flux,

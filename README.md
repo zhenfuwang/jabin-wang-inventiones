@@ -3183,6 +3183,36 @@ The initial speed diverges for $b\ge1/2$. At $b=2$ the solution
 realizes Theorem 1 and has a finite space-time current. At $b=5/2$
 even (6) fails for the same field and interaction.
 
+#### A test on the initial marginals for general shear speeds
+
+Let $p_i$ be the initial marginal of $y_i$, and let $g$ be any
+measurable integrable periodic speed. For a parallel interaction,
+[the weak equation](JabinWang/ShearDecay.lean) determines every
+transverse Fourier coefficient at almost every time. In particular
+the time-integrated law of $y_i$ is the
+[explicit measure](JabinWang/ShearHeatMeasure.lean)
+$$
+\nu_{i,\sigma_N,T}(dy)=
+\left(\int_0^T (e^{\sigma_N t\Delta}p_i)(y)\,dt\right)dy.
+$$
+[Fourier reconstruction](JabinWang/ShearAdmissible.lean) identifies
+this measure for any probability solution of (6), independently of
+the longitudinal motion. The construction uses the absolutely
+convergent heat series at every positive time. A
+[uniform bound away from zero](JabinWang/ShearSmoothing.lean) extends
+the external current to the [closed time interval](JabinWang/ShearTerminal.lean).
+
+Thus (6) requires
+$\int |g|\,d\nu_{i,1,1}<\infty$ at every label $i$.
+[**`Shear.admissible_iff`**](JabinWang/ShearUnitTime.lean)
+shows that any positive viscosity and any finite positive horizon
+give the same criterion. For initial data uniform in the omitted
+coordinates and a divergence-free parallel interaction,
+[**`Shear.lifted_iff`**](JabinWang/ShearAdmissible.lean)
+also proves sufficiency using the transverse heat solution above.
+The [four-dimensional test](Checks/ShearExposure.lean) recovers
+$b<5/2$ directly for the heat integral.
+
 ### Definition 2 and exceptional times
 
 [`SingularEntropySolution`](JabinWang/SingularEntropySolution.lean) uses (8)
