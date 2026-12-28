@@ -50,23 +50,30 @@ structure Proposition1Solution (p : (Fin N → Cell d) → ℝ)
   ten : ∀ {φ : ℝ → (Fin 2 → Cell d) → ℝ} {D : Fin d → ℝ → (Fin 2 → Cell d) → ℝ}
     {M : ℝ → ℝ}, PairSobolev φ D M T → ∀ s ∈ Icc 0 T, ParticlePairBounds p ρ κ f σ s φ
 
-/-- Existence with the initial law prescribed up to volume-null sets.
-No measurability assumption is needed beyond normalization. -/
-theorem proposition1 (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
+/-- Recover (9) and (10) from a given solution with traces on the closed
+interval. The boundedness of the external velocity used for constructing
+a solution is unnecessary for this implication. -/
+theorem ClosedEntropySolution.proposition1
+    {ρ : ℝ → (Fin N → Cell d) → ℝ} {w : Fin N → ℝ × (Fin N → Cell d) → E}
+    (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
     (e : OrthonormalBasis (Fin d) ℝ E)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
-    (hF : BoundedDivergence F f e) (hb : MemLp F ∞ (torusVolume d))
-    (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
-    (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
-    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
-    ∃ ρ w, Proposition1Solution p ρ w e F f κ σ σN T := by
-  obtain ⟨ρ,w,h,hp,hx,htr,hl,heq⟩ := proposition1_closed hN hT hσ hle e hk hd hF hb hn hm h₀
+    (hF : BoundedDivergence F f e)
+    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞)
+    (h : ClosedEntropySolution ρ w e F f κ σN T)
+    (hp : ρ 0 =ᵐ[Measure.pi fun _ => torusVolume d] p)
+    (hx : ExchangeableDensity (torusVolume d) p →
+      ∀ s ∈ Icc 0 T, ExchangeableDensity (torusVolume d) (ρ s))
+    (htr : ∃ B, ClosedTraces ρ ρ (fun _ _ => 1) T (fun _ => B))
+    (hl : JointLimit ρ ρ T)
+    (heq : ∀ s ∈ Icc 0 T, ParticleEquationAt ρ ρ e F κ σN s) :
+    Proposition1Solution p ρ w e F f κ σ σN T := by
   let m := Measure.pi (fun _ : Fin N => torusVolume d)
   have hi : absoluteKL m (ρ 0) ≠ ∞ := (densityKL_congr hp (ae_eq_refl _)).trans_ne h₀
   have he : logPairing m (ρ 0) (ρ 0) = logPairing m p p := by
     apply integral_congr_ae
     filter_upwards [hp] with x hx' using congrArg (fun r => r * Real.log r) hx'
-  refine ⟨ρ,w,h,hp,hx,htr,hl,heq,?_,?_⟩
+  refine ⟨h,hp,hx,htr,hl,heq,?_,?_⟩
   · intro _ s hs
     have hu := h.finiteAt hi s hs
     have ht := h.testing (hσ.trans_le hle) e.orthonormal hi h.nonneg h.mass
@@ -87,5 +94,18 @@ theorem proposition1 (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
   unfold logPairing at he
   rw [he] at hd'
   exact hd'
+
+/-- Existence with the initial law prescribed up to volume-null sets.
+No measurability assumption is needed beyond normalization. -/
+theorem proposition1 (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (hb : MemLp F ∞ (torusVolume d))
+    (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
+    (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
+    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
+    ∃ ρ w, Proposition1Solution p ρ w e F f κ σ σN T := by
+  obtain ⟨ρ,w,h,hp,hx,htr,hl,heq⟩ := proposition1_closed hN hT hσ hle e hk hd hF hb hn hm h₀
+  exact ⟨ρ, w, h.proposition1 hN hT hσ hle e hk hd hF h₀ hp hx htr hl heq⟩
 
 end JabinWang

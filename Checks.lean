@@ -74,6 +74,7 @@ import Checks.Axioms.JointConvolution
 import Checks.Axioms.PeriodicGrowth
 import Checks.Axioms.PeriodicMarginals
 import Checks.Axioms.RepulsionMatched
+import Checks.Axioms.SolenoidalPerturbation
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -228,6 +229,20 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.ClosedEntropySolution.proposition1,
+    ``JabinWang.PotentialSize.add,
+    ``JabinWang.DivergenceFreeKernel.regularized,
+    ``JabinWang.DivergenceFreeKernel.div_add_action,
+    ``JabinWang.PeriodicFlow.Equation.flat,
+    ``JabinWang.TangentToLaw.pair,
+    ``JabinWang.tangent_interaction,
+    ``JabinWang.UniformCoordinates.projection,
+    ``JabinWang.UniformCoordinates.memLp_lift_iff,
+    ``JabinWang.BoundedDivergence.regularized_divergence,
+    ``JabinWang.UniformCoordinates.current,
+    ``JabinWang.UniformCoordinates.nullCurrent,
+    ``JabinWang.Proposition1Solution.add_tangent,
+    ``JabinWang.Proposition1Solution.add_solenoidal,
     ``JabinWang.test_variation_square,
     ``JabinWang.variation_of_moment,
     ``JabinWang.Checks.Repulsion.fourth_moment,

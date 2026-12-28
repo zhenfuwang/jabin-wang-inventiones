@@ -1649,6 +1649,44 @@ The [repulsive case](JabinWang/RepulsiveMarginals.lean) uses
 $r^2(V-1)$ in place of the divergence moment. Here the uniform
 one-site identity is a conclusion of the equation.
 
+#### Tangential perturbations of a particle law
+
+[`Proposition1Solution.add_solenoidal`](JabinWang/SolenoidalPerturbation.lean)
+preserves the density, its weak gradient, all time traces, the equation
+on each prefix, and estimates (8)–(10). It starts from a solution with
+finite initial entropy and uniform one-particle marginals almost
+everywhere in time. Add a divergence-free interaction
+$L\in\dot W^{-1,\infty}$ and a periodic field $G$ with zero
+distributional divergence. In each coordinate where either added
+component is active, the density must have zero weak derivative for
+every label. [Independent translation symmetries](JabinWang/PeriodicDirection.lean)
+of a smooth particle drift give this property for uniform initial data.
+
+For each ordered pair $i\ne l$ and every regularization scale $n$,
+[transfer the derivative](JabinWang/SolenoidalSmoothing.lean) from a
+smooth configuration test $g$ to $L_n$ to obtain
+$$
+\sum_j\int p\,\partial_{i,j}g\,L_{n,j}(x_i-x_l)
+=-\int p\,g\,\mathrm{div}\,L_n(x_i-x_l)=0.
+$$
+The [sum vanishes](JabinWang/TangentRows.lean) before passing to the
+pair limits. The [divergence action](JabinWang/KernelAddition.lean)
+in (8) is unchanged on every prefix.
+
+For the external term, [the law of $x_i$](JabinWang/UniformCoordinates.lean)
+under the space-time measure up to $s$ is $s$ times cell volume.
+The [regularized divergence identity](JabinWang/RegularizedField.lean)
+and strong $L^1$ convergence thus yield
+[the current formula](JabinWang/TangentCurrent.lean)
+$$
+\int G(x_i)\cdot\nabla_i g\,d\mu_s
+=-\int g\,\mathrm{div}\,G(x_i)\,d\mu_s.
+$$
+This formula also holds for bounded nonzero divergence. The transfer
+uses the zero-divergence case. [Recovery of (9) and (10)](JabinWang/Proposition1.lean)
+for the new system uses the new kernel norms and does not require an
+essential bound on $G$.
+
 #### Exact marginal orders for the repulsive cosine
 
 [**`matched_rates`**](Checks/RepulsionMatched.lean) constructs a single

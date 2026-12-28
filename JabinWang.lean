@@ -397,6 +397,17 @@ import JabinWang.PeriodicInvariance
 import JabinWang.PeriodicOneSite
 import JabinWang.PeriodicMarginals
 import JabinWang.RepulsiveMarginals
+import JabinWang.KernelAddition
+import JabinWang.PeriodicDirection
+import JabinWang.SolenoidalSmoothing
+import JabinWang.TangentRows
+import JabinWang.TangentDynamics
+import JabinWang.TangentSolution
+import JabinWang.UniformCoordinates
+import JabinWang.RegularizedField
+import JabinWang.TangentField
+import JabinWang.TangentCurrent
+import JabinWang.SolenoidalPerturbation
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge
