@@ -1848,6 +1848,26 @@ have a bounded divergence potential after centering. In that case the
 gives the same law, gradient, estimates and exact dissipation for all
 the perturbed systems.
 
+[**`PeriodicFlow.single_well_posed`**](JabinWang/PeriodicSingleWellPosed.lean)
+removes the current condition altogether when each particle has a single
+retained coordinate. Under the same divergence assumptions every
+admissible transverse perturbation has a solution, with unique traces
+and exact dissipation. In fact, for every $a\in L^1(\Pi^d)$ and every
+label $i$,
+$$
+\int_0^T\!\int \rho_t(X)\, |a(x_i)|\,dX\,dt < \infty .
+$$
+This [integrability theorem](JabinWang/PeriodicSingleCurrent.lean) uses
+a [one-dimensional average](JabinWang/PeriodicCoordinateProfile.lean)
+of $|a|$ with the same action on all retained tests. Its centered
+primitive is bounded. [Truncating the density](JabinWang/PeriodicCoordinateTransfer.lean)
+transfers the resulting first moment to $|a|$ itself. For instance, the
+[repulsive interaction with transverse perturbations](Checks/RepulsionNonuniform.lean)
+admits any finite-entropy initial density in the active coordinates.
+[Extension by the uniform law](JabinWang/PeriodicProjectedInitial.lean)
+preserves the total initial entropy exactly. The sharp rates in the
+following section use the special choice $u=1$.
+
 #### Exact marginal orders for the repulsive cosine
 
 [**`matched_rates`**](Checks/RepulsionMatched.lean) constructs a single

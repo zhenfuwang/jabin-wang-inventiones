@@ -1,5 +1,5 @@
 import Checks.RepulsionSimultaneous
-import JabinWang.PeriodicCoordinateModel
+import JabinWang.PeriodicCoordinateCoefficients
 import JabinWang.PeriodicIdentification
 
 /-!
@@ -23,17 +23,21 @@ open PeriodicFlow
 variable {j : Fin d} {F : Cell d → E} {τ : KernelDistribution d}
   {μ ν : ℝ → (Fin N → Cell d) → ℝ} {v : Fin N → ℝ × (Fin N → Cell d) → E}
 
-theorem Transverse.model {e : Fin d → E} (h : Transverse j e F τ) :
-    ObservedModel (N := N) (Retained (singleAxis j)) e F 0 (interaction j + τ)
-      0 (gibbsKernel (repulsiveCosine j)) := by
+theorem coefficients (j : Fin d) :
+    CoordinateCoefficients (singleAxis j) 0 (gibbsKernel (repulsiveCosine j)) := by
   have hv : DependsOn (singleAxis j) (repulsiveCosine j) := by
     intro x y he
     have ha : x j = y j := he 0
     simp [repulsiveCosine,cosinePotential,ha]
-  have hc : ∀ l, DependsOn (singleAxis j) (gibbsKernel (repulsiveCosine j) l) :=
-    fun l x y he => congrArg ((2:ℝ) * ·) (hv.partial l x y he)
+  exact ⟨fun _ => ⟨contDiff_const,fun _ _ => rfl⟩,(repulsive_pair j).kernel_test,
+    fun _ _ _ _ => rfl,fun l x y he => congrArg ((2:ℝ) * ·) (hv.partial l x y he),
+    (repulsive_pair j).kernel_mean⟩
+
+theorem Transverse.model {e : Fin d → E} (h : Transverse j e F τ) :
+    ObservedModel (N := N) (Retained (singleAxis j)) e F 0 (interaction j + τ)
+      0 (gibbsKernel (repulsiveCosine j)) := by
   refine ((DriftModel.pairs (repulsive_pair j).kernel_test).add h.solenoidal).coordinates
-    (fun _ _ _ _ => rfl) hc (fun _ => ⟨h.field_zero,?_⟩)
+    (coefficients j).external_dep (coefficients j).interaction_dep (fun _ => ⟨h.field_zero,?_⟩)
   intro ψ hp
   change (interaction j + τ) j ψ = _
   simp [interaction,functionKernel,h.kernel_zero ψ hp,singleAxis]

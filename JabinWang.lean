@@ -459,6 +459,11 @@ import JabinWang.PeriodicCoordinateSolution
 import JabinWang.PeriodicCoordinatePerturbation
 import JabinWang.PeriodicCoordinateCriteria
 import JabinWang.PeriodicCoordinateWellPosed
+import JabinWang.PeriodicCoordinateProfile
+import JabinWang.PeriodicCoordinateTransfer
+import JabinWang.PeriodicSingleCurrent
+import JabinWang.PeriodicSingleWellPosed
+import JabinWang.PeriodicProjectedInitial
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

@@ -81,6 +81,7 @@ import Checks.Axioms.ResolvedParticle
 import Checks.Axioms.RepulsionUnique
 import Checks.Axioms.CoordinateEntropy
 import Checks.Axioms.CoordinateSolutions
+import Checks.Axioms.SingleCoordinate
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -235,6 +236,19 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.PeriodicFlow.coordinate_profile,
+    ``JabinWang.PeriodicFlow.coordinate_pair,
+    ``JabinWang.PeriodicFlow.UniformComplement.truncated_pair,
+    ``JabinWang.PeriodicFlow.integrable_of_projection,
+    ``JabinWang.PeriodicFlow.integrable_single,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.integrable,
+    ``JabinWang.PeriodicFlow.CoordinateSolution.current,
+    ``JabinWang.PeriodicFlow.single_well_posed,
+    ``JabinWang.PeriodicFlow.projection_kl,
+    ``JabinWang.PeriodicFlow.uniformComplement_of_lift,
+    ``JabinWang.Checks.Repulsion.coefficients,
+    ``JabinWang.Checks.Repulsion.Transverse.drift,
+    ``JabinWang.Checks.Repulsion.nonuniform,
     ``JabinWang.compact_of_prefixes,
     ``JabinWang.PeriodicFlow.zero_on_bounded_projection,
     ``JabinWang.PeriodicFlow.TransverseDrift.tangent,
