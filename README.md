@@ -56,6 +56,8 @@ On 28 December 2026, **`lake test` passed** on commit
 The run used Lean 4.24.0 with `LEAN_NUM_THREADS=4` and reused valid Lake
 cache entries. It covered the library, the checks and all nine examples.
 
+[Full `lake test` log](logs/lake-test-bdf24c1.log) · [Final axiom audit](logs/lake-test-bdf24c1.log#L4218)
+
 | Measure | Result |
 | --- | --- |
 | Time interval (UTC) | 14:37:28–16:10:16 |
