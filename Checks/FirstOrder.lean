@@ -1,4 +1,5 @@
 import JabinWang.Theorem1Traces
+import JabinWang.UniformReference
 import Checks.Uniform.Law
 import Checks.Flux
 import Checks.NegativeSobolev
@@ -13,22 +14,8 @@ open scoped ENNReal
 
 /-- The uniform reference meets the original all-exponents hypothesis. -/
 theorem uniform_reference (d : ℕ) (t : ℝ) :
-    TorusReference (fun _ (_ : Cell d) => 1) t 1 := by
-  refine ⟨measurable_const, fun _ _ => rfl, by simp,
-    ae_of_all _ fun _ => ae_of_all _ fun _ => le_rfl, ?_⟩
-  intro p hp
-  have hp' : 0 < p := zero_lt_one.trans_le hp
-  have ho : CellLpAt (fun _ : Cell d => 1) (ENNReal.ofReal p) 1 := by
-    refine ⟨measurable_const, fun _ _ => rfl, memLp_const _, ?_⟩
-    rw [eLpNorm_const' _ (ENNReal.ofReal_pos.mpr hp').ne' ENNReal.ofReal_ne_top]
-    simp
-  have hz : CellLpAt (fun _ : Cell d => 0) (ENNReal.ofReal p) 1 :=
-    ⟨measurable_const, fun _ _ => rfl, memLp_const _, by simp⟩
-  refine ⟨1, zero_le_one, ae_of_all _ fun _ => ⟨ho, 0, 0, ?_, ?_⟩⟩
-  · intro j
-    refine ⟨hz, fun ψ hψ => ?_⟩
-    simp [hψ.integral_partial j]
-  · exact fun _ => ⟨hz, fun _ _ => by simp⟩
+    TorusReference (fun _ (_ : Cell d) => 1) t 1 :=
+  UniformReference.regular d t
 
 /-- The single finite exponent suffices even when no other exponent
 is supplied to the theorem. -/

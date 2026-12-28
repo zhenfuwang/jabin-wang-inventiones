@@ -86,6 +86,7 @@ import Checks.Axioms.InitialShear
 import Checks.Axioms.Multiplier
 import Checks.Axioms.MultiplierExistence
 import Checks.Axioms.ShearNonexistence
+import Checks.Axioms.ShearExistence
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -240,6 +241,37 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.randomLabel_pairing,
+    ``JabinWang.UniformReference.regular,
+    ``JabinWang.UniformReference.flux,
+    ``JabinWang.UniformReference.estimate,
+    ``JabinWang.Shear.square_lower,
+    ``JabinWang.Shear.square_upper,
+    ``JabinWang.Shear.square_lap,
+    ``JabinWang.Shear.lap_barrier,
+    ``JabinWang.Shear.lap_source,
+    ``JabinWang.Shear.source_lower,
+    ``JabinWang.Shear.source_upper,
+    ``JabinWang.Shear.barrier_fatou,
+    ``JabinWang.Shear.balance,
+    ``JabinWang.Shear.discounted,
+    ``JabinWang.Shear.gain,
+    ``JabinWang.Shear.occupation,
+    ``JabinWang.Shear.moment_of_equation,
+    ``JabinWang.Shear.heat_flow,
+    ``JabinWang.Shear.realizes_of_moment,
+    ``JabinWang.Shear.moment_iff,
+    ``JabinWang.Shear.power_integrable_iff,
+    ``JabinWang.Shear.initial_moment_value,
+    ``JabinWang.Shear.initial_moment_iff,
+    ``JabinWang.Shear.initial_speed,
+    ``JabinWang.Shear.initial_occupation,
+    ``JabinWang.Shear.sharp,
+    ``JabinWang.Shear.existence_iff,
+    ``JabinWang.Shear.theorem1,
+    ``JabinWang.Checks.ShearBoundary.thresholds,
+    ``JabinWang.Checks.ShearBoundary.success,
+    ``JabinWang.Checks.ShearBoundary.sharp_example,
     ``JabinWang.Shear.power_integrable,
     ``JabinWang.Shear.finite,
     ``JabinWang.Shear.divergence,

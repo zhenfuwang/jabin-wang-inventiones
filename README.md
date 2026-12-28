@@ -3134,6 +3134,55 @@ Theorem 1 for exactly this field. The obstruction concerns the changed
 initial law. It does not apply to weak formulations that replace the
 Lebesgue drift action in (6) by a renormalized pairing.
 
+#### The sharp existence threshold for parallel shears
+
+For the same data, with $m>2$, $0\le a,b<m$ and positive viscosity,
+[**`Shear.existence_iff`**](JabinWang/ShearTheorem1.lean) proves
+$$
+\begin{aligned}
+\text{finite speed moment at time zero} &\iff a+b<m,\\
+\text{probability solution of (6) on }[0,T] &\iff a+b<m+2,\\
+\text{entropy solution of Definition 2 on }[0,T] &\iff a+b<m+2.
+\end{aligned}
+$$
+The [first line](JabinWang/ShearInitialMoment.lean) holds at every
+label. In the last two lines the interaction can be any divergence-free
+kernel in the negative Sobolev class acting only in the longitudinal
+direction. For fixed initial data and viscosity, a single transverse
+heat evolution gives all the solutions in the admissible range.
+[**`Shear.theorem1`**](JabinWang/ShearTheorem1.lean) constructs
+it with the closed particle equation, exact entropy balance and
+[Theorem 1 with uniform reference](JabinWang/UniformReference.lean).
+Every entropy solution has the same strong traces and weak gradient.
+The maximal normalized entropy is exactly its initial value.
+
+There is an [initial moment criterion](JabinWang/ShearWellPosed.lean)
+for general finite-entropy data uniform in the omitted coordinates.
+For $2<a<m$ and speed comparable to $R^{-a}$ up to constants and
+bounded errors, it is necessary and sufficient that
+$$
+\int p_N(X)\,R(y_i)^{2-a}\,dX<\infty
+\quad\text{for every }i.
+$$
+[Necessity](JabinWang/ShearNecessity.lean) uses only (6) and
+probability data, even without uniformity in the omitted coordinates.
+For sufficiency, set $Q(y)=\sum_j(1+\cos(2\pi y_j))$,
+$s=(a-2)/2$ and $V_\delta=(\delta+Q)^{-s}$. The
+[calculation of the source](JabinWang/ShearSource.lean) gives
+$$
+(2\pi)^2s(m-a)(\delta+Q)^{-s-1}
+\le (2\pi)^2sV_\delta-\Delta V_\delta.
+$$
+Testing with $e^{-\sigma_N(2\pi)^2s\,t}V_\delta$ and taking
+$\delta\downarrow0$ gives the [two-power gain](JabinWang/ShearGain.lean)
+on the whole interval. For $a\le2$ the power data allow a slightly
+larger target exponent.
+
+The [four-dimensional check](Checks/ShearSharp.lean) keeps $a=5/2$.
+The initial speed diverges for $b\ge1/2$. At $b=2$ the solution
+realizes Theorem 1 and has a finite space-time current. At $b=5/2$
+even (6) fails for the same field and interaction.
+
 ### Definition 2 and exceptional times
 
 [`SingularEntropySolution`](JabinWang/SingularEntropySolution.lean) uses (8)
