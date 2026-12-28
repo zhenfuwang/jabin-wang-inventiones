@@ -121,6 +121,7 @@ import Checks.Axioms.SkewRepresentation
 import Checks.Axioms.SkewBounds
 import Checks.Axioms.SkewCritical
 import Checks.Axioms.ReducedWord
+import Checks.Axioms.Lemma2
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -269,6 +270,38 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.lemma2Coefficient_mul,
+    ``JabinWang.ScoreEvolution.linear_remainder,
+    ``JabinWang.ScoreSlab.log_bound,
+    ``JabinWang.LogScoreBound.energy,
+    ``JabinWang.EndpointSolution.lemma2_bound,
+    ``JabinWang.Lemma2Bound.original,
+    ``JabinWang.lemma2_transposed,
+    ``JabinWang.JointScore.partner,
+    ``JabinWang.FirstOrder.ScoredLaw.partner,
+    ``JabinWang.FirstOrder.ScoredLaw.partner_limit,
+    ``JabinWang.FirstOrder.ScoredLaw.partner_action,
+    ``JabinWang.ScoreObservation.convolution_weak,
+    ``JabinWang.ScoreObservation.convolution_double,
+    ``JabinWang.KernelSplit.w11_velocity,
+    ``JabinWang.KernelSplit.w11_divergence,
+    ``JabinWang.RelativeFlow.State.reverse_zero,
+    ``JabinWang.FirstOrder.ScoredLaw.divergence_difference,
+    ``JabinWang.FirstOrder.ScoredLaw.reverse_sum,
+    ``JabinWang.FirstOrder.ScoredLaw.velocity_difference,
+    ``JabinWang.FirstOrder.ScoredLaw.transfer,
+    ``JabinWang.signedInteraction_eq,
+    ``JabinWang.ParticleTestingData.signedRate_eq,
+    ``JabinWang.ParticleVersion.interaction_signed,
+    ``JabinWang.ParticleTestingData.divergenceRate_eq,
+    ``JabinWang.lemma2_closed,
+    ``JabinWang.interactionSigned_integral,
+    ``JabinWang.lemma2,
+    ``JabinWang.DivergenceFreeKernel.interactionDivergence_zero,
+    ``JabinWang.lemma2_solenoidal,
+    ``JabinWang.Checks.one_action,
+    ``JabinWang.Checks.one_divergence,
+    ``JabinWang.Checks.Lacunary.signed_comparison,
     ``JabinWang.reduced_iff,
     ``JabinWang.Reduced.singleton,
     ``JabinWang.Reduced.repeated,

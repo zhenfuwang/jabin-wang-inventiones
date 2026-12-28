@@ -4758,6 +4758,52 @@ proves that the bounded potential $1/2-x$ on $(0,1]$, extended periodically,
 has derivative $\delta_0-1$. Its action on $1+x-x^2$ is $-1/6$.
 The limiting argument keeps the trace at the atom.
 
+### Lemma 2 with the original two interactions
+
+[**`lemma2`**](JabinWang/Lemma2.lean) starts from Definition 2 and the
+compact weak reference equation. Write $S_0=\int\rho_N^0\log\rho_N^0$,
+$\tau=\sigma_N$ and $0<\beta\le\tau$. For any essential upper bound
+$M$ on the Euclidean norm of the spatial log gradient, the result is
+
+$$
+H_N(s)+\beta\mathcal I_N(s)\le H_N(0)
+-\int_0^s I_K(a)\,da-\int_0^s I_{\mathrm{div}\,K}(a)\,da+
+C_1(s)s|\sigma-\tau|,
+$$
+
+$$
+C_1(s)=\frac{2S_0}{Ns\beta}+2M^2+
+\frac{\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}^2}{\beta^2}
++\frac{2\|\mathrm{div}\,F\|_\infty}{\beta}.
+$$
+
+Here $\mathcal I_N$ is the time integral of relative Fisher information
+per particle. [The log gradient estimate](JabinWang/LogScoreBound.lean)
+also supplies a bound from the lower density bound and the first weak
+derivatives. No uniform bound on the time derivative is needed.
+The conclusion holds almost everywhere in time for the input laws.
+[`lemma2_closed`](JabinWang/Lemma2Closed.lean) selects traces and
+retains the nonnegative slack from (8) on the left at every time.
+The proof treats time zero separately.
+
+Both [interaction terms](JabinWang/OriginalInteraction.lean) use the
+original distributions and are individually integrable. Each empirical
+row omits the diagonal before taking the regularization limit, with
+normalization $1/N$. The mean-field convolution has coefficient one.
+For $i\ne j$, [testing the derivative in particle $j$](JabinWang/PartnerAction.lean)
+leaves the bounded weight at particle $i$ untouched. The
+[reversed mean cancels](JabinWang/ObservedCancellation.lean) by double
+divergence on smooth approximants. This gives an
+[identity with the transposed formula](JabinWang/SignedSlice.lean)
+involving only first weak derivatives. Both terms are independent of
+the potentials and of modifications to the input densities on null sets.
+
+The [matched-viscosity consequence](JabinWang/Lemma2Solenoidal.lean)
+removes the divergence and viscosity terms for solenoidal kernels.
+[A line distribution example](Checks/Lemma2.lean) applies it where the
+kernel has no integrable representative and the second derivative of the
+reference lacks a uniform bound up to the initial time.
+
 ### Proof in Lean
 
 | Paper | Lean result | Content |
