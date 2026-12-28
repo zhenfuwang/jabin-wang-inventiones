@@ -94,6 +94,7 @@ import Checks.Axioms.ShearChaos
 import Checks.Axioms.JointEntropy
 import Checks.Axioms.DivergenceLimit
 import Checks.Axioms.ShearDimension
+import Checks.Axioms.ShearMultiplier
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -248,6 +249,22 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.TorusMultiplier.dominated,
+    ``JabinWang.Shear.transverse_variation,
+    ``JabinWang.Shear.slice_partial,
+    ``JabinWang.Shear.slice_variation,
+    ``JabinWang.Shear.multiplier_transverse,
+    ``JabinWang.Shear.field_multiplier,
+    ``JabinWang.Shear.power_lorentz,
+    ``JabinWang.Shear.shifted_partial_bound,
+    ``JabinWang.Shear.barrier_variation,
+    ``JabinWang.Shear.multiplier_moment,
+    ``JabinWang.Shear.power_multiplier_iff,
+    ``JabinWang.Shear.multiplier_iff,
+    ``JabinWang.Shear.field_multiplier_iff,
+    ``JabinWang.Shear.profile_multiplier_iff,
+    ``JabinWang.Checks.ShearBoundary.planar_separation,
+    ``JabinWang.Checks.ShearBoundary.three_regimes,
     ``JabinWang.Shear.logBarrier_source,
     ``JabinWang.Shear.log_pairing,
     ``JabinWang.Shear.log_budget,

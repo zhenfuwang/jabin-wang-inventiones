@@ -589,6 +589,14 @@ import JabinWang.ShearBallDensity
 import JabinWang.ShearPlanar
 import JabinWang.ShearLowDimension
 import JabinWang.ShearDimension
+import JabinWang.ShearSliceTest
+import JabinWang.ShearSliceIntegral
+import JabinWang.ShearSliceMultiplier
+import JabinWang.MultiplierDomination
+import JabinWang.ShearPowerLorentz
+import JabinWang.ShearBarrierGradient
+import JabinWang.ShearBarrierVariation
+import JabinWang.ShearMultiplier
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

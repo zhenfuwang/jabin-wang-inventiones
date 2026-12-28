@@ -3361,6 +3361,32 @@ cover infinite initial mean speed in dimension three and distinguish
 the powers $2$ and $5/2$ for a fixed compressible interaction in
 dimension four.
 
+#### Sharp multiplier condition for shears
+
+[**`Shear.field_multiplier_iff`**](JabinWang/ShearMultiplier.lean)
+treats a measurable transverse speed comparable to $r^{-a}$ up to
+additive and multiplicative constants, with $m=d-1\ge1$. The external
+$W^{1,1}$ multiplier condition holds precisely for $a<m$ and $a\le1$.
+For $m\ge2$ the range $1<a\le2$, $a<m$, therefore gives universal
+solvability for parallel interactions beyond the multiplier condition.
+
+The [slice argument](JabinWang/ShearSliceMultiplier.lean) identifies
+the full multiplier condition with the scalar one on the transverse
+torus. The same bound works in both directions. In transverse
+dimensions $m\ge2$, [the tail of the inverse distance](JabinWang/ShearPowerLorentz.lean)
+gives the weak $L^m$ estimate at $a=1$. Conversely, every measurable
+multiplier $g$ satisfies
+$\int |g|r^{-b}<\infty$ for $0\le b<m-1$. The proof controls
+[the first derivatives](JabinWang/ShearBarrierGradient.lean) of
+$(\delta+S)^{-b/2}$ uniformly in $L^1$ and
+[passes to the singular test](JabinWang/ShearBarrierVariation.lean).
+Choosing $b=m-a$ excludes every $1<a<m$.
+
+[Concrete checks](Checks/ShearMultiplier.lean) include arbitrarily
+small positive multiples of $r^{-3/2}$ in dimension three. In
+dimension four a single compressible kernel exhibits all three regimes
+at powers $1$, $2$ and $5/2$.
+
 #### Common particle families for the shear criterion
 
 [**`Shear.family_iff`**](JabinWang/ShearFamily.lean) constructs
