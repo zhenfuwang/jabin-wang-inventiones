@@ -4885,6 +4885,37 @@ The divergence is a line measure minus area measure. It has
 [no integrable density and exact negative norm $1/2$](Checks/JumpDivergence.lean).
 The signed interaction equals $1/(4\pi)$.
 
+### Equation (41) and the two parts of the interaction
+
+[Equation (41)](JabinWang/Equation41.lean) starts with the compact weak
+equations, Definition 2 and finite initial entropy. One choice of the
+traces and weak gradient works for every admissible kernel decomposition
+and every $0<\beta\le\sigma_N$. The external field needs bounded
+distributional divergence. There is no separate integrability condition
+on the field.
+
+* [The signed decomposition](JabinWang/SignedDecomposition.lean) splits
+  the **distributional action** into a divergence-free part and a bounded
+  velocity with the original divergence. The two applications of
+  [Lemmas 3 and 4](JabinWang/SplitInteraction.lean) each spend one quarter
+  of the relative Fisher term.
+* [The time rate](JabinWang/TimeCurvature.lean) takes the essential time
+  supremum of the spatial $L^p$ norm of the Frobenius Hessian, then the
+  supremum of the ratios over real $p\ge 1$. Its finiteness is
+  [equivalent](JabinWang/CurvatureRates.lean) to the componentwise growth
+  assumption. Integer exponents suffice to take a common set of good
+  times. [Smooth solutions](JabinWang/SmoothCurvatureRate.lean) satisfy
+  the condition automatically.
+* [The integrated balance](JabinWang/SplitBalance.lean) retains the
+  entropy defect from (8) divided by $N$ and half of the relative Fisher
+  dissipation. [The comparison](JabinWang/SplitGronwall.lean) keeps both
+  and the shift $1/N$ on the left at all selected times.
+
+[Checks](Checks/Equation41.lean) split the interaction of a line
+current and a sine mode into the exact contributions $0$ and $1/4$.
+The PDE check uses a moving heat profile in an unbounded shear and
+allows either ordering of the two positive diffusivities.
+
 ### Proof in Lean
 
 | Paper | Lean result | Content |

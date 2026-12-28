@@ -124,6 +124,7 @@ import Checks.Axioms.ReducedWord
 import Checks.Axioms.Lemma2
 import Checks.Axioms.Lemma4
 import Checks.Axioms.Lemma3
+import Checks.Axioms.Equation41
 import Checks.Axioms.FirstOrderChaos
 import Checks.Axioms.FirstOrderGradients
 import Checks.Axioms.GrowingGradients
@@ -272,6 +273,33 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.equation41,
+    ``JabinWang.Equation41.estimate,
+    ``JabinWang.KernelSplit.signed_split,
+    ``JabinWang.KernelSplit.signed_split_sobolev,
+    ``JabinWang.KernelSplit.matrix_split,
+    ``JabinWang.KernelSplit.vector_split,
+    ``JabinWang.KernelSplit.same_divergence_norm,
+    ``JabinWang.KernelSplit.interaction_bound,
+    ``JabinWang.KernelSplit.slab_bound,
+    ``JabinWang.KernelSplit.velocity_size,
+    ``JabinWang.timeLpRate_le_iff,
+    ``JabinWang.timeLpRate_growth,
+    ``JabinWang.curvatureRate_growth,
+    ``JabinWang.curvatureRate_finite_iff,
+    ``JabinWang.SmoothReference.curvature_finite,
+    ``JabinWang.Inviscid.W1Reference.gradientMaximum_bound,
+    ``JabinWang.Inviscid.W1Reference.euclidean_log_bound,
+    ``JabinWang.EndpointSolution.sections,
+    ``JabinWang.Lemma2Bound.interval,
+    ``JabinWang.Lemma2Bound.split_balance,
+    ``JabinWang.SplitBalance.gronwall,
+    ``JabinWang.Checks.Compression.decomposition,
+    ``JabinWang.Checks.Compression.line_signed,
+    ``JabinWang.Checks.Compression.smooth_signed,
+    ``JabinWang.Checks.Compression.heat_balance,
+    ``JabinWang.comparison_traces,
+    ``JabinWang.ComparisonTraces.absorb,
     ``JabinWang.lemma3,
     ``JabinWang.lemma3_sobolev,
     ``JabinWang.lemma3_torus,
