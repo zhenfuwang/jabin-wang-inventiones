@@ -31,8 +31,8 @@ theorem flux_relabel (hf : Fixed v e) (i : Fin N) (a : Fin d) {b : SpaceTime N d
     (hb : MovingConfiguration b) (z : SpaceTime N d) :
     L.flux (e i) a (fun z => b (shuffle d e z)) v z =
       L.flux i a b v (shuffle d e z) := by
-  have he : L.outside (e i) a z = L.outside i a (shuffle d e z) := rfl
-  simp only [flux, he, pairing, dx_shuffle hb e, hf.1, hf.2, row_shuffle]
+  have he : z.2 (e i) = (shuffle d e z).2 i := rfl
+  simp only [flux,siteFlux,he,pairing,dx_shuffle hb e,hf.1,hf.2,row_shuffle]
 
 theorem generator_relabel (hf : Fixed v e) (u : Test N d T) (z : SpaceTime N d) :
     L.generator (u.relabel e).val v z = L.generator u.val v (shuffle d e z) := by

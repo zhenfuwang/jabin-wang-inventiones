@@ -32,12 +32,13 @@ theorem remainder_zero {φ : Config N d → ℝ} (h : JointPeriodicTest φ) :
 
 theorem remainder_eq (p : SpaceTime N d → ℝ) (z : SpaceTime N d) :
     L.remainder (fun x => p (z.1,x)) z.2 =
-      ∑ i, (p z * L.f (z.2 i) + ∑ a, (dx i a p z * L.outside i a z -
+      ∑ i, (p z * L.f (z.2 i) + ∑ a, (siteForm (L.multiplier a) i
+          (jointPartial i a (fun x => p (z.1,x))) z.2 -
         ∑ j, dx i j (dx i a p) z * particleRow (L.W a j) i z)) := by
   refine Finset.sum_congr rfl fun i _ => ?_
   unfold external advection
   rw [L.rowHessian_eq _ i z, Finset.sum_sub_distrib]
-  unfold outside dx
+  unfold dx
   rw [add_comm _ (p (z.1,z.2) * L.f (z.2 i)), add_sub_assoc]
 
 end System

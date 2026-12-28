@@ -477,6 +477,7 @@ import JabinWang.MultiplierAction
 import JabinWang.FieldMultiplier
 import JabinWang.ExistenceMultiplier
 import JabinWang.ExistenceSiteForm
+import JabinWang.MultiplierExistence
 import JabinWang.FluidCalculus
 import JabinWang.FluidVelocity
 import JabinWang.FluidHodge

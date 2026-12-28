@@ -62,10 +62,12 @@ structure Current (μ : ℝ → Config N 2 → ℝ) (T : ℝ) (i : Fin N) : Prop
   slices : Tendsto (fun t => ∫ x, μ t x * speed i x ∂base N 2) (traceFilter T 0) atTop
   average : Tendsto (fun s => (∫ z, speed i z.2 ∂particleLaw (base N 2) μ s) / s) (𝓝[>] 0) atTop
 
-theorem Evolution.current (h : Evolution ρ w σ T) (hT : 0 < T)
-    (hv : ParticleVersion μ ρ T) (i : Fin N) : Current μ T i := by
+theorem Current.of_law (hT : 0 < T) (hv : ParticleVersion μ ρ T)
+    (hl : JointLimit ρ ρ T) (hp : ρ 0 =ᵐ[base N 2] initial N 1) (i : Fin N)
+    (hj : Integrable (fun z => speed i z.2) (particleLaw (base N 2) ρ T)) :
+    Current μ T i := by
   have hq : lawOfDensity (base N 2) (ρ 0) = lawOfDensity (base N 2) (initial N 1) :=
-    withDensity_congr_ae (h.solution.initial_law.fun_comp ENNReal.ofReal)
+    withDensity_congr_ae (hp.fun_comp ENNReal.ofReal)
   have h₀ := no_moment i
   rw [← hq] at h₀
   have hm := shear_line.field.measurable.measurable
@@ -73,12 +75,10 @@ theorem Evolution.current (h : Evolution ρ w σ T) (hT : 0 < T)
     hm.comp (measurable_pi_apply i)
   have hi : ¬ Integrable (speed i) (lawOfDensity (base N 2) (ρ 0)) :=
     mt (integrable_norm_iff hx.aestronglyMeasurable).mp h₀
-  have hj := h.moments (fun x => ‖shearField singularProfile x‖)
-    (by simpa only [shearField_norm] using singularProfile_cell_integrable.norm) i
   have hn (x) : 0 ≤ speed i x := norm_nonneg _
   have hh : Measurable (speed i) := hx.norm
-  refine ⟨?_,?_,h.solution.limit.moment_limit hv hT (left_mem_Icc.mpr hT.le) hh hn hi hj,
-    h.solution.limit.moment_average hv hT hh hn hi hj⟩
+  refine ⟨?_,?_,hl.moment_limit hv hT (left_mem_Icc.mpr hT.le) hh hn hi hj,
+    hl.moment_average hv hT hh hn hi hj⟩
   · have he : lawOfDensity (base N 2) (μ 0) = lawOfDensity (base N 2) (ρ 0) :=
       withDensity_congr_ae (hv.initial.fun_comp ENNReal.ofReal)
     rwa [he]
@@ -86,6 +86,12 @@ theorem Evolution.current (h : Evolution ρ w σ T) (hT : 0 < T)
     have hb : Measurable (fun z : SpaceTime N 2 => shearField singularProfile (z.2 i)) :=
       hx.comp measurable_snd
     exact (integrable_norm_iff hb.aestronglyMeasurable).mp hj
+
+theorem Evolution.current (h : Evolution ρ w σ T) (hT : 0 < T)
+    (hv : ParticleVersion μ ρ T) (i : Fin N) : Current μ T i := by
+  have hj := h.moments (fun x => ‖shearField singularProfile x‖)
+    (by simpa only [shearField_norm] using singularProfile_cell_integrable.norm) i
+  exact Current.of_law hT hv h.solution.limit h.solution.initial_law i hj
 
 theorem Evolution.current_of_solution (h : Evolution ρ w σ T) (hT : 0 < T)
     (ha : CompactEntropySolution μ v shearBasis (shearField singularProfile) 0 singularInteraction σ T)

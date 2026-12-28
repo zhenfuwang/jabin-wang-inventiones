@@ -47,6 +47,24 @@ structure InitialFamily (p : ∀ N : ℕ, (Fin N → Cell d) → ℝ)
 
 /-- The particle diffusivities may be arbitrary positive numbers. The
 linear estimate applies where the diffusivity is at least σ. -/
+theorem theorem1_family_from_initial_of_multiplier (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (hb : FieldMultiplier F e)
+    (hr : TorusReference r T c) (heq : CompactFluxEquation κ F r e σ T)
+    (hτ : ∀ N, 0 < N → 0 < τ N)
+    (hn : ∀ N, 0 < N → ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p N x)
+    (hm : ∀ N, 0 < N → (∫ x, p N x ∂Measure.pi (fun _ => torusVolume d)) = 1)
+    (h₀ : ∀ N, 0 < N → absoluteKL (Measure.pi fun _ => torusVolume d) (p N) ≠ ∞) :
+    ∃ v ρ, InitialFamily p ρ r v e F f κ T σ c τ := by
+  obtain ⟨v,hv⟩ := theorem1_quadratic_uniform hT hc e hk hd hF hr (referenceExponent_mem d) heq
+  obtain ⟨ρ, w, hw⟩ := proposition1_family_of_multiplier hT e hk hd hF hb hτ hn hm h₀
+  refine ⟨v, ρ, ⟨hv.toReferenceVersion, hT, hσ, hv.regularity, hv.equation, ?_⟩,
+    fun N hi => ⟨w N, hw.particle N hi⟩, h₀⟩
+  intro N hi
+  exact (hw.particle N hi).selected hi hT (hτ N hi) hσ hc e hk hd hF hr
+    (referenceExponent_mem d) heq hv
+
 theorem theorem1_family_from_initial (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
     (e : OrthonormalBasis (Fin d) ℝ E)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
@@ -56,13 +74,8 @@ theorem theorem1_family_from_initial (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
     (hn : ∀ N, 0 < N → ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p N x)
     (hm : ∀ N, 0 < N → (∫ x, p N x ∂Measure.pi (fun _ => torusVolume d)) = 1)
     (h₀ : ∀ N, 0 < N → absoluteKL (Measure.pi fun _ => torusVolume d) (p N) ≠ ∞) :
-    ∃ v ρ, InitialFamily p ρ r v e F f κ T σ c τ := by
-  obtain ⟨v,hv⟩ := theorem1_quadratic_uniform hT hc e hk hd hF hr (referenceExponent_mem d) heq
-  obtain ⟨ρ, w, hw⟩ := proposition1_family hT e hk hd hF hb hτ hn hm h₀
-  refine ⟨v, ρ, ⟨hv.toReferenceVersion, hT, hσ, hv.regularity, hv.equation, ?_⟩,
-    fun N hi => ⟨w N, hw.particle N hi⟩, h₀⟩
-  intro N hi
-  exact (hw.particle N hi).selected hi hT (hτ N hi) hσ hc e hk hd hF hr
-    (referenceExponent_mem d) heq hv
+    ∃ v ρ, InitialFamily p ρ r v e F f κ T σ c τ :=
+  theorem1_family_from_initial_of_multiplier hT hσ hc e hk hd hF
+    (FieldMultiplier.of_top e hb) hr heq hτ hn hm h₀
 
 end JabinWang

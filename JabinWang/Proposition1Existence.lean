@@ -32,9 +32,9 @@ end Existence
 
 /-- Starting from any measurable probability density of finite entropy,
 construct a Definition 2 solution with exactly this initial value. -/
-theorem proposition1_exists (hT : 0 ≤ T) (hσ : 0 < σN) (he : Orthonormal ℝ e)
+theorem proposition1_exists_of_multiplier (hT : 0 ≤ T) (hσ : 0 < σN) (he : Orthonormal ℝ e)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
-    (hF : BoundedDivergence F f e) (hb : MemLp F ∞ (torusVolume d))
+    (hF : BoundedDivergence F f e) (hb : FieldMultiplier F e)
     (hp : Measurable p) (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
     (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
     (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
@@ -44,5 +44,14 @@ theorem proposition1_exists (hT : 0 ≤ T) (hσ : 0 < σN) (he : Orthonormal ℝ
   let P : Existence.Initial N d := ⟨p,hp,hn,hm,h₀⟩
   obtain ⟨v,hv⟩ := L.exists_evolution P hT
   exact ⟨Existence.density P v, Existence.density_initial P v, L.vector v, hv.solution⟩
+
+theorem proposition1_exists (hT : 0 ≤ T) (hσ : 0 < σN) (he : Orthonormal ℝ e)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (hb : MemLp F ∞ (torusVolume d))
+    (hp : Measurable p) (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
+    (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
+    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
+    ∃ ρ : ℝ → (Fin N → Cell d) → ℝ, ρ 0 = p ∧ EntropySolution ρ e F f κ σN T :=
+  proposition1_exists_of_multiplier hT hσ he hk hd hF (FieldMultiplier.of_top e hb) hp hn hm h₀
 
 end JabinWang

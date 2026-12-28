@@ -59,6 +59,20 @@ on each prefix and the entropy inequalities hold at every time, including
 $T$. The product in (10) is defined for each pair. Its estimate holds
 on average for arbitrary data and for each pair for exchangeable data.
 
+[**`proposition1_of_absolute`**](JabinWang/MultiplierExistence.lean)
+extends this construction to unbounded external fields. Keep the bound
+on $\operatorname{div} F$ and suppose that
+$$
+|F|-\int |F|=\operatorname{div} V,\qquad V\in L^\infty.
+$$
+One can equivalently use the [componentwise test condition](#external-fields-that-act-on-densities-with-integrable-derivatives)
+in [`proposition1_of_multiplier`](JabinWang/Proposition1.lean).
+The current of every label is integrable up to $T$, even if its moment
+under the initial law is infinite. For any given solution of Definition 2
+with these hypotheses and finite initial entropy,
+[`selection_of_absolute`](JabinWang/Proposition1Closed.lean) supplies
+a representative with the terminal weak equation and the same gradient.
+
 [**`proposition1_exchangeable`**](JabinWang/Proposition1Symmetry.lean)
 constructs a symmetric solution for symmetric initial data. The
 [separation argument](JabinWang/ExistenceSymmetric.lean) averages the
@@ -150,6 +164,14 @@ The weak time equation [recovers unit mass](JabinWang/ExistenceMass.lean).
 The [distributional actions](JabinWang/ExistenceRelative.lean)
 identify the [weak equation](JabinWang/ExistenceEquation.lean) and
 [extended dissipation](JabinWang/ExistenceEnergy.lean) in Definition 2.
+
+For an unbounded external field the generator uses a [first-order
+form of the external term](JabinWang/ExistenceFlux.lean) with bounded
+coefficients. The [trial identity](JabinWang/ExistenceExternal.lean)
+recovers the divergence of $F$ in the spatial cancellation. In the
+[limiting equation](JabinWang/ExistenceSplitFlux.lean), the weak
+gradient and finite Fisher cost recover the actual integrable product
+with $F(x_i)$. The argument works for the symmetric construction too.
 
 ### The two-particle product in (10)
 
@@ -257,9 +279,28 @@ allows the particle diffusivity to approach the limit from either side.
 first constructs a solution by Proposition 1 and then proves the
 comparison with every admissible reference. The law and its weak
 gradient are fixed before the reference, its lower bound and its
-diffusivity are specified. This construction uses $F\in L^\infty$.
-For an existing entropy solution the theorem below still requires only
-the bounded divergence condition.
+diffusivity are specified. The bounded-field version is a special case
+of [`theorem1_from_initial_of_multiplier`](JabinWang/Theorem1Existence.lean).
+The [speed criterion](JabinWang/MultiplierExistence.lean) gives the
+same conclusion using one bounded vector potential and also supplies
+Theorem 1 for the constructed density. These conditions enter only in
+constructing a solution. The comparison with a given entropy solution
+still uses bounded divergence alone.
+
+The variants with suffix `_of_multiplier` cover
+[initial densities](JabinWang/InitialFamily.lean),
+[initial relative entropy and Corollary 1](JabinWang/InitialRelative.lean),
+and the [first-order reference](JabinWang/Theorem1W1InitialLimit.lean).
+For example, take the shear $F=(y^{-1/2},0)$ on the unit square and
+bias a uniformly chosen particle by $1/(2\sqrt y)$. The
+[construction](Checks/InitialShearUnrestricted.lean) works for **any**
+interaction satisfying the two negative Sobolev conditions. For each
+label, both the essential limit of the speed moment and its time average
+diverge at zero for **every** entropy solution with these data. The
+[exchangeable family](Checks/InitialShearRates.lean) satisfies
+$H_N\le C/N$ and marginal $L^1$ error at most $\sqrt{2kC/N}$ on
+$[0,T]$ relative to the uniform reference when $\sigma_N$ is bounded
+below by a positive constant and $N(\sigma_N-\sigma)^2$ stays bounded.
 
 [**`theorem1_family_from_initial`**](JabinWang/InitialFamily.lean)
 works for a sequence of initial densities $p_N$ and arbitrary positive

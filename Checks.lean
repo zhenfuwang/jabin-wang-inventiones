@@ -84,6 +84,7 @@ import Checks.Axioms.CoordinateSolutions
 import Checks.Axioms.SingleCoordinate
 import Checks.Axioms.InitialShear
 import Checks.Axioms.Multiplier
+import Checks.Axioms.MultiplierExistence
 import Checks.Axioms.FluidStability
 import Checks.Axioms.Theorem2Stability
 import Checks.Axioms.Theorem2Energy
@@ -238,6 +239,28 @@ run_cmd do
     ``JabinWang.theorem1_lorentz_functions,
     ``JabinWang.Checks.LorentzCompression.endpoint,
     ``JabinWang.theorem1_biot_savart,
+    ``JabinWang.CompactEntropySolution.selection_of_absolute,
+    ``JabinWang.proposition1_exists_of_multiplier,
+    ``JabinWang.proposition1_exchangeable_of_multiplier,
+    ``JabinWang.proposition1_choice_of_multiplier,
+    ``JabinWang.proposition1_closed_of_multiplier,
+    ``JabinWang.proposition1_of_multiplier,
+    ``JabinWang.theorem1_from_initial_of_multiplier,
+    ``JabinWang.proposition1_family_of_multiplier,
+    ``JabinWang.theorem1_family_from_initial_of_multiplier,
+    ``JabinWang.theorem1_family_from_relative_of_multiplier,
+    ``JabinWang.corollary1_from_initial_of_multiplier,
+    ``JabinWang.theorem1_w1_from_initial_of_multiplier,
+    ``JabinWang.corollary1_w1_from_initial_of_multiplier,
+    ``JabinWang.Proposition1Solution.current,
+    ``JabinWang.proposition1_of_absolute,
+    ``JabinWang.theorem1_from_initial_of_absolute,
+    ``JabinWang.Checks.InitialShear.Current.of_law,
+    ``JabinWang.Checks.InitialShear.potential,
+    ``JabinWang.Checks.InitialShear.unrestricted_reference,
+    ``JabinWang.Checks.InitialShear.weak_current,
+    ``JabinWang.Checks.InitialShear.unrestricted,
+    ``JabinWang.Checks.InitialShear.unrestricted_rates,
     ``JabinWang.PeriodicTest.magnitude_variation,
     ``JabinWang.TorusMultiplier.centered,
     ``JabinWang.TorusMultiplier.potential,

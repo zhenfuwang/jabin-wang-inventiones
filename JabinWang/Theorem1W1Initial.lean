@@ -39,6 +39,23 @@ theorem InitialLaws.w1_family (hσ : 0 < σ) (hc : 0 < c)
 
 /-- Construct the particle laws and all estimates directly from
 prescribed initial densities with finite relative entropy. -/
+theorem theorem1_w1_from_initial_of_multiplier (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (hb : FieldMultiplier F e)
+    (hr : W1Reference r T c B C) (heq : CompactFluxEquation κ F r e σ T)
+    (hν : ∀ N, 0 < N → 0 < ν N)
+    (hn : ∀ N, 0 < N → ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p N x)
+    (hm : ∀ N, 0 < N → (∫ x, p N x ∂Measure.pi (fun _ => torusVolume d)) = 1)
+    (h₀ : ∀ N, 0 < N → particleKL (torusVolume d) (p N) (r 0) ≠ ∞) :
+    ∃ ρ w v, InitialLaws p ρ w e F f κ T ν ∧
+      InitialFamily p ρ r v e F f κ T σ c ν (fun q => W1Reference q T c B (d*C)) := by
+  obtain ⟨_, hv⟩ := theorem1_w1_uniform hT hc e hk hd hF hr heq
+  obtain ⟨ρ, w, h⟩ := proposition1_family_of_multiplier hT e hk hd hF hb hν hn hm fun N hi =>
+    (hv.finite_iff hT.le hi (hn N hi) (hm N hi)).mp (h₀ N hi)
+  obtain ⟨v, hv'⟩ := h.w1_family hσ hc e hk hd hF hr heq
+  exact ⟨ρ, w, v, h, hv'⟩
+
 theorem theorem1_w1_from_initial (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
     (e : OrthonormalBasis (Fin d) ℝ E)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
@@ -49,11 +66,8 @@ theorem theorem1_w1_from_initial (hT : 0 < T) (hσ : 0 < σ) (hc : 0 < c)
     (hm : ∀ N, 0 < N → (∫ x, p N x ∂Measure.pi (fun _ => torusVolume d)) = 1)
     (h₀ : ∀ N, 0 < N → particleKL (torusVolume d) (p N) (r 0) ≠ ∞) :
     ∃ ρ w v, InitialLaws p ρ w e F f κ T ν ∧
-      InitialFamily p ρ r v e F f κ T σ c ν (fun q => W1Reference q T c B (d*C)) := by
-  obtain ⟨_, hv⟩ := theorem1_w1_uniform hT hc e hk hd hF hr heq
-  obtain ⟨ρ, w, h⟩ := proposition1_family hT e hk hd hF hb hν hn hm fun N hi =>
-    (hv.finite_iff hT.le hi (hn N hi) (hm N hi)).mp (h₀ N hi)
-  obtain ⟨v, hv'⟩ := h.w1_family hσ hc e hk hd hF hr heq
-  exact ⟨ρ, w, v, h, hv'⟩
+      InitialFamily p ρ r v e F f κ T σ c ν (fun q => W1Reference q T c B (d*C)) :=
+  theorem1_w1_from_initial_of_multiplier hT hσ hc e hk hd hF
+    (FieldMultiplier.of_top e hb) hr heq hν hn hm h₀
 
 end JabinWang

@@ -29,7 +29,7 @@ theorem generator_integral (hv : v.FiniteCost) (hg : Gradient v)
   have hj (i) (_ : i ∈ Finset.univ) := integrable_finset_sum _ (hi i)
   unfold generator particleInteraction
   rw [integral_add ht (integrable_finset_sum _ hj), integral_finset_sum _ hj,
-    (L.regular_law v h).2, add_assoc, ← Finset.sum_add_distrib]
+    (L.regular_law hv hg h).2, add_assoc, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [integral_finset_sum _ (hi i), ← Finset.sum_add_distrib]
@@ -42,7 +42,7 @@ theorem Evolution.compact_equation {L : System d E} (h : L.Evolution P T v) :
   dsimp only [CompactParticleEquation]
   intro φ hφ hc
   rw [density_law P v T, density_initial]
-  refine ⟨(L.regular_law v hφ).1, ?_⟩
+  refine ⟨(L.regular_law h.finite h.gradient hφ).1, ?_⟩
   rw [← L.generator_integral h.finite h.gradient hφ, add_comm]
   exact h.equation ⟨φ,hφ,hc.terminal⟩
 

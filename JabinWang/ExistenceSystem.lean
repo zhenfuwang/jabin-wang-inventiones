@@ -3,6 +3,7 @@ import JabinWang.ExistenceProduction
 import JabinWang.DivergenceSize
 import JabinWang.KernelDecomposition
 import JabinWang.ParticleRows
+import JabinWang.FieldMultiplier
 
 /-!
 # Coefficients of the particle equation in weak form
@@ -32,7 +33,7 @@ structure System (d : ℕ) (E : Type*) [NormedAddCommGroup E] [InnerProductSpace
   orthonormal : Orthonormal ℝ e
   F : Cell d → E
   f : Cell d → ℝ
-  bounded : MemLp F ∞ (torusVolume d)
+  multiplier : FieldMultiplier F e
   divergence : BoundedDivergence F f e
   κ : KernelDistribution d
   W : Fin d → Fin d → Cell d → ℝ
@@ -46,11 +47,8 @@ variable (L : System d E)
 noncomputable def outside (i : Fin N) (a : Fin d) (z : SpaceTime N d) :=
   ⟪L.F (z.2 i), L.e a⟫
 
-theorem force_top (a : Fin d) : MemLp (fun x => ⟪L.F x, L.e a⟫) ∞ (torusVolume d) :=
-  L.bounded.inner_const (𝕜 := ℝ) (L.e a)
-
-theorem outside_top (i : Fin N) (a : Fin d) (T : ℝ) :
-    MemLp (L.outside i a) ∞ (region N d T) := lift_top (L.force_top a) i
+theorem force_measurable (a : Fin d) : Measurable (fieldComponent L.F L.e a) :=
+  (L.divergence.measurable.inner (stronglyMeasurable_const (b := L.e a))).measurable
 
 theorem vector_top (i : Fin N) (a : Fin d) (T : ℝ) :
     MemLp (particleRow (L.U a) i) ∞ (region N d T) :=

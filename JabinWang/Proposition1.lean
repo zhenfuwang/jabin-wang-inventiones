@@ -97,6 +97,17 @@ theorem ClosedEntropySolution.proposition1
 
 /-- Existence with the initial law prescribed up to volume-null sets.
 No measurability assumption is needed beyond normalization. -/
+theorem proposition1_of_multiplier (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (hb : FieldMultiplier F e)
+    (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
+    (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
+    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
+    ∃ ρ w, Proposition1Solution p ρ w e F f κ σ σN T := by
+  obtain ⟨ρ,w,h,hp,hx,htr,hl,heq⟩ := proposition1_closed_of_multiplier hN hT hσ hle e hk hd hF hb hn hm h₀
+  exact ⟨ρ, w, h.proposition1 hN hT hσ hle e hk hd hF h₀ hp hx htr hl heq⟩
+
 theorem proposition1 (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
     (e : OrthonormalBasis (Fin d) ℝ E)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
@@ -104,8 +115,7 @@ theorem proposition1 (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
     (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
     (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
     (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
-    ∃ ρ w, Proposition1Solution p ρ w e F f κ σ σN T := by
-  obtain ⟨ρ,w,h,hp,hx,htr,hl,heq⟩ := proposition1_closed hN hT hσ hle e hk hd hF hb hn hm h₀
-  exact ⟨ρ, w, h.proposition1 hN hT hσ hle e hk hd hF h₀ hp hx htr hl heq⟩
+    ∃ ρ w, Proposition1Solution p ρ w e F f κ σ σN T :=
+  proposition1_of_multiplier hN hT hσ hle e hk hd hF (FieldMultiplier.of_top e hb) hn hm h₀
 
 end JabinWang

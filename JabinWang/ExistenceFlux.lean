@@ -1,6 +1,7 @@
 import JabinWang.ExistenceSystem
 import JabinWang.ExistenceGradient
 import JabinWang.ExistenceTest
+import JabinWang.ExistenceSiteForm
 
 /-!
 # The weak generator in first order form
@@ -20,8 +21,8 @@ variable (L : System d E)
 contribution differentiates the density and the test together. -/
 noncomputable def flux (i : Fin N) (a : Fin d) (b : SpaceTime N d → ℝ)
     (v : Population N d T) (z : SpaceTime N d) :=
-  (v.p z * L.outside i a z + v.p z * particleRow (L.U a) i z - v.w (i,a) z * L.σ) * b z -
-    ∑ j, pairing i j b v z * particleRow (L.W a j) i z
+  (v.p z * particleRow (L.U a) i z - v.w (i,a) z * L.σ) * b z -
+    (∑ j, pairing i j b v z * particleRow (L.W a j) i z) + siteFlux (L.multiplier a) i b v z
 
 noncomputable def generator (φ : SpaceTime N d → ℝ) (v : Population N d T)
     (z : SpaceTime N d) :=
@@ -29,10 +30,10 @@ noncomputable def generator (φ : SpaceTime N d → ℝ) (v : Population N d T)
 
 theorem flux_integrand (i : Fin N) (a : Fin d) {b : SpaceTime N d → ℝ}
     (hb : MovingConfiguration b) (T : ℝ) : Integrand (L.flux (T := T) i a b) :=
-  ((((Integrand.density.mul (L.outside_top i a T)).add
-    (Integrand.density.mul (L.vector_top i a T))).sub
+  ((((Integrand.density.mul (L.vector_top i a T)).sub
     ((Integrand.current (i,a)).mul (memLp_top_const L.σ))).mul (moving_top T hb)).sub
-      (Integrand.sum _ fun j => (pairing_integrand T i j hb).mul (L.matrix_top i a j T))
+      (Integrand.sum _ fun j => (pairing_integrand T i j hb).mul (L.matrix_top i a j T))).add
+        (siteFlux_integrand (L.multiplier a) i hb T)
 
 theorem generator_integrand {φ : SpaceTime N d → ℝ} (h : MovingConfiguration φ)
     (T : ℝ) : Integrand (L.generator (T := T) φ) :=
@@ -43,7 +44,7 @@ theorem generator_integrand {φ : SpaceTime N d → ℝ} (h : MovingConfiguratio
 theorem generator_time (r : ℝ → ℝ) (v : Population N d T) (z : SpaceTime N d) :
     L.generator (fun z => r z.1) v z = v.p z * deriv r z.1 := by
   simp only [generator, dx_time]
-  simp [flux, pairing, dx, jointPartial, dt]
+  simp [flux, siteFlux, pairing, dx, jointPartial, dt]
 
 end System
 

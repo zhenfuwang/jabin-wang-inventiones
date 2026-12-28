@@ -36,20 +36,35 @@ theorem flux_cancel (i : Fin N) (a : Fin d) (u : Test N d T) (h : TimeWeight T)
     {z : SpaceTime N d} (hz : z.1 ∈ Icc 0 T) :
     L.flux i a (dx i a u.val) (u.witness h).toState z +
       L.work i a (u.witness h).toState z * h.tail z.1 =
-    (dx i a (u.profile h) z * L.outside i a z -
+    (siteForm (L.multiplier a) i
+      (jointPartial i a (fun x => u.profile h (z.1,x))) z.2 -
       ∑ j, dx i j (dx i a (u.profile h)) z * particleRow (L.W a j) i z) * h.tail z.1 := by
   have he (j : Fin d) :
       pairing i j (dx i a u.val) (u.witness h).toState z =
         dx i j (dx i a (u.profile h)) z * h.tail z.1 :=
     (u.scaled_hessian h i a j hz).symm
-  unfold flux
-  rw [sub_add_eq_add_sub, sub_mul _ _ (h.tail z.1), Finset.sum_mul]
-  apply congrArg₂ (· - ·)
-  · exact scalar_cancel (u.profile_pos h z) (u.scaled_dx h i a hz)
-      (L.outside i a z) (particleRow (L.U a) i z) L.σ
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [he, mul_right_comm]
+  have hs : siteFlux (L.multiplier a) i (dx i a u.val) (u.witness h).toState z =
+      siteForm (L.multiplier a) i (jointPartial i a (fun x => u.profile h (z.1,x))) z.2 *
+        h.tail z.1 := by
+    unfold siteFlux siteForm
+    have hd : (u.witness h).p z * dx i a u.val z =
+        dx i a (u.profile h) z * h.tail z.1 := (u.scaled_dx h i a hz).symm
+    rw [sub_mul,Finset.sum_mul,hd,mul_right_comm]
+    refine congrArg₂ (· - ·) rfl (Finset.sum_congr rfl fun j _ => ?_)
+    rw [he,mul_right_comm]
+    rfl
+  have hc := scalar_cancel (u.profile_pos h z) (u.scaled_dx h i a hz)
+      0 (particleRow (L.U a) i z) L.σ
+  simp only [mul_zero,zero_add,zero_mul] at hc
+  unfold flux work
+  rw [hs,sub_mul _ _ (h.tail z.1),Finset.sum_mul]
+  have hx : (∑ j, pairing i j (dx i a u.val) (u.witness h).toState z *
+        particleRow (L.W a j) i z) =
+      ∑ j, dx i j (dx i a (u.profile h)) z * particleRow (L.W a j) i z * h.tail z.1 := by
+    exact Finset.sum_congr rfl fun j _ => by rw [he,mul_right_comm]
+  rw [hx]
+  simp only [State.I,Test.witness]
+  linarith only [hc]
 
 end System
 

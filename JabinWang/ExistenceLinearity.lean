@@ -23,7 +23,7 @@ theorem flux_add (h : MovingConfiguration φ) (g : MovingConfiguration ψ)
     unfold pairing
     rw [dx_add h g]
     ring
-  simp only [flux, he, mul_add, add_mul, Finset.sum_add_distrib]
+  simp only [flux, siteFlux, he, mul_add, add_mul, Finset.sum_add_distrib]
   ring
 
 theorem flux_scale (h : MovingConfiguration φ) (c : ℝ) (i : Fin N) (a : Fin d)
@@ -33,9 +33,8 @@ theorem flux_scale (h : MovingConfiguration φ) (c : ℝ) (i : Fin N) (a : Fin d
     unfold pairing
     rw [dx_scale h]
     ring
-  unfold flux
-  rw [mul_sub, Finset.mul_sum, mul_left_comm _ c]
-  simp only [he, mul_assoc]
+  simp only [flux,siteFlux,mul_add,mul_sub,Finset.mul_sum,he,mul_assoc]
+  simp only [mul_left_comm _ c]
 
 theorem generator_add (u w : Test N d T) (v : Population N d T) (z : SpaceTime N d) :
     L.generator (u.add w).val v z = L.generator u.val v z + L.generator w.val v z := by

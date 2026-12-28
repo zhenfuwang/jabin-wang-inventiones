@@ -32,14 +32,16 @@ theorem gradient_coordinate (φ : SpaceTime N d → ℝ) (i : Fin N) (a : Fin d)
   simp [movingTest, configurationTest, dx, jointPartial, sum_inner, real_inner_smul_left,
     orthonormal_iff_ite.mp L.orthonormal]
 
-theorem regular_law (v : Population N d T) (h : MovingConfiguration φ) :
+variable {v : Population N d T}
+
+theorem regular_law (hv : v.FiniteCost) (hg : Gradient v) (h : MovingConfiguration φ) :
     Integrable (regularParticleTest L.e L.F L.σ φ) (law v T) ∧
     (∫ z, regularParticleTest L.e L.F L.σ φ z ∂law v T) =
       (∫ z, v.p z * dt φ z ∂region N d T) +
         ∑ i, ∑ a, ∫ z, v.p z * L.regular i a (dx i a φ) z ∂region N d T := by
   have ht : Integrable (fun z => v.p z * dt φ z) (region N d T) :=
     v.mass.mul_of_top_left (dt_top T h)
-  have hi (i : Fin N) (a : Fin d) := L.regular_integrable v i a (dx_moving h i a)
+  have hi (i : Fin N) (a : Fin d) := L.regular_integrable hv hg i a (dx_moving h i a)
   have hj (i) (_ : i ∈ Finset.univ) :
       Integrable (fun z => ∑ a, v.p z * L.regular i a (dx i a φ) z) (region N d T) :=
     integrable_finset_sum _ fun a _ => hi i a

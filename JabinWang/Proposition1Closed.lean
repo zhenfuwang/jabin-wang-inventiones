@@ -2,6 +2,7 @@ import JabinWang.Proposition1Symmetry
 import JabinWang.Proposition1Nine
 import JabinWang.TraceSymmetry
 import JabinWang.PowerCurrent
+import JabinWang.PotentialCurrent
 
 /-!
 # Closed entropy solutions from an initial probability law
@@ -24,13 +25,41 @@ theorem ExchangeableDensity.congr {r : (Fin N → Cell d) → ℝ}
   filter_upwards [hp.quasiMeasurePreserving.ae he, h a, he] with x hx ha he'
   exact hx.symm.trans (ha.trans he')
 
+/-- For any entropy solution, control of the speed upgrades the
+essential terminal cluster to a limit and gives the particle equation
+on every prefix. The input values at exceptional times are arbitrary. -/
+theorem CompactEntropySolution.selection_of_absolute
+    {q : ℝ → (Fin N → Cell d) → ℝ} {w : Fin N → ℝ × (Fin N → Cell d) → E}
+    (hN : 0 < N) (hT : 0 < T) (hσN : 0 < σN)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (ha : AbsolutePotential (fun x => ‖F x‖))
+    (h : CompactEntropySolution q w e F f κ σN T)
+    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) (q 0) ≠ ∞) :
+    ∃ ρ, ParticleVersion q ρ T ∧ ClosedEntropySolution ρ w e F f κ σN T ∧
+      (∃ B, ClosedTraces q ρ (fun _ _ => 1) T (fun _ => B)) ∧
+      ParticleCurrent ρ F T ∧ JointLimit ρ ρ T ∧
+      ∀ s ∈ Icc 0 T, ParticleEquationAt ρ ρ e F κ σN s := by
+  obtain ⟨ρ,hv,hρ,B,ht⟩ := h.selection hN hT hσN e hk hd hF h₀
+  have hv' : ParticleVersion ρ ρ T :=
+    ⟨hρ.measurable,hρ.measurable,ae_eq_refl _,ae_of_all _ fun _ => ae_eq_refl _⟩
+  have htr := hv.closed ht
+  have hρ0 := hv.initial_absolute.symm.trans_ne h₀
+  have htest := hρ.testing hσN e.orthonormal hρ0 hρ.nonneg hρ.mass
+  have hfi := (hρ.finiteAt hρ0 T (right_mem_Icc.mpr hT.le)).fisher
+  have hcur := htest.current_of_absolute e hT.le hfi hF ha
+  exact ⟨ρ,hv,hρ,⟨B,ht⟩,hcur,
+    hρ.jointLimit_of_current hT hσN e hk hd hF hρ0 hv' htr hcur,
+    fun _ hs => hρ.equation_at hT hσN e hk hd hF.measurable hρ0 hv' htr hs
+      (fun i => (hcur i).mono_measure (particleLaw_mono _ _ hs.2))⟩
+
 /-- Selecting a representative supplies (8) and the exchangeability
 identity at every time, including the terminal time. The initial
 density is prescribed as an almost everywhere class. -/
-theorem proposition1_closed (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
+theorem proposition1_closed_of_multiplier (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
     (e : OrthonormalBasis (Fin d) ℝ E)
     (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
-    (hF : BoundedDivergence F f e) (hb : MemLp F ∞ (torusVolume d))
+    (hF : BoundedDivergence F f e) (hb : FieldMultiplier F e)
     (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
     (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
     (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
@@ -53,26 +82,30 @@ theorem proposition1_closed (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ �
   have hi' : absoluteKL m r ≠ ∞ :=
     (densityKL_congr he.symm (ae_eq_refl _)).trans_ne h₀
   obtain ⟨q,hq,⟨w,hw⟩,hx⟩ :=
-    proposition1_choice hT.le (hσ.trans_le hle) e.orthonormal hk hd hF hb hr hn' hm' hi'
-  obtain ⟨ρ,hv,hρ,B,ht⟩ := hw.selection hN hT (hσ.trans_le hle) e hk hd hF (by
-    rw [hq]
-    exact hi')
+    proposition1_choice_of_multiplier hT.le (hσ.trans_le hle) e.orthonormal hk hd hF hb hr hn' hm' hi'
+  obtain ⟨ρ,hv,hρ,⟨B,ht⟩,_,hl,heq⟩ :=
+    hw.selection_of_absolute hN hT (hσ.trans_le hle) e hk hd hF ((fieldMultiplier_iff e hF).mp hb)
+      (by rw [hq]; exact hi')
   have hinit : ρ 0 =ᵐ[m] p := by
     have ha := hv.initial.symm
     rw [hq] at ha
     exact ha.trans he.symm
-  have hv' : ParticleVersion ρ ρ T :=
-    ⟨hρ.measurable,hρ.measurable,ae_eq_refl _,ae_of_all _ fun _ => ae_eq_refl _⟩
-  have htr := hv.closed ht
-  have hρ0 : absoluteKL m (ρ 0) ≠ ∞ := (densityKL_congr hinit (ae_eq_refl _)).trans_ne h₀
-  have hσN := hσ.trans_le hle
-  have htest := hρ.testing hσN e.orthonormal hρ0 hρ.nonneg hρ.mass
-  have hfi := (hρ.finiteAt hρ0 T (right_mem_Icc.mpr hT.le)).fisher
-  have hcur := htest.current_of_memLp hT.le e.orthonormal hfi hF.measurable hF.periodic
-    (hb.mono_exponent le_top)
-  exact ⟨ρ,w,hρ,hinit,fun hs _ hst => ht.exchangeable (hx (hs.congr he)) hst,⟨B,htr⟩,
-    hρ.jointLimit_of_current hT hσN e hk hd hF hρ0 hv' htr hcur,
-    fun _ hs => hρ.equation_at hT hσN e hk hd hF.measurable hρ0 hv' htr hs
-      (fun i => (hcur i).mono_measure (particleLaw_mono _ _ hs.2))⟩
+  exact ⟨ρ,w,hρ,hinit,fun hs _ hst => ht.exchangeable (hx (hs.congr he)) hst,
+    ⟨B,hv.closed ht⟩,hl,heq⟩
+
+theorem proposition1_closed (hN : 0 < N) (hT : 0 < T) (hσ : 0 < σ) (hle : σ ≤ σN)
+    (e : OrthonormalBasis (Fin d) ℝ E)
+    (hk : NegSobolev κ) (hd : NegSobolev (kernelDiv κ))
+    (hF : BoundedDivergence F f e) (hb : MemLp F ∞ (torusVolume d))
+    (hn : ∀ᵐ x ∂Measure.pi (fun _ => torusVolume d), 0 ≤ p x)
+    (hm : (∫ x, p x ∂Measure.pi (fun _ => torusVolume d)) = 1)
+    (h₀ : absoluteKL (Measure.pi fun _ => torusVolume d) p ≠ ∞) :
+    ∃ ρ w, ClosedEntropySolution ρ w e F f κ σN T ∧
+      ρ 0 =ᵐ[Measure.pi fun _ => torusVolume d] p ∧
+      (ExchangeableDensity (torusVolume d) p →
+        ∀ s ∈ Icc 0 T, ExchangeableDensity (torusVolume d) (ρ s)) ∧
+      (∃ B, ClosedTraces ρ ρ (fun _ _ => 1) T (fun _ => B)) ∧ JointLimit ρ ρ T ∧
+      ∀ s ∈ Icc 0 T, ParticleEquationAt ρ ρ e F κ σN s :=
+  proposition1_closed_of_multiplier hN hT hσ hle e hk hd hF (FieldMultiplier.of_top e hb) hn hm h₀
 
 end JabinWang
