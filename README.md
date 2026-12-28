@@ -84,10 +84,10 @@ on average for arbitrary data and for each pair for exchangeable data.
 
 [**`proposition1_of_absolute`**](JabinWang/MultiplierExistence.lean)
 extends this construction to unbounded external fields. Keep the bound
-on $\operatorname{div} F$ and suppose that
-$$
-|F|-\int |F|=\operatorname{div} V,\qquad V\in L^\infty.
-$$
+on $`\mathrm{div}\,F`$ and suppose that
+```math
+|F|-\int |F|=\mathrm{div}\,V,\qquad V\in L^\infty.
+```
 One can equivalently use the [componentwise test condition](#external-fields-that-act-on-densities-with-integrable-derivatives)
 in [`proposition1_of_multiplier`](JabinWang/Proposition1.lean).
 The current of every label is integrable up to $T$, even if its moment
@@ -131,8 +131,8 @@ positive particle count.
 [**`proposition1_exists`**](JabinWang/Proposition1Existence.lean)
 constructs a Definition 2 entropy solution from any measurable probability
 density $p$ on the product torus with finite entropy. Its time-zero value
-is exactly $p$. The theorem assumes $\sigma_N>0$, $F,\operatorname{div} F\in L^\infty$
-and $K,\operatorname{div} K\in\dot W^{-1,\infty}$. No smooth-kernel
+is exactly $p$. The theorem assumes $\sigma_N>0$, $`F,\mathrm{div}\,F\in L^\infty`$
+and $`K,\mathrm{div}\,K\in\dot W^{-1,\infty}`$. No smooth-kernel
 approximation of the solution is required. The preprint states a
 strictly negative initial entropy in Proposition 1. Such a density
 cannot exist on a unit-volume torus. The finite-entropy formulation
@@ -148,11 +148,11 @@ This representative also satisfies (8) everywhere. Write
 $S(p)=\int p\log p$ and let $I_N(s)$ denote the integral of the sum
 of the Fisher informations over $[0,s]$. For the selected law $q$,
 
-$$
+```math
 S(q(s))+\frac{\sigma_N}{2}I_N(s)\le S(\rho_N(0))+
-\frac{Ns}{2\sigma}\|\operatorname{div} K\|_{\dot W^{-1,\infty}}^2+
-Ns\|\operatorname{div} F\|_{L^\infty}.
-$$
+\frac{Ns}{2\sigma}\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}^2+
+Ns\|\mathrm{div}\,F\|_{L^\infty}.
+```
 
 The [extended formulation](JabinWang/Proposition1Energy.lean) also
 applies to the representatives of Theorem 1. The [divergence bound](JabinWang/DivergenceBudget.lean)
@@ -172,14 +172,14 @@ has Frobenius negative norm $1/2$ and zero divergence contribution in (9).
 
 For the uniform comparison set $D_N(s)=\int\rho_N(s)\log\rho_N(s)$,
 and let $I_N(s)$ be the total Fisher integral from $0$ to $s$. Write
-$L=\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$ using the entrywise
+$`L=\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}`$ using the entrywise
 potential norm and $A=8d L^2/\sigma_N$. For every $s\in[0,T]$,
 [**`DivergenceEstimate.bound`**](JabinWang/DivergenceInterval.lean) gives
-$$
+```math
 D_N(s)+\frac{\sigma_N}{2}I_N(s)+\frac12
-\le e^{As}\left(D_N(0)+\frac12+Ns\|\operatorname{div} F\|_\infty\right).
-$$
-This estimate complements (9). For $\operatorname{div}F=0$ the
+\le e^{As}\left(D_N(0)+\frac12+Ns\|\mathrm{div}\,F\|_\infty\right).
+```
+This estimate complements (9). For $`\mathrm{div}\,F=0`$ the
 right side has no explicit factor of $N$, even for a compressible
 interaction. The solenoidal component of $K$ does not enter $A$.
 
@@ -195,7 +195,7 @@ interaction. The solenoidal component of $K$ does not enter $A$.
 
 Starting from [Definition 2](JabinWang/DivergenceDefinition.lean), take
 $D_N(0)\to0$, $L_N^2/\sigma_N\to0$ and
-$N\|\operatorname{div}F_N\|_\infty\to0$. Then the full joint entropy,
+$`N\|\mathrm{div}\,F_N\|_\infty\to0`$. Then the full joint entropy,
 the viscosity-weighted Fisher integral and the joint and marginal
 $L^1$ errors vanish. The selected laws give genuine time suprema. For
 the [original input densities](JabinWang/DivergenceEssential.lean),
@@ -213,13 +213,13 @@ This reduction works on any finite spatial measure space. The unknowns
 are a density $p$ and signed derivative coordinates $w_j$. Write
 $H(p)=p\log p-p+1$ and
 
-$$
+```math
 G(p,w)=pf-\sum_j w_j U_j + \sigma_N\sum_j w_j^2/p.
-$$
+```
 
 Here $f$ is the total external divergence and $U$ is a bounded potential
 for the interaction divergence. For a nonnegative continuous time test
-$a$ and $b>0$ put $A(s)=b+\int_s^T a(t)\,dt$. Each constraint adds
+$a$ and $b>0$ put $`A(s)=b+\int_s^T a(t)\,dt`$. Each constraint adds
 $\int(aH+AG)-A(0)S_0$ to the weak balance for a smooth test.
 The proof proceeds as follows.
 
@@ -272,22 +272,22 @@ same pushforward. For an essentially bounded test $b$ and
 $g_n\to g$ in $L^1(\nu)$,
 [**`PopulationLimit.projected_varying`**](JabinWang/ExistenceProjectedLimit.lean)
 proves along the selected ultrafilter that
-$$
+```math
 \int g_n(r(z)) b(z)\,dM_n(z)
 \longrightarrow \int g(r(z)) b(z)\,dM(z).
-$$
+```
 The proof truncates $g$ and controls the error uniformly by its
-[$L^1$ tail](JabinWang/ExistenceFieldCut.lean) under $\nu$.
+$L^1$ [tail](JabinWang/ExistenceFieldCut.lean) under $\nu$.
 
 ### Existence by approximation of the external field
 
 [**`theorem1_from_initial_of_form`**](JabinWang/Theorem1FromForms.lean)
 uses the following test on $k=|F|$. For every $\varepsilon>0$ there
 is a bounded measurable periodic $g$ such that
-$$
+```math
 \int |k-g|\,\varphi^2
 \ \le\ \varepsilon\int (\varphi^2+|\nabla\varphi|^2)
-$$
+```
 for all smooth periodic $\varphi$. One may check this for [each
 coordinate](JabinWang/FieldFormNorm.lean) or use [truncations](JabinWang/FormTails.lean)
 of $k$ itself. Strong $L^r$ integrability in the range above implies
@@ -295,9 +295,9 @@ this condition by [dominated convergence](JabinWang/FormTruncation.lean)
 and the quadratic estimate.
 
 1. A [bounded vector field](JabinWang/FieldCorrection.lean) $V$ with
-   $\operatorname{div}V=f$ exists because $f=\operatorname{div}F$ has
-   zero mean. Set $F_n=V+(F-V)*\eta_n$. The [solenoidal part](JabinWang/FieldPreserving.lean)
-   remains solenoidal, so $\operatorname{div}F_n=f$ for every $n$.
+   $`\mathrm{div}\,V=f`$ exists because $`f=\mathrm{div}\,F`$ has
+   zero mean. Set $`F_n=V+(F-V)*\eta_n`$. The [solenoidal part](JabinWang/FieldPreserving.lean)
+   remains solenoidal, so $`\mathrm{div}\,F_n=f`$ for every $n$.
    [Translation invariance](JabinWang/FormAveraging.lean) preserves the
    quadratic constant under smoothing. [Approximation by bounded
    potentials](JabinWang/FormSmoothing.lean) gives convergence in the
@@ -307,7 +307,7 @@ and the quadratic estimate.
    for $|F_n-F|$ holds under **every** approximating space-time law $M_j$.
    Its constant depends on the initial entropy, diffusion, time, particle
    count, interaction divergence and $f$. Therefore
-   $\sup_j\int |F_n(x_i)-F(x_i)|\,dM_j\to0$.
+   $`\sup_j\int |F_n(x_i)-F(x_i)|\,dM_j\to0`$.
 3. [Truncation and Fatou's lemma](JabinWang/ExistenceAbsoluteLimit.lean)
    pass the same bound to the limit law. [Fixing an intermediate index](JabinWang/ExistenceVaryingLimit.lean)
    then gives convergence of the diagonal integral. The [residual of the
@@ -329,15 +329,15 @@ The construction works for every finite-entropy initial law.
 For a measurable periodic $k$, [approximation by bounded potentials](JabinWang/FormUniformSmall.lean)
 in the preceding test norm is equivalent to the following condition.
 For every $\varepsilon>0$ there is a finite $B_\varepsilon\ge0$ with
-$$
+```math
 \int |k|\varphi^2
 \le \varepsilon\int(\varphi^2+|\nabla\varphi|^2)
    +B_\varepsilon\int\varphi^2.
-$$
+```
 The [forward implication](JabinWang/InfinitesimalForm.lean) splits off a
 bounded approximation. In the converse direction a
 [smooth cutoff of the test](JabinWang/EnergyHighTest.lean) has small
-[$L^2$ mass at high levels](JabinWang/EnergyHighBound.lean) relative to the
+$L^2$ [mass at high levels](JabinWang/EnergyHighBound.lean) relative to the
 original energy. This gives a [uniform estimate](JabinWang/FormHighSplit.lean)
 for the high levels. The low levels only require the integral of the
 error. In dimension one the [line estimate](JabinWang/FormLine.lean) works
@@ -346,7 +346,7 @@ for every integrable potential.
 For $d>1$ and bounded distributional divergence, the
 [field criteria](JabinWang/FieldFormCriteria.lean) give exact equivalences.
 
-| Approximation by bounded fields with the same divergence | Condition on $|F|$ |
+| Approximation by bounded fields with the same divergence | Condition on $\lvert F\rvert$ |
 | --- | --- |
 | Errors tend to zero in form norm | Infinitesimal form bound as above |
 | Errors tend to zero in $L^1$ and have a uniform form bound | Finite form bound |
@@ -355,7 +355,7 @@ For a profile comparable up to bounded terms to a power of order $a$
 in $m$ transverse coordinates, the [first condition](JabinWang/ShearApproximablePower.lean)
 holds exactly for $a<m$ and $a<2$. The second holds exactly for $a<m$
 and $a\le2$. At $a=2<m$ a [weighted gradient estimate](JabinWang/ShearBarrierWeighted.lean)
-and absorption would force the [power of order $m$ to be integrable](JabinWang/ShearHardyEndpoint.lean)
+and absorption would force [integrability](JabinWang/ShearHardyEndpoint.lean) of the power of order $m$
 if an infinitesimal bound held. Adjoining a coordinate
 [preserves the test constants](JabinWang/ShearFormProjection.lean).
 The thresholds survive [additive perturbations](JabinWang/ShearFormPerturbation.lean)
@@ -366,18 +366,18 @@ uses the compressible inverse square example from the weak critical construction
 
 [**`Existence.System.moment_solution`**](JabinWang/MomentSolution.lean)
 strengthens the variational construction. Put
-$$
+```math
 E_R(s)=(R+s)\log(1+s/R)-s,\qquad S_R(p)=\int E_R(p),\quad R\ge1.
-$$
+```
 For a fixed system, particle count and time horizon there is a
 $\delta>0$ such that for **each** initial probability density $p$ of
 finite entropy one can choose a solution with the following property.
-If $k$ is measurable and $\int |k|\varphi^2\le C\|\varphi\|_{H^1}^2$ for
+If $k$ is measurable and $`\int |k|\varphi^2\le C\|\varphi\|_{H^1}^2`$ for
 smooth periodic tests, $C>0$, then
-$$
+```math
 \int_0^T\!\!\int |k(x_i)|\rho_N(t,X)\,dX\,dt
 \le RT\|k\|_1 + \frac{C}{\delta} S_R(p).
-$$
+```
 The [same solution](JabinWang/MomentTransfer.lean) works for every
 $i,k,C,R$. The [choice of coefficient](JabinWang/ShiftedRate.lean)
 only involves the diffusion, horizon and bounds on the external
@@ -388,9 +388,9 @@ with common production.
 The proof inserts [additional linear constraints](JabinWang/MomentConstraint.lean)
 in the separation argument. A finite combination with nonnegative
 weights $c_j$ and shifts $R_j$ leads to the implicit trial
-$$
+```math
 \varphi=A(t)\log u+B(t)\sum_j c_j\log(1+u/R_j).
-$$
+```
 Here $A$ is the original tail weight and $B$ is a decreasing exponential.
 [Inversion in logarithmic coordinates](JabinWang/ShiftedInverse.lean)
 gives a positive smooth spatial profile. The
@@ -401,12 +401,12 @@ $Au+B\sum_j c_j(u-R_j\log(1+u/R_j))$.
 This preserves the [matrix cancellation](JabinWang/ShiftedFlux.lean)
 for the distributional kernel. A common [coercive estimate](JabinWang/ShiftedCoercivity.lean)
 leaves a positive multiple of $(u^2+|\nabla u|^2)/(R_j+u)$ for each
-shift. Testing with [$u/\sqrt{R_j+u}$](JabinWang/ShiftedPairing.lean)
+shift. [Testing](JabinWang/ShiftedPairing.lean) with $u/\sqrt{R_j+u}$
 gives the desired moments. [Separation](JabinWang/MomentProblem.lean)
 handles all bounded observables simultaneously, and
 [truncation](JabinWang/MomentPotential.lean) removes the bound.
 
-Since [$S_R(p)\to0$](JabinWang/ShiftedInitial.lean), errors converging
+By the [initial estimate](JabinWang/ShiftedInitial.lean), $S_R(p)\to0$. Thus errors converging
 to zero in $L^1$ with uniformly bounded quadratic forms vanish
 [uniformly under the selected laws](JabinWang/MomentUniform.lean).
 This suffices to [pass to a varying current](JabinWang/MomentCurrent.lean).
@@ -418,14 +418,14 @@ singularity in three transverse directions.
 [**`theorem1_from_initial_of_form_bound`**](JabinWang/Theorem1FormBound.lean)
 takes an initial probability density of finite entropy, positive
 diffusion $\sigma_N\ge\sigma>0$, both negative Sobolev bounds on the
-kernel and $\operatorname{div} F\in L^\infty$. Its hypothesis on the
+kernel and $`\mathrm{div}\,F\in L^\infty`$. Its hypothesis on the
 speed is a single finite bound
-$$
+```math
 \int |F|\varphi^2 \le C\int (\varphi^2+|\nabla\varphi|^2)
-$$
+```
 on smooth periodic tests. There is no smallness assumption on $C$.
 For $d>2$ the [weak critical case](JabinWang/Theorem1FormBound.lean)
-allows $|\{|F|\ge t\}|\le (B/t)^{d/2}$ for all $t>0$.
+allows $`|\{|F|\ge t\}|\le (B/t)^{d/2}`$ for all $t>0$.
 The same construction applies in two dimensions with any weak
 exponent strictly above one.
 
@@ -444,12 +444,12 @@ the initial law, symmetry when present and all the moment inequalities.
 
 An [explicit choice](JabinWang/CurrentEnvelope.lean) of coefficient in
 the shifted estimate is
-$$
+```math
 \delta=e^{-4(1+A)T}\min(1,\sigma_N/2),\qquad
-A=N\|\operatorname{div}F\|_\infty+
+A=N\|\mathrm{div}\,F\|_\infty+
 \frac{Nd}{2\sigma_N}
-\left(\frac{N-1}{N}\,2\|\operatorname{div}K\|_{\dot W^{-1,\infty}}\right)^2 .
-$$
+\left(\frac{N-1}{N}\,2\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}\right)^2 .
+```
 Here the negative norm uses the entrywise convention. A
 [separate bound on the vector potential](JabinWang/KernelSplitDivergence.lean)
 removes the solenoidal part of the interaction from $A$. The factor
@@ -480,10 +480,10 @@ same hypotheses as (9) and assumes exchangeability almost everywhere
 in time. For any two distinct labels, let $\rho_{N,2}$ denote their
 ordered marginal. Write $J_s(\varphi)$ for
 
-$$
+```math
 \int_0^s\!\int_{\Pi^{2d}}\varphi(u,x,y)\,K(x-y)\,
 \rho_{N,2}(u,x,y)\,dx\,dy\,du.
-$$
+```
 
 The [test class](JabinWang/PairSobolev.lean) uses periodic measurable
 lifts with weak first-position derivatives. Both $|\varphi|$ and
@@ -491,13 +491,13 @@ $|\nabla_x\varphi|$ must be bounded almost everywhere by a common
 time envelope $M$ with $\int_0^T M^2\le 1$. The estimate needs no
 derivatives in $y$. With the Frobenius convention for matrix potentials,
 
-$$
+```math
 |J_s(\varphi)|\le
 \|K\|_{\dot W^{-1,\infty}}
 \left(1+s+\frac{2S(\rho_N(0))}{N\sigma}
-+\frac{s\|\operatorname{div} K\|_{\dot W^{-1,\infty}}^2}{\sigma^2}
-+\frac{2s\|\operatorname{div} F\|_{L^\infty}}{\sigma}\right).
-$$
++\frac{s\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}^2}{\sigma^2}
++\frac{2s\|\mathrm{div}\,F\|_{L^\infty}}{\sigma}\right).
+```
 
 The proof [smooths the spatial test on each slice](JabinWang/PairSliceTest.lean),
 then constructs a [weighted displacement density](JabinWang/PairDisplacement.lean)
@@ -527,7 +527,7 @@ $u=\cos(2\pi(y_1-y_2))$ and $p_N=1+0.9u$. This [strictly positive
 smooth density](Checks/LabelMode.lean) has entropy at most one.
 
 For **every** entropy solution starting from this law,
-[testing (6) with $(1-t)u$](Checks/LabelMoment.lean) gives a time
+[testing (6)](Checks/LabelMoment.lean) with $(1-t)u$ gives a time
 integral of the moment of at least $2/5$. Thus the constant unit test
 in (10) gives a left side greater than $12/5$, while its right side
 is at most $11/5$. Existence still holds, and the averaged estimate
@@ -545,7 +545,7 @@ marginal conclusion of Corollary 1.
 (10) to the [linear space of tests](JabinWang/PairTestSpace.lean)
 with finite $L^2$ time envelope. The right hand side is multiplied
 by the [seminorm](JabinWang/PairSeminorm.lean) obtained by taking the
-infimum of $\|M\|_{L^2}$ over all such envelopes. The map respects
+infimum of $`\|M\|_{L^2}`$ over all such envelopes. The map respects
 almost everywhere equality on the time-space cylinder. Its
 [construction and linearity](JabinWang/PairLinearity.lean) hold even
 without exchangeability.
@@ -554,18 +554,18 @@ without exchangeability.
 
 [Theorem 1 on the torus](JabinWang/Theorem1Compact.lean) compares the
 joint density $\rho_N$ to the product of the one-particle density $r$.
-Here $k=\|K\|_{\dot W^{-1,\infty}}+\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$
+Here $`k=\|K\|_{\dot W^{-1,\infty}}+\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}`$
 uses the infima of the componentwise essential bounds in Definition 1.
 
-$$
+```math
 H_N(t)=\frac1N\int \rho_N(t,X)
 \log\frac{\rho_N(t,X)}{\prod_i r(t,x_i)}\,dX,
-$$
+```
 
-$$
+```math
 H_N(t)\le e^{M(k+k^2)t}
 \left(H_N(0)+\frac1N+M(1+t(1+k^2))|\sigma-\sigma_N|\right).
-$$
+```
 
 For a Lean statement displaying the product, integral and upper bound
 explicitly, see [`theorem1_integral`](JabinWang/Theorem1Integral.lean).
@@ -619,9 +619,9 @@ by the time supremum of $H_N$ tends to zero. With exchangeable data,
 [**`InitialFamily.growing`**](JabinWang/InitialChaos.lean) gives
 uniform $L^1$ convergence of the $k_N$-particle marginals whenever
 
-$$
+```math
 k_N/N\to0,\qquad k_N H_N(0)\to0,\qquad k_N(\sigma_N-\sigma)^2\to0.
-$$
+```
 
 The [weighted comparison](JabinWang/WeightedChaos.lean) allows different
 rates for these three limits. For [product initial data](JabinWang/ProductChaos.lean)
@@ -650,10 +650,10 @@ on both its density and gradient given by `FirstOrder.size`. Write $D$
 for the one-particle relative entropy. With
 $A=$ `FirstOrder.quadraticGrowth κ τ b G`,
 [theorem1_stability](JabinWang/Theorem1Stability.lean) proves
-$$
+```math
  D(u_t\mid v_t)\le e^{At}\left(D(u_0\mid v_0)
   +\frac{(\sigma-\tau)^2}{2\tau}(dG/b)^2 t\right),\qquad 0\le t\le T.
-$$
+```
 Both stability and uniqueness use the same [bounded divergence
 assumption](#external-divergence-and-the-particle-current) as Theorem 1.
 They allow unbounded $F$ and require no particle family.
@@ -662,16 +662,16 @@ They allow unbounded $F$ and require no particle family.
 
 [theorem1_reference_bound](JabinWang/Theorem1Stability.lean) gives a
 smaller upper bound. Write $L=G/b$ and put
-$$
- a=\|\operatorname{div}K\|_{\dot W^{-1,\infty}}+
+```math
+ a=\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}+
  dL\|K\|_{\dot W^{-1,\infty}},\qquad
  B=d(a^2/\tau+2La).
-$$
+```
 With $R_B(t)=(e^{Bt}-1)/B$ for $B>0$ and $R_0(t)=t$, it gives
-$$
+```math
  D(u_t\mid v_t)\le e^{Bt}D(u_0\mid v_0)+
  R_B(t)\frac{d(\sigma-\tau)^2}{2\tau}L^2 .
-$$
+```
 The [time chain rule](JabinWang/TangentBalance.lean) integrates both
 endpoint tangent inequalities for the scalar relative entropy. It applies
 to the integrable time sources recovered from (2). After averaging over
@@ -681,9 +681,9 @@ also tests the difference of the velocity divergences with $u-v$.
 The [convolution difference estimate](JabinWang/RelativeKernel.lean)
 uses the infimum over potentials and the sum of the $L^1$ norms of the
 coordinate derivatives of $u-v$. Each such norm is bounded by
-$$
+```math
  \int u\,|\partial_j\log(u/v)|+L\|u-v\|_1 .
-$$
+```
 The [coordinatewise estimate](JabinWang/RelativeProduction.lean)
 and Pinsker's inequality yield $D'\le BD+d(\sigma-\tau)^2 L^2/(2\tau)$
 almost everywhere. The [time integration](JabinWang/RelativeGronwall.lean)
@@ -707,23 +707,23 @@ their diffusivities, with $\tau>0$. Write $B'$ for the bound on $|v|$
 and $G,G'$ for bounds on each coordinate derivative of $u,v$.
 The selection argument uses $G=dC$ and $G'=dC'$ if the original
 weak derivative bounds are $C,C'$. Set
-$$
+```math
  E(t)=\int |u_t-v_t|^2,\qquad
  J(t)=\int_0^t\int |\nabla u_s-\nabla v_s|^2\,ds .
-$$
-Use $k=\|K\|_{\dot W^{-1,\infty}}$ and
-$l=\|\operatorname{div}K\|_{\dot W^{-1,\infty}}$. For $0<\alpha\le\tau$ put
-$$
+```
+Use $`k=\|K\|_{\dot W^{-1,\infty}}`$ and
+$`l=\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}`$. For $0<\alpha\le\tau$ put
+```math
  a=dG'k+B'l,\qquad
- L=\|\operatorname{div}F\|_\infty+dGl+da^2/\alpha .
-$$
+ L=\|\mathrm{div}\,F\|_\infty+dGl+da^2/\alpha .
+```
 [SingularFlow.compare](JabinWang/SingularComparison.lean) proves that
 one pair of representatives satisfies the following bound for every
 such $\alpha$ and every $t\in[0,T]$.
-$$
+```math
  E(t)+2(\tau-\alpha)J(t)\le e^{Lt}E(0)+
   R_L(t)\,d\frac{(\sigma-\tau)^2}{\alpha}(G')^2 .
-$$
+```
 Use $\alpha=\tau$ to bound the density error or $\alpha=\tau/2$
 to retain $\tau J(t)$. The [gradient integral](JabinWang/SingularTrace.lean)
 is finite and agrees at every time with that of the original weak gradients.
@@ -769,7 +769,7 @@ the two estimates. For any joint laws with $H_N(p_N\mid u)\to0$,
 $H_N(p_N\mid v)\to D(u\mid v)$ when both targets have bounded logarithms.
 Indeed the difference of entropies is the expectation of the
 [label average](JabinWang/MeanObservation.lean) of $\log(u/v)$, whose
-squared bias is at most $2\|\log(u/v)\|_\infty^2 H_N(p_N\mid u)$.
+squared bias is at most $`2\|\log(u/v)\|_\infty^2 H_N(p_N\mid u)`$.
 This argument does not use symmetry of the joint laws.
 
 For the same initial law and diffusivity,
@@ -813,10 +813,10 @@ Both equations act on one smooth space-time test periodic in space with
 In [equation (6)](JabinWang/CompactParticle.lean) the regular term is
 the integral of
 
-$$
+```math
 \partial_t\varphi + \sigma_N \Delta_X\varphi
   + \sum_i F(x_i)\cdot\nabla_i\varphi
-$$
+```
 
 against the time-position law. Its integrability on these tests implies
 the local current condition. The interaction uses a single space-time
@@ -876,7 +876,7 @@ takes the equations with ordinary Lebesgue integrals. The two negative
 Sobolev assumptions are unchanged. The proofs cover the following steps.
 
 - [Equation (2)](JabinWang/IntegrableFlux.lean) uses
-  $\int K(y)r(s,x-y)\,dy$. The convolution exists at every position on
+  $`\int K(y)r(s,x-y)\,dy`$. The convolution exists at every position on
   each Sobolev slice and equals the distributional convolution there.
 - [Equation (6)](JabinWang/FunctionEquation.lean) uses the individual
   off-diagonal products $K_a(x_i-x_\ell)\partial_{i,a}\varphi$.
@@ -910,9 +910,9 @@ For any smooth periodic even potential $W$, take $F=0$, $K=2\nabla W$,
 $\sigma_N=1$ and $0<\sigma\le 1$. The reference is the uniform density.
 The [Gibbs law](Checks/GibbsDensity.lean) is
 
-$$
+```math
 p_N(X)=Z_N^{-1}\exp\left(\frac1N\sum_{i,\ell}W(x_i-x_\ell)\right).
-$$
+```
 
 [Differentiating the two occurrences of each particle](Checks/GibbsEnergy.lean)
 gives the exact drift in (6). The [stationary equation](Checks/StationaryEquation.lean)
@@ -929,17 +929,17 @@ uniform. Hence the positive entropy measures correlations between particles.
 #### Free energy along a reversible particle evolution
 
 Assume $F=0$ and that the empirical drift is the gradient of a smooth
-periodic [potential $U$ on configuration space](JabinWang/ReversibleInteraction.lean).
+periodic [potential](JabinWang/ReversibleInteraction.lean) $U$ on configuration space.
 Write $P_s$ for the joint law with density $p_s$, $H(s)=\int p_s\log p_s$
 for the total entropy and $u$ for the score extended by zero on the
 vacuum. At diffusivity $\tau>0$, the [solution from Proposition 1](JabinWang/ReversibleEvolution.lean)
 satisfies, for every $s\in[0,T]$,
-$$
+```math
 \tau H(s)-\mathbb E_{P_s}U
 +\int_0^s\mathbb E_{P_r}|\tau u-\nabla U|^2\,dr
 \le \tau H(0)-\mathbb E_{P_0}U.
-$$
-The [weak equation tested on $U$](JabinWang/ReversibleTesting.lean)
+```
+The [weak equation](JabinWang/ReversibleTesting.lean) tested on $U$
 evaluates the interaction as the integrated squared force.
 [Integration by parts](JabinWang/JointScorePrefix.lean) identifies
 the Laplacian pairing with the integrated divergence in (8).
@@ -952,11 +952,11 @@ $0\le\tau H(s)\le\mathbb E_{P_s}U$. A complementary
 [lower estimate](JabinWang/EntropyDeficit.lean) controls decreases in
 nonnegative observables. For $f\ge0$ with finite second moment under
 the reference probability $\mu$, a density $p$ of finite entropy and
-$\int pf\,d\mu\le\int f\,d\mu$,
-$$
+$`\int pf\,d\mu\le\int f\,d\mu`$,
+```math
 \left(\int (1-p)f\,d\mu\right)^2
 \le 4\left(\int f^2\,d\mu\right)\left(\int p\log p\,d\mu\right).
-$$
+```
 
 #### Why the finite particle term is necessary
 
@@ -964,16 +964,16 @@ $$
 $\sigma>0$ in both equations, zero external field, and the uniform
 initial product. The uniform reference stays constant. For any
 coordinate $j$ of the torus take
-$$
+```math
 W(x)=-\cos(2\pi x_j),\qquad K=2\nabla W,\qquad
 U(X)=1+\frac1N\sum_{i,\ell}W(x_i-x_\ell).
-$$
+```
 The family satisfies Proposition 1 and Theorem 1. For every $N\ge2$
 and every $s\in[0,T]$ its normalized entropy obeys
-$$
+```math
 c_\sigma\frac{\min(s,1)^2}{N}
 \le H_N(s)\le C_\sigma\frac{\min(s,1)^2}{N}.
-$$
+```
 The [positive lower constant and the upper constant](Checks/RepulsionEntropy.lean)
 are independent of the dimension, horizon and particle count.
 In particular $NH_N(s)$ cannot tend to zero at any fixed $s>0$.
@@ -983,7 +983,7 @@ relative entropy and the diffusivity error both vanish.
 Write $r=8\pi^2$ and $G=|\nabla U|^2$. The
 [diagonal correction](Checks/RepulsionLaplacian.lean) gives
 $\Delta U=-rU$. Under the independent uniform law the
-[exact mean of $G$](Checks/RepulsionVariance.lean) is $r(N-1)/N$.
+[exact mean](Checks/RepulsionVariance.lean) of $G$ is $r(N-1)/N$.
 The [trigonometric estimates](Checks/RepulsionForce.lean) give
 $G\le2r(1-U)$ and $\mathbb E_0(1-U)^2\le4$. In particular
 $\mathbb E_0 G^2\le16r^2$.
@@ -1011,14 +1011,14 @@ recovers the initial term. This supplies all reference assumptions of
 
 The [heat profile](Checks/HeatProfile.lean) in two dimensions is
 
-$$
+```math
 r(s,x)=1+\tfrac12 e^{-4\pi^2\sigma s}\cos(2\pi x_2).
-$$
+```
 
 Its mass is one and its lower bound is $1/2$. Both the time derivative
 and the gradient are nonzero somewhere at every finite time. The
 [singular line interaction](#a-singular-line-interaction) gives
-$K*r=(r-1,0)$, which is nonzero at the origin. This velocity and the
+$`K*r=(r-1,0)`$, which is nonzero at the origin. This velocity and the
 unbounded horizontal shear are tangent to the level sets of $r$.
 [Theorem 1 applied to the uniform particle law](Checks/HeatTheorem.lean)
 gives $0<H_N(s)\le U(s)<\infty$ throughout $[0,T]$ for every $N\ge 1$
@@ -1029,10 +1029,10 @@ and $0<\sigma\le\sigma_N$, where $U$ is the displayed upper bound.
 [This instance of Theorem 1](Checks/CompressibleTheorem.lean) uses
 the line distribution, $\sigma_N=1$, $\sigma=1/2$ and the stationary laws
 
-$$
+```math
 p(x)=1+\tfrac12\cos(2\pi x_2),\qquad
 \rho_N=p^{\otimes N},\qquad r=\tfrac89 p^2.
-$$
+```
 
 The [velocity](Checks/CompressibleField.lean) adds
 $\partial_2\log p$ in the vertical direction to the singular shear.
@@ -1047,11 +1047,11 @@ flux balances diffusion. For the singular term in (6), the
 the horizontal derivative before taking the regularization limit.
 The [entropy production](Checks/CompressibleProduction.lean) satisfies
 
-$$
+```math
 \int_0^s\int \frac{|\nabla_X\rho_N|^2}{\rho_N}
-= -\int_0^s\int \rho_N\sum_i\operatorname{div}F(x_i)
+= -\int_0^s\int \rho_N\sum_i\mathrm{div}\,F(x_i)
 \ge \frac{Ns\pi^2}{3}.
-$$
+```
 
 The [cosine expectations](Checks/CompressibleReference.lean) are
 $1/4$ under $p$ and $4/9$ under $r$. They give $H_N\ge49/2592$.
@@ -1182,10 +1182,10 @@ With $G$ the intrinsic first-order bound, $L=dG/c$ and $A$ as in the
 next section, [`RoughReference.Estimate.bound`](JabinWang/ComparisonFisher.lean)
 gives
 
-$$
+```math
 H_N(s)+\frac{D(s)}{N}+\left(\xi-\frac{\theta}{2}\right)I_N(s)+\frac1N
 \le e^{As}\left(H_N(0)+\frac1N+\eta L^2s\right)
-$$
+```
 
 whenever $0<\theta\le 2\xi$, $\xi\le\tau$, $\eta\ge0$ and
 $(\sigma-\tau)^2\le4(\tau-\xi)\eta$.
@@ -1246,12 +1246,12 @@ has a singular interaction and an unbounded ordinary external velocity.
 
 In the [particle equation](JabinWang/SkewParticle.lean) the additional
 term on $[0,s]$ is
-$$
+```math
 \sum_i\int_0^s\int \nabla_i\rho_N\cdot A(x_i)\nabla_i\varphi\,dX\,dt.
-$$
+```
 The weak density gradient appears with respect to volume. There is
 no product of a measure-valued velocity with a pointwise value of the
-density. The divergence in (8) is still $f=\operatorname{div}F$.
+density. The divergence in (8) is still $`f=\mathrm{div}\,F`$.
 
 Starting from finite initial entropy, [the Fisher bound](JabinWang/SkewFisher.lean)
 holds up to $T$. The [selected representative](JabinWang/SkewSelection.lean)
@@ -1282,10 +1282,10 @@ with unrestricted endpoint values.
 
 The [logarithmic test](JabinWang/SkewSteps.lean) against a smooth
 comparison profile $v$ contributes the scalar
-$$
+```math
  Z(s)=\sum_i\int_0^s\int\nabla_i\rho_N\cdot
        A(x_i)\nabla\log v(t,x_i)\,dX\,dt.
-$$
+```
 The [signed identity](JabinWang/SkewComparison.lean) keeps $Z$ together
 with the tested heat operator until the reference approximation has
 converged. These terms cancel the prescribed primitive. In particular
@@ -1316,9 +1316,9 @@ reference solution and every $0<\sigma\le\sigma_N$.
 
 For a test $u$, the [extra term](JabinWang/SkewVariation.lean) in the
 separation argument is
-$$
+```math
   \sum_{i=1}^N w_i\cdot A(x_i)\nabla_i u.
-$$
+```
 On the exponential trial $p=\exp(u/b(t))$ one has
 $w_i=\nabla_i p=(p/b(t))\nabla_i u$. Each summand is zero pointwise.
 The [symmetric construction](JabinWang/SkewFeasibility.lean) averages
@@ -1341,7 +1341,7 @@ a single choice of traces satisfies the estimates for every such matrix.
 This statement assumes finite initial entropy. No pointwise or almost
 everywhere equality of the matrices is needed.
 
-More generally suppose that $D=\operatorname{div}(A-A')$ is represented
+More generally suppose that $D=\mathrm{div}(A-A')$ is represented
 by an integrable periodic field. Moving $D$ into $F$ preserves the
 [reference equation](JabinWang/SkewReferenceInvariance.lean), and
 preserves the [particle equation](JabinWang/SkewRegroup.lean) if
@@ -1363,7 +1363,7 @@ changes a matrix entry at every point. The [second](Checks/SkewTransfer.lean)
 moves all but the mean of the unbounded ordinary shear into the
 matrix term, leaving a constant ordinary field. For any $i\ne j$ and
 integrable periodic profile $u$, the [centered shear](JabinWang/SkewShear.lean)
-$(u(x_j)-\int_0^1 u)\,e_i$ has a skew potential whose entries are
+$`(u(x_j)-\int_0^1 u)\,e_i`$ has a skew potential whose entries are
 bounded by $\int_0^1 |u|$.
 
 #### Proposition 1 with a distributional velocity
@@ -1390,16 +1390,16 @@ is outside $L^2$ and has entropy at most $1-\log 2$. Both divergence
 terms in (9) vanish. The negative norm of the interaction in (10)
 is exactly $1/2$, so each normalized test at an ordered pair has
 product norm bounded by
-$$
+```math
  \frac12\left(1+t+\frac{2(1-\log 2)}{N\sigma}\right).
-$$
+```
 
 #### Approximating a distributional velocity by bounded fields
 
 [**`theorem1_skew_from_initial_of_form_bound`**](JabinWang/Theorem1SkewForm.lean)
 allows the ordinary field $F$ to satisfy the quadratic form estimate
 on $|F|$ together with bounded divergence. For $d>2$ this includes
-$F\in L^{d/2,\infty}$. The distributional part $\operatorname{div} A$
+$F\in L^{d/2,\infty}$. The distributional part $`\mathrm{div}\,A`$
 can be the row divergence of any bounded skew matrix. One choice of
 particle density and weak gradient satisfies (9), (10), all shifted
 moment bounds and the comparisons with every positive first-order
@@ -1410,7 +1410,7 @@ coefficient in the current estimate are unchanged.
 
 [**`Skew.bounded_approximation`**](JabinWang/SkewBoundedApproximation.lean)
 chooses solutions of the original particle problem with ordinary bounded
-fields $G_n+\operatorname{div} A_n$. Their divergence is exactly the
+fields $`G_n+\mathrm{div}\,A_n`$. Their divergence is exactly the
 prescribed $f$. The matrices can be [mollified](JabinWang/SkewMollification.lean)
 independently of the ordinary field. The [weak limit](JabinWang/SkewWeakLimit.lean)
 along any prescribed ultrafilter containing the tails records convergence
@@ -1419,7 +1419,7 @@ of each term in the equation against smooth moving tests. The two parts
 of the external current converge separately. The proof uses the
 [entropy and Fisher costs](JabinWang/GradientPairing.lean) to control
 the product of the changing gradient and the matrix error when
-$A_n\to A$ in $L^1$ and $\sup_n\|A_n\|_\infty<\infty$.
+$A_n\to A$ in $L^1$ and $`\sup_n\|A_n\|_\infty<\infty`$.
 
 For a [strip](JabinWang/SkewInterface.lean) the limiting drift charges
 two parallel hyperplanes with opposite signs. For each real threshold
@@ -1460,18 +1460,18 @@ divergence-free line kernel. Both are tangent to the level sets of
 the two heat profiles. For $T>0$ the reference and the one-particle
 factor of the product law are
 
-$$
+```math
 r_s(x)=1+w_0(s)\cos(2\pi x_2),\qquad
 p_{a,s}(x)=r_s(x)+a\,w_1(s)\cos(8\pi x_2),\qquad
 w_n(s)=\frac{e^{-(4^n 2\pi)^2s}}{4\cdot 8^n}.
-$$
+```
 
 The [normalized initial relative entropy](Checks/TwoModesEntropy.lean)
 is at most $a^2$. The proof applies to any weak gradient from
 Definition 2. For $0<a\le 1$ and $1\le k\le N$, put
-$L=C_T\min(\sqrt{k}\,a,1)$, with $C_T=T\pi w_0(T) w_1(T)/8>0$.
+$`L=C_T\min(\sqrt{k}\,a,1)`$, with $C_T=T\pi w_0(T) w_1(T)/8>0$.
 The [three lower bounds](Checks/TwoModesBounds.lean) in the order of
-the table above are $L$, $\sqrt{k}\,L$ and $kL$.
+the table above are $L$, $`\sqrt{k}\,L`$ and $kL$.
 
 - [Averaging with a translation](Checks/TwoModesProjection.lean)
   by half a period removes the first mode and preserves the second.
@@ -1499,11 +1499,11 @@ relative entropy and set $j=1,2,3$ in the order of the rows above.
 For eventually positive orders $k_N$, the three
 [scale conditions](JabinWang/MarginalScale.lean) are
 
-$$
+```math
 \frac{k_N^j}{N}\to0,\qquad
 k_N^j H_N^0\to0,\qquad
 k_N^j(\sigma-\tau_N)^2\to0 .
-$$
+```
 
 The initial condition uses extended real numbers, so it ensures finite
 initial entropy for large $N$. The last condition implies
@@ -1574,10 +1574,10 @@ summed Sobolev norm whenever $k_N^3/N\to0$.
 The [first-order chaos example](Examples/FirstOrderChaos.lean) on the
 two-dimensional unit torus uses the heat flow
 
-$$
+```math
 r_\sigma(t,x,y)=1+\frac14\sum_{n\ge0}8^{-n}
    e^{-\sigma(2\pi\,4^n)^2 t}\cos(2\pi\,4^n y).
-$$
+```
 
 The density lies between $1/2$ and $3/2$, with spatial Lipschitz
 constant at most $\pi$. No almost everywhere equal version has a
@@ -1599,10 +1599,10 @@ keeps only $m=\lfloor\log_{4096} N\rfloor$ modes and takes
 $\tau_N=1+8^{-m}$. The [first omitted cosine](Checks/LacunaryOmitted.lean)
 gives the lower bound in
 
-$$
+```math
 \frac{1}{128\cdot64^m}\le H_N^0\le\frac{8}{49\cdot64^m},
 \qquad (\sigma-\tau_N)^2=64^{-m},\qquad \sigma=1.
-$$
+```
 
 Both errors have order $N^{-1/2}$. The choice $k_N=2^m$ tends to
 infinity and satisfies $k_N^3/64^m=8^{-m}\to0$.
@@ -1618,15 +1618,15 @@ is still available with its original hypotheses.
 [`theorem1_quadratic`](JabinWang/Theorem1Quadratic.lean) uses the same
 solution concepts and kernel hypotheses. It requires $\sigma_N>0$.
 No ordering of the two diffusivities is used. Put
-$G=\|r\|_{L^\infty_t W^{1,\infty}_x}$ using the maximum of the
+$`G=\|r\|_{L^\infty_t W^{1,\infty}_x}`$ using the maximum of the
 componentwise essential bounds, $L=dG/c$ for the lower bound $r\ge c>0$,
 and choose any $0<\theta\le\sigma_N$. For the same representatives
 and all $s\in[0,T]$ the theorem gives
 
-$$
+```math
 H_N(s)+\frac1N\le e^{A s}
 \left(H_N(0)+\frac1N+\frac{(\sigma-\sigma_N)^2}{2\sigma_N}L^2s\right).
-$$
+```
 
 Here $A=J(4k+16k^2)$, where
 $J=$ [`FirstOrder.cost`](JabinWang/FirstOrderReduction.lean)
@@ -1641,11 +1641,11 @@ $u=\nabla_X\log\rho_N$ and $v=\nabla_X\log r^{\otimes N}$. The weak
 integration by parts in (30) turns the diffusion term into the integral
 against the particle law of
 
-$$
+```math
 -\sigma_N|u-v|^2+(\sigma-\sigma_N)(u-v)\cdot v
 \le -\frac{\sigma_N}{2}|u-v|^2+
 \frac{(\sigma-\sigma_N)^2}{2\sigma_N}|v|^2.
-$$
+```
 
 The [same logarithmic tests](JabinWang/MaterialEstimate.lean) supply
 the weak identities for both estimates. [The interaction bound](JabinWang/QuadraticSlab.lean)
@@ -1663,9 +1663,9 @@ for the selected laws, without a symmetry assumption.
 Under $H_N(0)\le H/N$ and $(\sigma-\sigma_N)^2\le S/N$, the
 [rate](JabinWang/QuadraticRate.lean) is $H_N(s)\le C/N$ with
 
-$$
+```math
 C=e^{AT}\left(H+1+\frac{S}{2\theta}L^2T\right)-1.
-$$
+```
 
 [`corollary1_quadratic_rate`](JabinWang/QuadraticChaos.lean) gives (13)
 for exchangeable laws under this weaker error requirement.
@@ -1682,18 +1682,18 @@ distribution with this sequence and two different reference densities.
 the quadratic estimate. Use $u,v$ as in the diffusion calculation,
 let $D$ be the [defect in (8)](#strong-attainment-of-the-initial-law),
 and put
-$$
+```math
 \mathcal F_N(s)=\frac1N\int_0^s\!\int\rho_N |u-v|^2,\qquad
 \alpha=\begin{cases}
-\sigma_N&\sigma=\sigma_N,\\
+\sigma_N&\sigma=\sigma_N,\\[2pt]
 \sigma_N/2&\sigma\ne\sigma_N.
 \end{cases}
-$$
+```
 The same right hand side now bounds
-$$
+```math
 H_N(s)+\frac1N+\frac{D(s)}N+
 \left(\alpha-\frac\theta2\right)\mathcal F_N(s).
-$$
+```
 The [closed identity](JabinWang/ClosedScoreEvolution.lean) precedes
 Young's inequality. It retains the signed viscosity term and the exact
 difference in (8). The [Grönwall step](JabinWang/FisherGronwall.lean)
@@ -1747,13 +1747,13 @@ error over all $a$, and let $L=dG/c$ bound the reference score.
 Set $E_a=p_a-R_k$ and integrate the norms below in space and time.
 The [derivative estimate](JabinWang/GradientError.lean) and
 [sum over observed labels](JabinWang/MarginalSobolev.lean) give
-$$
+```math
 \begin{aligned}
-\sup_{a,i}\|\nabla_i E_a\|_1 &\le \sqrt{t\mathcal F_N(t)}+t B_k L,\\
+\sup_{a,i}\|\nabla_i E_a\|_1 &\le \sqrt{t\mathcal F_N(t)}+t B_k L,\\[2pt]
 \sup_a\bigl(\|E_a\|_1+\textstyle\sum_i\|\nabla_i E_a\|_1\bigr)
 &\le t B_k+k\bigl(\sqrt{t\mathcal F_N(t)}+t B_k L\bigr).
 \end{aligned}
-$$
+```
 [`corollary1_sobolev`](JabinWang/SobolevChaos.lean) gives convergence
 in $L^1_t W^{1,1}_x$ for fixed $k$ and uniform convergence of the
 normalized Fisher integrals over all orders and all time prefixes.
@@ -1765,7 +1765,7 @@ for the largest single derivative and $k^3/N\to0$ suffices for the sum.
 
 At [uniform reference density](JabinWang/UniformGradient.lean) the score
 vanishes. This removes the $tB_kL$ term, giving
-[an upper bound of order $k/\sqrt N$](JabinWang/UniformSobolevRate.lean)
+[an upper bound](JabinWang/UniformSobolevRate.lean) of order $k/\sqrt N$
 for the summed norm. In the [biased heat example](Checks/SharpGradientRate.lean),
 a [sine test](Checks/SharpGradientTest.lean) bounds each derivative
 from below by $t\pi e^{-4\pi^2t}/(2\sqrt N)$ for every $1\le k\le N$.
@@ -1780,10 +1780,10 @@ and the [unbounded shear](Checks/Drift/Shear.lean) outside $L^2$.
 Both laws start at the same nonconstant product. The particle and
 reference marginals at time $s$ are $p_\tau$ and $p_\sigma$, where
 
-$$
+```math
 p_\tau(s,x)=1+a_\tau(s)\cos(2\pi x_2),\qquad
 a_\tau(s)=\tfrac12 e^{-4\pi^2 \tau s}.
-$$
+```
 
 The [product rule](Checks/MovingProduct.lean) and
 [coordinate projections](Checks/TensorSolution.lean) lift the strong
@@ -1802,10 +1802,10 @@ $a_\tau(s)/2$ under $p_\tau(s)$. For $0<\tau,\sigma\le M$ the
 [observation bound](JabinWang/TensorObservation.lean) and the
 quadratic estimate give
 
-$$
+```math
 \frac{1}{2}\left(\frac{4\pi^2 s\,a_M(s)}{2}\right)^2(\sigma-\tau)^2
 \le H_N(s)\le \frac{L^2 s}{2\tau}(\sigma-\tau)^2.
-$$
+```
 
 In particular, [`heatParticles_rate`](Checks/HeatRate.lean) sets
 $\sigma=1$ and $\tau=1\pm1/(2\sqrt N)$. At every fixed $s>0$
@@ -1844,15 +1844,15 @@ chosen separately at each $N$.
 The [density criterion](Checks/DiffusionFixed.lean) also holds at
 $\sigma=0$. More generally, let $T>0$ and $\sigma,\tau\ge0$ all vary
 with $N$. Define
-$$
+```math
 \lambda=4\pi^2,\qquad
 w=\frac{T}{1+\lambda T\max(\sigma,\tau)},\qquad
 D=\min\{\sqrt k\,\lambda w|\sigma-\tau|,1\}.
-$$
+```
 The essential supremum and the closed-interval supremum of the
-marginal $L^1$ error both lie
-[between $e^{-1}D/32$ and $3D$](Checks/DiffusionMarginal.lean).
-The [time $w$](Checks/DiffusionWindow.lean) detects the difference
+marginal $L^1$ error [both lie between](Checks/DiffusionMarginal.lean)
+$e^{-1}D/32$ and $3D$.
+The [time](Checks/DiffusionWindow.lean) $w$ detects the difference
 before the faster mode decays below $e^{-1}$ of its initial amplitude.
 The [moving interval criterion](Checks/DiffusionMoving.lean) is
 $k(\lambda w|\sigma-\tau|)^2\to0$. On a single moving time slice $s$
@@ -1897,17 +1897,17 @@ and the joint law is already continuous against smooth periodic tests.
 Write $G$ for the essential maximum of the reference density and its
 first partials in absolute value, $g=G/c$, and $E_0$ for the initial
 entropy per particle relative to cell volume. Take
-$D=\|\operatorname{div} F\|_\infty$ if the diffusivities differ and
+$`D=\|\mathrm{div}\,F\|_\infty`$ if the diffusivities differ and
 $D=0$ if they agree. The [coefficient](JabinWang/PowerDivergence.lean)
 in the displayed estimate is
 
-$$
+```math
 M=16\max\left\{
 \frac{2 E_0}{\sigma}+2d^2 g^2+\frac{d^2}{\sigma^2}+\frac{2D}{\sigma},
 \quad
 \frac{16e^2}{\sigma}(d^3g^2+d)+48e^2d^2g^2
 \right\}.
-$$
+```
 
 The factor $16$ comes from the choice of bounded potentials. The
 constant is independent of the higher Sobolev norms and is uniform
@@ -1942,11 +1942,11 @@ follows without a symmetry assumption.
 - `EntropyFamily.rate` proves the [explicit bound](JabinWang/EntropyRate.lean)
   below when $H_N(0)\le H/N$ and $|\sigma-\sigma_N|\le S/N$.
 
-$$
+```math
 \sup_{0\le s\le T} H_N(s)
 \le \frac{e^{M(k+k^2)T}}{N}
   \left(H+1+M(1+T(1+k^2))S\right).
-$$
+```
 
 The [repulsive cosine example](Checks/RepulsiveFamily.lean) checks
 both conclusions on correlated Gibbs laws. The negative cosine potential
@@ -1965,12 +1965,12 @@ of the marginals at each fixed order $m\ge1$. Under the two rate
 hypotheses above, `corollary1_rate` gives (13) with the explicit
 constant $C$ in the entropy bound $C/N$.
 
-$$
-\operatorname*{ess\,sup}_{0\le s\le T}\;
+```math
+\mathrm{ess}\,\sup_{0\le s\le T}\;
 \max_{a:\{1,\ldots,m\}\hookrightarrow\{1,\ldots,N\}}
 \|\rho_{N,a}(s)-r(s)^{\otimes m}\|_{L^1}
 \le \frac{\sqrt{2mC}}{\sqrt N}.
-$$
+```
 
 Here $a$ is any ordered selection of distinct labels.
 [Formula (7)](JabinWang/MarginalDensity.lean) integrates out the other
@@ -2000,12 +2000,12 @@ For each fixed $k>0$ this error tends to zero uniformly on the closed
 interval for the selected representatives and in essential supremum
 for the original solutions. The average over labels is taken first.
 
-$$
+```math
 \frac{1}{\# A}\sum_{a\in A} H_k(\rho_{N,a}\mid r^{\otimes k})\le H_N,
 \qquad
 \left(\frac{1}{\# A}\sum_{a\in A}
 \|\rho_{N,a}-r^{\otimes k}\|_1^2\right)^{1/2}\le\sqrt{2kH_N}.
-$$
+```
 
 The [finite inequalities](JabinWang/MeanMarginal.lean) hold for any
 family $A$ in which each particle appears the same positive number
@@ -2077,12 +2077,12 @@ hold with the singular line kernel and the unbounded shear field.
 The initial entropy per particle is at most $1/(8N)$. For $T>0$ and
 $1\le m\le N$, [`essential_distance`](Checks/SharpDistance.lean) gives
 
-$$
+```math
 \frac{1}{8}\sqrt{\frac{m}{N}}
-\le \operatorname*{ess\,sup}_{0\le s\le T}
+\le \mathrm{ess}\,\sup_{0\le s\le T}
 \max_a\|\rho_{N,a}(s)-1\|_{L^1}
 \le \frac{1}{2}\sqrt{\frac{m}{N}}.
-$$
+```
 
 The [lower bound](JabinWang/TensorLower.lean) tests the product
 density against a sum of centered modes and controls its
@@ -2107,17 +2107,17 @@ Write $U_k$ for the centered pair potential on the observed labels.
 For every choice of $1\le k\le N$ with $N\ge2$,
 [exchangeability](JabinWang/ExchangeablePair.lean) gives the exact
 [projection identity](Checks/RepulsionProjection.lean)
-$$
+```math
 \mathbb E_{P_{s,k}} U_k=\frac{k-1}{N-1}\mathbb E_{P_s}U_N.
-$$
+```
 The diagonal contributes nothing to the centered expectation.
 Applying the [one-sided variation bound](JabinWang/VariationDeficit.lean)
 to $1-U_k$ and using Pinsker for the upper bound gives
-$$
+```math
 4c_\sigma\min(s,1)^2\left(\frac{k-1}{N}\right)^2
 \le \|p_{s,k}-1\|_1
 \le \min(s,1)\sqrt{2C_\sigma k/N}.
-$$
+```
 These [bounds](Checks/RepulsionMarginal.lean) determine the convergence
 threshold. For moving times $s_N$ the exact condition is
 $(k/N)\min(s_N,1)^2\to0$. In particular the full joint error converges
@@ -2130,10 +2130,10 @@ analysis. Let $p$ be an exchangeable square-integrable density relative
 to a product probability $\mu^{\otimes N}$. Suppose every marginal of
 order strictly below $r$ has density one. For any list of $k$ distinct
 labels, [`marginal_square`](JabinWang/MarginalSquare.lean) gives
-$$
+```math
 \binom{N}{r}\int (p_k-1)^2\,d\mu^{\otimes k}
 \le \binom{k}{r}\int (p-1)^2\,d\mu^{\otimes N}.
-$$
+```
 The proof [resamples the unobserved labels](JabinWang/Resample.lean).
 The [gain in squared norm](JabinWang/ProjectionEnergy.lean) from adding
 one observation is itself a squared projection norm. By induction the
@@ -2144,7 +2144,7 @@ these losses equal. [Identifying the projection with (7)](JabinWang/ProjectionMa
 then gives the stated binomial factor.
 
 In particular, if the one-particle law is exactly $\mu$ and
-$\|p-1\|_2\le A$, [`marginal_rates`](JabinWang/MarginalSquareRate.lean)
+$`\|p-1\|_2\le A`$, [`marginal_rates`](JabinWang/MarginalSquareRate.lean)
 bounds the marginal $L^1$ error by $Ak/N$ and the **unnormalized**
 relative entropy by $(Ak/N)^2$ for $N\ge2$. These conclusions require
 square integrability of the joint density. The entropy assumptions of
@@ -2158,14 +2158,14 @@ traces and the integrated equation on each time prefix.
 [`of_particles`](JabinWang/PeriodicParticle.lean) derives it from a
 Proposition 1 solution with zero external field when the interaction
 rows have smooth periodic representatives. This includes the gradient
-example above. For $\sigma>0$, $r\ge 0$ and $\mathrm{div}\,b\ge -r$,
+example above. For $\sigma>0$, $r\ge 0$ and $`\mathrm{div}\,b\ge -r`$,
 [`Equation.normSq_le`](JabinWang/PeriodicSquare.lean) gives
-$\|p_t\|_2^2\le e^{rt}\|p_0\|_2^2$ whenever the initial density is
+$`\|p_t\|_2^2\le e^{rt}\|p_0\|_2^2`$ whenever the initial density is
 square integrable. For $p_0=1$, [`Equation.centered`](JabinWang/PeriodicGrowth.lean)
 also gives
-$$
+```math
 \|p_t-1\|_2^2 \le e^{rt+1}t^2\|\mathrm{div}\,b\|_2^2.
-$$
+```
 For the [repulsive potential](JabinWang/RepulsiveSquare.lean) with
 $\Delta U=-rU$, $U\le1$, $\int U=0$ and $\int (1-U)^2\le V$,
 the divergence moment is at most $r^2(V-1)$. The cosine example
@@ -2187,9 +2187,9 @@ the unsmoothed density is required in this argument.
 For two weak solutions with square-integrable initial densities and
 the same smooth periodic drift and positive diffusion,
 [`Equation.stability`](JabinWang/PeriodicStability.lean) proves
-$$
+```math
 \|p_t-q_t\|_2^2\le e^{rt}\|p_0-q_0\|_2^2.
-$$
+```
 In particular the solution is unique as a spatial almost-everywhere
 class at each fixed time. The same [energy comparison](JabinWang/PeriodicDifference.lean)
 allows a translation by any period of the drift. For uniform data
@@ -2203,12 +2203,12 @@ translations are automatic. With the above divergence bounds,
 [`PeriodicFlow.particle_bounds`](JabinWang/PeriodicMarginals.lean)
 applies to solutions from Proposition 1 with exact uniform product
 initial data and zero external field. Put
-$A_T^2=e^{rT+1}\max(1,\|\mathrm{div}\,b\|_2^2)$.
+$`A_T^2=e^{rT+1}\max(1,\|\mathrm{div}\,b\|_2^2)`$.
 For every selection of $k$ distinct labels, $N\ge2$, $0\le t\le T$,
-$$
+```math
 \|p_{t,k}-1\|_1\le A_T\min(t,1)\,k/N,\qquad
 \int p_{t,k}\log p_{t,k}\le (A_T\min(t,1)\,k/N)^2 .
-$$
+```
 The [repulsive case](JabinWang/RepulsiveMarginals.lean) uses
 $r^2(V-1)$ in place of the divergence moment. Here the uniform
 one-site identity is a conclusion of the equation.
@@ -2223,30 +2223,30 @@ models below. It does not assert uniqueness for every kernel in Theorem 1.
 Write $S(p)=\int p\log p$ for a probability density. For each particle
 coordinate $a$, let $C_a(t)$ bound the
 [dual Fisher information](JabinWang/PeriodicFisherDual.lean)
-$$
+```math
 -2\int p_t\,\partial_a g-\int p_t\,g^2\le C_a(t)
-$$
+```
 for all smooth periodic $g$, almost everywhere in time. Define
-$$
+```math
 P(p,C)=S(p_T)+\sigma\int_0^T\sum_a C_a(t)\,dt
 +\int_0^T\int p_t\,\mathrm{div}\,b\,dt.
-$$
+```
 Here $b$ is a smooth periodic drift and $\sigma\ge0$. For every
 $\varepsilon>0$ take a smooth symmetric probability kernel $k$ such
 that $b$ varies by at most $\varepsilon$ in each component and
-$\mathrm{div}\,b$ by at most $\varepsilon$ on pairs with $k(x-y)>0$.
+$`\mathrm{div}\,b`$ by at most $\varepsilon$ on pairs with $k(x-y)>0$.
 Both laws must satisfy the weak equation with drift $b$ for
 $y\mapsto k(x-y)$ on each time prefix. The kernel may average entire
 coordinates. The [quantitative estimate](JabinWang/PeriodicRigidity.lean)
 is
-$$
+```math
 \|p_T-q_T\|_1^2\le 4(P(p,C)+P(q,D)).
-$$
+```
 When (8) gives $P(p,C),P(q,D)\le0$, the terminal laws coincide and
 both inequalities are equalities.
 
 The [regularized entropy estimate](JabinWang/PeriodicBudget.lean) uses
-$k*p+\varepsilon^2$. The [flux error](JabinWang/PeriodicFluxControl.lean)
+$`k*p+\varepsilon^2`$. The [flux error](JabinWang/PeriodicFluxControl.lean)
 is controlled by $\varepsilon$ times an integrable function independent
 of the kernel. Passing to zero recovers [all initial entropy tests
 resolved by the kernels](JabinWang/PeriodicReverseTest.lean).
@@ -2284,7 +2284,7 @@ then passes to the [terminal cluster point](JabinWang/PeriodicInteriorTrace.lean
 without assuming integrability of the current up to $T$.
 Duality and (8) [recover the terminal entropy](JabinWang/PeriodicResolvedEntropy.lean)
 on the same tests on every prefix. Consequently the defect in (8)
-vanishes, and the selected law is [strongly continuous in $L^1$](JabinWang/PeriodicResolvedPath.lean)
+vanishes, and the selected law is [strongly continuous](JabinWang/PeriodicResolvedPath.lean) in $L^1$
 on the closed interval. Both the absolute entropy and the relative
 entropy per particle against any admissible reference are absolutely
 continuous. Their increments equal the integrals of the respective
@@ -2319,10 +2319,10 @@ be uniform in the retained coordinates or factor over particle labels.
 There is also a [converse](JabinWang/PeriodicCoordinateEntropy.lean)
 for measurable finite-entropy probability densities. If $u$ is the
 density of $PX$ under $p$, then
-$$
+```math
 S(p)=S(u)+D_{\rm KL}(p\Vert u\circ P),\qquad
 \|p-u\circ P\|_1^2\le 2(S(p)-S(u)).
-$$
+```
 The [entropy chain rule](JabinWang/ImageEntropy.lean) holds for a
 general measure-preserving map, using the [density of the image
 law](JabinWang/DensityImage.lean). Both densities
@@ -2356,23 +2356,23 @@ of a smooth particle drift give this property for uniform initial data.
 For each ordered pair $i\ne l$ and every regularization scale $n$,
 [transfer the derivative](JabinWang/SolenoidalSmoothing.lean) from a
 smooth configuration test $g$ to $L_n$ to obtain
-$$
+```math
 \sum_j\int p\,\partial_{i,j}g\,L_{n,j}(x_i-x_l)
 =-\int p\,g\,\mathrm{div}\,L_n(x_i-x_l)=0.
-$$
+```
 The [sum vanishes](JabinWang/TangentRows.lean) before passing to the
 pair limits. The [divergence action](JabinWang/KernelAddition.lean)
 in (8) is unchanged on every prefix.
 
-For the external term, [the law of $x_i$](JabinWang/UniformCoordinates.lean)
+For the external term, the [law](JabinWang/UniformCoordinates.lean) of $x_i$
 under the space-time measure up to $s$ is $s$ times cell volume.
 The [regularized divergence identity](JabinWang/RegularizedField.lean)
 and strong $L^1$ convergence thus yield
 [the current formula](JabinWang/TangentCurrent.lean)
-$$
+```math
 \int G(x_i)\cdot\nabla_i g\,d\mu_s
 =-\int g\,\mathrm{div}\,G(x_i)\,d\mu_s.
-$$
+```
 This formula also holds for bounded nonzero divergence. The transfer
 uses the zero-divergence case. [Recovery of (9) and (10)](JabinWang/Proposition1.lean)
 for the new system uses the new kernel norms and does not require an
@@ -2385,7 +2385,7 @@ starts with smooth periodic $H,K$ depending only on the retained
 coordinates and with $\int K=0$. Choose a probability density $u(PX)$
 of finite entropy, with arbitrary correlations in the retained
 configuration. The [comparison evolution](JabinWang/PeriodicCoordinateSolution.lean)
-is fixed before the [transverse field $G$ and kernel $L$](JabinWang/PeriodicCoordinateCoefficients.lean)
+is fixed before the [transverse field](JabinWang/PeriodicCoordinateCoefficients.lean) $G$ and kernel $L$
 are specified. Both additions have zero divergence and zero components
 in the retained directions, and $L\in\dot W^{-1,\infty}$.
 
@@ -2393,10 +2393,10 @@ Every Definition 2 solution with these data agrees with the comparison
 evolution. In particular the initial law alone determines the solution
 and its gradient for a fixed comparison system. The [existence
 criterion](JabinWang/PeriodicCoordinateCriteria.lean) is
-$$
+```math
 \int_0^s\int \rho_t(X)\,|G(x_i)|\,dX\,dt<\infty
 \quad\text{for every }i\text{ and }0<s<T,
-$$
+```
 where $\rho$ is the comparison evolution. The proof [recovers compact
 tests](JabinWang/CompactOfPrefixes.lean) using only such prefixes.
 For the full conclusion of Proposition 1 the criterion is the same
@@ -2412,9 +2412,9 @@ retained coordinate. Under the same divergence assumptions every
 admissible transverse perturbation has a solution, with unique traces
 and exact dissipation. In fact, for every $a\in L^1(\Pi^d)$ and every
 label $i$,
-$$
+```math
 \int_0^T\!\int \rho_t(X)\, |a(x_i)|\,dX\,dt < \infty .
-$$
+```
 This [integrability theorem](JabinWang/PeriodicSingleCurrent.lean) uses
 a [one-dimensional average](JabinWang/PeriodicCoordinateProfile.lean)
 of $|a|$ with the same action on all retained tests. Its centered
@@ -2435,9 +2435,9 @@ value zero at integers. Its distributional divergence is zero. Draw one
 particle from the [density](Checks/InitialShearDensity.lean)
 $u(x,y)=1/(2\sqrt y)$, the rest from the uniform distribution, and
 choose the exceptional label uniformly. The joint density is
-$$
+```math
 p_N(X)=\frac1N\sum_{i=1}^N u(x_i,y_i).
-$$
+```
 It is [exchangeable](JabinWang/RandomLabel.lean) and
 $\int p_N\log p_N\le\int u\log u=1-\log 2$. Nevertheless
 $p_N\notin L^2$ and $\int p_N|F(x_i,y_i)|=\infty$ for
@@ -2448,11 +2448,11 @@ a joint density and gradient for Proposition 1 and Theorem 1, with
 $r=1$ and $\sigma_N=\sigma>0$. Every Definition 2 solution with these
 data has the same traces and weak gradient. For every label the speed
 has a finite integral over the entire space-time law. Its slice integral
-$m_i(t)=\int \rho_N(t,X)|F(x_i,y_i)|\,dX$ satisfies
-$$
-\mathop{\mathrm{ess\,lim}}_{t\downarrow0} m_i(t)=+\infty,
+$`m_i(t)=\int \rho_N(t,X)|F(x_i,y_i)|\,dX`$ satisfies
+```math
+\mathrm{ess}\,\lim_{t\downarrow0} m_i(t)=+\infty,
 \qquad \lim_{s\downarrow0}\frac1s\int_0^s m_i(t)\,dt=+\infty .
-$$
+```
 The [trace argument](JabinWang/MomentTrace.lean) tests bounded
 minorants of the speed. The [average limit](JabinWang/MomentAverage.lean)
 is unchanged by any reassignment of null time slices.
@@ -2463,12 +2463,12 @@ statistic invariant under simultaneous shifts of all particles. The
 centered interaction energy therefore still has mean zero. The
 [free-energy inequality](JabinWang/RandomLabelEnergy.lean) for the
 common smooth comparison gives, with $C_\sigma=1-\log 2+1/\sigma$,
-$$
+```math
 \sup_{0\le t\le T} H_N(t)\le \frac{C_\sigma}{N},
 \qquad
 \sup_{0\le t\le T}\|\rho_{N,k}(t)-1\|_1
 \le \sqrt{\frac{2 k C_\sigma}{N}} .
-$$
+```
 These [suprema for the selected law](Checks/InitialShearBounds.lean)
 agree with the essential suprema for the original solutions, with the
 marginal error maximized over all choices of labels.
@@ -2483,17 +2483,17 @@ family satisfying Proposition 1 and Theorem 1 with the uniform initial
 product, $F=0$, and $\sigma_N=\sigma>0$. For $N\ge 2$, any
 $1\le k\le N$, any ordered selection of distinct labels and
 $0\le t\le T$, put
-$$
+```math
 a_{N,k}(t)=\min(t,1)\frac{k-1}{N}.
-$$
+```
 There are explicit positive constants independent of $N,k,d,t$ such that
-$$
+```math
 c_{\sigma,T} a_{N,k}(t)\le \|p_{t,k}-1\|_1\le C_T a_{N,k}(t),
-$$
-$$
+```
+```math
 c_{\sigma}a_{N,k}(t)^2\le \int p_{t,k}\log p_{t,k}
 \le \int (p_{t,k}-1)^2\le C_T^2 a_{N,k}(t)^2.
-$$
+```
 The [variation estimates](Checks/RepulsionLinear.lean) also hold for
 the ordinary and essential time suprema with $a_{N,k}(T)$. The
 [entropy lower bound](Checks/RepulsionMarginalEntropy.lean) is
@@ -2507,12 +2507,12 @@ For the lower bound, the [fourth moment](Checks/RepulsionFourth.lean)
 of $1-U_k$ is at most $384 e^8$ by the moment estimate in Theorem 3
 applied to the sine and cosine sums. The argument uses
 [the inequality](JabinWang/VariationMoment.lean)
-$$
+```math
 \left|\int f g\right|^2\le \|f\|_1\,\|f\|_2\,\|g\|_4^2
-$$
+```
 with $f=p_{t,k}-1$ and $g=1-U_k$. The exact projection identity gives
 the signal, and [second-order contraction](Checks/RepulsionLinearScale.lean)
-controls $\|f\|_2$ at the same scale. A separate one-sided entropy
+controls $`\|f\|_2`$ at the same scale. A separate one-sided entropy
 estimate yields the lower bound for the unnormalized relative entropy.
 
 #### The same sharp rates with a line interaction and an unbounded field
@@ -2521,12 +2521,12 @@ estimate yields the lower bound for the unnormalized relative entropy.
 gives a two-dimensional example with identical initial laws and
 diffusivities. Write $(x,y)$ for a point of the unit torus. The
 [interaction and field](Checks/RepulsionSingular.lean) are
-$$
+```math
 K=(dx\otimes\delta_0-dx\,dy,\ 4\pi\sin(2\pi y)\,dx\,dy),\qquad
 F=(\{y\}^{-1/2},0)
-$$
+```
 with the shear set to zero at the integers. The horizontal interaction
-has no $L^1$ density. Pairing $\mathrm{div}\,K$ with $-\cos(2\pi y)$
+has no $L^1$ density. Pairing $`\mathrm{div}\,K`$ with $-\cos(2\pi y)$
 gives $-4\pi^2$. The shear belongs to $L^1$ and fails to belong to
 $L^2$ under **each** particle projection on every positive time prefix.
 
@@ -2584,14 +2584,14 @@ Minkowski's inequality. Distance zero is equivalent to equality of the
 two laws.
 
 A [coupling of the common density](JabinWang/DensityOverlap.lean)
-$\min(f,g)$ on the diagonal leaves mass $\|f-g\|_1/2$ on each side.
+$\min(f,g)$ on the diagonal leaves mass $`\|f-g\|_1/2`$ on each side.
 Couple the remainders independently. Applying Pinsker's inequality gives
 
-$$
+```math
 W_p(\rho_{N,k},r^{\otimes k})
 \le \frac12\left(\frac{\|\rho_{N,k}-r^{\otimes k}\|_1}{2}\right)^{1/p}
 \le \frac12\left(\frac{k H_k(\rho_{N,k}\mid r^{\otimes k})}{2}\right)^{1/(2p)} .
-$$
+```
 
 This uses the entropy of the marginal itself and requires no symmetry.
 The inequalities also hold for the cost functional with $0<p<1$.
@@ -2618,9 +2618,9 @@ per particle to zero and of the diffusivities to a positive limit.
 The [Euclidean product metric](JabinWang/EuclideanTorus.lean) takes
 the square root of the sum of squared shortest circle displacements.
 The [Lipschitz pushforward estimate](JabinWang/TransportMap.lean)
-gives $W_p^{\max}\le W_p^{\mathrm{Eucl}}\le\sqrt{kd}\,W_p^{\max}$.
+gives $`W_p^{\max}\le W_p^{\mathrm{Eucl}}\le\sqrt{kd}\,W_p^{\max}`$.
 Thus for this metric the [explicit estimate](JabinWang/EuclideanTransport.lean)
-is $\tfrac12\sqrt{kd}\,(kC/(2N))^{1/(2p)}$.
+is $`\tfrac12\sqrt{kd}\,(kC/(2N))^{1/(2p)}`$.
 The factor matters for growing orders. The sublinear-order convergence
 above uses the maximum metric.
 
@@ -2670,13 +2670,13 @@ alter the limiting uniform law.
 Definition 2 and finite initial entropy. For the same representative
 $q$ used in all reference comparisons it proves, for $0\le s<T$,
 
-$$
+```math
 \int q(s)\varphi(s) = \int \rho_N(0)\varphi(0)
 + \int_0^s\!\int \rho_N
   \left(\partial_u \varphi + \sigma_N\Delta\varphi
        + \sum_i F(x_i)\cdot\nabla_i\varphi\right)
 + \mathcal I_{K,s}(\varphi).
-$$
+```
 
 The [formula](JabinWang/PrefixEquation.lean) allows every smooth
 space-time test periodic in the particle positions. It includes
@@ -2686,7 +2686,7 @@ space-time actions use the input density. Only the endpoint pairing
 uses $q$. Smooth stationary tests determine that law uniquely.
 
 At $s=T$ this formulation is [equivalent](JabinWang/CurrentEquation.lean)
-to $\int_0^T\!\int \rho_N |F(x_i)|<\infty$ for each label $i$.
+to $`\int_0^T\!\int \rho_N |F(x_i)|<\infty`$ for each label $i$.
 Necessity follows by isolating one coordinate and using sine and cosine
 tests. Under this condition every selected terminal law is the
 [essential limit](JabinWang/CurrentTraces.lean) and $q$ is continuous
@@ -2706,13 +2706,13 @@ and fails the terminal formula. The selected law satisfies it.
 
 [**`theorem1_form`**](JabinWang/Theorem1Form.lean) starts from a
 Definition 2 solution with finite initial entropy. Suppose the speed
-$k=\|F\|$ has a [quadratic form bound](JabinWang/FormBound.lean)
+$`k=\|F\|`$ has a [quadratic form bound](JabinWang/FormBound.lean)
 with constant $C$ on the unit torus. This means that $k$ is integrable
 and every smooth periodic real $u$ satisfies
 
-$$
+```math
 \int |k|u^2\le C\int\bigl(u^2+|\nabla u|^2\bigr).
-$$
+```
 
 The conclusion includes the full current, a joint limit, (6) at every
 endpoint and the simultaneous estimates of Theorem 1. The same law
@@ -2730,15 +2730,15 @@ the hypotheses of [Theorem 1 from Definition 2](#theorem-1-from-definition-2).
 * For any other periodic observable $k$ with the same type of form
   bound, [**`ClosedEntropySolution.form_estimate`**](JabinWang/FormEstimate.lean)
   bounds the mean over labels of
-  $\int_0^t\!\int |k(x_i)|\rho_N$ by
+  $`\int_0^t\!\int |k(x_i)|\rho_N`$ by
   $C(t+\mathrm{fisherBudget}(t)/4)$, with the budget from (9).
   This holds on every prefix and requires no exchangeability.
 
 The [dyadic argument](JabinWang/EnergyPairing.lean) uses levels
-$U_a=\{|u|\ge a\}$ and weights $w(a)=a^2 |U_a|^{1-1/r}$.
+$`U_a=\{|u|\ge a\}`$ and weights $w(a)=a^2 |U_a|^{1-1/r}$.
 A smooth cutoff $b_a$ of height $a$ rises between $a$ and $2a$.
 The [one-step estimate](JabinWang/EnergyLevels.lean) gives
-$w(2a)\le w(a)/2+C_{d,r}\|b_a\|_{H^1}^2$.
+$`w(2a)\le w(a)/2+C_{d,r}\|b_a\|_{H^1}^2`$.
 If the level measure drops sufficiently fast, the first term suffices.
 Otherwise the [support estimate](JabinWang/EnergySupport.lean)
 controls the next level. The [sum of the costs](JabinWang/EnergyBudget.lean)
@@ -2761,10 +2761,10 @@ a single choice of $q$ before quantifying over all reference solutions
 and reference diffusivities. For every continuous version $v$ of such
 a reference, put $A_v(s)=\int q(s)\log(v(s)^{\otimes N})$. The
 [closed balance](JabinWang/ClosedLogBalance.lean) gives
-$$
+```math
  A_v(s)-A_v(0) = \int_0^s \! \int q(u,X)\,g(u,X)\,dX\,du
  \qquad (0\le s\le T).
-$$
+```
 
 The [rate](JabinWang/MaterialLogRate.lean) combines the material
 derivative of the reference log density, the centered vector and
@@ -2785,10 +2785,10 @@ same corrected terminal density for every positive heat diffusivity.
 #### Strong attainment of the initial law
 
 [**`theorem1_initial`**](JabinWang/Theorem1Initial.lean) also proves
-$$
+```math
  \lim_{s\downarrow 0}\|q(s)-\rho_N^0\|_1 =
- \operatorname*{ess\,lim}_{s\downarrow 0}\|\rho_N(s)-\rho_N^0\|_1=0
-$$
+ \mathrm{ess}\,\lim_{s\downarrow 0}\|\rho_N(s)-\rho_N^0\|_1=0
+```
 and convergence of the corresponding initial relative entropies,
 with finite initial absolute entropy. No positive lower bound on the
 particle density is needed.
@@ -2799,9 +2799,9 @@ the singular divergence using the particle score. It yields a single
 integrable rate $b$ for the absolute entropy ceiling. With
 $A_v$ as above and $H_N(s)$ computed from $q$ and $v$, the
 [exact balance](JabinWang/ClosedRelativeBalance.lean) is
-$$
+```math
  N(H_N(s)-H_N(0))+D(s)=\int_0^s (b(u)-A_v'(u))\,du.
-$$
+```
 The same defect works for every reference. It is nonnegative, upper
 semicontinuous and zero at time zero. Consequently it is continuous
 there. This argument uses only the initial-time inequality in (8).
@@ -2810,7 +2810,7 @@ The [strong trace proof](JabinWang/InitialTrace.lean) uses a
 [quantitative dual estimate](JabinWang/EntropyGap.lean). If $G(p,\varphi)$
 is the difference between entropy and its dual lower bound at a bounded
 test $\varphi$, then
-$\|p-p'\|_1^2\le 4(G(p,\varphi)+G(p',\varphi))$.
+$`\|p-p'\|_1^2\le 4(G(p,\varphi)+G(p',\varphi))`$.
 Weak convergence and entropy continuity make a single test effective
 for both densities. The same argument applies at any continuity point
 of $D$ before $T$, and at $T$ with the current condition above.
@@ -2821,25 +2821,25 @@ the original densities have no ordinary strong limit at zero.
 ### First-order interaction estimate
 
 The proof uses a different integration by parts for the matrix term.
-This avoids a growth assumption on $\|\nabla^2 r\|_{L^\infty_t L^p_x}$
-as $p\to\infty$. At a good time let $m(dx)=r(x)\,dx$, let
+This avoids a growth assumption on $`\|\nabla^2 r\|_{L^\infty_t L^p_x}`$
+as $p\to\infty$. At a good time let $`m(dx)=r(x)\,dx`$, let
 $\ell=\nabla\log r$, and let $u_i$ be the particle score. For the matrix
 potential $W$ of the divergence-free part of $K$, set
 
-$$
+```math
 Z_{ab}(x,y)=\ell_a(y) W_{ab}(y-x),\qquad
 C_{ab}(y)=\int \ell_b(x)Z_{ab}(x,y)\,m(dx).
-$$
+```
 
 For $i\ne j$, simultaneous translation of $x_i,x_j$ leaves $W(x_i-x_j)$
 unchanged. The [weak product rule](JabinWang/PairWeight.lean) gives
 
-$$
+```math
 \mathbb E_{\rho_N}\!\left[
 \left((u_{i,b}-\ell_b(x_i)) \ell_a(x_i)+\frac{\partial_{ab}r(x_i)}{r(x_i)}\right)
 W_{ab}(x_i-x_j)\right]
 =-\mathbb E_{\rho_N}\!\left[u_{j,b} Z_{ab}(x_j,x_i)\right].
-$$
+```
 
 The [mean-field identity](JabinWang/TransposedMean.lean) replaces the
 reference average on the left by $-\mathbb E_{\rho_N} C_{ab}(x_i)$.
@@ -2847,12 +2847,12 @@ The diagonal uses $W(0)=0$. The proof keeps the reference subtraction
 even when $N=1$. Let $\widetilde Z$ denote subtraction of the row mean
 under $m$. The weak double divergence identity implies that
 
-$$
+```math
 \phi(x,y)=\sum_{a,b}\bigl(\ell_b(x)\widetilde Z_{ab}(x,y)-C_{ab}(y)\bigr)
-$$
+```
 
 has [both cancellations](JabinWang/TransposedCentering.lean) and
-$|\phi|\le 3d^2g^2\|W\|_\infty$. The [matrix identity](JabinWang/MatrixTransfer.lean)
+$`|\phi|\le 3d^2g^2\|W\|_\infty`$. The [matrix identity](JabinWang/MatrixTransfer.lean)
 combines the original Hessian and score terms into the negative of
 a score fluctuation for $Z$ and a pair average for $\phi$.
 [Theorems 3 and 4](JabinWang/FirstOrderReduction.lean) control these
@@ -2917,9 +2917,9 @@ For a family of linear actions on smooth periodic tests, the
 [dual characterization](JabinWang/DualNorm.lean) gives a potential bounded
 entrywise by $C\ge0$ if and only if, for every component $i$ and test $\phi$,
 
-$$
+```math
 |F_i(\phi)|\le C\sum_j\int_{\Pi^d}|\partial_j\phi|.
-$$
+```
 
 The [gradient map](JabinWang/TestGradient.lean) takes values in a finite
 sum of $L^1$ spaces. [Hahn–Banach extension](JabinWang/DualFactorization.lean)
@@ -2929,15 +2929,15 @@ Indicator tests give its essential bound. Using the [sum norm](JabinWang/Product
 keeps the same constant for every component, independently of the dimension.
 
 The [decomposition proof](JabinWang/KernelDecomposition.lean) constructs
-$K=U+\operatorname{div}W$ with $\operatorname{div}\operatorname{div} W=0$.
-It centers the vector potential of $\operatorname{div}K$. For each bounded
+$`K=U+\mathrm{div}\,W`$ with $`\mathrm{div}\,\mathrm{div}\,W=0`$.
+It centers the vector potential of $`\mathrm{div}\,K`$. For each bounded
 zero-mean component $u$ it uses the [periodic primitive](JabinWang/PeriodicPrimitive.lean)
 
-$$
+```math
 L_j(x)=\int_{[0,1)^d}\int_0^1 y_j u(x-\tau y)\,d\tau\,dy.
-$$
+```
 
-Then $\operatorname{div}L=u$. Subtracting these primitives from a matrix
+Then $`\mathrm{div}\,L=u`$. Subtracting these primitives from a matrix
 potential of $K$ gives $W$. [Resetting the lattice values](JabinWang/DiagonalVersion.lean)
 enforces the self-interaction convention. All entries of $W,U$ are bounded
 by $4k$. [Rescaling the estimate](JabinWang/EntropyRescale.lean) absorbs
@@ -2945,15 +2945,15 @@ this factor into $16$ times the field constant given below.
 
 The [translated double divergence](JabinWang/TranslatedColumn.lean) vanishes
 against the [Sobolev Hessian](JabinWang/PeriodicColumn.lean) by strong
-[local $L^1$ convergence](JabinWang/LocalMollification.lean). On each good
+local $L^1$ [convergence](JabinWang/LocalMollification.lean). On each good
 slice the convolutions in (2) are limits of the original distributions
 tested on smooth approximations of $y\mapsto r(x-y)$. The
 [identification of both limits](JabinWang/SobolevConvolution.lean) gives
 
-$$
+```math
 (K*r)_i=U_i*r+\sum_j W_{ij}*\partial_j r,
-\qquad (\operatorname{div}K)*r=\sum_j U_j*\partial_j r.
-$$
+\qquad (\mathrm{div}\,K)*r=\sum_j U_j*\partial_j r.
+```
 
 [Regression tests](Checks/NegativeSobolev.lean) check the zero norm, the
 diagonal for one particle and independence of the reference convolutions
@@ -2969,9 +2969,9 @@ The solution hypotheses are the compact equations and Definition 2.
   uses only $H\in L^\infty$ on the phase torus, with diffusion in all
   position and momentum variables. For the standard symplectic matrix $J$,
   the row divergence of $JH$ has components $(\nabla_pH,-\nabla_qH)$ in
-  the distributional sense. Its kernel norm is at most $\|H\|_\infty$.
+  the distributional sense. Its kernel norm is at most $`\|H\|_\infty`$.
 * [**`theorem1_collision`**](JabinWang/CollisionKernel.lean) takes
-  $K=\operatorname{div}(M\,1_{\{u\le0\}})$ for $u\in L^1$ and a continuous
+  $`K=\mathrm{div}(M\,1_{\{u\le0\}})`$ for $u\in L^1$ and a continuous
   skew matrix field $M$. The indicator can have a rough boundary.
   For constant $M$ the action vanishes on tests supported wholly inside
   or wholly outside the set. [Centering the indicator](JabinWang/CollisionSize.lean)
@@ -2992,8 +2992,8 @@ The [strip calculation](JabinWang/StripKernel.lean) includes the trace
 at the periodic seam. With $M=J$ in two dimensions and $u(x)=x_2-1/2$
 on the cell, the horizontal component is the difference of the uniform
 line measures at heights $0$ and $1/2$. The same distribution arises from
-a discontinuous Hamiltonian. It has [no $L^1$ representative and kernel
-norm exactly $1/2$](Checks/StripCollision.lean). The
+a discontinuous Hamiltonian. It has no $L^1$ representative and its
+[kernel norm](Checks/StripCollision.lean) is exactly $1/2$. The
 [heat profile example](Checks/StripTheorem.lean) verifies a nonzero mean
 velocity, the equations for both laws and the positive relative entropy
 estimate against a moving reference in a singular shear.
@@ -3003,9 +3003,9 @@ estimate against a moving reference in a singular shear.
 [**`theorem1_biot_savart` and `theorem1_biot_savart_functions`**](JabinWang/Theorem1Vortex.lean)
 apply Theorem 1 to the field on the centered square
 
-$$
+```math
 K(x)=\alpha\frac{(-x_2,x_1)}{x_1^2+x_2^2}+R(x).
-$$
+```
 
 The [correction hypotheses](JabinWang/VortexCorrection.lean) require $C^1$
 regularity, matching normal components on opposite faces, zero divergence
@@ -3024,7 +3024,7 @@ centered absolute values used to control ordinary pair integrals.
 [Integration by parts for the logarithmic stream](JabinWang/VortexDivergence.lean)
 gives distributional incompressibility, including the pole and the seams.
 
-For $\alpha\ne0$, [neither component belongs to $L^p$ for $p\ge2$](JabinWang/VortexSquare.lean).
+For $\alpha\ne0$, [neither component belongs](JabinWang/VortexSquare.lean) to $L^p$ for $p\ge2$.
 There is also [no bounded skew matrix potential](JabinWang/VortexSkew.lean).
 Indeed, its independent entry minus $\alpha\log|x|$ would have bounded
 weak derivatives and hence a bounded representative. This contradicts
@@ -3036,10 +3036,10 @@ from Theorem 4 even for a divergence-free velocity.
 $R$ satisfying every correction hypothesis, for each pole coefficient
 $\alpha$. Write $z=x_1+i x_2$, $L(z)=\pi\cot(\pi z)$ and put
 
-$$
+```math
 S(z)=\sum_{n\ge1}\big(L(z+ni)+\pi i\big),\qquad
-G(z)=L(z)+S(z)-S(-z)+2\pi i\,\operatorname{Im} z .
-$$
+G(z)=L(z)+S(z)-S(-z)+2\pi i\,\mathrm{Im}\,z .
+```
 
 [Removing the simple pole](JabinWang/GreenPole.lean) and bounding the
 [vertical series](JabinWang/GreenImages.lean) by a geometric majorant
@@ -3047,7 +3047,7 @@ show that $G(z)-1/z$ is smooth near the whole closed square. The
 [vertical shift](JabinWang/GreenProfile.lean) changes the meromorphic
 part by $-2\pi i$, canceled by the affine term. The resulting
 [velocity](JabinWang/GreenCorrection.lean)
-$\alpha(\operatorname{Im}G,\operatorname{Re}G)$ is odd, mean zero,
+$`\alpha(\mathrm{Im}\,G,\mathrm{Re}\,G)`$ is odd, mean zero,
 periodic in both directions and [smooth off the lattice](JabinWang/GreenSquare.lean).
 Only the extension of $R$ outside the square uses a cutoff. The
 Cauchy–Riemann equations give divergence zero and curl $-2\pi\alpha$
@@ -3067,12 +3067,12 @@ With the ordinary planar curl and unit torus, the circulation is
 $\Gamma=2\pi\alpha$. Accordingly, `SquareGreen.biot` takes the circulation
 as its argument. For any signed $\omega\in L^p$, $1\le p\le\infty$,
 [**`SquareGreen.biot_savart_law`**](JabinWang/GreenVelocity.lean) gives
-an integrable mean-zero velocity $u=K_\Gamma*\omega$ satisfying
+an integrable mean-zero velocity $`u=K_\Gamma*\omega`$ satisfying
 
-$$
-\operatorname{div} u=0,\qquad
-\operatorname{curl} u=\Gamma\left(\omega-\int_{\mathbb T^2}\omega\right)
-$$
+```math
+\mathrm{div}\,u=0,\qquad
+\mathrm{curl}\,u=\Gamma\left(\omega-\int_{\mathbb T^2}\omega\right)
+```
 
 in distributions. [The convolution argument](JabinWang/CellL1Convolution.lean)
 uses only $L^1$ integrability of each factor, including for the Fubini
@@ -3081,7 +3081,7 @@ step and the bound on the $L^1$ norm of the velocity.
 #### The vorticity equation (4)
 
 [**`SquareGreen.Equation4`**](JabinWang/VorticityEquation.lean) tests
-$\partial_t r=\sigma\Delta r-(K_\Gamma*r)\cdot\nabla r$ against smooth
+$`\partial_t r=\sigma\Delta r-(K_\Gamma*r)\cdot\nabla r`$ against smooth
 space-time functions, including the initial pairing. On the Sobolev
 slices of Theorem 1, `equation4_iff_functionFlux` proves equivalence
 with (2) for $F=0$ using the ordinary convolution. The conservative
@@ -3114,13 +3114,13 @@ solves (4) with circulation $\Gamma$ and preserves its total vorticity.
 For every deterministic measurable $|\varphi|\le1$ the
 [empirical estimator](JabinWang/VorticityEstimator.lean) satisfies
 
-$$
+```math
 \mathbb E\left[\left(
   \frac{\mu_N\varphi-b\int\varphi}{a}
   -\int r(t,x)\varphi(x)\,dx
 \right)^2\right]\le
 \frac{4(C+\log\sqrt{2})}{N a^2}.
-$$
+```
 
 Here $r$ denotes the selected signed representative and $C$ is the
 entropy constant for the normalized equation. The bound holds for every
@@ -3131,7 +3131,7 @@ $t\in[0,T]$ and every $N\ge1$.
 [**`Fluid.equation4_iff_5`**](JabinWang/FluidEquivalence.lean)
 proves the classical equivalence on $[0,T]$, $T>0$, for smooth periodic
 space-time lifts with zero spatial mean. Here the circulation parameter
-is one, so $\omega=\operatorname{curl}u$. Starting instead with a smooth
+is one, so $`\omega=\mathrm{curl}\,u`$. Starting instead with a smooth
 solution of (5) with zero-mean velocity, `Fluid.Equation5.recover`
 recovers the original field from its curl and proves (4).
 
@@ -3159,7 +3159,7 @@ identity to both endpoints.
 [**`Fluid.Equation5.particles`**](JabinWang/FluidParticles.lean) starts
 with a smooth periodic solution of (5), zero-mean velocity and $\sigma>0$.
 It constructs entropy solutions for every $N\ge 1$, with product initial
-density built from $1+a\operatorname{curl}u(0,\cdot)$ and kernel
+density built from $`1+a\mathrm{curl}\,u(0,\cdot)`$ and kernel
 circulation $1/a$ for a common $a>0$. The empirical vorticity has
 mean-square error at most $C/N$ against every measurable test bounded
 in absolute value by one, uniformly on $[0,T]$.
@@ -3169,10 +3169,10 @@ uses the same particle laws to compare the empirical velocity
 $u^N(x)=N^{-1}\sum_j K_{1/a}(x-X_j)$ with $u(t,x)$. For each
 component $i$ and the same class of tests,
 
-$$
+```math
 \mathbb E_{\rho_N(t)}\left|\int_{\mathbb T^2}(u_i^N-u_i(t))\psi\right|^2
 \le (1+\|K_{1,i}\|_1)^2 C/N.
-$$
+```
 
 The [integrated kernel](JabinWang/FluidProbe.lean) gives a bounded,
 mean-zero test on the vortex locations. This order of integration
@@ -3218,23 +3218,23 @@ solutions of (5) on $[0,T]$ and allow nonzero spatial means.
   by its initial bound $B$ even when viscosity vanishes. Thus a common
   $a>0$ with $aB\le1/2$ keeps both normalized densities between $1/2$ and
   $3/2$. For densities in $[c,H]$ the [entropy comparison](JabinWang/EntropyQuadratic.lean)
-  is $\|r-s\|_2^2/(2H)\le D(r\mid s)\le\|r-s\|_2^2/(2c)$.
+  is $`\|r-s\|_2^2/(2H)\le D(r\mid s)\le\|r-s\|_2^2/(2c)`$.
 * With equal means, [Young's inequality](JabinWang/YoungSquare.lean)
   applied to Biot–Savart bounds the squared velocity error by a constant
   times the squared curl error. The [periodic div-curl identity](JabinWang/FluidDirichlet.lean)
   identifies the squared gradient error exactly with the squared curl error.
 
 Fix the second solution $v$ at viscosity $\sigma$. For the first solution
-$u$ at viscosity $\tau$, put $E_0=\|\operatorname{curl}(u_0-v_0)\|_2^2$.
+$u$ at viscosity $\tau$, put $`E_0=\|\mathrm{curl}(u_0-v_0)\|_2^2`$.
 Assume the same initial mean and the common initial curl bound $B$.
 [Equation5.h1_stability](JabinWang/FluidViscosityLimit.lean) gives
-$$
+```math
  \|u_t-v_t\|_{H^1}^2\le C(E_0+|\sigma-\tau|).
-$$
+```
 For $\tau>0$ the same constant also gives
-$$
+```math
  \|u_t-v_t\|_{H^1}^2\le C\left(E_0+\frac{(\sigma-\tau)^2}{4\tau}t\right).
-$$
+```
 The constant is chosen before $u$ and $\tau$. The quadratic error vanishes
 when both viscosities are zero. With a common initial velocity and an Euler
 target the **squared** $H^1$ error is $O(\tau t)$. The theorem proves
@@ -3249,11 +3249,11 @@ checks (5) for a nonconstant pressure. Put $k=2\pi$,
 $A=e^{-2k^2\sigma t}$, $s_i=\sin(kx_i)$ and $c_i=\cos(kx_i)$.
 With the pressure sign of (5), the solution is
 
-$$
+```math
 u=A(s_1c_2,-c_1s_2),\qquad
 p=\tfrac12 A^2(s_1^2s_2^2-c_1^2c_2^2),\qquad
 \omega=2kAs_1s_2.
-$$
+```
 
 The [four modes](JabinWang/TaylorGreenProfiles.lean) give
 $\partial_t u=\sigma\Delta u$ and $(u\cdot\nabla)u=\nabla p$ separately.
@@ -3280,7 +3280,7 @@ The inverse-particle order is attained at the initial time. The
 the variance of a bounded test divided by $N$. For $s_1s_2$, the
 [exact empirical error](JabinWang/TaylorGreenVariance.lean) is
 $15/(64N)$. Undoing the normalization gives the vorticity error
-$(8\pi)^2\,15/(64N)$. For the first component of the velocity tested
+$`(8\pi)^2\,15/(64N)`$. For the first component of the velocity tested
 against $s_1 c_2$, a quarter-period translation of the vorticity gives
 [exact mean squared error](JabinWang/TaylorGreenVelocityRisk.lean)
 $15/(16N)$. All these identities refer to the same initial particle law.
@@ -3292,10 +3292,10 @@ compares particle solutions of viscosity $\tau>0$ with **any**
 Taylor–Green reference of viscosity $\sigma\ge0$. For a single growth
 exponent $L\ge0$ independent of $N,T,\sigma,\tau$ it gives
 
-$$
+```math
 \sup_{0\le t\le T}H_N(\rho_N(t)\mid r_\sigma(t)^{\otimes N})
 \le \frac{2(e^{LT}-1)}{N}+2(k^2 T)^2(\sigma-\tau)^2.
-$$
+```
 
 [Uniform spatial estimates](JabinWang/TaylorGreenUniform.lean) use
 the amplitude as a parameter on $[0,1]$. The [matching comparison](JabinWang/TaylorGreenMatching.lean)
@@ -3351,7 +3351,7 @@ weighted Fourier signal to the viscosity gap.
 [Examples/TaylorGreen.lean](Examples/TaylorGreen.lean) sets
 $\sigma=0$ and $m_N=\lfloor\sqrt N\rfloor$. With $\tau_N=m_N^{-1/4}$
 the normalized entropy and every fixed marginal error vanish, yet
-the order-$m_N$ error tends to two. With $\tau_N=N^{-1/2}$ the same
+the error at order $m_N$ tends to two. With $\tau_N=N^{-1/2}$ the same
 growing marginal converges.
 
 #### A localized vortex with external shear
@@ -3400,10 +3400,10 @@ remainder $R$. A zero-mean $R$ gives
 $K\in\dot W^{-1,\infty}$ by the [coordinate estimates](JabinWang/KellerSegel.lean).
 For every such bounded remainder, even without the mean condition,
 
-$$
-\operatorname{div} K\in\dot W^{-1,\infty}\quad\Longleftrightarrow\quad
+```math
+\mathrm{div}\,K\in\dot W^{-1,\infty}\quad\Longleftrightarrow\quad
 \alpha=0.
-$$
+```
 
 Rotating the square-lattice field clockwise gives the canonical example
 with divergence $2\pi\alpha(\delta_0-1)$. Changing the remainder alters
@@ -3422,7 +3422,7 @@ In particular an integrable density cannot compensate a nonzero Dirac mass.
 [**`proposition2`**](JabinWang/Proposition2.lean) proves that on the unit
 torus in dimension $d>1$, a zero-mean kernel in $L^{d,\infty}$ belongs to
 $\dot W^{-1,\infty}$. The input is the componentwise bound
-$\mu\{|K_i|\ge t\}\le (B/t)^d$ for every $t>0$. The scale $B$ can be
+$`\mu\{|K_i|\ge t\}\le (B/t)^d`$ for every $t>0$. The scale $B$ can be
 any positive upper bound. The result also applies to the centered
 part of an arbitrary scalar or vector field and to centered absolute
 values.
@@ -3443,9 +3443,9 @@ The proof then uses only the following estimates and constructions.
    potential. Its entrywise bound is $qB(2+C)$, with $C$ bounding the
    derivative of a [fixed smooth step](JabinWang/LevelStep.lean).
 
-The [strong $L^d$ implication](JabinWang/StrongLd.lean) accepts almost
+The strong $L^d$ [implication](JabinWang/StrongLd.lean) accepts almost
 everywhere measurable representatives. The [inverse-distance implication](JabinWang/InverseDistance.lean)
-uses the flat torus maximum metric. A bound $|K_i(x)|\,\mathrm{dist}(x,0)\le C$
+uses the flat torus maximum metric. A bound $`|K_i(x)|\,\mathrm{dist}(x,0)\le C`$
 almost everywhere gives weak scale $2C$ for $C>0$. No value at the pole
 enters the estimate.
 
@@ -3480,13 +3480,13 @@ For a scalar distribution $D$ on the torus, write $D_n$ for its
 reflected bump. For a law $\mu$ on time and configuration space and a
 weight $b$, the [pair action](JabinWang/PairAction.lean) at particle $i$ is
 
-$$
+```math
 \lim_{n\to\infty}\frac1N\sum_{\ell\ne i}
   \int b(s,X)\,D_n(x_i-x_\ell)\,d\mu(s,X).
-$$
+```
 
 The drift uses $D=K_a$ and $b=\partial_{i,a}\varphi$. The entropy
-inequality uses $D=\operatorname{div}K$ and $b=1$. For a bounded periodic
+inequality uses $`D=\mathrm{div}\,K`$ and $b=1$. For a bounded periodic
 function this [recovers the ordinary pair sum](JabinWang/FunctionKernel.lean)
 regardless of the value at the origin. [Regression tests](Checks/Particles.lean)
 give zero for one particle, $(N-1)/N$ for a constant unit kernel with
@@ -3500,7 +3500,7 @@ identifies the same limit with the ordinary integral whenever the
 weighted products $b(s,X)k(x_i-x_\ell)$ are integrable for $i\ne\ell$
 and the relative-coordinate derivative identities hold. The proof
 pushes the signed weight onto the torus to obtain a
-[$W^{1,1}$ density](JabinWang/TorusWeight.lean) $p$. At each scale,
+$W^{1,1}$ [density](JabinWang/TorusWeight.lean) $p$. At each scale,
 [symmetry](JabinWang/TorusMollifier.lean) moves the mollifier onto $p$.
 [Integration by parts](JabinWang/TorusClip.lean) identifies the limit
 with $\int p k$ by smoothing at a fixed truncation level and then
@@ -3536,12 +3536,12 @@ the entropy argument.
 
 ### An unbounded function kernel
 
-Take $u(y)=\{y\}^{-1/2}$ away from the integers and give it value zero
+Take $`u(y)=\{y\}^{-1/2}`$ away from the integers and give it value zero
 at the integers. On the two-dimensional torus, set
 
-$$
+```math
 F(x)=(u(x_2),0), \qquad K(x)=\left(u(x_2)-\int_0^1 u(y)\,dy,0\right).
-$$
+```
 
 Both fields are integrable, both lie outside $L^2$, and both divergences
 vanish. The [circle primitive](JabinWang/CirclePrimitive.lean) integrates
@@ -3558,9 +3558,9 @@ enter the interaction.
 
 On the two-dimensional torus consider the [horizontal interaction](Checks/LineKernel.lean)
 
-$$
+```math
 K=(dx_1\otimes\delta_0-dx_1\,dx_2,0).
-$$
+```
 
 Its divergence is zero. The vertical derivative of the periodic sawtooth
 gives the first component. Smooth [cosine peaks](Checks/LineSingular.lean)
@@ -3584,21 +3584,21 @@ For equal diffusivities the bound becomes $e^{3Mt/4}/N$.
 the divergence in $L^\infty$ on the unit cell. Countably many translations
 give the same bound on the cover. In the resulting
 [`DistributionalDivergence`](JabinWang/ExternalTests.lean) hypothesis,
-$f=\operatorname{div}F$ has essential bound $D$ and the weak identity
+$`f=\mathrm{div}\,F`$ has essential bound $D$ and the weak identity
 $\int f\varphi=-\int F\cdot\nabla\varphi$ uses finite Lebesgue integrals.
 Lean assigns zero to the integral of a nonintegrable function. An equality
 of integral values alone would therefore allow spurious weak solutions.
 
 The [external current](JabinWang/ExternalCurrent.lean) in (6) acts by
 integration of
-$$
+```math
 \rho_N(q,X)\,\eta(q)\sum_i F(x_i)\cdot\nabla_i\varphi(X)
-$$
+```
 for smooth periodic configuration tests and smooth $\eta$ with $\eta(T)=0$.
 Taking $\eta(q)=T-q$ gives an integrable action up to every $s<T$.
 Testing with $\varphi(X)=\psi(x_i)$ isolates a single particle.
 Adding the bounded mean velocity gives the
-[regular current](JabinWang/RegularCurrent.lean) for $V=F+K*r$ in
+[regular current](JabinWang/RegularCurrent.lean) for $`V=F+K*r`$ in
 the centered [distributional formulation](JabinWang/Theorem1Distributional.lean).
 
 Use $\psi(x)=\sin(2\pi x_j)$ and $\psi(x)=\cos(2\pi x_j)$.
@@ -3610,7 +3610,7 @@ $|V(q,x)|\le |F(x)|+C$ holds at almost every time. Neither its size nor
 a norm of $F$ occurs in the entropy estimate.
 
 The [singular shear check](Checks/Drift/Shear.lean) uses
-$F(x,y)=(u(y),0)$ with $u(y)=\{y\}^{-1/2}$ off the integers and zero
+$F(x,y)=(u(y),0)$ with $`u(y)=\{y\}^{-1/2}`$ off the integers and zero
 at integers. The [profile](Checks/Drift/SingularProfile.lean) is integrable
 and has infinite second moment. The [weak divergence](Checks/Drift/ShearField.lean)
 vanishes. Under the [uniform particle law](Checks/Drift/UniformCurrent.lean)
@@ -3627,12 +3627,12 @@ conditions are [equivalent](JabinWang/AbsoluteMultiplier.lean).
 
 1. $|k|-\int |k|$ is the divergence of a bounded periodic vector field.
 2. There is a constant $C$ such that every smooth periodic test satisfies
-   $$
-   \int |k\varphi| \le C\left(\int|\varphi|+\sum_j\int|\partial_j\varphi|\right).
-   $$
+```math
+\int |k\varphi| \le C\left(\int|\varphi|+\sum_j\int|\partial_j\varphi|\right).
+```
 
 To prove the second condition, test the first with
-[$\sqrt{\varphi^2+\delta^2}$](JabinWang/SmoothMagnitude.lean) and
+the [smooth approximation](JabinWang/SmoothMagnitude.lean) $\sqrt{\varphi^2+\delta^2}$ and
 send $\delta$ to zero. In the other direction, Poincaré and the
 dual characterization of Definition 1 give bounded potentials for
 both $k-\int k$ and $|k|-\int |k|$. These
@@ -3644,12 +3644,12 @@ the [componentwise condition](JabinWang/FieldMultiplier.lean) is
 equivalent to the first condition on $|F|$ alone.
 
 For a finite-cost density $p$ with weak gradient $w$, an observed
-particle $i$, a moving test $b$ and $k=\int k+\operatorname{div} V$,
+particle $i$, a moving test $b$ and $`k=\int k+\mathrm{div}\,V`$,
 the [weak action](JabinWang/ExistenceMultiplier.lean) is
-$$
+```math
 \int p b\, k(x_i)=\left(\int k\right)\int p b
 -\sum_j\int (p\,\partial_{ij} b+w_{ij} b)V_j(x_i).
-$$
+```
 The left side exists as an ordinary absolute integral. The proof uses
 [weighted images](JabinWang/MultiplierAction.lean) and the vacuum
 condition for finite Fisher information. The [right side](JabinWang/ExistenceSiteForm.lean)
@@ -3665,11 +3665,11 @@ the distinction between constructing a solution and estimating one.
 Write a position as $(x,y)\in\mathbb T\times\mathbb T^m$ with $m>2$,
 and let $R(y)$ denote the periodic sup distance to the center of the
 transverse cell. Up to values at the pole, take
-$$
+```math
 F(x,y)=t R(y)^{-a} e_0,\qquad
 p_N=\frac{1}{N}\sum_{i=1}^N\frac{R(y_i)^{-b}}{\int R^{-b}},
 \qquad t>0,\quad 2<a,b<m.
-$$
+```
 The [field](JabinWang/ShearField.lean) has divergence zero. The
 [initial densities](JabinWang/ShearInitial.lean) are exchangeable,
 with uniformly bounded total entropy and $H_N(0)\le C/N$ relative
@@ -3685,9 +3685,9 @@ of mass $c_m r^m$ supported within distance $r/4$ of the pole. The
 weak equation gives a finite speed integral on a positive time prefix.
 This dominates the [rescaled heat operator](JabinWang/ShearHeatBound.lean)
 and forces the [necessary initial trace condition](JabinWang/ShearTrace.lean)
-$$
+```math
 r^{2-a}\int p_N\chi_r(y_i)\longrightarrow 0.
-$$
+```
 The [lower bound](JabinWang/ShearObstruction.lean) stays positive even
 at equality. This argument requires no use of (8). For every
 $0<q<m/2$, [`small_counterexample`](JabinWang/ShearNonexistence.lean)
@@ -3705,13 +3705,13 @@ Lebesgue drift action in (6) by a renormalized pairing.
 
 For the same data, with $m>2$, $0\le a,b<m$ and positive viscosity,
 [**`Shear.existence_iff`**](JabinWang/ShearTheorem1.lean) proves
-$$
+```math
 \begin{aligned}
-\text{finite speed moment at time zero} &\iff a+b<m,\\
-\text{probability solution of (6) on }[0,T] &\iff a+b<m+2,\\
+\text{finite speed moment at time zero} &\iff a+b<m,\\[2pt]
+\text{probability solution of (6) on }[0,T] &\iff a+b<m+2,\\[2pt]
 \text{entropy solution of Definition 2 on }[0,T] &\iff a+b<m+2.
 \end{aligned}
-$$
+```
 The [first line](JabinWang/ShearInitialMoment.lean) holds at every
 label. In the last two lines the interaction can be any divergence-free
 kernel in the negative Sobolev class acting only in the longitudinal
@@ -3727,20 +3727,20 @@ There is an [initial moment criterion](JabinWang/ShearWellPosed.lean)
 for general finite-entropy data uniform in the omitted coordinates.
 For $2<a<m$ and speed comparable to $R^{-a}$ up to constants and
 bounded errors, it is necessary and sufficient that
-$$
+```math
 \int p_N(X)\,R(y_i)^{2-a}\,dX<\infty
 \quad\text{for every }i.
-$$
+```
 [Necessity](JabinWang/ShearNecessity.lean) uses only (6) and
 probability data, even without uniformity in the omitted coordinates.
 For sufficiency, set $Q(y)=\sum_j(1+\cos(2\pi y_j))$,
 $s=(a-2)/2$ and $V_\delta=(\delta+Q)^{-s}$. The
 [calculation of the source](JabinWang/ShearSource.lean) gives
-$$
+```math
 (2\pi)^2s(m-a)(\delta+Q)^{-s-1}
 \le (2\pi)^2sV_\delta-\Delta V_\delta.
-$$
-Testing with $e^{-\sigma_N(2\pi)^2s\,t}V_\delta$ and taking
+```
+Testing with $`e^{-\sigma_N(2\pi)^2s\,t}V_\delta`$ and taking
 $\delta\downarrow0$ gives the [two-power gain](JabinWang/ShearGain.lean)
 on the whole interval. For $a\le2$ the power data allow a slightly
 larger target exponent.
@@ -3758,10 +3758,10 @@ measurable integrable periodic speed. For a parallel interaction,
 transverse Fourier coefficient at almost every time. In particular
 the time-integrated law of $y_i$ is the
 [explicit measure](JabinWang/ShearHeatMeasure.lean)
-$$
+```math
 \nu_{i,\sigma_N,T}(dy)=
 \left(\int_0^T (e^{\sigma_N t\Delta}p_i)(y)\,dt\right)dy.
-$$
+```
 [Fourier reconstruction](JabinWang/ShearAdmissible.lean) identifies
 this measure for any probability solution of (6), independently of
 the longitudinal motion. The construction uses the absolutely
@@ -3770,7 +3770,7 @@ convergent heat series at every positive time. A
 the external current to the [closed time interval](JabinWang/ShearTerminal.lean).
 
 Thus (6) requires
-$\int |g|\,d\nu_{i,1,1}<\infty$ at every label $i$.
+$`\int |g|\,d\nu_{i,1,1}<\infty`$ at every label $i$.
 [**`Shear.admissible_iff`**](JabinWang/ShearUnitTime.lean)
 shows that any positive viscosity and any finite positive horizon
 give the same criterion. For initial data uniform in the omitted
@@ -3785,12 +3785,12 @@ $b<5/2$ directly for the heat integral.
 [**`Shear.criterion`**](JabinWang/ShearEquivalence.lean) proves the
 equivalence below for any joint probability density of finite
 entropy. The particle count, viscosity and horizon are positive.
-The kernel is parallel, with $K,\operatorname{div}K\in\dot W^{-1,\infty}$.
+The kernel is parallel, with $`K,\mathrm{div}\,K\in\dot W^{-1,\infty}`$.
 The external field has the form $F(x,y)=g(y)e_0$ with zero weak
 divergence. [The divergence tests](JabinWang/ShearSpeed.lean) already
 give the required measurability, periodicity and integrability of $g$.
 
-* $\int |g|\,d\nu_{i,1,1}<\infty$ for each label.
+* $`\int |g|\,d\nu_{i,1,1}<\infty`$ for each label.
 * Equation (6) admits a probability solution with the given initial law.
 * Definition 2 admits an entropy solution with that initial law.
 * A [closed-interval solution](JabinWang/ShearGlobal.lean) realizes
@@ -3834,7 +3834,7 @@ diffusivity and positive horizon. The following are equivalent.
   finite-entropy initial law admit a Proposition 1 solution with the
   estimates of Theorem 1.
 * For any fixed $\varepsilon>0$, every such shear with
-  $\|F\|_1<\varepsilon$ and every finite-entropy initial law admit
+  $`\|F\|_1<\varepsilon`$ and every finite-entropy initial law admit
   a probability solution of (6).
 
 For $m>2$, suppose the speed is bounded above and below up to
@@ -3923,16 +3923,16 @@ law to change. Let $m\ge2$, let $\nu$ be a common initial probability
 law, and write $\mu,\tau$ for two transverse occupation measures with
 densities. The [transport inequalities](JabinWang/GreenTransport.lean)
 require a mass bound $T$ and, for every smooth nonnegative periodic $u$,
-$$
+```math
 \int (-\sigma\Delta u-B|\nabla u|_1)\,d\mu
 \le \int u\,d\nu
 \le \int \big(\sigma|\Delta u|+B(|\nabla u|_1+u)\big)\,d\mu.
-$$
+```
 The second measure may have different parameters $T',\sigma',B'$.
 Both viscosities must be positive.
 [**`Shear.Green.comparison`**](JabinWang/GreenComparison.lean)
 gives constants $A,D>0$ depending only on $m$ and the two parameter
-triples such that $\mu\le A\,dy+D\tau$. Interchanging the measures
+triples such that $`\mu\le A\,dy+D\tau`$. Interchanging the measures
 gives the reverse estimate with its own constants.
 
 The proof uses [regularized periodic potentials](JabinWang/GreenPotential.lean)
@@ -3951,7 +3951,7 @@ Thus every $g\in L^1(dy)$ is integrable against one occupation
 exactly when it is integrable against the other. With $\tau$ fixed,
 the [truncation tails](JabinWang/GreenIntegrability.lean) tend to zero
 uniformly in $\mu$. A [uniform initial marginal](JabinWang/GreenUniformStart.lean)
-even gives $\mu\le C\,dy$. The [check in three transverse dimensions](Checks/GreenComparison.lean)
+even gives $`\mu\le C\,dy`$. The [check in three transverse dimensions](Checks/GreenComparison.lean)
 uses $r^{-5/2}$, beyond the quadratic form threshold.
 
 #### The weak equation with bounded transverse motion
@@ -4061,27 +4061,27 @@ every interaction satisfying the transverse bound.
 #### An explicit criterion using only the initial data
 
 For $m\ge2$, define
-$$
+```math
 d(x,y)=\sum_{j=1}^m(1-\cos(2\pi(x_j-y_j))),\qquad R=1+2m,\qquad s=m/2-1.
-$$
+```
 The [periodic kernel](JabinWang/GreenPairLimit.lean) is
-$$
+```math
 G_m(x,y)=
 \begin{cases}
-+\infty & d(x,y)=0,\\
-\log R-\log d(x,y) & d(x,y)>0,\ m=2,\\
++\infty & d(x,y)=0,\\[2pt]
+\log R-\log d(x,y) & d(x,y)>0,\ m=2,\\[2pt]
 (d(x,y)^{-s}-R^{-s})/s & d(x,y)>0,\ m>2.
 \end{cases}
-$$
+```
 
 Let $\nu_i$ be the transverse marginal of label $i$ under the
 initial probability law. Under the assumptions of the
 [existence theorem](#existence-with-transverse-motion),
 [**`Shear.pair_criterion`**](JabinWang/ShearPairCost.lean)
 replaces the heat test by the following condition for every label.
-$$
+```math
 \int\!\!\int |g(x)|\,G_m(x,y)\,dx\,d\nu_i(y)<\infty .
-$$
+```
 This has the same meaning for probability solutions when the
 [site bound](#probability-solutions-and-zero-diffusivity) holds.
 The [energy identity](JabinWang/GreenSingularIntegral.lean) uses
@@ -4103,14 +4103,14 @@ longitudinal dependence that preserves the transverse marginals.
 #### Which speeds work for every finite-entropy initial law?
 
 For the perturbed shears above, write
-$W_g(y)=\int |g(x)|G_m(x,y)\,dx$ when $m\ge2$.
+$`W_g(y)=\int |g(x)|G_m(x,y)\,dx`$ when $m\ge2$.
 [**`Shear.transverse_universal_iff`**](JabinWang/ShearUniversalSolvability.lean)
 gives the following characterization at **any one** fixed positive
 particle count, diffusivity and horizon. Every finite-entropy initial
 density admits a solution with the estimates of Theorem 1 if and only if
-$$
+```math
 \int \exp(t W_g(y))\,dy < \infty \quad\text{for some }t>0.
-$$
+```
 The same equivalence holds for entropy solutions. Under the site bound,
 it also holds for weak probability solutions. This classification is
 an extension of the paper's conditional entropy estimate.
@@ -4146,9 +4146,9 @@ supercritical powers with compression.
 gives a sharp distinction. Exactly for $m\ge2$, there are nonnegative
 periodic speeds of arbitrarily small $L^1$ norm with the exponential
 moment above and **no** finite constant $C$ in
-$$
+```math
 \int |g|u^2\le C\int (u^2+|\nabla u|^2).
-$$
+```
 The [planar test functions](JabinWang/ShearPlanarPeak.lean) have height
 $L$ and energy at most a fixed multiple of $L$. Concentrating smooth
 positive mass near their maxima and [summing over scales](JabinWang/ShearPlanarNonform.lean)
@@ -4182,14 +4182,14 @@ to each particle system. If $\inf_N\sigma_N>0$ and the initial
 **total** relative entropy is bounded independently of $N$,
 [**`Family.rate`**](JabinWang/ShearFamilyRate.lean) gives a common
 constant $D$ such that, uniformly in $s\in[0,T]$,
-$$
+```math
 H_N(s)\le D/N,\qquad
 \|\rho_{N,k}(s)-1\|_1\le\sqrt{2kD/N}.
-$$
+```
 The second bound uses exchangeability. There is no viscosity
 convergence requirement. [The modulated power family](JabinWang/ShearTiltedChaos.lean)
 therefore has propagation of chaos for every $k_N=o(N)$ in its
-entire existence range. A [test with $\sigma_N=N$](Checks/ShearChaos.lean)
+entire existence range. A [test](Checks/ShearChaos.lean) with $\sigma_N=N$
 takes $k_N=\lfloor\sqrt N\rfloor$ and the compressible kernel above.
 
 #### Full particle convergence and the solvability threshold
@@ -4197,10 +4197,10 @@ takes $k_N=\lfloor\sqrt N\rfloor$ and the compressible kernel above.
 Write $D_N$ for the **unnormalized** relative entropy with respect
 to the uniform product measure. For a probability density $u$ of
 finite entropy, the mixture $p_N(X)=N^{-1}\sum_i u(x_i)$ satisfies
-$$
+```math
 D_N(p_N)\le
 \int u\log(1+u/N)\,d\mu-\int\frac{u}{N+u}\,d\mu.
-$$
+```
 The [one-coordinate tangent estimate](JabinWang/RandomLabelTangent.lean)
 retains the correction from the other labels. The first integrand
 is bounded by $u\log u+1$ and tends to zero. Thus
@@ -4257,12 +4257,12 @@ Let $w$ be the integrable source comprising the time derivative of the
 test, drift and diffusion. [The weak time equation](JabinWang/WeakTimeBalance.lean)
 for smooth $\eta$ with $\eta(T)=0$ reads
 
-$$
+```math
 \int_0^T (p(s)-p(0))\eta'(s)\,ds=-\int_0^T w(s)\eta(s)\,ds.
-$$
+```
 
-Taking $\eta(q)=\int_q^T g(s)\,ds$ and [exchanging the time integrals](JabinWang/TimePrimitive.lean)
-gives $p(s)-p(0)=\int_0^s w(q)\,dq$ almost everywhere. The exceptional
+Taking $`\eta(q)=\int_q^T g(s)\,ds`$ and [exchanging the time integrals](JabinWang/TimePrimitive.lean)
+gives $`p(s)-p(0)=\int_0^s w(q)\,dq`$ almost everywhere. The exceptional
 set may depend on $\varphi$. The proof intersects full-measure sets
 only for the countable sequence of mollified logarithms.
 
@@ -4278,9 +4278,9 @@ closed interval, whenever the weak time balance holds for that test.
 
 For densities $p$ and $q$ of mass one, with $q>0$, consider
 
-$$
+```math
 D_\varphi(p,q)=\int p\varphi+1-\int q e^\varphi.
-$$
+```
 
 A [uniform bound on this functional](JabinWang/EntropyDual.lean) over
 bounded measurable tests implies both integrability of $p\log(p/q)$
@@ -4348,7 +4348,7 @@ estimate in Theorem 1.
 
 The hypotheses on the reference solution in Theorem 1 are genuine
 assumptions. Consider a shear $F=f e_i$ whose integrable, signed
-speed is independent of the $i$th coordinate. Its [distributional
+speed is independent of coordinate $i$. Its [distributional
 divergence vanishes](JabinWang/ShearDirection.lean). Start with
 $r_0(x)=1+a\cos(2\pi x_i)$ for $0<a<1$. This smooth positive density
 has unit mass and [a common bound at every Sobolev exponent](JabinWang/ShearRegularity.lean).
@@ -4359,7 +4359,7 @@ has unit mass and [a common bound at every Sobolev exponent](JabinWang/ShearRegu
 * Finiteness of the displayed Hessian growth rate forces an
   [exponential moment](JabinWang/ShearCurvatureTest.lean) of $|f|$.
 * At zero viscosity, a single bounded spatial derivative already
-  [forces $f\in L^\infty$](JabinWang/ShearInviscidBound.lean).
+  [forces](JabinWang/ShearInviscidBound.lean) $f\in L^\infty$.
 
 These implications allow both negative Sobolev norms of the interaction
 in Theorem 1. On a [common short interval](JabinWang/ShearTraceInterval.lean)
@@ -4403,7 +4403,7 @@ also applies to the [input initial law](JabinWang/ReferenceSobolevTimes.lean).
 For a fixed exponent and a fixed target time, take a sequence of good
 slices for that exponent and for $p=2$. The second bound supplies
 [weak compactness](JabinWang/CellMomentCluster.lean). The first bound
-defines a [closed convex subset of $L^2$](JabinWang/WeakMomentBall.lean),
+defines a [closed convex subset](JabinWang/WeakMomentBall.lean) of $L^2$,
 so it survives passage to the limit. Passing both
 [weak derivative identities](JabinWang/ClosedSobolevSlice.lean) to the
 limit identifies the witnesses with the canonical spatial derivatives.
@@ -4470,24 +4470,24 @@ below. To check the example, run `lake env lean Examples/SobolevFlux.lean`.
 Let $S_n$ denote smoothing at radius $2^{-(d+1)n}$. For a periodic
 component $f$ with cell norm at most $B$, the
 [bound for normalized bumps](JabinWang/SobolevAverage.lean) is
-$\|S_n f\|_\infty\le 3B\,2^{dn}$. It follows by Jensen's inequality
+$`\|S_n f\|_\infty\le 3B\,2^{dn}`$. It follows by Jensen's inequality
 and a covering by neighboring cells. For $f=\partial_j r$ the same
 bound applies to the mollifications of all its weak derivatives.
 [Comparing successive scales](JabinWang/DyadicGradient.lean) through the
 common double convolution gives
 
-$$
+```math
 \|S_{n+1}f-S_nf\|_\infty \le 3Bd(2^d+1)2^{-n}.
-$$
+```
 
 Summing the series and identifying the almost-everywhere limit gives the
 [explicit spatial bounds](JabinWang/SobolevEmbedding.lean)
 
-$$
+```math
 G=3B\bigl(1+2d(2^d+1)\bigr),\qquad
 |\partial_j r|\le G\quad\text{a.e.},\qquad
 |v(t,x)-v(t,y)|\le dG\|x-y\|_\infty .
-$$
+```
 
 [Spatial differentiation of the bump](JabinWang/MeasurablePartials.lean)
 makes each approximate derivative jointly measurable. A pointwise limsup
@@ -4500,15 +4500,15 @@ The spatial derivative identities are asserted at almost every time.
 
 #### Equation (2) on the torus
 
-For $V=F+K*r$, [`SpaceTimeFluxEquation`](JabinWang/SpaceTimeFlux.lean)
+For $`V=F+K*r`$, [`SpaceTimeFluxEquation`](JabinWang/SpaceTimeFlux.lean)
 uses smooth spatially periodic $\varphi$ with $\varphi(T,\cdot)=0$.
 Writing $Q=[0,T]\times\mathbb T^d$, the identity is
 
-$$
+```math
 \int_Q r\,\partial_t\varphi
 +\int_{\mathbb T^d} r(0,x)\varphi(0,x)\,dx
 =-\int_Q \big(r V\cdot\nabla\varphi+\sigma r\,\Delta\varphi\big).
-$$
+```
 
 The [product-test formulation](JabinWang/TorusFlux.lean) first takes
 $\varphi(s,x)=\eta(s)\psi(x)$. Choosing $\psi=1$ gives
@@ -4522,7 +4522,7 @@ For each good slice, the following steps identify the source.
    onto the translated spatial test. The matrix potential then pairs
    with a Hessian and vanishes by its zero double divergence. This gives
    [the weak identity](JabinWang/MeanWeakDivergence.lean)
-   $\operatorname{div}(K*r)=(\operatorname{div}K)*r$.
+   $`\mathrm{div}(K*r)=(\mathrm{div}\,K)*r`$.
 2. [Apply the product rule](JabinWang/TransportProduct.lean) to
    $rV$ by mollifying the density. The uniform bounds on the mollified
    density and its gradient permit passage to the limit against $L^1$
@@ -4539,7 +4539,7 @@ a continuous density and an integrable time derivative using only the
 one-particle data. Along almost every spatial path, [integration by parts
 in time](JabinWang/TimePathTest.lean) then recovers arbitrary space-time
 tests. Thus [both test formulations agree](JabinWang/FluxEquivalence.lean).
-Checks cover [a singular shear outside $L^2$](Checks/Flux.lean) and
+Checks cover [a singular shear](Checks/Flux.lean) outside $L^2$ and
 [stationary balance between transport and diffusion](Checks/FluxBalance.lean).
 
 The [shear example](Examples/FluxShear.lean) proves the Hessian size
@@ -4561,12 +4561,12 @@ The centered entry point is also checked. After `lake test`, run
 #### Recovering time traces from equation (2)
 
 [`SobolevSlab.ofFlux`](JabinWang/ReferenceFlux.lean) uses the divergence
-form of (2) with locally integrable flux $J=r(F+K*r)$. For every smooth
+form of (2) with locally integrable flux $`J=r(F+K*r)`$. For every smooth
 compactly supported spatial test $\psi$, the source for the pairing is
 
-$$
+```math
 \int J\cdot\nabla\psi\,dx+\sigma\int r\,\Delta\psi\,dx .
-$$
+```
 
 The flux hypothesis controls the first term. [Local integrability of
 the periodic density](JabinWang/SobolevIntegrability.lean) controls the second. The flux
@@ -4608,8 +4608,7 @@ needs to hold only at almost every time. Both bounds and the cancellation
 hold for the selected fields at every time, including discarded slices.
 
 The [reference equation](JabinWang/ReferenceSource.lean) tests
-$\partial_t r=\sigma\Delta r-(F+K*r)\cdot\nabla r-
-r(f+(\operatorname{div}K)*r)$ against products of space and time tests.
+$`\partial_t r=\sigma\Delta r-(F+K*r)\cdot\nabla r- r(f+(\mathrm{div}\,K)*r)`$ against products of space and time tests.
 The two convolution identities supply a measurable version of the source.
 The [material equation](JabinWang/MaterialEquation.lean) absorbs
 $V\cdot\nabla r$ into the time derivative. The remaining source is bounded
@@ -4629,9 +4628,9 @@ tests $\partial_t r=g$ against a compactly supported spatial test and a
 smooth temporal test vanishing at $T$. Fubini, continuity, and a countable
 dense family of times give [one set of full spatial measure](JabinWang/TimeSections.lean)
 on which
-$$
+```math
 r(s,x)=r(0,x)+\int_0^s g(u,x)\,du \qquad (0\le s\le T).
-$$
+```
 
 Choose a good interior slice $a\in(0,T)$. For $s<0$ use
 $\tau(s)=\min(-s,a)$, for $0\le s\le T$ use $\tau(s)=s$, and for $s>T$
@@ -4705,10 +4704,10 @@ Its proof uses the [field estimates](JabinWang/Theorem1Fields.lean) and
 For a smooth test $\psi$ the [weak identity](JabinWang/MaterialTests.lean)
 groups $\partial_t\psi+V\cdot\nabla\psi$ into a single term. For
 $\psi=\log r$, equation (2) gives
-$$
+```math
 (\partial_t+V\cdot\nabla)\log r
-=\sigma\frac{\Delta r}{r}-f-(\operatorname{div}K)*r.
-$$
+=\sigma\frac{\Delta r}{r}-f-(\mathrm{div}\,K)*r.
+```
 The right side is bounded by a constant plus a multiple of the
 Hessian envelope. The ordinary derivative
 $\partial_t\log r$ differs from it by a function dominated by a spatial
@@ -4716,7 +4715,7 @@ multiple of $|F|+C$. This distinction matters for weighted smoothing.
 
 1. Take the [forward time average](JabinWang/TimeAverage.lean) over $[q,q+h]$.
    The derivative of the average is a difference quotient bounded by
-   $2\|\log r\|_\infty/h$ for fixed $h>0$. Time translation preserves
+   $`2\|\log r\|_\infty/h`$ for fixed $h>0$. Time translation preserves
    the spatial bound on the remainder. The main proof uses the
    [square bound](JabinWang/ShiftSquare.lean) to obtain weighted
    convergence in $L^1$. The alternative proof uses Jensen's inequality
@@ -4741,7 +4740,7 @@ density bounded away from zero, a bounded spatial gradient, and weak
 derivatives with local exponential moments for $\partial_t r$ and each
 Hessian entry. The gradient and the derivatives have measurable representatives.
 
-1. [Linear growth of the spatial $L^p$ norms](JabinWang/PeriodicLpGrowth.lean)
+1. [Linear growth](JabinWang/PeriodicLpGrowth.lean) of the spatial $L^p$ norms
    for integer $p$ yields an exponential moment by the factorial bound.
    Periodicity extends integrability from the fundamental cell to compact
    subsets of the cover. For $H=\sum_{i,j}|\partial_{ij}r|$,
@@ -4826,7 +4825,7 @@ end JabinWang.Checks
 
 ### Weak tests and singular kernels
 
-Write $d\mu=\rho_N\,dt\,dX$ on $(0,s]$ and $v_i=\nabla\log r(t,x_i)$.
+Write $`d\mu=\rho_N\,dt\,dX`$ on $(0,s]$ and $v_i=\nabla\log r(t,x_i)$.
 The [weak formulation](JabinWang/WeakTesting.lean) keeps the two endpoint
 traces separate from the space-time integrals. For the test
 $\log\prod_i r(t,x_i)$ the proof proceeds as follows.
@@ -4848,11 +4847,7 @@ $\log\prod_i r(t,x_i)$ the proof proceeds as follows.
    including integrability of the Laplacian ratio.
 4. [Expand the differentiated product](JabinWang/SingularMatrix.lean).
    With the density in the measure, its entries are
-
-   $$
-   (u_{i,\beta}-v_{i,\beta})v_{i,\alpha}
-   +\frac{\partial_{\alpha\beta}r(t,x_i)}{r(t,x_i)}.
-   $$
+   $`(u_{i,\beta}-v_{i,\beta})v_{i,\alpha} +\frac{\partial_{\alpha\beta}r(t,x_i)}{r(t,x_i)}.`$
 
    The proof avoids division by $\rho_N$. For (35),
    [`DoubleDivergenceFree.column`](JabinWang/DoubleDivergence.lean)
@@ -4880,17 +4875,17 @@ compact weak reference equation. Write $S_0=\int\rho_N^0\log\rho_N^0$,
 $\tau=\sigma_N$ and $0<\beta\le\tau$. For any essential upper bound
 $M$ on the Euclidean norm of the spatial log gradient, the result is
 
-$$
+```math
 H_N(s)+\beta\mathcal I_N(s)\le H_N(0)
 -\int_0^s I_K(a)\,da-\int_0^s I_{\mathrm{div}\,K}(a)\,da+
 C_1(s)s|\sigma-\tau|,
-$$
+```
 
-$$
+```math
 C_1(s)=\frac{2S_0}{Ns\beta}+2M^2+
 \frac{\|\mathrm{div}\,K\|_{\dot W^{-1,\infty}}^2}{\beta^2}
 +\frac{2\|\mathrm{div}\,F\|_\infty}{\beta}.
-$$
+```
 
 Here $\mathcal I_N$ is the time integral of relative Fisher information
 per particle. [The log gradient estimate](JabinWang/LogScoreBound.lean)
@@ -4905,7 +4900,7 @@ Both [interaction terms](JabinWang/OriginalInteraction.lean) use the
 original distributions and are individually integrable. Each empirical
 row omits the diagonal before taking the regularization limit, with
 normalization $1/N$. The mean-field convolution has coefficient one.
-For $i\ne j$, [testing the derivative in particle $j$](JabinWang/PartnerAction.lean)
+For $i\ne j$, [testing the derivative](JabinWang/PartnerAction.lean) in particle $j$
 leaves the bounded weight at particle $i$ untouched. The
 [reversed mean cancels](JabinWang/ObservedCancellation.lean) by double
 divergence on smooth approximants. This gives an
@@ -4921,20 +4916,20 @@ reference lacks a uniform bound up to the initial time.
 
 ### Lemma 3 for a singular interaction with bounded divergence
 
-[$I$ in Lemma 2](JabinWang/OriginalInteraction.lean) has two terms. The
+$I$ in [Lemma 2](JabinWang/OriginalInteraction.lean) has two terms. The
 kernel acts on the reference score, and its divergence acts on the density.
 [The fixed-time estimate](JabinWang/InteractionNorms.lean) bounds the
 absolute value of their signed sum. For $K$ the infimum Frobenius norm of
 a potential of the force and $B$ the essential supremum of its divergence,
 let $c$ be the essential infimum of the reference density, $G$ the essential
 supremum of the Euclidean length of its gradient, and
-$A=\sup_{1\le p<\infty}\|\nabla^2\bar\rho\|_{L^p}/p$. Then
+$`A=\sup_{1\le p<\infty}\|\nabla^2\bar\rho\|_{L^p}/p`$. Then
 
-$$
+```math
  |I| \le \frac{\beta}{4} \mathcal I_N +
   32 e^2 \left(\frac{d^3 G^2 K^2}{\beta c^2} + \frac{K A}{c} + B\right)
   \left(H_N+\frac1N\right).
-$$
+```
 
 Here $\mathcal I_N$ is normalized relative Fisher information and
 $\beta>0$ is the diffusion lower bound. The proof needs $c>0$ and finite
@@ -4966,15 +4961,15 @@ not bound their growth. The same file gives the essential norms for Lemma 4.
 [`lemma4_sobolev`](JabinWang/Lemma4Sobolev.lean) estimates the sum $I$
 of the two signed terms in Lemma 2 at a fixed time. Write $B$ for a
 bound on the Euclidean length of $L$ and $D$ for the infimum norm
-of $\mathrm{div}\,L$ from Definition 1. Suppose the reference probability
+of $`\mathrm{div}\,L`$ from Definition 1. Suppose the reference probability
 density has a positive lower bound $c$ and its weak gradient has
 essential Euclidean bound $M$. For every $\beta>0$,
 
-$$
+```math
 |I|\le \frac{\beta}{4}F_N +
 32 e^2\left((B+D)\frac{M}{c}+\frac{d}{\beta} D^2\right)
 \left(H_N+\frac{1}{N}\right).
-$$
+```
 
 Here $F_N$ is the instantaneous relative Fisher information per
 particle. The particle law requires [a square integrable score and
@@ -4997,7 +4992,7 @@ Neither a zero mean for $L$ nor a density for its divergence is assumed.
 [The two-particle check](Checks/Lemma4.lean) uses a uniform reference
 and the correlated density $1-\cos(2\pi(x_1^2-x_2^2))/(2\pi)$.
 The divergence is a line measure minus area measure. It has
-[no integrable density and exact negative norm $1/2$](Checks/JumpDivergence.lean).
+no integrable density and [exact negative norm](Checks/JumpDivergence.lean) $1/2$.
 The signed interaction equals $1/(4\pi)$.
 
 ### Equation (41) and the two parts of the interaction
@@ -5077,20 +5072,20 @@ particle, $\mathcal D$ the defect in (8), $I$ the integrated relative
 Fisher information and $K$ the sum of the two kernel norms, the latter
 reads
 
-$$
+```math
  H(s)+\frac{\mathcal D(s)}{N}+\frac{\beta}{2} I(s)+\frac1N
  \le e^{M(K+K^2)s}
  \left(H(0)+\frac1N+M(1+s(1+K^2))|\sigma-\sigma_N|\right).
-$$
+```
 
 The same traces work for all $0<\beta\le\sigma_N$. A positive lower
 bound $c$ on the reference and its uniform spatial Lipschitz bound
-suffice. Set $L=\|\nabla\bar\rho\|_\infty/c$, using the Euclidean
+suffice. Set $`L=\|\nabla\bar\rho\|_\infty/c`$, using the Euclidean
 gradient norm. For equal diffusivities, [the coefficient](JabinWang/FirstOrderPolynomial.lean)
 is the maximum of $96e^2d^2L^2$ and $64e^2(d^3 L^2+d)/\beta$.
 As in Remark 2, it is independent of the external field.
 For different diffusivities also take the maximum with
-$2E_0/\beta$, $2L^2+2\|\operatorname{div} F\|_\infty/\beta$ and
+$2E_0/\beta$, $`2L^2+2\|\mathrm{div}\,F\|_\infty/\beta`$ and
 $1/\beta^2$, where $E_0$ is initial Boltzmann entropy per particle.
 
 * [Weak integration by parts](JabinWang/ReferenceScoreObservation.lean)
@@ -5144,7 +5139,7 @@ second term of that decomposition zero.
   [weighted Young estimate](JabinWang/ScoreFluctuation.lean) allocate a
   quarter of the Fisher dissipation to each of the two score terms.
 - [Fubini and the change of density](JabinWang/HessianCancellation.lean)
-  turn the uncentered identity $\int V(x,y):\nabla^2 r(x)\,dx=0$ for
+  turn the uncentered identity $`\int V(x,y):\nabla^2 r(x)\,dx=0`$ for
   every $y$ into the column cancellation in (35). The
   [tensor kernel](JabinWang/TensorKernel.lean) has both cancellations
   and an explicit envelope for Theorem 4.
@@ -5161,13 +5156,13 @@ integer $p$. Set $g=G/c$ and $a=\max(1,1/c)A$. If $\beta>0$ bounds
 particle diffusivity from below, $E_0$ bounds the initial entropy per
 particle, and $D$ bounds the external divergence, the proof uses
 
-$$
+```math
 M=\max\left\{
 \frac{2E_0}{\beta}+2d^2g^2+\frac{d^2}{\beta^2}+\frac{2D}{\beta},
 \quad
 \frac{16e^2}{\beta}(d^3g^2+d)+32e^2a
 \right\}.
-$$
+```
 
 For this estimate the kernel decomposition multiplies the displayed
 constant by $16$. As in Remark 2, the [equal-diffusivity estimate](JabinWang/Theorem1AE.lean)
@@ -5184,11 +5179,11 @@ point mass against a uniform binary product law and a zero envelope.
 ### Scope of the weak formulations
 
 The [reference source](JabinWang/ReferenceSource.lean) uses the
-convolutions of $K$ and $\operatorname{div}K$, the spatial Hessian
+convolutions of $K$ and $`\mathrm{div}\,K`$, the spatial Hessian
 trace and a bounded representative of the distributional divergence
 of $F$. The [first-order size](JabinWang/FirstOrderSize.lean) is
 determined from the density. The only external norm in the final
-constant is the bound on $\operatorname{div} F$.
+constant is the bound on $`\mathrm{div}\,F`$.
 
 - **Meaning of the weak drift.** The main result requires finite actions
   of the weak divergence and the regular particle current, as detailed
@@ -5200,8 +5195,7 @@ constant is the bound on $\operatorname{div} F$.
   It does not cover an interpretation of the particle current solely
   by a renormalized distributional pairing.
 - **Sobolev regularity.** The main theorem uses a single finite power.
-  The stronger bound $\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p
-  <\infty$ occurs only in the alternative proof. Membership for each
+  The stronger bound $`\sup_{p\ge1}\|\nabla^2 r\|_{L^\infty_t L^p_x}/p <\infty`$ occurs only in the alternative proof. Membership for each
   finite $p$ alone does not imply that bound.
 - **Particle equation.** The [space-time formulation](JabinWang/SpaceTimeParticle.lean)
   requires interval integrability of the scalar drift for each smooth
@@ -5230,11 +5224,11 @@ lake env lean Examples/UniformReference.lean
 constants $C_1=4$ and $C_2=\sqrt{2}$. For any probability law $\mu$,
 $N>0$ and measurable test $|\varphi|\le1$ almost everywhere for $\mu$,
 
-$$
+```math
 \mathbb E_{\mu^{\otimes N}}
 \exp\left(\frac{N}{4}(\mu_N(\varphi)-\mu(\varphi))^2\right)
 \le\sqrt{2}.
-$$
+```
 
 The proof combines Hoeffding's lemma, independence and
 [a Gaussian integral](JabinWang/GaussianMoment.lean). The sampling law
@@ -5247,7 +5241,7 @@ as the bound on $Z_N$ in (27). A measurable interaction is integrable
 against each empirical product law. All $N^2$ ordered pairs enter.
 If two kernels agree almost everywhere under $\mu\otimes\mu$ and one
 adds $a$ to the diagonal almost everywhere under $\mu$, then
-[the partition function gains a factor $e^a$](JabinWang/EmpiricalDiagonal.lean).
+the [partition function](JabinWang/EmpiricalDiagonal.lean) gains a factor $e^a$.
 For an atomless law on $\mathbb R$, the [diagonal example](Checks/Empirical.lean)
 is doubly centered and gives $Z_N=e^a$ at every positive particle count.
 
@@ -5261,20 +5255,20 @@ is $+\infty$ whenever $D(\nu\mid\mu)$ is infinite. At finite
 entropy [the envelope is integrable](JabinWang/TiltedEnvelope.lean)
 under $\nu$, and double cancellation gives
 
-$$
+```math
 \Phi(\nu)=\int K\,d\nu^{\otimes 2}
 =\int K(x,y)\,(\nu-\mu)(dx)\,(\nu-\mu)(dy).
-$$
+```
 
 The [product law comparison](JabinWang/PopulationEntropy.lean)
-bounds $|\Phi(\nu)|$ by $8e^2B\,D(\nu\mid\mu)$. The proof applies
+bounds $|\Phi(\nu)|$ by $`8e^2B\,D(\nu\mid\mu)`$. The proof applies
 the particle entropy inequality to independent samples from $\nu$,
 keeps the [diagonal correction](JabinWang/TiltedPairs.lean), and
 passes to the limit. Theorem 4's smallness hypothesis gives $8e^2 B<1$.
 
 For a bound $|K|\le B$ almost everywhere under $\mu^{\otimes 2}$,
 [two applications of Pinsker](JabinWang/BoundedDeviation.lean)
-give $|\Phi(\nu)|\le 2B\,D(\nu\mid\mu)$. This proves $m_0=0$
+give $`|\Phi(\nu)|\le 2B\,D(\nu\mid\mu)`$. This proves $m_0=0$
 for $B\le 1/2$ and uniqueness for $B<1/2$.
 [Changing the kernel on an atomless diagonal](Checks/Deviation.lean)
 can change every $Z_N$ while leaving this minimum unchanged.
@@ -5293,13 +5287,13 @@ $p$ on $p$ labels such that each label occurs exactly twice among the
 $2p$ endpoints. A self-interaction uses two endpoints. With independent
 $X_i$ of law $\mu$, the series below converges absolutely.
 
-$$
+```math
 Z_\infty=\sum_{p\ge0}\frac{1}{(p!)^2}
 \sum_{(I,J)\in P_p}\mathbb E\!\left[\prod_{j=1}^p
 K(X_{I_j},X_{J_j})\right],
 \qquad
 |Z_N-Z_\infty|\le\frac{2+2r+8r^2}{N(1-r)^3}.
-$$
+```
 
 - [Group words by their support](JabinWang/WordIntegral.lean).
   Double cancellation leaves at most $p$ labels. The contribution
@@ -5310,11 +5304,11 @@ $$
   The two factorials come from the Taylor expansion and the
   ordering of the labels.
 - [Integrate the signed exponential series](JabinWang/PartitionSeries.lean).
-  The [error at order $p$](JabinWang/PartitionCoefficient.lean) is at
+  The [error](JabinWang/PartitionCoefficient.lean) at order $p$ is at
   most $(6p^2+2)r^p/N$. [Summing it](JabinWang/PartitionRate.lean)
   gives the displayed bound.
 - [Jensen's inequality](JabinWang/PartitionLower.lean) gives
-  $Z_N,Z_\infty\ge\exp(\int K(x,x)\,d\mu(x))$.
+  $`Z_N,Z_\infty\ge\exp(\int K(x,x)\,d\mu(x))`$.
   [The diagonal calculation](Checks/Partition.lean) verifies that the
   pairing series recovers $e^a$ for the atomless example above.
 
@@ -5330,7 +5324,7 @@ For $b>1/2$ a sufficiently small bias gives
 Together with the lower bound above, $m_0=0$ exactly for $b\le1/2$.
 
 The [Gaussian representation](JabinWang/SignGaussian.lean) gives
-$\sqrt\pi Z_N=\int_{\mathbb R} e^{-t^2}\cosh(2t\sqrt{b/N})^N\,dt$.
+$`\sqrt\pi Z_N=\int_{\mathbb R} e^{-t^2}\cosh(2t\sqrt{b/N})^N\,dt`$.
 
 - For $0\le b<1/2$, [the exact limit](JabinWang/SignSubcritical.lean)
   is $1/\sqrt{1-2b}$ and is an upper bound at each positive $N$.
@@ -5346,11 +5340,11 @@ convergence for bounded empirical tests under the hypotheses of
 Corollary 1 without symmetry. In detail, [the entropy inequality](JabinWang/EmpiricalTest.lean)
 and Proposition 3 give
 
-$$
+```math
 \sup_{|\varphi|\le1}
 \mathbb E_{\rho_N}\left[(\mu_N(\varphi)-\bar\rho(\varphi))^2\right]
 \le 4\left(H_N+\frac{\log\sqrt{2}}{N}\right).
-$$
+```
 
 The test is deterministic and may vary with time and $N$. The supremum
 over tests is outside the expectation. [The closed interval supremum](JabinWang/EmpiricalTrace.lean)
@@ -5367,21 +5361,21 @@ $[0,T]$ for the two velocity classes and every $\sigma,\tau=\sigma_N\ge0$.
 Let $R=A+L$ be the sum of the velocity and divergence bounds and
 $H_s=H_N(\rho_N\mid r^{\otimes N})(s)$. For almost every $s$,
 
-$$
+```math
 H_s\le e^{U R s}
   \left(H_0+\frac1N+U(1+R s)|\sigma-\tau|\right).
-$$
+```
 
 The explicit positive constant $U$ depends on the dimension, $T$,
-$\sigma$, the essential bound on $\operatorname{div}F$, and three
+$\sigma$, the essential bound on $`\mathrm{div}\,F`$, and three
 uniform spatial bounds on the reference. They are an upper bound $B$
 on $r$, a bound $J$ on the $W^{1,\infty}$ norm of $\log r$, and a
 bound $M$ for the [weighted Hessian moments](JabinWang/InviscidHessian.lean)
 
-$$
+```math
 \left\|\sum_{i,j}|\partial_i\partial_j\log r|\right\|_{L^n(r\,dx)}
   \le n M,\qquad n=1,2,\ldots .
-$$
+```
 
 The derivatives are weak derivatives on almost every time slice.
 All norms are evaluated before choosing $N$, $\tau$ or the particle
@@ -5391,7 +5385,7 @@ The [time-horizon example](Checks/ViscosityTime.lean) explains the
 dependence on $T$ in the viscosity error.
 
 The density starts with a zero lower bound. Its continuous version
-[has lower bound $e^{-J}$](JabinWang/InviscidLogLower.lean) by unit
+has [lower bound](JabinWang/InviscidLogLower.lean) $e^{-J}$ by unit
 mass and the intermediate value theorem, even with Lean's convention
 $\log 0=0$. [Weak derivative uniqueness](JabinWang/InviscidLogGradient.lean)
 then identifies the density gradient with $r\nabla\log r$.
@@ -5457,12 +5451,12 @@ these laws from $r_0^{\otimes N}$. For any positive $\nu_N\to\sigma\ge0$
 it gives a continuous reference $u$, a single constant $C$ and
 [uniform bounds](JabinWang/InviscidProductRates.lean) on $[0,T]$.
 With $\delta_N=1/N+|\sigma-\nu_N|$ they are
-$$
+```math
  H_N\le C\delta_N,\qquad
  \|p_{N,m}-u^{\otimes m}\|_1\le\sqrt{2mC\delta_N},\qquad
  \mathbb E|\langle\mu_N-u,\phi\rangle|^2
  \le 4(C+\log\sqrt{2})\delta_N,\quad |\phi|\le1.
-$$
+```
 The marginal bound is for $1\le m\le N$. It yields uniform convergence
 for growing orders with $m_N\delta_N\to0$. For bounded velocities and
 a positive lower bound, `theorem2_bounded_product_limit` uses just one
@@ -5472,10 +5466,10 @@ weak derivative of the reference.
 solutions $u,v$ of the reference equation at diffusivities $\tau,\sigma$.
 Take $R=A+L$, let $G$ bound the score of $v$, and let $U$ be its
 `hessianCoefficient`. If $\tau>0$, the quadratic comparison gives
-$$
+```math
  D(u_t\mid v_t)\le e^{URt}\left(D(u_0\mid v_0)
       +\frac{(\sigma-\tau)^2}{4\tau}G^2t\right).
-$$
+```
 When $\tau=\sigma=0$ the error term is zero. Indeed the cost at
 $\sigma=0$ is $\nu_N/4$ before taking the limit. The linear comparison
 also covers $\tau=0<\sigma$. In particular `theorem2_uniqueness`
@@ -5493,21 +5487,21 @@ with viscosities $\tau,\sigma\ge0$, density bounds $B,B'$ and spatial
 derivative bounds $C,C'$. They satisfy the weak `FunctionFluxEquation`
 with the same external field and interaction. Only bounded divergence
 is imposed on the external field in the sense described above. It
-suffices that each $K_j$ and $D=\operatorname{div}K$ belong to $L^1$.
+suffices that each $K_j$ and $`D=\mathrm{div}\,K`$ belong to $L^1$.
 The densities may vanish.
 
 The [continuous representatives](JabinWang/EnergySelection.lean)
 satisfy the same weak equations. Put $G=dC$, $G'=dC'$ for their
 derivative bounds, $E(t)=\int |u_t-v_t|^2$ and
-$$
- A=\|\operatorname{div}F\|_\infty+B\|D\|_1+
+```math
+ A=\|\mathrm{div}\,F\|_\infty+B\|D\|_1+
  2\left(G'\sum_j\|K_j\|_1+B'\|D\|_1\right).
-$$
+```
 For every $0\le t\le T$ the [energy estimate](JabinWang/EnergyEstimate.lean) gives
-$$
+```math
  E(t)\le e^{At}E(0)+d\,\Phi(A,t)\,\varepsilon,\qquad
  \Phi(A,t)=\int_0^t e^{As}\,ds .
-$$
+```
 One can use $\varepsilon=2(\sqrt\tau-\sqrt\sigma)^2 GG'$ or,
 for $\tau>0$, $\varepsilon=(\sigma-\tau)^2(G')^2/(2\tau)$.
 The [diffusion bounds](JabinWang/EnergyDiffusion.lean) apply to the same
@@ -5568,7 +5562,7 @@ The same holds for the marginal error when $m_N\delta_N\to0$.
 allows different diffusivities, including a zero particle viscosity.
 The [reference data](JabinWang/MomentReference.lean) consist of
 measurability, periodicity, nonnegative probability densities, the weak
-identity $\nabla r=r s$, and two linear moment bounds under $r\,dx$.
+identity $\nabla r=r s$, and two linear moment bounds under $`r\,dx`$.
 At integer order $n\ge1$ the score has norm at most $nG$ and the
 logarithmic Hessian has norm at most $nM$, with sums of absolute
 values for both fields. The time slices need only satisfy these
@@ -5608,7 +5602,7 @@ logarithmic Hessian growth rates precisely when the following hold.
 
 * The density has a positive essential lower bound.
 * It satisfies the spatial Sobolev hypothesis in Theorem 1.
-* The uniform Hessian rate $\sup_{p\ge1} \|D^2r\|_{L^\infty_t L^p_x}/p$
+* The uniform Hessian rate $`\sup_{p\ge1} \|D^2r\|_{L^\infty_t L^p_x}/p`$
   is finite.
 
 The two directions use a [weak product rule](JabinWang/TorusWeakProduct.lean)
@@ -5634,9 +5628,9 @@ first-order data, the reference equation and the weighted moment bounds
 $G,M$ on the weak gradient and Hessian of $\log r$. If $\tau=\sigma$,
 including $\tau=\sigma=0$, the result is
 
-$$
+```math
 H_s+\frac1N\le e^{U R s}\left(H_0+\frac1N\right).
-$$
+```
 
 Here $U$ depends only on $d,B,G,M$. Neither the initial entropy nor
 the external field nor the horizon enters this rate. Bounded kernels
@@ -5651,7 +5645,7 @@ The argument recovers this lower bound in four steps.
 
 1. [Locality of weak derivatives](JabinWang/WeakPartialLocality.lean)
    and [truncation of the logarithm](JabinWang/WeakScoreProduct.lean)
-   give $\nabla r=r\,s$ for $s=\nabla\log r$. At zeros the density
+   give $`\nabla r=r\,s`$ for $s=\nabla\log r$. At zeros the density
    derivative vanishes. [remark6](JabinWang/Remark6.lean) can also
    start directly with this integration-by-parts definition of the score.
 2. [Adding a positive constant](JabinWang/RootRegularization.lean)
@@ -5730,7 +5724,7 @@ all particle counts at zero viscosity.
 ### A first-order reference for bounded velocities
 
 [theorem2_bounded](JabinWang/Theorem2Bounded.lean) proves the finite-horizon
-estimate for essentially bounded $K$ and $\operatorname{div}K$.
+estimate for essentially bounded $K$ and $`\mathrm{div}\,K`$.
 The [reference data](JabinWang/InviscidSobolev.lean) consist of a measurable
 density, periodic initial data of mass one, a positive essential lower
 bound $c$, and essential bounds $B,C$ on the density and its first weak
@@ -5784,9 +5778,9 @@ for odd velocities. Both use all joint tests. For a transposition
 $S_{i\ell}$ and a spatial test derivative $b=\partial_{x_{i,j}}\phi$,
 the latter integrates
 
-$$
+```math
 \frac12 K_j(x_i-x_\ell)\big(b(X)-b(S_{i\ell}X)\big).
-$$
+```
 
 * [OddVelocity.delort_top](JabinWang/DelortJoint.lean) proves the bound
   by controlling the [distance after a swap](JabinWang/DelortSwap.lean)
@@ -5820,7 +5814,7 @@ The [solution](JabinWang/InviscidEmpirical.lean) also satisfies (8) almost
 everywhere, with a weak gradient required only for $\tau>0$.
 [theorem2_functions](JabinWang/Theorem2Joint.lean) starts with
 the ordinary function-kernel form of Definition 2.
-Both statements take zero values for $K$ and $D=\operatorname{div}K$
+Both statements take zero values for $K$ and $`D=\mathrm{div}\,K`$
 at the origin and use pointwise representatives of the kernel bounds.
 
 Write $H_s=H_N(\rho_N\mid r^{\otimes N})(s)$, $R=A+L$ for the two
@@ -5828,10 +5822,10 @@ kernel bounds below and $G$ for a uniform bound on the Euclidean norm
 of the score. The sharper [theorem2_smooth](JabinWang/Theorem2Smooth.lean)
 uses the empirical consequences of the joint tests and yields
 
-$$
+```math
 H_s+\frac1N\le e^{C_d(B)Rs}
 \left(H_0+\frac1N+\frac{(\sigma-\tau)^2}{4\tau}G^2s\right).
-$$
+```
 
 This holds for every $\tau>0$ and for $\sigma=\tau=0$ with zero error.
 For equal diffusivities [theorem2_equal](JabinWang/Theorem2Smooth.lean)
@@ -5840,7 +5834,7 @@ For $\sigma\le 2\tau$ the quadratic coefficient is bounded by
 $|\sigma-\tau|/4$. For $2\tau<\sigma$ the
 [coarse estimate](JabinWang/InviscidCoarse.lean) follows from
 [(15)](JabinWang/InviscidEntropy.lean) and the two endpoint logarithms,
-giving $H_s\le H_0+2\|\log r\|_\infty+s(\|\operatorname{div} F\|_\infty+L)$.
+giving $`H_s\le H_0+2\|\log r\|_\infty+s(\|\mathrm{div}\,F\|_\infty+L)`$.
 [EnergyPath.linear](JabinWang/InviscidHorizon.lean) combines the two
 ranges, keeping the dependence on $T$ explicit.
 
@@ -5880,18 +5874,18 @@ two interaction terms in (43) at each time. Write $r$ for the reference
 density, $s$ for its score, and $D$ for the distributional divergence of
 $K$. The observable is
 
-$$
+```math
 V(x,z)= K(x-z)\cdot s(x)+D(x-z),\qquad
 W(x,z)=V(x,z)-\int V(x,y)r(y)\,dy.
-$$
+```
 
 For a joint density $p$ with finite entropy relative to $r^{\otimes N}$,
 the estimate is
 
-$$
+```math
 \left|\frac{1}{N^2}\int p(X)\sum_{i,j} W(x_i,x_j)\,dX\right|
 \le 48e^2((d+1)B+1)(A+L)\bigl(H_N+1/N\bigr).
-$$
+```
 
 It includes absolute integrability and a separate bound on the integral
 of the absolute value of the sum. No permutation invariance of $p$ is
@@ -5905,12 +5899,12 @@ mean-field subtraction.
 * [ScoreSlice.cancellation](JabinWang/DelortSlice.lean) requires $r$ and
   its weak gradient $rs$ to be bounded. It uses
   [translated integration by parts](JabinWang/DelortParts.lean) against
-  the distributional divergence. The identity $\int V(x,z)r(x)\,dx=0$
+  the distributional divergence. The identity $`\int V(x,z)r(x)\,dx=0`$
   gives both cancellations for $W$.
-* For (44), $B$ bounds the integer $L^p(r\,dx)$ norms of the sum of the
+* For (44), $B$ bounds the integer $`L^p(r\,dx)`$ norms of the sum of the
   absolute values of the score components divided by $p$. For (45), $K$
   is odd and the same growth bound applies to a function $g$ with
-  $|s_j(x)-s_j(z)|\le g(x)\,\mathrm{dist}(x,z)$ for almost every $x$
+  $`|s_j(x)-s_j(z)|\le g(x)\,\mathrm{dist}(x,z)`$ for almost every $x$
   and all $z,j$. The distance is the maximum circle distance.
   [Symmetrization](JabinWang/PairSymmetry.lean) preserves the ordered sum.
   The [first moment](JabinWang/SymmetricPairEstimate.lean) controls the
@@ -5925,7 +5919,7 @@ mean-field subtraction.
 
 ### Dependence on the time horizon in (16)
 
-The preprint's display (16) has a factor $1+\|K\|_\infty t$ multiplying
+The preprint's display (16) has a factor $`1+\|K\|_\infty t`$ multiplying
 the viscosity error. The proof after (43) has a term proportional to
 $t|\sigma-\sigma_N|$ at $\sigma=0$. The distinction matters if the
 displayed constant must work for every time horizon.
@@ -5967,18 +5961,18 @@ so the support has size at most $\lfloor p/2\rfloor$. The final bound in
 Let $X_1,\ldots,X_N$ be independent with common probability law $\mu$.
 Fix a particle $a$ and set
 
-$$
+```math
 Z_a = \frac{1}{N}\left(\sum_{i=1}^N \psi(X_a,X_i)\right)^2.
-$$
+```
 
 For a jointly measurable kernel with $|\psi|\leq B$ everywhere and
-$\int\psi(z,y)\,d\mu(y)=0$ for every $z$, the Lean theorem
+$`\int\psi(z,y)\,d\mu(y)=0`$ for every $z$, the Lean theorem
 [`interactionEnergy_exp_bound`](JabinWang/Theorem3.lean) proves integrability
 and the uniform estimate
 
-$$
+```math
 \mathbb{E}\exp(Z_a) \leq \frac{1}{1-(eB)^2} \qquad (eB<1).
-$$
+```
 
 At $B<1/(2e)$, [`theorem3_pointwise`](JabinWang/Theorem3.lean) gives
 $4/3$ as an upper bound for the exponential integral in (22). The result
@@ -6078,10 +6072,10 @@ outside its own null set. It requires measurability up to null sets for
 the product law and separately for $x\mapsto\varphi(x,x)$. It uses the
 same constant as (25) with the smaller row size
 
-$$
- G(x) = \max\left(\mathop{\mathrm{ess\,sup}}_{z\sim\mu}
+```math
+ G(x) = \max\left(\mathrm{ess}\,\sup_{z\sim\mu}
  |\varphi(x,z)|,\ |\varphi(x,x)|\right).
-$$
+```
 
 [The minimum theorem](JabinWang/SampledMinimum.lean) shows that a single
 Borel representative realizes $G$ as its pointwise row supremum almost
@@ -6105,11 +6099,11 @@ while both exponential estimates hold.
 [`JabinWang.theorem4`](JabinWang/Theorem4.lean) proves (25) for independent
 particles with any common probability law $\mu$. Write
 
-$$
+```math
 g(x)=\sup_z|\varphi(x,z)|,\qquad
 B=\sup_{q\ge1}\frac{\|g\|_{L^q(\mu)}}{q},\qquad
 S_N=\frac1N\sum_{i,j=1}^N\varphi(X_i,X_j).
-$$
+```
 
 The kernel is jointly measurable and satisfies both identities in (24).
 For every fixed second argument the first-variable mean is zero, and for
@@ -6125,11 +6119,11 @@ statement makes the following conventions explicit.
 
 With the constant from page 45, for every $N\ge1$,
 
-$$
+```math
 \gamma=(1600^2+36e^4)B^2<1
 \quad\Longrightarrow\quad
 \mathbb E\left[\exp(S_N)\right]\le \frac{2}{1-\gamma}.
-$$
+```
 
 ### Cancellation and counting
 
@@ -6156,10 +6150,10 @@ $r=\min(N,p)$. On each such set there are at most $r^p$ right words. The
 [left signatures](JabinWang/SignatureCount.lean) number at most $4^p$, and
 Lemma 8 bounds the total weight of each signature by $p!$. Consequently
 
-$$
+```math
 \sum_{(I,J)\,\mathrm{compatible}} \prod_\ell a_\ell!
 \le \binom{N}{r} r^p p!\,4^p \le N^p p!\,(4e)^p .
-$$
+```
 
 ### Definition 3 and the multiplicity in (60)
 
@@ -6190,11 +6184,11 @@ block. For $N=4$ and length two the two factors are $12$ and $4$.
 pairs. For a fixed surviving pair, the [product-law estimate](JabinWang/PairEnvelope.lean)
 in (62) bounds its absolute integral by the product of the moments of $g$
 at the left multiplicities. The [one-particle bound](JabinWang/EnvelopeMoments.lean)
-is $\int g^n\,d\mu\le(eB)^n n!$. Summing the resulting weights gives
+is $`\int g^n\,d\mu\le(eB)^n n!`$. Summing the resulting weights gives
 
-$$
+```math
 \frac{\mathbb{E}[S_N^p]}{p!}\le (4e^2 B)^p.
-$$
+```
 
 This one count covers both ranges in the paper. The Lean result
 [`propositions4_5`](JabinWang/Theorem4.lean) recovers both stated constants.
