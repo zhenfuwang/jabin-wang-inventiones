@@ -500,6 +500,22 @@ the resulting inequality up to any real time, including the fractional
 last step. This is a discrete estimate. Passage to a solution of the
 differential equation is a separate step.
 
+The [kinetic maps](JabinWang/JFA/KineticShear.lean) preserve the
+phase volume by a change of variables on each fiber. This works for
+bounded measurable forces, including the nonlinear mean force.
+For the torus the construction uses
+[translation invariance after reduction](JabinWang/JFA/CellTranslation.lean).
+The [two concrete schemes](JabinWang/JFA/KineticScheme.lean) use the
+same basis as the second-order formulation.
+
+The [one-step moment bound](JabinWang/JFA/WalkPower.lean) uses the
+reflection symmetry of the random velocity increment. It holds for
+every real order *k* > 0. The [iteration](JabinWang/JFA/WalkLyapunov.lean)
+and [position comparison](JabinWang/JFA/PositionPower.lean) give
+[`Split.PositionPower.uniform`](JabinWang/JFA/WalkMoment.lean), a
+bound on the moment (1.5) uniform in the time step on bounded intervals.
+It applies to both intermediate densities on either position space.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
