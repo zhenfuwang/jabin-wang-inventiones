@@ -483,6 +483,23 @@ entropy inequality. At this intermediate step the strong reference uses the dist
 equation on the lift and weak continuity of compact test pairings.
 Both follow from the second-order equation at the entry points above.
 
+## Discrete approximation for Proposition 1
+
+The [velocity step](JabinWang/JFA/CubeTransport.lean) averages
+volume-preserving shifts over the vertices of a cube. The
+[covariance and exponential moment](JabinWang/JFA/CubeMean.lean) of
+the signs give a [lower bound on the entropy loss](JabinWang/JFA/CubeEntropy.lean)
+that treats all velocity coordinates at once. This bound also covers
+zero weights. Each step with variance twice the diffusivity times the
+step length pays for the [full discrete Fisher term](JabinWang/JFA/CubeAction.lean).
+
+The [iteration](JabinWang/JFA/Walk.lean) retains the densities before
+and after each velocity step. Free streaming preserves entropy.
+[`Split.Rule.prefix_entropy`](JabinWang/JFA/WalkPath.lean) integrates
+the resulting inequality up to any real time, including the fractional
+last step. This is a discrete estimate. Passage to a solution of the
+differential equation is a separate step.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
