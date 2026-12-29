@@ -623,6 +623,16 @@ bound the change in total variation. In
 the difference falls on the density, so no derivative of the kernel
 enters the estimate.
 
+The lifted [inverse maps](JabinWang/JFA/KineticLift.lean) have explicit
+Lipschitz constants. The [mixture inequality](JabinWang/JFA/TransportGradient.lean)
+compensates for their product by reducing the exponential scale.
+The [time interval](JabinWang/JFA/LocalBounds.lean) ends when the
+guaranteed scale has fallen by half. It does not depend on the mesh or
+the diffusion coefficient. [Induction on the grid](JabinWang/JFA/ProfileSteps.lean)
+supplies both uniform profile bounds. When the diffusion is zero,
+[`Split.Window.incoming_relative`](JabinWang/JFA/ProfileGrowth.lean)
+also propagates the polynomial score bound for every positive order.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
