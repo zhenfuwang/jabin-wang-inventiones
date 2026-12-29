@@ -66,4 +66,22 @@ example (e : OrthonormalBasis (Fin d) ℝ E) (hk : MemLp k ⊤ dx)
 
 end
 
+-- Proposition 2 supplies exactly the reference used for weak-strong uniqueness.
+section
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  {dx dv : Measure E} [dx.IsAddHaarMeasure] [dv.IsAddHaarMeasure] [NoAtoms dx]
+  {d : ℕ} {k : E → E} {p : Phase E → ℝ} {X G : Phase E → E} {δ τ : ℝ}
+
+example (e : OrthonormalBasis (Fin d) ℝ E) (hk : MemLp k ⊤ dx) (hτ : 0 ≤ τ)
+    (h : SobolevDatum (dx.prod dv) (dx.prod dv) p X G δ) :
+    ∃ T > 0, ∃ q : ℝ → Phase E → ℝ, q 0 =ᵐ[dx.prod dv] p ∧
+      ∀ u U, VlasovData (dx.prod dv) (convolutionForce k) e u U τ T →
+        u 0 =ᵐ[dx.prod dv] p → ∀ t ∈ Set.Icc 0 T, u t =ᵐ[dx.prod dv] q t := by
+  obtain ⟨T,hT,q,Y,S,hq,hr⟩ := proposition2_ae e hk hτ h
+  exact ⟨T,hT,q,hr.initial,fun _ _ hu h0 =>
+    uniqueness_ae hk hq hu (h0.trans hr.initial.symm)⟩
+
+end
+
 end JabinWang.Checks.JFA

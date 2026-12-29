@@ -20,6 +20,7 @@ velocity. The position volume is atomless.
 | Result | Lean declaration | Conclusion |
 | --- | --- | --- |
 | Proposition 1 | [`proposition1_ae`](JabinWang/JFA/Proposition1.lean) | Global weak solutions for all positive moment orders and all nonnegative diffusion coefficients. |
+| Proposition 2 | [`proposition2_ae`](JabinWang/JFA/Proposition2.lean) | Local existence with uniform Sobolev and exponential estimates and propagation of polynomial score growth at zero diffusion. |
 | Theorem 1 | `theorem1_ae`, `uniqueness_ae` | Stability of the relative entropy at every time and weak-strong uniqueness. |
 | Theorem 2 | `theorem2_ae` | Uniform convergence of the normalized entropy and the [marginal estimates](JabinWang/JFA/UniformChaos.lean) in all three diffusion regimes. |
 | Equal diffusivities | `theorem2_finite_ae`, `theorem2_equal_ae` | A quantitative finite-particle bound and the limit, including zero diffusivity, without the extra polynomial score assumption. |
@@ -643,6 +644,27 @@ recover the full exponential integral. The
 [polynomial envelope](JabinWang/JFA/PolynomialEnvelope.lean)
 passes to the same limit. [`Split.Window.solve`](JabinWang/JFA/EnergyPath.lean)
 gives these bounds at every time, including the endpoints.
+
+## From Sobolev data to the reference in Proposition 2
+
+The [initial assumptions](JabinWang/JFA/SobolevDatum.lean) specify a
+probability density, its two distributional gradients, their essential
+bounds and the finite exponential integral. They require no smooth
+representative and no moment assumption. Comparison of mollification
+scales constructs a Lipschitz representative. The
+[gradient identification](JabinWang/JFA/InitialGradient.lean)
+preserves the initial score estimates. The score is set to zero on
+vacuum, where the differential of the representative vanishes.
+
+The [Euclidean theorem](JabinWang/JFA/Proposition2.lean) supplies a
+`VlasovReference` usable directly in Theorems 1 and 2. The
+[additional estimates](JabinWang/JFA/ReferenceEstimates.lean)
+hold at every time. [Endpoint interpolation](JabinWang/JFA/EndpointInterpolation.lean)
+gives one constant for all phase-space norms from $L^1$ to $L^\infty$.
+The sum of the two logarithmic gradient lengths is controlled at half
+the initial exponential scale by the initial exponential integral.
+At zero diffusion an initial polynomial bound of order $k>0$ propagates
+with coefficient $F e^{FT}$ for a suitable constant $F$.
 
 ## Verification
 
