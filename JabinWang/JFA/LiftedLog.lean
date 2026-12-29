@@ -43,11 +43,12 @@ theorem sum_pairings (hx : Projects X m μ) (hp : Density m (p t))
 
 /-- Derivation of the bounded tests from the full compact distributional
 identities and approximation of the reference alone. -/
-theorem Approximation.tests (h : Approximation μ e a q S σ T B Q D)
+theorem Approximation.testsOn {R : Boundary Y} (h : Approximation μ e a q S σ T B Q D)
     (hx : Projects X m μ) (hq : ∀ s ∈ Icc 0 T, Density μ (q s))
     (hu : ∀ s ∈ Icc 0 T, ∀ z, q s z ≤ C)
     (ha : Measurable (Function.uncurry a))
-    (hkin : KineticLaw X m p b U τ T) (hd : Dissipates m p U τ T)
+    (hkin : KineticLaw X m p b U τ T R) (hd : Dissipates m p U τ T)
+    (hQ : ∀ i j, R.Glued (Q j ∘ X.view i))
     (hT : 0 ≤ T) (hσ : σ = 0 ∨ 0 < τ)
     (hb : ∀ s ∈ Icc 0 T, ∀ y i, ‖driftGap X.site b a s y i‖ ≤ M) :
     LogTests m X.site p q U (driftGap X.site b a) S τ σ T := by
@@ -56,7 +57,7 @@ theorem Approximation.tests (h : Approximation μ e a q S σ T B Q D)
   let F n i := localWork X A (H n) i
   let G n i := localCross X U (H n) τ σ i
   let L n i := logTest n (Function.uncurry q) ∘ X.view i
-  have hi t (ht : t ∈ Icc 0 T) n i := h.at_site hx hq ha hkin hd hσ hb ht n i
+  have hi t (ht : t ∈ Icc 0 T) n i := h.at_site hx hq ha hkin hd hσ hb hQ ht n i
   have hf t (ht : t ∈ Icc 0 T) n : Integrable (fun w => ∑ i, F n i w) (flow m p t) :=
     integrable_finset_sum _ fun i _ => (hi t ht n i).1
   have hg t (ht : t ∈ Icc 0 T) n : Integrable (fun w => ∑ i, G n i w) (flow m p t) :=
@@ -78,6 +79,16 @@ theorem Approximation.tests (h : Approximation μ e a q S σ T B Q D)
     (hkin.path.restrict ht.2).integral (hg t ht n) ht.1] at he
   rw [add_assoc]
   exact sub_eq_iff_eq_add'.mp he
+
+theorem Approximation.tests (h : Approximation μ e a q S σ T B Q D)
+    (hx : Projects X m μ) (hq : ∀ s ∈ Icc 0 T, Density μ (q s))
+    (hu : ∀ s ∈ Icc 0 T, ∀ z, q s z ≤ C)
+    (ha : Measurable (Function.uncurry a))
+    (hkin : KineticLaw X m p b U τ T) (hd : Dissipates m p U τ T)
+    (hT : 0 ≤ T) (hσ : σ = 0 ∨ 0 < τ)
+    (hb : ∀ s ∈ Icc 0 T, ∀ y i, ‖driftGap X.site b a s y i‖ ≤ M) :
+    LogTests m X.site p q U (driftGap X.site b a) S τ σ T :=
+  h.testsOn hx hq hu ha hkin hd (fun _ _ => Boundary.free_glued _) hT hσ hb
 
 end
 end JabinWang.JFA

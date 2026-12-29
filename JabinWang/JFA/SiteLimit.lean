@@ -75,9 +75,10 @@ theorem error_limit (ht : t ∈ Icc 0 T) (n : ℕ) (i : ι) :
 
 variable [Fintype ι]
 omit hp in
-theorem at_site (hkin : KineticLaw X m p b U τ T) (hd : Dissipates m p U τ T)
+theorem at_site {R : Boundary Y} (hkin : KineticLaw X m p b U τ T R) (hd : Dissipates m p U τ T)
     (hσ : σ = 0 ∨ 0 < τ)
     (hb : ∀ s ∈ Icc 0 T, ∀ y i, ‖driftGap X.site b a s y i‖ ≤ M)
+    (hQ : ∀ i j, R.Glued (Q j ∘ X.view i))
     (ht : t ∈ Icc 0 T) (n : ℕ) (i : ι) :
     let H := Function.uncurry (regularScore q S n)
     let A := driftGap X.site b a
@@ -120,9 +121,10 @@ theorem at_site (hkin : KineticLaw X m p b U τ T) (hd : Dissipates m p U τ T)
   have hrs := hi.integral
   simp only [add_zero,integral_add hw.integrable_limit hc.integrable_limit] at hrs
   refine tendsto_nhds_unique (hlim.congr' (Eventually.of_forall fun j => ?_)) hrs
-  exact hkin.paired ht hσ i e ((h.smooth j).smooth_log n)
+  exact hkin.pairedOn ht hσ i e ((h.smooth j).smooth_log n)
     (fun s hs z => (h.smooth j).logTest_bound n (h.upper j s hs z))
-    ((h.smooth j).smooth_logGradient n) (hg j) (hi.integrable j)
+    ((h.smooth j).smooth_logGradient n) (hg j)
+    ((hQ i j).comp (fun z => Real.log (z + level n))) (hi.integrable j)
     (fun w => (h.smooth j).material_identity n e a τ σ (X.view i w) _ _)
 
 end Approximation

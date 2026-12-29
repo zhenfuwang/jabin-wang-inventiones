@@ -14,6 +14,7 @@ import JabinWang.JFA.Euclidean
 import JabinWang.JFA.MarginalEntropy
 import JabinWang.JFA.EmpiricalLimit
 import JabinWang.JFA.RareEvents
+import JabinWang.JFA.TorusVolume
 
 /-!
 # Mean field limit and propagation of chaos for Vlasov systems with bounded forces

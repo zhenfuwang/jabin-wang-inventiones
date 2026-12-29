@@ -35,7 +35,7 @@ theorem DensityPath.tensor [SigmaFinite m] (hq : DensityPath m q T) (N : ℕ) :
   exact hq.measurable.comp (measurable_fst.prodMk ((measurable_pi_apply i).comp measurable_snd))
 
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [BorelSpace Y]
-  [m.IsAddHaarMeasure]
+  [IsLocallyFiniteMeasure m]
 
 omit [FiniteDimensional ℝ Y] in
 theorem DensityPath.testContinuity (hq : DensityPath m q T)
@@ -65,8 +65,10 @@ theorem DensityPath.tensorContinuity (hq : DensityPath m q T) (N : ℕ)
       (fun i _ => hb t ht (z i))).trans_eq ?_
     simp
 
+omit [IsLocallyFiniteMeasure m] in
 /-- No entropy inequality is assumed at the exceptional time t. -/
-theorem particle_closed (hn : 0 < N) (hT : 0 < T)
+theorem particle_closed_ac [SigmaFinite m] {ν : Measure (Fin N → Y)} [ν.IsAddHaarMeasure]
+    (hac : iid m N ≪ ν) (hn : 0 < N) (hT : 0 < T)
     (hp : DensityPath (iid m N) p T) (hq : DensityPath m q T)
     (hP : TestContinuity (iid m N) p T) (hQ : TestContinuity (iid m N) (tensorRef N q) T)
     {A : ℝ → ℝ} (hA : ContinuousOn A (Icc 0 T))
@@ -75,7 +77,7 @@ theorem particle_closed (hn : 0 < N) (hT : 0 < T)
     (ht : t ∈ Icc 0 T) :
     particleKL m (p t) (q t) ≠ ∞ ∧ (particleKL m (p t) (q t)).toReal ≤ A t := by
   have hN : 0 < (N : ℝ) := by exact_mod_cast hn
-  have hu := kl_closed (Measure.AbsolutelyContinuous.rfl (μ := iid m N)) hT hp (hq.tensor N)
+  have hu := kl_closed hac hT hp (hq.tensor N)
     hP hQ (hA.mul (continuousOn_const (c := (N:ℝ)))) (t := t) (by
       filter_upwards [h] with s hs
       have hs' := hs.2
@@ -84,6 +86,17 @@ theorem particle_closed (hn : 0 < N) (hT : 0 < T)
   refine ⟨ENNReal.div_ne_top hu.1 (by exact_mod_cast hn.ne'),?_⟩
   rw [particleKL,ENNReal.toReal_div,ENNReal.toReal_natCast,div_le_iff₀ hN]
   exact hu.2
+
+omit [IsLocallyFiniteMeasure m] in
+theorem particle_closed [m.IsAddHaarMeasure] (hn : 0 < N) (hT : 0 < T)
+    (hp : DensityPath (iid m N) p T) (hq : DensityPath m q T)
+    (hP : TestContinuity (iid m N) p T) (hQ : TestContinuity (iid m N) (tensorRef N q) T)
+    {A : ℝ → ℝ} (hA : ContinuousOn A (Icc 0 T))
+    (h : ∀ᵐ s ∂volume.restrict (Icc 0 T),
+      particleKL m (p s) (q s) ≠ ∞ ∧ (particleKL m (p s) (q s)).toReal ≤ A s)
+    (ht : t ∈ Icc 0 T) :
+    particleKL m (p t) (q t) ≠ ∞ ∧ (particleKL m (p t) (q t)).toReal ≤ A t :=
+  particle_closed_ac Measure.AbsolutelyContinuous.rfl hn hT hp hq hP hQ hA h ht
 
 end
 end JabinWang.JFA

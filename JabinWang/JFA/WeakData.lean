@@ -27,10 +27,10 @@ variable {ι Y V : Type*} [Fintype ι] [NormedAddCommGroup Y] [NormedSpace ℝ Y
 inequality. The equation differentiates the test twice in velocity. -/
 structure WeakData (X : Coordinates ι Y V) (m : Measure Y)
     (e : OrthonormalBasis (Fin d) ℝ V)
-    (p : ℝ → Y → ℝ) (b U : ℝ → Y → ι → V) (τ T : ℝ) : Prop where
+    (p : ℝ → Y → ℝ) (b U : ℝ → Y → ι → V) (τ T : ℝ) (B : Boundary Y := .free Y) : Prop where
   path : DensityPath m p T
   score : FluxScore X m p U τ T
-  equation : KineticPDE X m e p b τ T
+  equation : KineticPDE X m e p b τ T B
   entropy : Dissipates m p U τ T
 
 abbrev VlasovData (μ : Measure (Phase V)) (K : V → V → V)

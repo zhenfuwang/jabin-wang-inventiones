@@ -78,7 +78,7 @@ theorem rule (i : ι) (a : V) :
     WeakRule m p T (fun _ => (0,X.kick i a)) (fun w => ⟪U w.1 w.2 i,a⟫) 0 := by
   haveI := hp.finite
   refine ⟨constant_growth _ _,?_⟩
-  intro ψ hd hs t ht
+  intro ψ hd hs _ t ht
   haveI := (hp.restrict ht.2).finite
   have hi := h.component_flow hp hτ hf ht i a
   have hj : Integrable (fun w => ⟪U w.1 w.2 i,a⟫ * ψ w) (flow m p t) :=

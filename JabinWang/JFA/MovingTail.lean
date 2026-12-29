@@ -95,7 +95,7 @@ theorem DensityPath.flow_const (hp : DensityPath m p T) (hT : 0 ≤ T) (c : ℝ)
 
 namespace KineticLaw
 
-variable (h : KineticLaw X m p b U τ T) (hp : Dissipates m p U τ T)
+variable {D : Boundary Y} (h : KineticLaw X m p b U τ T D) (hp : Dissipates m p U τ T)
 include h hp
 
 omit [BorelSpace Y] [FiniteDimensional ℝ Y] [FiniteDimensional ℝ V] in
@@ -106,7 +106,7 @@ theorem fisher_integrable (ht : t ∈ Icc 0 T) :
       Finset.univ (fun j _ => ((h.measurable j).norm.pow_const 2).const_mul _))
     (fun w => dissipation_nonneg hp.nonneg (U w.1) w.2) ht.1 (hp.fisher.restrict ht)
 
-theorem moving_bound (hW : SmoothWeight μ W L β)
+theorem moving_bound (hW : SmoothWeight μ W L β) (hF : D.Glued (traveling X W))
     (hb : ∀ s ∈ Icc 0 T, ∀ y i, ‖b s y i‖ ≤ M)
     (hi : Integrable (siteSum X.site W) (laws m p 0)) (ht : t ∈ Icc 0 T) :
     Integrable (fun y => traveling X W (t,y)) (laws m p t) ∧
@@ -117,7 +117,7 @@ theorem moving_bound (hW : SmoothWeight μ W L β)
   haveI := (h.path.restrict ht.2).finite
   let C := Fintype.card ι * travelCost L M τ T
   have hf := h.fisher_integrable hp ht
-  have hu := h.transport.propagate h.path h.velocity_measurable ht (hW.traveling_smooth X)
+  have hu := h.transport.propagate h.path h.velocity_measurable ht (hW.traveling_smooth X) hF
     (fun _ => Finset.sum_nonneg fun _ _ => hW.nonneg _) (by rwa [traveling_initial])
     ((integrable_const C).add (hf.div_const 2))
     ((flow_time m p t).mono fun w hw =>

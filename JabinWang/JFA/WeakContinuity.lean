@@ -44,18 +44,25 @@ theorem spatial_test_cutoff (hT : 0 ≤ T) {ψ : Y → ℝ} (hd : ContDiff ℝ �
     rw [χ.one_of_mem_closedBall hh,one_mul]
 
 omit [BorelSpace Y] [FiniteDimensional ℝ Y] in
-theorem WeakRule.continuous (h : WeakRule m p T A c 1) (hp : DensityPath m p T)
-    (hT : 0 ≤ T) {φ : ℝ × Y → ℝ} (hd : ContDiff ℝ ∞ φ) (hs : HasCompactSupport φ) :
+theorem WeakRule.continuousGlued {B : Boundary Y} (h : WeakRule m p T A c 1 B) (hp : DensityPath m p T)
+    (hT : 0 ≤ T) {φ : ℝ × Y → ℝ} (hd : ContDiff ℝ ∞ φ) (hs : HasCompactSupport φ)
+    (hG : B.Glued φ) :
     ContinuousOn (pairing m p φ) (Icc 0 T) := by
-  have hi := (h.tests φ hd hs T (right_mem_Icc.mpr hT)).1
+  have hi := (h.selected φ hd hs hG T (right_mem_Icc.mpr hT)).1
   have hw := hp.path hi hT
   have hc := intervalIntegral.continuousOn_primitive_interval' hw.time left_mem_uIcc
   rw [uIcc_of_le hT] at hc
   refine ((continuousOn_const (c := pairing m p φ 0)).add hc).congr ?_
   intro t ht
-  have h1 := (h.tests φ hd hs t ht).2
-  rw [one_mul,(hp.restrict ht.2).integral (h.tests φ hd hs t ht).1 ht.1] at h1
+  have h1 := (h.selected φ hd hs hG t ht).2
+  rw [one_mul,(hp.restrict ht.2).integral (h.selected φ hd hs hG t ht).1 ht.1] at h1
   exact (sub_eq_iff_eq_add'.mp h1)
+
+omit [BorelSpace Y] [FiniteDimensional ℝ Y] in
+theorem WeakRule.continuous (h : WeakRule m p T A c 1) (hp : DensityPath m p T)
+    (hT : 0 ≤ T) {φ : ℝ × Y → ℝ} (hd : ContDiff ℝ ∞ φ) (hs : HasCompactSupport φ) :
+    ContinuousOn (pairing m p φ) (Icc 0 T) :=
+  h.continuousGlued hp hT hd hs (Boundary.free_glued _)
 
 omit [BorelSpace Y] [FiniteDimensional ℝ Y] in
 theorem WeakRule.testContinuity (h : WeakRule m p T A c 1) (hp : DensityPath m p T)

@@ -50,28 +50,28 @@ theorem CanonicalFrame.integral_eq (hx : CanonicalFrame X) (hτ : 0 ≤ τ)
   simp
 
 /-- Recover the compact first-order identities from the original equation. -/
-theorem KineticPDE.law (he : KineticPDE X m e p b τ T) (hx : CanonicalFrame X)
+theorem KineticPDE.law {B : Boundary Y} (he : KineticPDE X m e p b τ T B) (hx : CanonicalFrame X)
     (hp : DensityPath m p T) (hu : FluxScore X m p U τ T)
     (hT : 0 ≤ T) (hM : 0 ≤ M) (hτ : 0 ≤ τ)
     (hb : ∀ i, Measurable (fun w : ℝ × Y => b w.1 w.2 i))
     (hc : ∀ s ∈ Icc 0 T, ∀ y i, ‖b s y i‖ ≤ M)
-    (hf : PathIntegrable (laws m p) (fisher τ U) T) : KineticLaw X m p b U τ T := by
+    (hf : PathIntegrable (laws m p) (fisher τ U) T) : KineticLaw X m p b U τ T B := by
   have hg := hu.growth hx hp hT hM hτ hb hc hf
   have hr := fun htau => hu.rule hp htau hf
   refine ⟨hp,hb,hu.measurable,⟨hg,?_⟩,hr⟩
-  intro ψ hd hs t ht
+  intro ψ hd hs hG t ht
   have hi : Integrable (weakOp (X.velocity b U τ) (fun _ => 0) ψ) (flow m p t) := by
     unfold weakOp
     simp only [zero_mul,add_zero]
     exact compact_direction (hu.velocity hb) (hg.mono_measure (flow_mono m p ht.2)) hd hs
-  exact ⟨hi,(one_mul _).trans ((he ψ hd hs t ht).trans (hx.integral_eq hτ e hr hd hs ht hi))⟩
+  exact ⟨hi,(one_mul _).trans ((he ψ hd hs hG t ht).trans (hx.integral_eq hτ e hr hd hs ht hi))⟩
 
 omit [BorelSpace V] [FiniteDimensional ℝ V] [BorelSpace Y] [FiniteDimensional ℝ Y]
   [SigmaFinite m] in
-theorem KineticLaw.pde (h : KineticLaw X m p b U τ T) (hx : CanonicalFrame X)
-    (e : OrthonormalBasis (Fin d) ℝ V) (hτ : 0 ≤ τ) : KineticPDE X m e p b τ T := by
-  intro ψ hd hs t ht
-  obtain ⟨hi,he⟩ := h.transport.tests ψ hd hs t ht
+theorem KineticLaw.pde {B : Boundary Y} (h : KineticLaw X m p b U τ T B) (hx : CanonicalFrame X)
+    (e : OrthonormalBasis (Fin d) ℝ V) (hτ : 0 ≤ τ) : KineticPDE X m e p b τ T B := by
+  intro ψ hd hs hG t ht
+  obtain ⟨hi,he⟩ := h.transport.selected ψ hd hs hG t ht
   rw [one_mul] at he
   exact he.trans (hx.integral_eq hτ e h.score hd hs ht hi).symm
 

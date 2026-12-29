@@ -61,8 +61,8 @@ variable [MeasurableSpace Y]
 
 /-- Compact space-time tests with the two endpoint pairings. -/
 def KineticPDE (X : Coordinates ι Y V) (m : Measure Y) (e : OrthonormalBasis (Fin d) ℝ V)
-    (p : ℝ → Y → ℝ) (b : ℝ → Y → ι → V) (τ T : ℝ) : Prop :=
-  ∀ ψ : ℝ × Y → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+    (p : ℝ → Y → ℝ) (b : ℝ → Y → ι → V) (τ T : ℝ) (B : Boundary Y := .free Y) : Prop :=
+  ∀ ψ : ℝ × Y → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ → B.Glued ψ →
     ∀ t ∈ Icc 0 T, pairing m p ψ t - pairing m p ψ 0 =
       ∫ w, kineticOp X e b τ ψ w ∂flow m p t
 

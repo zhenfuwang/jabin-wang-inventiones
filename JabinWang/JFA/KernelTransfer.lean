@@ -90,8 +90,8 @@ theorem LiouvilleData.change_force {p : ℝ → (Fin N → Phase V) → ℝ}
     (h : LiouvilleData (dx.prod dv) (convolutionForce k) e p U σ T) :
     LiouvilleData (dx.prod dv) (convolutionForce l) e p U σ T := by
   refine ⟨h.path,h.score,?_,h.entropy⟩
-  intro ψ hd hs t ht
-  refine (h.equation ψ hd hs t ht).trans (integral_congr_ae ?_)
+  intro ψ hd hs hG t ht
+  refine (h.equation ψ hd hs hG t ht).trans (integral_congr_ae ?_)
   have hp : Measure.QuasiMeasurePreserving Prod.snd (flow (iid (dx.prod dv) N) p t)
       (iid (dx.prod dv) N) := Measure.quasiMeasurePreserving_snd.mono_left (flow_ac _ _ _)
   filter_upwards [hp.ae (particleDrift_congr he N)] with w hw

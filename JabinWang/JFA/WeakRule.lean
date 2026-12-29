@@ -1,4 +1,4 @@
-import JabinWang.JFA.Radial
+import JabinWang.JFA.FoldCutoff
 import JabinWang.JFA.Spacetime
 
 /-!
@@ -28,11 +28,18 @@ def pairing (m : Measure Y) (p : ℝ → Y → ℝ) (φ : ℝ × Y → ℝ) (t :
 /-- A distributional identity for compact smooth tests. Use r = 1 and
 c = 0 for the continuity equation, r = 0 for integration by parts. -/
 structure WeakRule (m : Measure Y) (p : ℝ → Y → ℝ) (T : ℝ)
-    (A : ℝ × Y → ℝ × Y) (c : ℝ × Y → ℝ) (r : ℝ) : Prop where
+    (A : ℝ × Y → ℝ × Y) (c : ℝ × Y → ℝ) (r : ℝ) (B : Boundary Y := .free Y) : Prop where
   growth : Integrable (fun w => ‖A w‖ / (1 + ‖w‖)) (flow m p T)
-  tests : ∀ ψ : ℝ × Y → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+  selected : ∀ ψ : ℝ × Y → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ → B.Glued ψ →
     ∀ t ∈ Icc 0 T, Integrable (weakOp A c ψ) (flow m p t) ∧
       r * (pairing m p ψ t - pairing m p ψ 0) = ∫ w, weakOp A c ψ w ∂flow m p t
+
+omit [BorelSpace Y] [FiniteDimensional ℝ Y] [SigmaFinite m] in
+theorem WeakRule.tests (h : WeakRule m p T A c r) (ψ : ℝ × Y → ℝ)
+    (hd : ContDiff ℝ ∞ ψ) (hs : HasCompactSupport ψ) :
+    ∀ t ∈ Icc 0 T, Integrable (weakOp A c ψ) (flow m p t) ∧
+      r * (pairing m p ψ t - pairing m p ψ 0) = ∫ w, weakOp A c ψ w ∂flow m p t :=
+  h.selected ψ hd hs (Boundary.free_glued ψ)
 
 omit [BorelSpace Y] [MeasurableSpace Y] in
 theorem weakOp_radial (A : ℝ × Y → ℝ × Y) (c : ℝ × Y → ℝ)

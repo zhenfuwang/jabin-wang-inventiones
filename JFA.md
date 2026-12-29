@@ -412,6 +412,23 @@ alone. They are independent of the choice of kinetic dynamics.
   requires information beyond the stated entropy limit. Summability
   in `Chaos.empirical_ae` is one sufficient condition.
 
+## Periodic position variables
+
+A [fundamental cell](JabinWang/JFA/TorusCell.lean) has coordinates in the
+open unit cube, with the corresponding lattice in the covering space.
+The velocity remains Euclidean. The single and product
+[volume measures](JabinWang/JFA/TorusVolume.lean) are restrictions of
+the ambient Haar measures. Test functions agree as germs under the
+translations identifying opposite faces. Interior tests and the
+restrictions of smooth periodic functions are both admissible.
+
+The [cutoffs](JabinWang/JFA/FoldCutoff.lean) leave the identified
+coordinates unchanged near the cell, and exhaust time and velocity.
+The weak testing argument applies to a single site and to all particle
+coordinates at once. [Continuity of compact test pairings](JabinWang/JFA/FaceContinuity.lean)
+also holds for tests that disagree on opposite faces. The proof uses
+interior approximation and conservation of the full probability mass.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or

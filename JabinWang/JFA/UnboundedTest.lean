@@ -1,4 +1,4 @@
-import JabinWang.JFA.WeakRule
+import JabinWang.JFA.CutoffIntegral
 import JabinWang.SmoothClip
 import JabinWang.EntropyDual
 
@@ -28,8 +28,9 @@ theorem clipped_derivative (hd : ContDiff ℝ ∞ φ) (n : ℕ) (w v : ℝ × Y)
   rw [h.fderiv, ContinuousLinearMap.smul_apply, norm_smul]
   exact mul_le_of_le_one_left (norm_nonneg _) (clipSlope_bound _ _)
 
-theorem WeakRule.propagate (h : WeakRule m p T A (fun _ => 0) 1) (hp : DensityPath m p T)
-    (hm : Measurable A) (ht : t ∈ Icc 0 T) (hd : ContDiff ℝ ∞ φ) (hn : ∀ w, 0 ≤ φ w)
+theorem WeakRule.propagate {B : Boundary Y} (h : WeakRule m p T A (fun _ => 0) 1 B) (hp : DensityPath m p T)
+    (hm : Measurable A) (ht : t ∈ Icc 0 T) (hd : ContDiff ℝ ∞ φ) (hF : B.Glued φ)
+    (hn : ∀ w, 0 ≤ φ w)
     (hi : Integrable (fun z => φ (0,z)) (laws m p 0)) (hg : Integrable g (flow m p t))
     (hb : ∀ᵐ w ∂flow m p t, ‖fderiv ℝ φ w (A w)‖ ≤ g w) :
     Integrable (fun z => φ (t,z)) (laws m p t) ∧
@@ -62,7 +63,8 @@ theorem WeakRule.propagate (h : WeakRule m p T A (fun _ => 0) 1) (hp : DensityPa
       simp only [weakOp,zero_mul,add_zero]
       exact (clipped_derivative hd n w (A w)).trans hw
     have hI := hg.mono' hm'.aestronglyMeasurable hb'
-    have he := h.bounded hp ht (hψ n) (fun _ _ _ => hu n _) hI
+    have he := (h.exhaust B B.cutoff_glued (hF.comp (smoothClip n)) hp ht (hψ n)
+      (fun _ _ _ => hu n _) hm).eq hI
     rw [one_mul,sub_eq_iff_eq_add'] at he
     exact he.le.trans (add_le_add h0
       (integral_mono_ae hI hg (hb'.mono fun _ hh => (le_abs_self _).trans hh)))

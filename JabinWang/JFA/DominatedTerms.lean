@@ -101,7 +101,7 @@ variable {ι Y : Type*} [Fintype ι] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 omit [BorelSpace Y] [FiniteDimensional ℝ Y] [SecondCountableTopology V] in
 /-- The product of the score and its coefficient is integrable even
 if τ = σ = 0 and the velocity score is specified arbitrarily. -/
-theorem KineticLaw.integrable_score (h : KineticLaw X m p b u τ T)
+theorem KineticLaw.integrable_score {D : Boundary Y} (h : KineticLaw X m p b u τ T D)
     (hd : Dissipates m p u τ T) (hσ : σ = 0 ∨ 0 < τ) (ht : t ∈ Icc 0 T) (i : ι) :
     Integrable (fun w => ‖τ + σ‖ * ‖u w.1 w.2 i‖) (flow m p t) := by
   haveI := (h.path.restrict ht.2).finite

@@ -34,7 +34,7 @@ theorem WeightData.single_tail {p : ℝ → Phase V → ℝ} {U : ℝ → Phase 
     rw [show siteProd oneSite q = q by funext z; simp [siteProd,oneSite]]
     exact logPair_of_finite hp.initial hq hp.finite h0
   have hi := (initial_weight (sites_one (dx.prod dv)) hq hW.toTailWeight he hk).1
-  exact h.tail hp hW hK.nonneg (fun s hs z _ =>
+  exact h.tail hp hW (hW.freeMotion _) hK.nonneg (fun s hs z _ =>
     (hK.meanDrift_bound (q := p) measurable_fst (h.path.density s hs)).1 z) hi
 
 section Particles
@@ -51,7 +51,7 @@ theorem WeightData.particle_tail (hw : WeightData (dx.prod dv) q)
   obtain ⟨W,L,β,δ,θ,hW,he⟩ := hw
   have hk := logPair_of_finite hp.initial (hq.tensor N) hp.finite (finite_of_particleKL h0)
   have hi := (initial_weight (sites_particles (dx.prod dv) N) hq hW.toTailWeight he hk).1
-  exact h.tail hp hW hK.nonneg (fun s _ z i => hK.particleDrift_le Prod.fst hn s z i) hi
+  exact h.tail hp hW (hW.freeMotion _) hK.nonneg (fun s _ z i => hK.particleDrift_le Prod.fst hn s z i) hi
 
 theorem particle_dissipation {W : Phase V → ℝ} {L β δ θ R : ℝ}
     (hT : 0 < T) (hW : SmoothWeight (dx.prod dv) W L β)
@@ -62,7 +62,7 @@ theorem particle_dissipation {W : Phase V → ℝ} {L β δ θ R : ℝ}
   have hf := h0.trans_le (by exact le_top)
   have hk := logPair_of_finite hp.initial (hq.tensor N) hp.finite (finite_of_particleKL hf.ne)
   obtain ⟨hi,hb⟩ := initial_weight (sites_particles (dx.prod dv) N) hq hW.toTailWeight he hk
-  have hu := h.dissipation_bound hp hW hK.nonneg
+  have hu := h.dissipation_bound hp hW (hW.freeMotion _) hK.nonneg
     (fun s _ z i => hK.particleDrift_le Prod.fst hn s z i) hi hT (sites_particles _ N)
   have hN : 0 < (N:ℝ) := Nat.cast_pos.mpr hn
   have hkl := ENNReal.toReal_mono ENNReal.one_ne_top h0.le

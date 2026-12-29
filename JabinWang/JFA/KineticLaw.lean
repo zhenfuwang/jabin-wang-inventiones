@@ -81,11 +81,11 @@ variable [MeasurableSpace Y] [BorelSpace Y] [FiniteDimensional ℝ Y]
 
 /-- Weak kinetic equation. It imposes no time differentiability of p. -/
 structure KineticLaw (X : Coordinates ι Y V) (m : Measure Y) (p : ℝ → Y → ℝ)
-    (b U : ℝ → Y → ι → V) (τ T : ℝ) : Prop where
+    (b U : ℝ → Y → ι → V) (τ T : ℝ) (B : Boundary Y := .free Y) : Prop where
   path : DensityPath m p T
   drift : ∀ i, Measurable (fun w : ℝ × Y => b w.1 w.2 i)
   measurable : ∀ i, Measurable (fun w : ℝ × Y => U w.1 w.2 i)
-  transport : WeakRule m p T (X.velocity b U τ) (fun _ => 0) 1
+  transport : WeakRule m p T (X.velocity b U τ) (fun _ => 0) 1 B
   score : 0 < τ → ∀ i a, WeakRule m p T (fun _ => (0,X.kick i a))
     (fun w => ⟪U w.1 w.2 i,a⟫) 0
 
