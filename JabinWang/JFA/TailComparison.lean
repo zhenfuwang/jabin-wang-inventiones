@@ -1,6 +1,6 @@
 import JabinWang.JFA.InitialWeight
 import JabinWang.JFA.MovingDissipation
-import JabinWang.JFA.SobolevComparison
+import JabinWang.JFA.SiteDissipation
 
 /-!
 # Comparison based on a weight for the initial reference only
@@ -58,28 +58,8 @@ theorem particle_dissipation {W : Phase V → ℝ} {L β δ θ R : ℝ}
     (he : ExponentialBound (lawOfDensity (dx.prod dv) q) (excess q W) δ θ)
     (hτ : τ ≤ R) (h0 : particleKL (dx.prod dv) (p 0) q < 1) :
     accumulated (laws (iid (dx.prod dv) N) p) (fisher τ U) T ≤
-      (2 * (1 + (1 + θ) / δ + (β + T * travelCost L M R T))) * N := by
-  have hf := h0.trans_le (by exact le_top)
-  have hk := logPair_of_finite hp.initial (hq.tensor N) hp.finite (finite_of_particleKL hf.ne)
-  obtain ⟨hi,hb⟩ := initial_weight (sites_particles (dx.prod dv) N) hq hW.toTailWeight he hk
-  have hu := h.dissipation_bound hp hW (hW.freeMotion _) hK.nonneg
-    (fun s _ z i => hK.particleDrift_le Prod.fst hn s z i) hi hT (sites_particles _ N)
-  have hN : 0 < (N:ℝ) := Nat.cast_pos.mpr hn
-  have hkl := ENNReal.toReal_mono ENNReal.one_ne_top h0.le
-  rw [particleKL,ENNReal.toReal_div,ENNReal.toReal_natCast,ENNReal.toReal_one,
-    div_le_iff₀ hN,one_mul] at hkl
-  simp only [Fintype.card_fin] at hu hb
-  have hv := hb.trans (add_le_add hkl
-    (div_le_div_of_nonneg_right (add_le_add hkl le_rfl) he.positive.le))
-  have hc : travelCost L M τ T ≤ travelCost L M R T := by
-    unfold travelCost
-    exact add_le_add le_rfl (div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_right hτ (sq_nonneg _)) (by norm_num))
-  have hh := mul_le_mul_of_nonneg_left (add_le_add (le_refl β)
-    (mul_le_mul_of_nonneg_left hc hT.le)) hN.le
-  refine hu.trans ((mul_le_mul_of_nonneg_left (add_le_add hv hh)
-    (by norm_num : (0:ℝ) ≤ 2)).trans_eq ?_)
-  ring
+      (2 * (1 + (1 + θ) / δ + (β + T * travelCost L M R T))) * N :=
+  particle_dissipation_on hK hq hn hp h hT hW (hW.freeMotion _) he hτ h0
 
 end Particles
 

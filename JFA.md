@@ -429,6 +429,34 @@ coordinates at once. [Continuity of compact test pairings](JabinWang/JFA/FaceCon
 also holds for tests that disagree on opposite faces. The proof uses
 interior approximation and conservation of the full probability mass.
 
+### Periodic comparison
+
+The [Sobolev assumptions](JabinWang/JFA/TorusSobolev.lean) use one
+cell for the L¹ norms and the covering space for weak derivatives.
+[Finite tiling](JabinWang/JFA/TorusTiling.lean) transfers all local
+mass bounds, even when the velocity range is unbounded. The strong
+equation uses the mean field of one cell. Its
+[continuous representative](JabinWang/JFA/TorusRepresentative.lean)
+and [smooth profiles](JabinWang/JFA/TorusProfile.lean) are periodic
+at every time. [Logarithmic tests](JabinWang/JFA/TorusTests.lean)
+therefore apply to both weak equations.
+
+To treat the velocity tails, the proof localizes the initial lift in
+position, proves a [translation estimate](JabinWang/JFA/TorusTranslation.lean)
+for it, and [normalizes the extension](JabinWang/JFA/TorusExtension.lean).
+Freezing position in its auxiliary weight costs only a bounded error.
+The resulting [velocity weight](JabinWang/JFA/TorusWeight.lean)
+preserves both exponential integrability estimates and gives
+[uniform dissipation per particle](JabinWang/JFA/TorusTail.lean).
+
+The [comparison theorems](JabinWang/JFA/TorusComparison.lean) in
+`JabinWang.JFA.TorusCell` include `theorem1`, `uniqueness`,
+`theorem2_finite`, `theorem2_positive` and `theorem2_equal`. Their
+weak solutions are specified by the second-order equation, a probability
+path, the weak derivative used in the positive diffusion case and the
+entropy inequality. The strong reference uses the distributional
+equation on the lift and weak continuity of compact test pairings.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
