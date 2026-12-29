@@ -920,6 +920,17 @@ on the covering space.
 
 ## Verification
 
+On 29 December 2026, the [full project test](README.md#joint-test-of-both-papers)
+passed on commit [`2de1e84`](https://github.com/zhenfuwang/jabin-wang-inventiones/commit/2de1e844caa08d3cbc7faf26bfb4694b6d338ced).
+All 292 modules in [`JabinWang/JFA/`](JabinWang/JFA) were rebuilt from source.
+The [54 individual checks](Checks/Axioms/JFA.lean) cover both domains,
+the initial data theorems and the empirical limits. The final audit
+checked 20,206 declarations across 2,593 modules in the combined project.
+
+[Full `lake test` log](logs/lake-test-jfa-2de1e84.log) ·
+[JFA axiom checks](logs/lake-test-jfa-2de1e84.log#L1875-L1928) ·
+[Final axiom audit](logs/lake-test-jfa-2de1e84.log#L5464)
+
 Run `lake build JabinWang.JFA` to build this part of the library, or
 `lake test` for the [regression checks](Checks/JFA.lean), the
 [printed axiom dependencies](Checks/Axioms/JFA.lean) and the

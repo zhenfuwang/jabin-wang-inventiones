@@ -53,6 +53,7 @@ show why the choice of labels and the coupling across particle counts matter.
 For [given deterministic volume-preserving flows](JFA.md#full-sequence-for-a-deterministic-volume-preserving-flow),
 independent initial particles give almost sure empirical convergence
 along the full sequence [simultaneously at all observation times](JabinWang/JFA/FlowTimes.lean).
+See the [joint test results](#joint-test-of-both-papers) for both papers.
 The release and test badges above refer to the original Inventiones release.
 
 ## Build
@@ -76,6 +77,31 @@ declarations in these modules, including private lemmas. Any dependency
 outside `propext`, `Classical.choice` and `Quot.sound` fails the test.
 
 ### Full test results
+
+#### Joint test of both papers
+
+On 29 December 2026, **`lake test` passed** on commit
+[`2de1e84`](https://github.com/zhenfuwang/jabin-wang-inventiones/commit/2de1e844caa08d3cbc7faf26bfb4694b6d338ced).
+The test ran in a fresh archive of the commit with Lean 4.24.0 and
+`LEAN_NUM_THREADS=4`. It reused the pinned dependency packages and
+rebuilt every project module from source, including all 292 modules in
+[`JabinWang/JFA/`](JabinWang/JFA).
+
+[Full `lake test` log](logs/lake-test-jfa-2de1e84.log) ·
+[JFA axiom checks](logs/lake-test-jfa-2de1e84.log#L1875-L1928) ·
+[Final axiom audit](logs/lake-test-jfa-2de1e84.log#L5464)
+
+| Measure | Result |
+| --- | --- |
+| Time interval (UTC) | 21:28:10–23:51:52 |
+| Elapsed time | 2 h 23 min 42 s |
+| Exit code | `0` |
+| Diagnostics | 0 errors, 0 warnings |
+| Axiom audit | 20,206 declarations across 2,593 modules |
+| Axioms used | `propext`, `Classical.choice`, `Quot.sound` |
+| Declarations depending on `sorryAx` | 0 |
+
+#### Inventiones 2018 release v1.0.0
 
 On 28 December 2026, **`lake test` passed** on commit
 [`bdf24c1`](https://github.com/zhenfuwang/jabin-wang-inventiones/commit/bdf24c1618c7726b3b6ea74889520cf10d3485d4).
