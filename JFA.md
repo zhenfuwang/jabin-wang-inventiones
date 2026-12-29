@@ -633,6 +633,17 @@ supplies both uniform profile bounds. When the diffusion is zero,
 [`Split.Window.incoming_relative`](JabinWang/JFA/ProfileGrowth.lean)
 also propagates the polynomial score bound for every positive order.
 
+The [local derivative limit](JabinWang/JFA/DerivativeLimit.lean)
+uses integration by parts and approximation in $L^1$.
+[Measurable directions](JabinWang/JFA/DirectionalLimit.lean)
+allow testing against a vector attaining the dual norm of the
+limiting differential. The [affine lower bounds](JabinWang/JFA/GradientTangent.lean)
+and an [exhaustion in radius and slope](JabinWang/JFA/EnergyLimit.lean)
+recover the full exponential integral. The
+[polynomial envelope](JabinWang/JFA/PolynomialEnvelope.lean)
+passes to the same limit. [`Split.Window.solve`](JabinWang/JFA/EnergyPath.lean)
+gives these bounds at every time, including the endpoints.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
