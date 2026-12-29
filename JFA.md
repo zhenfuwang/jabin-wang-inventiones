@@ -610,6 +610,19 @@ uniformly even for a discontinuous interaction.
 [`Split.compact_vlasov`](JabinWang/JFA/VlasovCompact.lean)
 combines these steps with the second-order equation.
 
+## Gradient estimates for Proposition 2
+
+The [dual phase norm](JabinWang/JFA/PhaseDifferential.lean) is the sum
+of the position and velocity gradient lengths. The
+[exponential cost](JabinWang/JFA/GradientEnergy.lean) controls the
+integral of this norm even in the presence of vacuum. For Lipschitz
+densities, [integration along segments](JabinWang/JFA/SegmentIntegral.lean)
+and [translation invariance](JabinWang/JFA/ProfileTranslation.lean)
+bound the change in total variation. In
+[`Split.field_lipschitz`](JabinWang/JFA/FieldRegularity.lean)
+the difference falls on the density, so no derivative of the kernel
+enters the estimate.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
