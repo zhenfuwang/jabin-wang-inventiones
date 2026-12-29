@@ -139,6 +139,35 @@ is bounded in time. Both bounds may depend on *N*. They disappear from
 the final estimates. The limiting argument does not require a positive
 lower bound for the reference density.
 
+## Compact distributional tests on Euclidean phase space
+
+[`theorem1_weak` and `theorem2_weak`](JabinWang/JFA/WeakComparison.lean)
+apply to [`KineticLaw`](JabinWang/JFA/KineticLaw.lean). Its tests are
+smooth functions compactly supported in time and in the full
+configuration space. The transport flux in velocity is the force
+times the density minus the diffusivity times its weak velocity
+derivative. For positive diffusivity, the derivative is specified in
+distributions. The weak equation does not require bounded velocities.
+
+* [`WeakRule.bounded`](JabinWang/JFA/WeakRule.lean) uses a [radial
+  cutoff](JabinWang/JFA/Radial.lean) whose derivative decays at least
+  as fast as the reciprocal of one plus the space-time norm.
+* [`KineticLaw.paired`](JabinWang/JFA/PairedTesting.lean) uses a
+  [common cutoff](JabinWang/JFA/CutoffIntegral.lean) for the scalar
+  transport test and the vector test in velocity. The two terms can
+  cancel before the cutoff is removed.
+* [`SmoothProfile.material_identity`](JabinWang/JFA/SmoothLog.lean)
+  gives the exact chain rule with the residual of the kinetic equation.
+  [`Approximation.at_site`](JabinWang/JFA/SiteLimit.lean) passes to
+  the limit at one site. [`Approximation.tests`](JabinWang/JFA/LiftedLog.lean)
+  sums those identities to obtain the bounded log tests.
+* [`Approximation`](JabinWang/JFA/Approximation.lean) is a condition on
+  the one-particle reference only. It asks for smooth nonnegative
+  approximations with bounded values, velocity gradients and equation
+  residuals, convergence at the traces and almost everywhere convergence
+  of the gradients and residuals. The estimates do not require uniform
+  control of individual second derivatives.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
