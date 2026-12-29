@@ -97,4 +97,29 @@ example {C : TorusCell E} (e : OrthonormalBasis (Fin d) ℝ E) (hk : C.Kernel dx
 
 end
 
+-- The radial example supplies both the initial Sobolev hypotheses
+-- and the second moment. No solutions are assumed as inputs.
+section
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  {dx : Measure E} [dx.IsAddHaarMeasure] [NoAtoms dx]
+  {d : ℕ} {k : E → E}
+
+open Filter
+open scoped Topology
+
+example (e : OrthonormalBasis (Fin d) ℝ E) (hk : MemLp k ⊤ dx)
+    (dv : Measure E) [dv.IsAddHaarMeasure] :
+    ∃ T > 0, ∃ q P U R,
+      IndependentLimit (dx.prod dv) (convolutionForce k) e (Examples.model (dx.prod dv))
+        q P U 0 1 T R ∧
+      ∀ j : ℕ, 0 < j →
+        Tendsto (fun n => uniformMarginal (dx.prod dv) j (P n) q T) atTop (𝓝 0) := by
+  obtain ⟨T,hT,q,Y,S,P,U,_,_,h⟩ := independent_chaos_ae e hk
+    (Examples.model_datum (dx.prod dv) zero_lt_one) zero_lt_one
+    (Examples.model_moment (dx.prod dv)) le_rfl
+  exact ⟨T,hT,q,P,U,_,h,h.fixed⟩
+
+end
+
 end JabinWang.Checks.JFA

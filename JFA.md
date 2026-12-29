@@ -65,6 +65,64 @@ costs a constant depending only on the cell and the moment order.
 [Details of the periodic argument](#periodic-position-variables)
 appear below.
 
+## Starting from initial data
+
+[Local propagation of chaos](JabinWang/JFA/LocalChaos.lean) combines
+the two existence propositions with Theorem 2. Use `local_chaos_ae`
+in Euclidean space and `TorusCell.local_chaos_ae` for periodic positions.
+The input consists of a bounded kernel, the [one-particle Sobolev
+data](JabinWang/JFA/SobolevDatum.lean) and an
+[`InitialFamily`](JabinWang/JFA/InitialFamily.lean). The joint initial
+laws may be correlated. Their normalized relative entropies must tend
+to zero. For each positive particle count the absolute entropy and
+one positive power moment must be finite.
+
+The [transfer to the solution traces](JabinWang/JFA/InitialLimit.lean)
+handles the choice of the initial representative. At zero limiting
+diffusivity, `VanishingStart` allows either eventual zero diffusivity or
+the additional polynomial and uniform moment assumptions on the initial
+data. The conclusion provides a local reference, global particle
+solutions, and the entropy and marginal limits for these solutions
+on the same interval. `ParticleLimit.fixed` takes exchangeability at
+time zero only.
+
+### Independent initial particles
+
+For matching diffusivities, including zero,
+[`independent_chaos_ae` and `TorusCell.independent_chaos_ae`](JabinWang/JFA/IndependentChaos.lean)
+start from a single density as in Proposition 2 with one additional
+finite positive power moment. The proof obtains
+[absolute entropy integrability](JabinWang/JFA/FiniteEntropy.lean)
+by comparison with a polynomial probability density, then verifies the
+[tensor product conditions](JabinWang/JFA/TensorStart.lean).
+With $R$ the comparison rate, the [same particle family](JabinWang/JFA/IndependentLimit.lean)
+satisfies, for every positive particle count and every time on the interval,
+
+```math
+H_N(t) \le \frac{2(e^{Rt}-1)}{N},\qquad
+\|f_{N,j}(t)-f(t)^{\otimes j}\|_1
+  \le \sqrt{\frac{4j(e^{Rt}-1)}{N}}.
+```
+
+The marginal estimate holds for every ordered choice of distinct labels.
+[`IndependentLimit.growing`](JabinWang/JFA/Sublinear.lean) allows
+$j=j(N)$ with $j(N)/N\to 0$. At any fixed time,
+[`IndependentLimit.empirical_summable`](JabinWang/JFA/EmpiricalSquares.lean)
+gives almost sure weak convergence of the empirical laws along counts
+$N_n\to\infty$ with $\sum_n 1/N_n<\infty$. The theorem
+`IndependentLimit.empirical_squares` takes $N_n=n^2$. Neither statement
+requires independence between the systems of different sizes.
+
+### An explicit initial density
+
+The [regression test](Checks/JFA.lean) starts with
+[`Examples.model`](JabinWang/JFA/ExponentialData.lean), a normalized
+multiple of $e^{-(D+3)\|z\|}$ for the product norm in phase dimension
+$D$. Its logarithm is Lipschitz. The
+[initial data criterion](JabinWang/JFA/LogLipschitz.lean) and the
+finite second moment give the entire deterministic construction for
+any essentially bounded convolution kernel.
+
 ## The kinetic fluctuation
 
 For a phase point *z* = (*x*, *v*) write *S* for the velocity score

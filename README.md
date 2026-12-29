@@ -39,10 +39,15 @@ Import [`JabinWang.JFA`](JabinWang/JFA.lean) for the kinetic results.
 The comparison and chaos theorems on [Euclidean phase space](JabinWang/JFA/Euclidean.lean)
 and on a [flat position torus](JabinWang/JFA/Torus.lean) use the second-order
 distributional equations and an essentially bounded convolution kernel.
-[Proposition 1](JabinWang/JFA/Proposition1.lean) constructs a global
-Liouville solution on each domain. The [exponential moment estimate](JabinWang/JFA/Kernel.lean)
-controls the kinetic fluctuation. See the [proof map and scope](JFA.md)
-for the role of exchangeability and the three diffusion regimes.
+[Proposition 1](JabinWang/JFA/Proposition1.lean) constructs global
+Liouville solutions, preserving exchangeability of the initial data.
+Proposition 2 constructs local Vlasov solutions in [Euclidean space](JabinWang/JFA/Proposition2.lean)
+and on the [torus](JabinWang/JFA/TorusProposition2.lean). The
+[initial data theorems](JFA.md#starting-from-initial-data) combine
+these constructions with Theorem 2, including an explicit rate for
+independent particles. The [proof map](JFA.md) covers the kinetic
+exponential moment, the three diffusion regimes and the precise
+hypotheses for marginal and empirical convergence.
 The release and test badges above refer to the original Inventiones release.
 
 ## Build

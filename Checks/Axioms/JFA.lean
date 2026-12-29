@@ -39,3 +39,7 @@ import Checks.JFA
 #print axioms JabinWang.JFA.TorusCell.proposition1_ae
 #print axioms JabinWang.JFA.proposition2_ae
 #print axioms JabinWang.JFA.TorusCell.proposition2_ae
+#print axioms JabinWang.JFA.local_chaos_ae
+#print axioms JabinWang.JFA.TorusCell.local_chaos_ae
+#print axioms JabinWang.JFA.independent_chaos_ae
+#print axioms JabinWang.JFA.TorusCell.independent_chaos_ae
