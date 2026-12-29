@@ -3,6 +3,7 @@ import Examples
 import Lean.Util.CollectAxioms
 import Checks.PairIndex
 import Checks.JFA
+import Checks.Axioms.JFA
 import Checks.Theorem4
 import Checks.Theorem1
 import Checks.Theorem1Fields
@@ -327,6 +328,21 @@ run_cmd do
     ``JabinWang.JFA.theorem2_finite_equal,
     ``JabinWang.JFA.theorem2_equal,
     ``JabinWang.JFA.theorem2_positive,
+    ``JabinWang.JFA.capFirst_bound,
+    ``JabinWang.JFA.capSecond_bound,
+    ``JabinWang.JFA.power_le_moment,
+    ``JabinWang.JFA.divV_momentVector,
+    ``JabinWang.JFA.moment_cancellation,
+    ``JabinWang.JFA.KineticLaw.moment_test,
+    ``JabinWang.JFA.KineticLaw.phase_power,
+    ``JabinWang.JFA.KineticLaw.moments,
+    ``JabinWang.JFA.DensityPath.flow_bound,
+    ``JabinWang.JFA.PolynomialScore.transfer,
+    ``JabinWang.JFA.PolynomialScore.fisher,
+    ``JabinWang.JFA.VanishingData.bounded,
+    ``JabinWang.JFA.theorem2,
+    ``JabinWang.JFA.theorem2_entropy,
+    ``JabinWang.JFA.theorem2_marginals,
     ``JabinWang.JFA.theorem1_balance,
     ``JabinWang.JFA.uniqueness_balance,
     ``JabinWang.JFA.particle_interaction,

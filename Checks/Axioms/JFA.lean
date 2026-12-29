@@ -1,0 +1,21 @@
+import Checks.JFA
+
+/-!
+# Axiom dependencies for the main JFA 2016 results
+-/
+
+#print axioms JabinWang.JFA.theorem1
+#print axioms JabinWang.JFA.weak_strong_uniqueness
+#print axioms JabinWang.JFA.theorem2_finite_equal
+#print axioms JabinWang.JFA.theorem2_positive
+#print axioms JabinWang.JFA.theorem2
+#print axioms JabinWang.JFA.theorem2_entropy
+#print axioms JabinWang.JFA.theorem2_marginals
+#print axioms JabinWang.JFA.theorem3_kinetic
+#print axioms JabinWang.JFA.theorem3_ae
+#print axioms JabinWang.JFA.KineticLaw.moments
+#print axioms JabinWang.JFA.StrongVlasov.weight
+#print axioms JabinWang.JFA.StrongVlasov.representative
+#print axioms JabinWang.JFA.PolynomialScore.fisher
+#print axioms JabinWang.JFA.proposition3
+#print axioms JabinWang.JFA.proposition4

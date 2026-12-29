@@ -279,6 +279,35 @@ the weight without prescribing decay at spatial infinity.
   convergence to a strictly positive diffusivity. Neither case uses a
   uniform polynomial moment of the particle data.
 
+## All three diffusion regimes
+
+[`theorem2`](JabinWang/JFA/Theorem2.lean) combines the cases. Its
+`VanishingData` hypothesis is used only at zero limiting diffusivity.
+It consists of a polynomial bound of order *k* on the velocity score,
+almost everywhere in space and time, and a bound on the initial moment
+of order 2*k* per particle. The order may be any positive real number.
+
+The proof derives the uniform estimate under the actual particle law.
+For phase radius squared *r* = 1 + ‖*x*‖² + ‖*v*‖², test the weak
+equation with
+
+```math
+e^{-Ct}\left(\frac{r}{1+\eta r}\right)^k.
+```
+
+| Step | Lean proof |
+| --- | --- |
+| Control both derivatives independently of the cutoff scale | [`capFirst_bound`, `capSecond_bound`](JabinWang/JFA/CappedPower.lean) |
+| Compare the smooth power with the paper's moment | [`moment_le_power`, `power_le_moment`](JabinWang/JFA/MomentPower.lean) |
+| Compute the velocity Laplacian and cancel the weak score in the paired tests | [`divV_momentVector`](JabinWang/JFA/MomentTest.lean), [`moment_cancellation`](JabinWang/JFA/MomentGenerator.lean) |
+| Choose the discount so that the expectation cannot increase, then take the cutoff to infinity | [`KineticLaw.moment_test`, `KineticLaw.phase_power`](JabinWang/JFA/MomentPropagation.lean) |
+| Sum over sites for the moment bound in Proposition 1 | [`KineticLaw.moments`](JabinWang/JFA/ParticleMoment.lean) |
+| Integrate in time and bound the squared reference score per particle | [`DensityPath.flow_bound`](JabinWang/JFA/FlowBound.lean), [`PolynomialScore.fisher`](JabinWang/JFA/PolynomialScore.lean) |
+| Apply the vanishing diffusion square completion and close the limit | [`VanishingData.bounded`, `theorem2_entropy`, `theorem2_marginals`](JabinWang/JFA/Theorem2.lean) |
+
+The moment estimate is proved for any given weak solution. It does
+not construct such a solution.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
