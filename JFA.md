@@ -517,6 +517,54 @@ measures on a separable metrizable phase space. They concern each
 fixed observation time. The exceptional null set may depend on time.
 They apply to any coupling of the one-time laws.
 
+### Full sequence for a deterministic volume-preserving flow
+
+The following additional result concerns given flows in Euclidean
+space. It uses the estimate of Theorem 2 for general initial densities.
+For each sufficiently large particle count, suppose the time maps
+preserve phase volume, have measurable inverses modulo null sets,
+start from the identity and solve (1.1) for almost every initial
+configuration. The maps and their inverses are jointly measurable
+in time and configuration. See [`VolumeFlow`](JabinWang/JFA/VolumeFlow.lean)
+and [`VolumeFlow.solves`](JabinWang/JFA/FlowTrace.lean).
+
+[`VolumeFlow.liouville_ae`](JabinWang/JFA/FlowLiouville.lean)
+gives the weak equation and the entropy condition for each transported
+density with integrable absolute entropy. The flow preserves null sets
+in the required sense, so an essentially bounded kernel suffices.
+A general existence theorem for such a flow is outside the scope of
+the Liouville existence result.
+
+Suppose the initial particles are independent with the reference law.
+For a fixed time $t$, let $A=\exp(Rt)$ where $R$ is the comparison rate.
+For every measurable $|\varphi|\le 1$ and $\varepsilon>0$,
+[`VolumeFlow.empirical_tail`](JabinWang/JFA/FlowEmpirical.lean)
+bounds the probability of an empirical deviation by
+
+```math
+\mathbb P\left(\left|\int\varphi\,d\mu_N(t)-
+\int\varphi(z) f(t,z)\,dz\right|\ge\varepsilon\right)
+\le \exp\left(2+\frac{\sqrt{2}}{A}-\frac{N\varepsilon^2}{4A}\right).
+```
+
+The proof conditions the initial product law on the preimage of
+the deviation event. If its probability is $a>0$, the
+[entropy cost](JabinWang/JFA/ConditionalTensor.lean) is exactly
+$-\log a$. Restricting to increasing sets where the log density
+is bounded justifies the finite absolute entropy step. The new
+terminal law assigns probability one to the event. A
+[bounded indicator test](JabinWang/JFA/EventTransfer.lean)
+and the [finite-particle estimate](JabinWang/JFA/TransportEvent.lean)
+then bound the original probability.
+
+[`VolumeFlow.independent_ae`](JabinWang/JFA/FlowEmpirical.lean)
+gives almost sure weak convergence along the entire sequence at each
+fixed time. A [change of initial law](JabinWang/JFA/InitialEvent.lean)
+and [Borel–Cantelli](JabinWang/JFA/TransportLimit.lean) give
+`VolumeFlow.empirical_ae` for correlated initial particles if
+$\sum_N H_N(0)<\infty$. Both results allow arbitrary dependence
+between systems with different particle counts.
+
 ### What the entropy limit alone implies
 
 Two finite-state probability examples clarify the hypotheses behind

@@ -50,3 +50,7 @@ import Checks.JFA
 #print axioms JabinWang.JFA.ParticleODE.empirical
 #print axioms JabinWang.JFA.empirical_mean
 #print axioms JabinWang.JFA.Chaos.test_limit
+#print axioms JabinWang.JFA.VolumeFlow.liouville_ae
+#print axioms JabinWang.JFA.VolumeFlow.empirical_tail
+#print axioms JabinWang.JFA.VolumeFlow.empirical_ae
+#print axioms JabinWang.JFA.VolumeFlow.independent_ae

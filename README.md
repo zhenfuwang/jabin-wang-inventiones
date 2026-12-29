@@ -50,6 +50,9 @@ exponential moment, the three diffusion regimes and the precise
 hypotheses for marginal and empirical convergence. Two
 [examples with kinetic solutions](JFA.md#kinetic-examples-at-the-initial-trace)
 show why the choice of labels and the coupling across particle counts matter.
+For [given deterministic volume-preserving flows](JFA.md#full-sequence-for-a-deterministic-volume-preserving-flow),
+independent initial particles give almost sure empirical convergence
+along the full sequence.
 The release and test badges above refer to the original Inventiones release.
 
 ## Build
