@@ -591,6 +591,25 @@ the two generator terms to the same limit, with the prescribed
 endpoint pairings. The drift is evaluated before the velocity step,
 so the Liouville force needs no continuity.
 
+## Compactness for Proposition 2
+
+The initial data in Proposition 2 need no phase moment. A
+[truncated weight](JabinWang/JFA/TruncatedWeight.lean) obeys the
+same step inequalities as the full Lyapunov function. Sending the
+scale to zero under the initial probability law proves
+[tightness of both intermediate laws](JabinWang/JFA/VlasovTightness.lean).
+
+Given uniform spatial Lipschitz and supremum bounds, the
+[local uniform limit](JabinWang/JFA/CompactProfiles.lean) conserves
+mass and converges in $L^1$. The [moving-time proof](JabinWang/JFA/MovingProfiles.lean)
+identifies all limits by the same interior tests. It gives a
+[jointly continuous path](JabinWang/JFA/ProfilePath.lean) and
+uniform convergence in $L^1$ over the closed time interval.
+The [mean field](JabinWang/JFA/MeanForceLimit.lean) then converges
+uniformly even for a discontinuous interaction.
+[`Split.compact_vlasov`](JabinWang/JFA/VlasovCompact.lean)
+combines these steps with the second-order equation.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or

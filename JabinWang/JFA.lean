@@ -25,6 +25,7 @@ import JabinWang.JFA.GlobalCurrent
 import JabinWang.JFA.WeakCurrent
 import JabinWang.JFA.KineticStreaming
 import JabinWang.JFA.Proposition1
+import JabinWang.JFA.VlasovCompact
 
 /-!
 # Mean field limit and propagation of chaos for Vlasov systems with bounded forces
