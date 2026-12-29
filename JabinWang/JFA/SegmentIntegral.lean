@@ -1,12 +1,11 @@
 import JabinWang.JFA.GradientEnergy
-import Mathlib.Analysis.Calculus.ParametricIntegral
+import JabinWang.JFA.LipschitzTrace
 
 /-!
 # Integration along almost every translated segment
 
-Differentiate the integral over a sliding unit interval in two ways.
-This gives a fundamental theorem for Lipschitz functions with an
-almost everywhere prescribed derivative, without a smoothness assumption.
+Apply the Lipschitz trace identity to the restriction of the profile
+to almost every translated line segment.
 -/
 
 namespace JabinWang.JFA.Split
@@ -17,37 +16,9 @@ noncomputable section
 open scoped NNReal Topology
 
 theorem segment_integral {f g : ℝ → ℝ} {L : ℝ≥0} (hf : LipschitzWith L f)
-    (hg : Measurable g) (hd : ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1), HasDerivAt f (g t) t) :
+    (hd : ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1), HasDerivAt f (g t) t) :
     (∫ t in Icc (0 : ℝ) 1, g t) = f 1 - f 0 := by
-  have hc := hf.continuous
-  have ha := hasDerivAt_integral_of_dominated_loc_of_lip
-    (F := fun s t => f (t+s)) (x₀ := (0 : ℝ)) (bound := fun _ => (L : ℝ))
-    (μ := volume.restrict (Icc (0 : ℝ) 1)) one_pos
-    (Eventually.of_forall fun s => (hc.comp (continuous_id.add continuous_const)).aestronglyMeasurable)
-    (by simpa using hc.integrableOn_Icc (a := (0 : ℝ)) (b := 1) (μ := volume))
-    hg.aestronglyMeasurable
-    (ae_of_all _ fun t => by
-      rw [Real.nnabs_coe]
-      exact (LipschitzWith.of_dist_le_mul (K := L) (f := fun s => f (t+s)) fun a b => by
-        simpa using hf.dist_le_mul (t+a) (t+b)).lipschitzOnWith)
-    (integrable_const _)
-    (by
-      filter_upwards [hd] with t ht
-      have hh : HasDerivAt f (g t) (t+0) := by simpa using ht
-      simpa [Function.comp_def] using hh.comp 0 ((hasDerivAt_id' (0 : ℝ)).const_add t))
-  have hr (b : ℝ) := intervalIntegral.integral_hasDerivAt_right
-    (hc.intervalIntegrable 0 b) hc.stronglyMeasurable.stronglyMeasurableAtFilter hc.continuousAt
-  have hb := (hr (1+0)).comp 0 ((hasDerivAt_id' (0 : ℝ)).const_add 1)
-  have he : (fun s => ∫ t in Icc (0 : ℝ) 1, f (t+s)) =
-      fun s => (∫ x in (0 : ℝ)..1+s, f x) - ∫ x in (0 : ℝ)..s, f x := by
-    funext s
-    rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,
-      intervalIntegral.integral_comp_add_right,zero_add,eq_sub_iff_add_eq,add_comm]
-    exact intervalIntegral.integral_add_adjacent_intervals (hc.intervalIntegrable _ _)
-      (hc.intervalIntegrable _ _)
-  have h := ha.2
-  rw [he] at h
-  simpa using h.unique (hb.sub (hr 0))
+  exact (lipschitz_trace hf zero_le_one hd).2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
@@ -74,10 +45,7 @@ theorem segment_difference (hp : LipschitzWith L p) (u : E) :
     have hu : HasDerivAt (fun s : ℝ => z+s • u) u t := by
       simpa using ((hasDerivAt_id' t).smul_const u).const_add z
     exact ht.hasFDerivAt.comp_hasDerivAt t hu
-  simpa [Function.comp_def] using segment_integral (hp.comp hl)
-    ((continuous_fst.clm_apply continuous_snd).measurable.comp
-      (((measurable_fderiv ℝ p).comp hl.continuous.measurable).prodMk (measurable_const (a := u)))) hd
-
+  simpa [Function.comp_def] using segment_integral (hp.comp hl) hd
 
 end
 end JabinWang.JFA.Split

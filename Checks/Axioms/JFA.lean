@@ -47,3 +47,6 @@ import Checks.JFA
 #print axioms JabinWang.JFA.Examples.kinetic_sampling
 #print axioms JabinWang.JFA.theorem3_joint_ae
 #print axioms JabinWang.JFA.exponential_iff_rate
+#print axioms JabinWang.JFA.ParticleODE.empirical
+#print axioms JabinWang.JFA.empirical_mean
+#print axioms JabinWang.JFA.Chaos.test_limit
