@@ -54,3 +54,7 @@ import Checks.JFA
 #print axioms JabinWang.JFA.VolumeFlow.empirical_tail
 #print axioms JabinWang.JFA.VolumeFlow.empirical_ae
 #print axioms JabinWang.JFA.VolumeFlow.independent_ae
+#print axioms JabinWang.JFA.VolumeFlow.empirical_all_times
+#print axioms JabinWang.JFA.VolumeFlow.independent_all_times
+#print axioms JabinWang.JFA.deterministic_limit_ae
+#print axioms JabinWang.JFA.Examples.constantFlow_solves

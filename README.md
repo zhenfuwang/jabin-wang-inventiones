@@ -52,7 +52,7 @@ hypotheses for marginal and empirical convergence. Two
 show why the choice of labels and the coupling across particle counts matter.
 For [given deterministic volume-preserving flows](JFA.md#full-sequence-for-a-deterministic-volume-preserving-flow),
 independent initial particles give almost sure empirical convergence
-along the full sequence.
+along the full sequence [simultaneously at all observation times](JabinWang/JFA/FlowTimes.lean).
 The release and test badges above refer to the original Inventiones release.
 
 ## Build

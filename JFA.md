@@ -10,6 +10,31 @@ Import `JabinWang.JFA` to work with the kinetic results. All names below
 are relative to `JabinWang.JFA`, unless otherwise indicated. The
 [Inventiones results](PAPER.md) use the parent namespace `JabinWang`.
 
+For a given solution, start with the [Euclidean](#main-results-on-euclidean-phase-space)
+or [periodic](#main-results-on-the-flat-torus) theorem statements.
+For existence and convergence together, start with the
+[initial data](#starting-from-initial-data). The
+[Section 2 table](#theorem-3-and-section-2) lists all six lemmas and
+the two moment propositions. The [probability results](#consequences-of-theorem-2)
+specify when the conclusions hold for fixed labels and for the full
+sequence of empirical measures.
+
+To inspect the types in Lean after [building the library](#verification),
+use the following file.
+
+```lean
+import JabinWang.JFA
+
+open JabinWang.JFA
+
+#check theorem1_ae
+#check theorem2_ae
+#check theorem3_joint_ae
+#check TorusCell.theorem2_ae
+#check local_chaos_ae
+#check independent_chaos_ae
+```
+
 ## Main results on Euclidean phase space
 
 The [Euclidean entry points](JabinWang/JFA/Euclidean.lean) use the
@@ -564,6 +589,30 @@ and [Borel–Cantelli](JabinWang/JFA/TransportLimit.lean) give
 `VolumeFlow.empirical_ae` for correlated initial particles if
 $\sum_N H_N(0)<\infty$. Both results allow arbitrary dependence
 between systems with different particle counts.
+
+[`VolumeFlow.independent_all_times` and `VolumeFlow.empirical_all_times`](JabinWang/JFA/FlowTimes.lean)
+give a single event of probability one for all times in $[0,T]$.
+On this event, if $t_N\to t$ in the interval, the empirical laws at
+$t_N$ converge weakly to the reference law at $t$. The proof uses
+[a bound independent of the number of particles](JabinWang/JFA/ObservableTime.lean)
+on the speed of each smooth compactly supported observable. Its
+derivative vanishes outside a compact set, even though velocities
+can be unbounded. Convergence on a
+[countable dense set of times](JabinWang/JFA/MovingTimes.lean)
+then extends to moving times, and
+[smooth approximation](JabinWang/JFA/SmoothWeak.lean)
+gives weak convergence of probability measures.
+
+Starting from the same Sobolev datum as Proposition 2,
+[`deterministic_limit_ae`](JabinWang/JFA/FlowStart.lean)
+constructs the local reference and proves this conclusion for independent
+initial particles and any given family of such flows. No initial
+power moment is needed here. For a constant kernel $K=a$, the
+[explicit flow](JabinWang/JFA/ConstantFlow.lean) has acceleration
+$b_N=(N-1)a/N$ for $N>0$ and maps each $(x,v)$ to
+$(x+tv+t^2 b_N/2,v+tb_N)$. Free streaming and translation preserve
+volume. The [regression example](Checks/JFA.lean) combines this flow
+with the radial density, constructing both sides of the limit.
 
 ### What the entropy limit alone implies
 

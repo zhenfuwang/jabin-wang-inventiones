@@ -120,6 +120,26 @@ example (e : OrthonormalBasis (Fin d) ℝ E) (hk : MemLp k ⊤ dx)
     (Examples.model_moment (dx.prod dv)) le_rfl
   exact ⟨T,hT,q,P,U,_,h,h.fixed⟩
 
+-- The explicit particle trajectories and radial density also give the
+-- almost sure limit. No flow or reference solution needs to be assumed.
+example (e : OrthonormalBasis (Fin d) ℝ E) (a : E) (dv : Measure E) [dv.IsAddHaarMeasure]
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    (x : ∀ n, Ω → Fin n → Phase E)
+    (hx : ∀ᶠ n in atTop, MeasurePreserving (x n) μ
+      (iid (lawOfDensity (dx.prod dv) (Examples.model (dx.prod dv))) n)) :
+    ∃ T > 0, ∃ q : ℝ → Phase E → ℝ, ∃ hp : DensityPath (dx.prod dv) q T,
+      q 0 =ᵐ[dx.prod dv] Examples.model (dx.prod dv) ∧
+      (∃ Y S θ, VlasovReference (dx.prod dv) (convolutionForce (fun _ => a)) e q Y S 0 T
+        (1/2) θ) ∧
+      ∀ᵐ ω ∂μ, VolumeFlow.convergesAtAllTimes (Examples.constantFlow dx dv a) hp
+        (fun n => x n ω) := by
+  have hk : MemLp (fun _ => a) ⊤ dx :=
+    memLp_top_of_bound aestronglyMeasurable_const ‖a‖ (ae_of_all _ fun _ => le_rfl)
+  obtain ⟨T,hT,q,Y,S,hq,hr,hl⟩ := deterministic_limit_ae e hk
+    (Examples.model_datum (dx.prod dv) zero_lt_one) hx
+  exact ⟨T,hT,q,hq.path,hr.initial,⟨Y,S,_,hq⟩,
+    hl _ (Eventually.of_forall fun n => Examples.constantFlow_solves dx dv a n T)⟩
+
 end
 
 end JabinWang.Checks.JFA
