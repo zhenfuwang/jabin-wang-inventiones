@@ -70,7 +70,8 @@ theorem VlasovReference.cancellation (h : VlasovReference (dx.prod dv) K e q X S
       (fun z => ⟪velocityGradient q S (s,z),v⟫) (0,v) := by
     simpa only [velocityGradient,real_inner_smul_left] using hv v
   have hd' : ContDiff ℝ ∞ (fun z => ψ (s,z)) := hd.comp (contDiff_const.prodMk contDiff_id)
-  have ha := transport_div e hq.integrable hi.1 hi.2.1 hx hg hd' (slice_compact hs s)
+  have ha := transport_div e hq.integrable.locallyIntegrable hi.1.locallyIntegrable
+    hi.2.1.locallyIntegrable hx hg hd' (slice_compact hs s)
     (hK.field_measurable (μ := laws (dx.prod dv) q s) measurable_fst) (hK.field_le _)
   simp only [slice_derivative hd] at ha
   exact ha

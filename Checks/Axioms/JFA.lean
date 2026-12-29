@@ -32,3 +32,6 @@ import Checks.JFA
 #print axioms JabinWang.JFA.Chaos.empirical_ae
 #print axioms JabinWang.JFA.Examples.specified_label
 #print axioms JabinWang.JFA.Examples.rare_example
+#print axioms JabinWang.JFA.TorusCell.theorem1_ae
+#print axioms JabinWang.JFA.TorusCell.theorem2_ae
+#print axioms JabinWang.JFA.TorusCell.theorem3_ae

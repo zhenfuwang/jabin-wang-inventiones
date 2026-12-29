@@ -69,17 +69,14 @@ theorem KineticLaw.particle_moment (h : WeakLiouville μ K p U τ T)
       momentFactor d k M R T * ∫ y, particleMoment k y ∂laws (iid μ N) p 0 :=
   h.moments e hk hK.nonneg hτ (fun s _ z i => hK.particleDrift_le Prod.fst hn s z i) ht hi
 
-theorem PolynomialScore.fisher (hs : PolynomialScore μ S k C T)
-    (hm : Measurable (Function.uncurry S)) (hT : 0 ≤ T) (h : WeakLiouville μ K p U τ T)
-    (e : OrthonormalBasis (Fin d) ℝ V) (hn : 0 < N) (hK : BoundedForce K M)
-    (hk : 0 ≤ k) (hτ : τ ∈ Icc 0 R)
-    (hi : Integrable (particleMoment k) (laws (iid μ N) p 0))
-    (hb : (∫ y, particleMoment k y ∂laws (iid μ N) p 0) ≤ B * N) :
+theorem PolynomialScore.fisher_of_moment (hs : PolynomialScore μ S k C T)
+    (hm : Measurable (Function.uncurry S)) (hT : 0 ≤ T) (h : DensityPath (iid μ N) p T)
+    (hk : 0 ≤ k) (hb : ∀ t ∈ Icc 0 T, Integrable (particleMoment k) (laws (iid μ N) p t) ∧
+      (∫ y, particleMoment k y ∂laws (iid μ N) p t) ≤ B * N) :
     PathIntegrable (laws (iid μ N) p) (fisher 1 (tensorScore N S)) T ∧
-    accumulated (laws (iid μ N) p) (fisher 1 (tensorScore N S)) T ≤
-      (3*C^2 * momentFactor d k M R T * B * T) * N := by
-  obtain ⟨hj,hj'⟩ := h.path.flow_bound hT (particleMoment_measurable _ hk)
-    (particleMoment_nonneg _) (fun _ ht => h.particle_moment e hn hK hk hτ hi ht)
+    accumulated (laws (iid μ N) p) (fisher 1 (tensorScore N S)) T ≤ (3*C^2 * B * T) * N := by
+  obtain ⟨hj,hj'⟩ := h.flow_bound hT (particleMoment_measurable _ hk)
+    (particleMoment_nonneg _) hb
   let g := Function.uncurry (JFA.fisher 1 (tensorScore N S))
   have hg : Measurable g := by
     refine Finset.measurable_sum (f := fun i (w : ℝ × (Fin N → Phase V)) =>
@@ -92,15 +89,28 @@ theorem PolynomialScore.fisher (hs : PolynomialScore μ S k C T)
     change ‖dissipation 1 (tensorScore N S w.1) w.2‖ ≤ _
     rw [Real.norm_of_nonneg (dissipation_nonneg zero_le_one (tensorScore N S w.1) w.2)]
     exact hw
-  refine ⟨h.path.path hi' hT,?_⟩
+  refine ⟨h.path hi' hT,?_⟩
   change accumulated _ (Function.curry g) _ ≤ _
-  rw [← h.path.integral hi' hT]
+  rw [← h.integral hi' hT]
   refine (integral_mono_ae hi' (hj.const_mul (3*C^2)) hu).trans ?_
   rw [integral_const_mul]
-  have hp := momentFactor_pos d k M R T
-  exact (mul_le_mul_of_nonneg_left (hj'.trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left hb hp.le) hT)) (by positivity :
-      0 ≤ 3*C^2)).trans_eq (by ring)
+  exact (mul_le_mul_of_nonneg_left hj' (by positivity : 0 ≤ 3*C^2)).trans_eq (by ring)
+
+theorem PolynomialScore.fisher (hs : PolynomialScore μ S k C T)
+    (hm : Measurable (Function.uncurry S)) (hT : 0 ≤ T) (h : WeakLiouville μ K p U τ T)
+    (e : OrthonormalBasis (Fin d) ℝ V) (hn : 0 < N) (hK : BoundedForce K M)
+    (hk : 0 ≤ k) (hτ : τ ∈ Icc 0 R)
+    (hi : Integrable (particleMoment k) (laws (iid μ N) p 0))
+    (hb : (∫ y, particleMoment k y ∂laws (iid μ N) p 0) ≤ B * N) :
+    PathIntegrable (laws (iid μ N) p) (fisher 1 (tensorScore N S)) T ∧
+    accumulated (laws (iid μ N) p) (fisher 1 (tensorScore N S)) T ≤
+      (3*C^2 * momentFactor d k M R T * B * T) * N := by
+  have ha := hs.fisher_of_moment hm hT h.path hk (B := momentFactor d k M R T * B)
+    (fun t ht => by
+      obtain ⟨hi',hu⟩ := h.particle_moment e hn hK hk hτ hi ht
+      exact ⟨hi',hu.trans ((mul_le_mul_of_nonneg_left hb
+        (momentFactor_pos d k M R T).le).trans_eq (mul_assoc _ _ _).symm)⟩)
+  simpa only [mul_assoc] using ha
 
 end
 end JabinWang.JFA

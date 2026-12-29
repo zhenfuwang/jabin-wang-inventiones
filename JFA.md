@@ -36,6 +36,31 @@ Theorem 2 are stated in [`VanishingData`](JabinWang/JFA/Theorem2.lean).
 Fixed labels use exchangeability. Without it the marginal estimate
 averages over all ordered choices of different labels.
 
+## Main results on the flat torus
+
+The [periodic entry points](JabinWang/JFA/Torus.lean) are in the
+`TorusCell` namespace. Position is periodic and velocity is unbounded.
+The [kernel norm](JabinWang/JFA/TorusReduction.lean) is taken on one
+open fundamental cell. The boundary faces have Haar measure zero.
+
+| Result | Lean declaration |
+| --- | --- |
+| Theorem 1, including uniqueness at every time | `TorusCell.theorem1_ae`, `TorusCell.uniqueness_ae` |
+| Theorem 2 for all diffusion regimes | `TorusCell.theorem2_ae` |
+| Matching diffusion coefficients and finite-particle error | `TorusCell.theorem2_equal_ae`, `TorusCell.theorem2_finite_ae` |
+| Theorem 3 with the product density on the cell | `TorusCell.theorem3_ae` |
+| Propagation of the phase moment in Proposition 1 | [`TorusCell.LiouvilleData.moment`](JabinWang/JFA/TorusMoment.lean) |
+
+The strong solution satisfies the [second-order equation on its lift](JabinWang/JFA/LiftedEquation.lean).
+The weak comparison solutions satisfy the [periodic test equations](JabinWang/JFA/TorusTests.lean).
+The proof [derives the interior equation](JabinWang/JFA/LiftedStrong.lean)
+and weak continuity before constructing smooth profiles. In the
+vanishing diffusion case, the [velocity projection](JabinWang/JFA/MomentView.lean)
+makes the discounted moment test periodic. The position contribution
+costs a constant depending only on the cell and the moment order.
+[Details of the periodic argument](#periodic-position-variables)
+appear below.
+
 ## The kinetic fluctuation
 
 For a phase point *z* = (*x*, *v*) write *S* for the velocity score
@@ -454,8 +479,9 @@ The [comparison theorems](JabinWang/JFA/TorusComparison.lean) in
 `theorem2_finite`, `theorem2_positive` and `theorem2_equal`. Their
 weak solutions are specified by the second-order equation, a probability
 path, the weak derivative used in the positive diffusion case and the
-entropy inequality. The strong reference uses the distributional
+entropy inequality. At this intermediate step the strong reference uses the distributional
 equation on the lift and weak continuity of compact test pairings.
+Both follow from the second-order equation at the entry points above.
 
 ## Verification
 

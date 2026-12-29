@@ -30,27 +30,29 @@ theorem momentFactor_pos (d : ℕ) (k M R T : ℝ) : 0 < momentFactor d k M R T 
 
 namespace KineticLaw
 
-variable (h : KineticLaw X m p b U τ T) (e : OrthonormalBasis (Fin d) ℝ V)
+section Projected
+variable {D : Boundary Y} {F : Phase V →L[ℝ] Phase V}
+  (h : KineticLaw X m p b U τ T D) (hF : MomentView X D F) (e : OrthonormalBasis (Fin d) ℝ V)
   (hk : 0 ≤ k) (hM : 0 ≤ M) (hτ : τ ∈ Icc 0 R)
   (hb : ∀ s ∈ Icc 0 T, ∀ y i, ‖b s y i‖ ≤ M)
 
-include h e hk hM hτ hb
+include h hF e hk hM hτ hb
 
-theorem phase_moment (ht : t ∈ Icc 0 T) (i : ι)
-    (hi : Integrable (fun y => phaseMoment k (X.site y i)) (laws m p 0)) :
-    Integrable (fun y => phaseMoment k (X.site y i)) (laws m p t) ∧
-    (∫ y, phaseMoment k (X.site y i) ∂laws m p t) ≤
-      momentFactor d k M R T * ∫ y, phaseMoment k (X.site y i) ∂laws m p 0 := by
-  have hj : Integrable (fun y => phasePower k (X.site y i)) (laws m p 0) := by
+theorem phase_moment_on (ht : t ∈ Icc 0 T) (i : ι)
+    (hi : Integrable (fun y => phaseMoment k (F (X.site y i))) (laws m p 0)) :
+    Integrable (fun y => phaseMoment k (F (X.site y i))) (laws m p t) ∧
+    (∫ y, phaseMoment k (F (X.site y i)) ∂laws m p t) ≤
+      momentFactor d k M R T * ∫ y, phaseMoment k (F (X.site y i)) ∂laws m p 0 := by
+  have hj : Integrable (fun y => phasePower k (F (X.site y i))) (laws m p 0) := by
     refine (hi.const_mul ((3:ℝ)^k)).mono'
-      ((phasePower_smooth _).continuous.comp (X.read i).continuous).aestronglyMeasurable
+      ((phasePower_smooth _).continuous.comp (F.continuous.comp (X.read i).continuous)).aestronglyMeasurable
       (ae_of_all _ fun y => ?_)
     rw [Real.norm_of_nonneg (phasePower_pos k _).le]
     exact power_le_moment hk _
-  obtain ⟨hu,hl⟩ := h.phase_power e hk hM hτ hb ht i hj
-  have ht' : Integrable (fun y => phaseMoment k (X.site y i)) (laws m p t) := by
+  obtain ⟨hu,hl⟩ := h.phase_power_on hF e hk hM hτ hb ht i hj
+  have ht' : Integrable (fun y => phaseMoment k (F (X.site y i))) (laws m p t) := by
     refine (hu.const_mul 3).mono'
-      ((phaseMoment_continuous hk).comp (X.read i).continuous).aestronglyMeasurable
+      ((phaseMoment_continuous hk).comp (F.continuous.comp (X.read i).continuous)).aestronglyMeasurable
       (ae_of_all _ fun y => ?_)
     rw [Real.norm_of_nonneg (phaseMoment_pos k _).le]
     exact moment_le_power hk _
@@ -64,23 +66,49 @@ theorem phase_moment (ht : t ∈ Icc 0 T) (i : ι)
     (integral_nonneg fun _ => (phasePower_pos k _).le) (Real.exp_pos _).le
 
 /-- Quantitative, closed-interval form of the moment conclusion of Proposition 1. -/
+theorem moments_on (ht : t ∈ Icc 0 T)
+    (hi : Integrable (siteSum X.site (phaseMoment k ∘ F)) (laws m p 0)) :
+    Integrable (siteSum X.site (phaseMoment k ∘ F)) (laws m p t) ∧
+    (∫ y, siteSum X.site (phaseMoment k ∘ F) y ∂laws m p t) ≤
+      momentFactor d k M R T * ∫ y, siteSum X.site (phaseMoment k ∘ F) y ∂laws m p 0 := by
+  have h0 (i : ι) : Integrable (fun y => phaseMoment k (F (X.site y i))) (laws m p 0) := by
+    refine hi.mono' ((phaseMoment_continuous hk).comp (F.continuous.comp (X.read i).continuous)).aestronglyMeasurable
+      (ae_of_all _ fun y => ?_)
+    rw [Real.norm_of_nonneg (phaseMoment_pos k _).le]
+    exact Finset.single_le_sum (f := fun j => phaseMoment k (F (X.site y j)))
+      (fun _ _ => (phaseMoment_pos k _).le) (Finset.mem_univ i)
+  have hu i := h.phase_moment_on hF e hk hM hτ hb ht i (h0 i)
+  refine ⟨integrable_finset_sum _ (fun i _ => (hu i).1),?_⟩
+  unfold siteSum
+  simp only [Function.comp_apply]
+  rw [integral_finset_sum _ (fun i _ => (hu i).1),integral_finset_sum _ (fun i _ => h0 i),
+    Finset.mul_sum]
+  exact Finset.sum_le_sum fun i _ => (hu i).2
+
+end Projected
+
+variable (h : KineticLaw X m p b U τ T) (e : OrthonormalBasis (Fin d) ℝ V)
+  (hk : 0 ≤ k) (hM : 0 ≤ M) (hτ : τ ∈ Icc 0 R)
+  (hb : ∀ s ∈ Icc 0 T, ∀ y i, ‖b s y i‖ ≤ M)
+
+include h e hk hM hτ hb
+
+theorem phase_moment (ht : t ∈ Icc 0 T) (i : ι)
+    (hi : Integrable (fun y => phaseMoment k (X.site y i)) (laws m p 0)) :
+    Integrable (fun y => phaseMoment k (X.site y i)) (laws m p t) ∧
+    (∫ y, phaseMoment k (X.site y i) ∂laws m p t) ≤
+      momentFactor d k M R T * ∫ y, phaseMoment k (X.site y i) ∂laws m p 0 :=
+  h.phase_moment_on (.full X) e hk hM hτ hb ht i hi
+
+/-- Quantitative, closed-interval form of the moment conclusion of Proposition 1. -/
 theorem moments (ht : t ∈ Icc 0 T)
     (hi : Integrable (siteSum X.site (phaseMoment k)) (laws m p 0)) :
     Integrable (siteSum X.site (phaseMoment k)) (laws m p t) ∧
     (∫ y, siteSum X.site (phaseMoment k) y ∂laws m p t) ≤
       momentFactor d k M R T * ∫ y, siteSum X.site (phaseMoment k) y ∂laws m p 0 := by
-  have h0 (i : ι) : Integrable (fun y => phaseMoment k (X.site y i)) (laws m p 0) := by
-    refine hi.mono' ((phaseMoment_continuous hk).comp (X.read i).continuous).aestronglyMeasurable
-      (ae_of_all _ fun y => ?_)
-    rw [Real.norm_of_nonneg (phaseMoment_pos k _).le]
-    exact Finset.single_le_sum (f := fun j => phaseMoment k (X.site y j))
-      (fun _ _ => (phaseMoment_pos k _).le) (Finset.mem_univ i)
-  have hu i := h.phase_moment e hk hM hτ hb ht i (h0 i)
-  refine ⟨integrable_finset_sum _ (fun i _ => (hu i).1),?_⟩
-  unfold siteSum
-  rw [integral_finset_sum _ (fun i _ => (hu i).1),integral_finset_sum _ (fun i _ => h0 i),
-    Finset.mul_sum]
-  exact Finset.sum_le_sum fun i _ => (hu i).2
+  have hu := h.moments_on (MomentView.full X) e hk hM hτ hb ht
+  rw [show phaseMoment k ∘ (ContinuousLinearMap.id ℝ (Phase V)) = phaseMoment k from rfl] at hu
+  exact hu hi
 
 end KineticLaw
 end
