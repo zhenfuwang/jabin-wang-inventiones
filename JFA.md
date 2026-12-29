@@ -246,6 +246,39 @@ an exponential moment under the reference.
   The second estimate is uniform per particle for convergent diffusivities
   and initially vanishing normalized relative entropy.
 
+## Removing the auxiliary weight hypothesis
+
+The endpoint Sobolev bounds suffice on Euclidean phase space. A weak
+derivative tested against translations controls the change in a smooth
+pairing. [Approximation of the sign](JabinWang/JFA/Translation.lean)
+then gives an L¹ translation bound.
+[`StrongVlasov.translation`](JabinWang/JFA/PhaseTranslation.lean)
+transfers the bound to the initial trace by weak continuity.
+
+Write *G* for the convolution with a decaying exponential, *d* for the
+phase dimension and *q* for the initial reference density. At scale *r*,
+the [two bounds](JabinWang/JFA/ScaleError.lean) are
+
+```math
+\|q-q_r\|_1\le 2Cr,\qquad q_r\le A r^{-d}G.
+```
+
+Where *q* exceeds twice the second bound, the error is at least half
+of *q*. Taking *r* = 4⁻ⁿ and summing the increments of
+[truncated exponentials](JabinWang/JFA/GeometricTail.lean) proves the
+moment estimate for the smoothed negative logarithm of *G*.
+[`StrongVlasov.weight`](JabinWang/JFA/SobolevWeight.lean) constructs
+the weight without prescribing decay at spatial infinity.
+
+* [`theorem1`, `theorem1_extended`, `weak_strong_uniqueness`](JabinWang/JFA/Theorem1.lean)
+  give the comparison at every time, its extended-real version and
+  equality of the two densities for identical data. There is no
+  restriction to small relative entropy.
+* [`theorem2_finite_equal`, `theorem2_equal`, `theorem2_positive`](JabinWang/JFA/ParticleEstimate.lean)
+  cover equal diffusivities, including the deterministic system, and
+  convergence to a strictly positive diffusivity. Neither case uses a
+  uniform polynomial moment of the particle data.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
