@@ -73,6 +73,49 @@ by a sum of independent row envelopes. At a tilt giving the geometric
 ratio 2/5, the product exponential moment costs at most (5/3) to the
 power *N*. For *N* < 3*k* this costs at most exp(2*k*).
 
+## Theorems 1 and 2
+
+The proof separates the two scalar identities supplied by the equations
+from the estimates that follow from them. The two inputs in
+[`BalanceAt`](JabinWang/JFA/EntropyTrace.lean) are the Boltzmann entropy
+inequality for the weak law and a test against the logarithm of the
+reference law. `LogPair` records the integrability and support requirements
+of this particular test. In the following display *H* is the full KL
+divergence for Theorem 1 or the KL divergence **per particle** for
+Theorem 2. The letter *D* denotes the total diffusion loss up to time *T*.
+
+```math
+L=\frac{32 e^2}{\lambda} M(1+\log\theta_f),\qquad
+H(t)\le e^{Lt}H(0),\qquad
+H_N(t)+\frac{2}{N}\le e^{Lt}\left(H_N(0)+\frac{D+2}{N}\right).
+```
+
+| Step | Lean proof | Scope |
+| --- | --- | --- |
+| Nonlinear Vlasov interaction | [`vlasov_interaction`](JabinWang/JFA/InteractionEntropy.lean) | Apply the centered interaction estimate to tensor powers and take the sample size to infinity. This works for every finite entropy. |
+| Liouville interaction | [`particle_interaction`](JabinWang/JFA/InteractionEntropy.lean) | Change the probability law in the exponential estimate for the remainder. No symmetry is used. |
+| Entropy evolution | [`Balance.comparison`](JabinWang/JFA/EntropyTrace.lean), [`trace_gronwall`](JabinWang/JFA/TimeIntegral.lean) | Derive the inequality by subtracting the log test from the entropy inequality. Only almost every intermediate time and the selected endpoint need to be good traces. |
+| Theorem 1 | [`theorem1_balance`, `uniqueness_balance`](JabinWang/JFA/Stability.lean) | Quantitative stability and equality almost everywhere in phase space for equal initial data. |
+| Cases I–III | [`diffusion_equal_identity`, `diffusion_positive_identity`, `diffusion_vanishing_identity`](JabinWang/JFA/Diffusion.lean) | Complete the squares for the two scores and sum over labels. |
+| Theorem 2 | [`theorem2_finite`](JabinWang/JFA/ParticleBalance.lean), [`theorem2_regimes`](JabinWang/JFA/Regimes.lean) | Finite-particle bound and [uniform convergence](JabinWang/JFA/UniformChaos.lean) on the closed interval for entropy traces. |
+| Marginals (1.10) | [`marginal_likelihood`, `marginal_bound`, `rms_bound`](JabinWang/JFA/Marginals.lean) | L¹ bounds on a sigma-finite phase space, allowing zeros of the reference. |
+
+The equal-diffusivity bound has *D* = 0, including the deterministic
+case. For a positive limiting diffusivity the mismatch coefficient is
+the squared difference of the two diffusivities divided by four times
+their product. It multiplies the integrated entropy dissipation.
+For vanishing diffusion, the loss is bounded by one quarter of the
+particle diffusivity times the integrated sum of squared reference
+velocity scores under the actual law. [`DiffusionRegime`](JabinWang/JFA/Regimes.lean)
+states the corresponding uniform bounds per particle explicitly.
+
+The marginal estimate for fixed labels uses exchangeability of the
+particle law at the time in question. This condition matters because a
+single distinguished particle can carry a nonzero entropy cost while
+the cost per particle tends to zero. Without symmetry the conclusion
+in `Chaos.averaged` concerns the root mean square of the L¹ errors for
+ordered samples of distinct labels. Both estimates are uniform in time.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or

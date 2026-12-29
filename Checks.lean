@@ -266,6 +266,18 @@ run_cmd do
       roots := roots ++ data.constNames
       count := count + 1
   let required : Array Name := #[
+    ``JabinWang.JFA.theorem1_balance,
+    ``JabinWang.JFA.uniqueness_balance,
+    ``JabinWang.JFA.particle_interaction,
+    ``JabinWang.JFA.vlasov_interaction,
+    ``JabinWang.JFA.Balance.comparison,
+    ``JabinWang.JFA.diffusion_equal_identity,
+    ``JabinWang.JFA.diffusion_positive_identity,
+    ``JabinWang.JFA.diffusion_vanishing_identity,
+    ``JabinWang.JFA.theorem2_finite,
+    ``JabinWang.JFA.theorem2_regimes,
+    ``JabinWang.JFA.marginal_bound,
+    ``JabinWang.JFA.rms_bound,
     ``JabinWang.JFA.theorem3_kinetic,
     ``JabinWang.JFA.theorem3,
     ``JabinWang.JFA.proposition3,

@@ -36,4 +36,16 @@ example {M : ℝ} (hK : BoundedForce K M) (hs : VelocityScore μ π S)
       ∂iid μ 2) = 0 :=
   orthogonal_terms hK hs hF (a := (0,1)) (b := (1,0)) (by decide)
 
+-- No score integrability enters the diffusion cost at zero diffusivity.
+example (u s : ℝ) : 0 * ‖u‖ ^ 2 + crossDiff 0 0 u s = 0 := by
+  rw [diffusion_equal_identity, zero_mul]
+
+example (u s : ℝ) :
+    -(‖u‖ ^ 2 + crossDiff 1 0 u s) ≤ ‖s‖ ^ 2 / 4 := by
+  have h := (diffusion_vanishing (V := ℝ) zero_le_one u s).2
+  linarith
+
+example {σ : ℝ} : mismatch σ σ = 0 := by
+  simp [mismatch]
+
 end JabinWang.Checks.JFA
