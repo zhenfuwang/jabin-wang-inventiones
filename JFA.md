@@ -10,6 +10,32 @@ Import `JabinWang.JFA` to work with the kinetic results. All names below
 are relative to `JabinWang.JFA`, unless otherwise indicated. The
 [Inventiones results](PAPER.md) use the parent namespace `JabinWang`.
 
+## Main results on Euclidean phase space
+
+The [Euclidean entry points](JabinWang/JFA/Euclidean.lean) use the
+essential norm of a convolution kernel on a finite-dimensional real
+inner product space, with additive Haar measures in position and
+velocity. The position volume is atomless.
+
+| Result | Lean declaration | Conclusion |
+| --- | --- | --- |
+| Theorem 1 | `theorem1_ae`, `uniqueness_ae` | Stability of the relative entropy at every time and weak-strong uniqueness. |
+| Theorem 2 | `theorem2_ae` | Uniform convergence of the normalized entropy and the [marginal estimates](JabinWang/JFA/UniformChaos.lean) in all three diffusion regimes. |
+| Equal diffusivities | `theorem2_finite_ae`, `theorem2_equal_ae` | A quantitative finite-particle bound and the limit, including zero diffusivity, without the extra polynomial score assumption. |
+| Theorem 3 | [`theorem3_ae`](JabinWang/JFA/Kernel.lean) | The absolute exponential moment for the kinetic remainder. |
+
+The solutions are given. The [reference](JabinWang/JFA/VlasovReference.lean)
+and the [weak data](JabinWang/JFA/WeakData.lean) use the same
+[second-order equation](JabinWang/JFA/KineticPDE.lean) tested against
+compact smooth functions. Densities represent probability traces on
+the full closed interval. The weak entropy inequality is required only
+almost everywhere in time. The strong reference has the endpoint
+Sobolev bounds in the paper and the exponential score bound (1.8).
+In the vanishing diffusion case the two additional assumptions of
+Theorem 2 are stated in [`VanishingData`](JabinWang/JFA/Theorem2.lean).
+Fixed labels use exchangeability. Without it the marginal estimate
+averages over all ordered choices of different labels.
+
 ## The kinetic fluctuation
 
 For a phase point *z* = (*x*, *v*) write *S* for the velocity score
@@ -308,9 +334,40 @@ e^{-Ct}\left(\frac{r}{1+\eta r}\right)^k.
 The moment estimate is proved for any given weak solution. It does
 not construct such a solution.
 
+## Starting from the second-order equations
+
+For a compact smooth test *ψ*, the difference between its two
+endpoint pairings is the integral against the solution of
+
+```math
+\partial_t\psi+\sum_i
+\left(v_i\cdot\nabla_{x_i}\psi+b_i\cdot\nabla_{v_i}\psi
++\varepsilon_N\Delta_{v_i}\psi\right).
+```
+
+The score in the entropy dissipation is specified by a weak derivative
+on almost every slice when the diffusion coefficient is positive.
+
+| Step | Lean proof |
+| --- | --- |
+| Expand the Laplacian in velocity directions | [`CanonicalFrame.directions`](JabinWang/JFA/CanonicalFrame.lean), [`CanonicalFrame.kineticOp_eq`](JabinWang/JFA/KineticPDE.lean) |
+| Derive flux growth and justify velocity integration by parts | [`FluxScore.growth`](JabinWang/JFA/FluxGrowth.lean), [`FluxScore.rule`](JabinWang/JFA/FluxRule.lean) |
+| Convert between the second-order and flux formulations | [`KineticPDE.law`, `KineticLaw.pde`](JabinWang/JFA/FluxEquation.lean) |
+| Recover weak continuity from the reference equation | [`ScoreBound.fisher_path`](JabinWang/JFA/ScoreFisher.lean), [`VlasovReference.continuity`](JabinWang/JFA/VlasovReference.lean) |
+| Integrate by parts without differentiating the force | [`spatial_multiplier`](JabinWang/JFA/TestDivergence.lean), [`transport_div`](JabinWang/JFA/TransportCancellation.lean) |
+| Remove the transport divergence and recover the interior identity | [`interior_identity`](JabinWang/JFA/InteriorFlux.lean), [`VlasovReference.strong`](JabinWang/JFA/ReferenceEquation.lean) |
+| Compare for a bounded measurable two-point interaction | [`theorem1_pde`, `theorem2_pde`](JabinWang/JFA/PDEComparison.lean) |
+| Transfer to an essentially bounded convolution kernel | [`meanDrift_congr`, `particleDrift_congr`](JabinWang/JFA/KernelTransfer.lean) |
+
+A change on a null set has no effect on the field or on any
+off-diagonal interaction under a law with density. The finite-particle
+PDE omits the diagonal. In the separate exponential moment problem
+the sum includes the diagonal, so the representative there matters.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
-`lake test` for the [regression checks](Checks/JFA.lean) and the
+`lake test` for the [regression checks](Checks/JFA.lean), the
+[printed axiom dependencies](Checks/Axioms/JFA.lean) and the
 [project-wide axiom audit](Checks.lean). The audit includes private
 declarations. It permits only `propext`, `Classical.choice` and `Quot.sound`.

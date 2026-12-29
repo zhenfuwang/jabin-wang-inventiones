@@ -36,6 +36,11 @@ The same library also covers [Jabin and Wang, *Journal of Functional
 Analysis* **271** (2016), 3588–3627](JFA.md), on the mean field limit
 and propagation of chaos for Vlasov systems with bounded forces.
 Import [`JabinWang.JFA`](JabinWang/JFA.lean) for the kinetic results.
+The [Euclidean comparison and chaos theorems](JabinWang/JFA/Euclidean.lean)
+use the second-order distributional equations and an essentially bounded
+convolution kernel. The [exponential moment estimate](JabinWang/JFA/Kernel.lean)
+controls the kinetic fluctuation. See the [proof map and scope](JFA.md)
+for the role of exchangeability and the three diffusion regimes.
 The release and test badges above refer to the original Inventiones release.
 
 ## Build

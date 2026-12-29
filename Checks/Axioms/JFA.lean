@@ -19,3 +19,8 @@ import Checks.JFA
 #print axioms JabinWang.JFA.PolynomialScore.fisher
 #print axioms JabinWang.JFA.proposition3
 #print axioms JabinWang.JFA.proposition4
+#print axioms JabinWang.JFA.theorem1_ae
+#print axioms JabinWang.JFA.uniqueness_ae
+#print axioms JabinWang.JFA.theorem2_ae
+#print axioms JabinWang.JFA.theorem2_equal_ae
+#print axioms JabinWang.JFA.theorem2_finite_ae

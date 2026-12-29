@@ -10,6 +10,7 @@ import JabinWang.JFA.SobolevComparison
 import JabinWang.JFA.TailComparison
 import JabinWang.JFA.ParticleEstimate
 import JabinWang.JFA.Theorem2
+import JabinWang.JFA.Euclidean
 
 /-!
 # Mean field limit and propagation of chaos for Vlasov systems with bounded forces
