@@ -1,0 +1,11 @@
+import JabinWang.JFA.Counting
+import JabinWang.JFA.Variance
+import JabinWang.JFA.Orders
+import JabinWang.JFA.Kinetic
+
+/-!
+# Mean field limit and propagation of chaos for Vlasov systems with bounded forces
+
+Entry point for the JFA 2016 paper by Pierre-Emmanuel Jabin and Zhenfu Wang.
+The declarations are in the namespace JabinWang.JFA.
+-/

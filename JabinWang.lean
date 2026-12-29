@@ -1117,9 +1117,10 @@ import JabinWang.GreenCR
 import JabinWang.IncompressibleChaos
 import JabinWang.VortexChaos
 import JabinWang.MeanChaos
+import JabinWang.JFA
 
 /-!
 # Quantitative propagation of chaos
 
-Entry point for the formalization of Jabin and Wang (2018).
+Entry point for the Jabin and Wang formalizations (JFA 2016 and Inventiones 2018).
 -/

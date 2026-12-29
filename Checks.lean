@@ -2,6 +2,7 @@ import JabinWang
 import Examples
 import Lean.Util.CollectAxioms
 import Checks.PairIndex
+import Checks.JFA
 import Checks.Theorem4
 import Checks.Theorem1
 import Checks.Theorem1Fields
@@ -265,6 +266,18 @@ run_cmd do
       roots := roots ++ data.constNames
       count := count + 1
   let required : Array Name := #[
+    ``JabinWang.JFA.theorem3_kinetic,
+    ``JabinWang.JFA.theorem3,
+    ``JabinWang.JFA.proposition3,
+    ``JabinWang.JFA.proposition4,
+    ``JabinWang.JFA.lemma1,
+    ``JabinWang.JFA.lemma2,
+    ``JabinWang.JFA.lemma3,
+    ``JabinWang.JFA.lemma4,
+    ``JabinWang.JFA.lemma5,
+    ``JabinWang.JFA.lemma6,
+    ``JabinWang.JFA.JointVelocity.score,
+    ``JabinWang.JFA.exponential_iff_growth,
     ``JabinWang.theorem1_closed,
     ``JabinWang.theorem1_endpoints,
     ``JabinWang.theorem1_common_traces,
