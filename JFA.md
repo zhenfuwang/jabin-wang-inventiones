@@ -116,6 +116,29 @@ the cost per particle tends to zero. Without symmetry the conclusion
 in `Chaos.averaged` concerns the root mean square of the L¹ errors for
 ordered samples of distinct labels. Both estimates are uniform in time.
 
+## Bounded tests and vacuum
+
+A second proof removes the assumption that the unbounded log reference
+is already an admissible test. For a positive number *η* tending to zero
+we use the bounded function log(*f* + *η*) at each site. Its velocity
+gradient is *f S* / (*f* + *η*). The raised density need not have finite
+mass. It is never treated as a probability law.
+
+| Step | Lean proof |
+| --- | --- |
+| Derive initial support and cross integrability from finite KL and finite Boltzmann entropy | [`logPair_of_finite`](JabinWang/JFA/Drifts.lean) |
+| Combine the weak entropy inequality with the bounded tests | [`cut_at`](JabinWang/JFA/RegularizedTests.lean), [`LossBound.integrated`](JabinWang/JFA/Dissipation.lean) |
+| Control the regularized score by exponential convexity and a tail weight | [`raised_exponential`](JabinWang/JFA/Sites.lean), [`raised_score_estimate`](JabinWang/JFA/FloorTilt.lean) |
+| Recover support and log integrability by Fatou's lemma | [`Floors.recover`](JabinWang/JFA/LogLimit.lean) |
+| Pass to the actual force integral and apply the centered estimate | [`work_converges`](JabinWang/JFA/FloorWork.lean), [`CutComparison.sharp`](JabinWang/JFA/FloorComparison.lean) |
+| Obtain the two finite-time estimates and the uniform limit | [`theorem1_logTests`, `theorem2_logTests`](JabinWang/JFA/BoundedComparison.lean), [`chaos_logTests`](JabinWang/JFA/LogChaos.lean) |
+
+The intermediate bound uses a nonnegative function *W* whose negative
+exponential is integrable and whose expectation under the weak solution
+is bounded in time. Both bounds may depend on *N*. They disappear from
+the final estimates. The limiting argument does not require a positive
+lower bound for the reference density.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or

@@ -43,7 +43,7 @@ theorem mismatch_tendsto (hσ : 0 < σ) (h : Tendsto τ atTop (𝓝 σ)) :
   have hl := ((h.sub_const σ).pow 2).div (h.const_mul (4 * σ)) (by positivity)
   simpa [mismatch] using hl
 
-private theorem scaled_loss_tendsto {c : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0)) (C : ℝ) :
+theorem scaled_loss_tendsto {c : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0)) (C : ℝ) :
     Tendsto (fun N => c N * (C * N) / N) atTop (𝓝 0) := by
   have h : Tendsto (fun N => c N * C) atTop (𝓝 0) := by simpa using hc.mul_const C
   refine h.congr' ?_

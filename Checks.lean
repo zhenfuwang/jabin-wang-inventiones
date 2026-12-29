@@ -266,6 +266,13 @@ run_cmd do
       roots := roots ++ data.constNames
       count := count + 1
   let required : Array Name := #[
+    ``JabinWang.JFA.theorem1_logTests,
+    ``JabinWang.JFA.theorem2_logTests,
+    ``JabinWang.JFA.chaos_logTests,
+    ``JabinWang.JFA.Floors.recover,
+    ``JabinWang.JFA.CutComparison.sharp,
+    ``JabinWang.JFA.raised_score_estimate,
+    ``JabinWang.JFA.bounded_test_stability,
     ``JabinWang.JFA.theorem1_balance,
     ``JabinWang.JFA.uniqueness_balance,
     ``JabinWang.JFA.particle_interaction,
