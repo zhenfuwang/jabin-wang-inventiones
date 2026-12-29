@@ -48,6 +48,7 @@ open fundamental cell. The boundary faces have Haar measure zero.
 | Result | Lean declaration |
 | --- | --- |
 | Proposition 1, including existence | [`TorusCell.proposition1_ae`](JabinWang/JFA/Proposition1.lean) |
+| Proposition 2, including existence | [`TorusCell.proposition2_ae`](JabinWang/JFA/TorusProposition2.lean) |
 | Theorem 1, including uniqueness at every time | `TorusCell.theorem1_ae`, `TorusCell.uniqueness_ae` |
 | Theorem 2 for all diffusion regimes | `TorusCell.theorem2_ae` |
 | Matching diffusion coefficients and finite-particle error | `TorusCell.theorem2_equal_ae`, `TorusCell.theorem2_finite_ae` |
@@ -665,6 +666,17 @@ The sum of the two logarithmic gradient lengths is controlled at half
 the initial exponential scale by the initial exponential integral.
 At zero diffusion an initial polynomial bound of order $k>0$ propagates
 with coefficient $F e^{FT}$ for a suitable constant $F$.
+
+The [periodic theorem](JabinWang/JFA/TorusProposition2.lean) starts
+from a periodic initial density with distributional gradients on the
+cover. Its bounds and probability normalization use a single cell.
+A [periodic version](JabinWang/JFA/TorusField.lean) of the force retains
+the essential bound. For a compact test on the cover, a
+[finite sum of translates](JabinWang/JFA/FinitePeriods.lean) agrees
+across opposite faces. Its [kinetic operator](JabinWang/JFA/PeriodicOperator.lean)
+is the sum of the translated operators. Unfolding this sum and both
+endpoint integrals [recovers the full equation](JabinWang/JFA/LiftFromCell.lean)
+on the covering space.
 
 ## Verification
 

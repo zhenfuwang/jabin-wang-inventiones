@@ -82,6 +82,19 @@ example (e : OrthonormalBasis (Fin d) ℝ E) (hk : MemLp k ⊤ dx) (hτ : 0 ≤ 
   exact ⟨T,hT,q,hr.initial,fun _ _ hu h0 =>
     uniqueness_ae hk hq hu (h0.trans hr.initial.symm)⟩
 
+-- In the periodic statement only the covering-space initial trace needs
+-- to be restricted to one cell to obtain the same uniqueness conclusion.
+example {C : TorusCell E} (e : OrthonormalBasis (Fin d) ℝ E) (hk : C.Kernel dx k)
+    (hτ : 0 ≤ τ) (hp : ∀ a ∈ C.lattice, Function.Periodic p (a,0))
+    (h : SobolevDatum (C.phase dx dv) (dx.prod dv) p X G δ) :
+    ∃ T > 0, ∃ q : ℝ → Phase E → ℝ, q 0 =ᵐ[C.phase dx dv] p ∧
+      ∀ u U, C.VlasovData dx dv (convolutionForce k) e u U τ T →
+        u 0 =ᵐ[C.phase dx dv] p → ∀ t ∈ Set.Icc 0 T, u t =ᵐ[C.phase dx dv] q t := by
+  obtain ⟨T,hT,q,Y,S,hq,hr⟩ := TorusCell.proposition2_ae e hk hτ hp h
+  have hi : q 0 =ᵐ[C.phase dx dv] p := (C.phase_ac dx dv).ae_le hr.initial
+  exact ⟨T,hT,q,hi,fun _ _ hu h0 =>
+    TorusCell.uniqueness_ae hk hq hu (h0.trans hi.symm)⟩
+
 end
 
 end JabinWang.Checks.JFA

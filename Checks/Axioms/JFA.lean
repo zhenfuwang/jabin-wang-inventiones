@@ -38,3 +38,4 @@ import Checks.JFA
 #print axioms JabinWang.JFA.proposition1_ae
 #print axioms JabinWang.JFA.TorusCell.proposition1_ae
 #print axioms JabinWang.JFA.proposition2_ae
+#print axioms JabinWang.JFA.TorusCell.proposition2_ae
