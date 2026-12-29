@@ -516,6 +516,15 @@ and [position comparison](JabinWang/JFA/PositionPower.lean) give
 bound on the moment (1.5) uniform in the time step on bounded intervals.
 It applies to both intermediate densities on either position space.
 
+For [compactness at a time slice](JabinWang/JFA/SliceLimit.lean),
+the proof changes the reference measure using a strictly positive
+[algebraically decaying density](JabinWang/JFA/PolynomialBase.lean).
+The moment bound controls the square of its logarithm. The
+[correction term](JabinWang/JFA/SliceTail.lean) therefore converges,
+which gives lower semicontinuity of the original Boltzmann entropy.
+[`Split.liouville_slices`](JabinWang/JFA/LiouvilleSlices.lean) uses a
+single reference on all bounded time intervals.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
