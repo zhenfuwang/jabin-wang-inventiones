@@ -34,6 +34,9 @@ import JabinWang.JFA.TorusProposition2
 import JabinWang.JFA.PhaseScore
 import JabinWang.JFA.EmpiricalSquares
 import JabinWang.JFA.ExponentialData
+import JabinWang.JFA.KineticSampling
+import JabinWang.JFA.RealRate
+import JabinWang.JFA.JointTheorem3
 
 /-!
 # Mean field limit and propagation of chaos for Vlasov systems with bounded forces

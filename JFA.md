@@ -24,7 +24,7 @@ velocity. The position volume is atomless.
 | Theorem 1 | `theorem1_ae`, `uniqueness_ae` | Stability of the relative entropy at every time and weak-strong uniqueness. |
 | Theorem 2 | `theorem2_ae` | Uniform convergence of the normalized entropy and the [marginal estimates](JabinWang/JFA/UniformChaos.lean) in all three diffusion regimes. |
 | Equal diffusivities | `theorem2_finite_ae`, `theorem2_equal_ae` | A quantitative finite-particle bound and the limit, including zero diffusivity, without the extra polynomial score assumption. |
-| Theorem 3 | [`theorem3_ae`](JabinWang/JFA/Kernel.lean) | The absolute exponential moment for the kinetic remainder. |
+| Theorem 3 | [`theorem3_joint_ae`](JabinWang/JFA/JointTheorem3.lean) | The absolute exponential moment under the product density, starting from the joint weak velocity derivative. |
 
 The comparison theorems take solutions as inputs. The [reference](JabinWang/JFA/VlasovReference.lean)
 and the [weak data](JabinWang/JFA/WeakData.lean) use the same
@@ -156,8 +156,8 @@ almost every position. The base measures need not be finite.
 
 | Paper | Lean proof | Result |
 | --- | --- | --- |
-| Theorem 3 | [`theorem3_kinetic`](JabinWang/JFA/Kinetic.lean), [`theorem3_ae`](JabinWang/JFA/Kernel.lean) | The absolute exponential integral with the paper's threshold and numerical bound, including the choice of representative for an essentially bounded force. |
-| Section 1.4 | [`exponential_iff_growth`](JabinWang/JFA/ScoreMoments.lean) | From (1.8) to linear moment growth with logarithmic dependence on the exponential integral, and conversely. |
+| Theorem 3 | [`theorem3_joint_ae`](JabinWang/JFA/JointTheorem3.lean), [`theorem3_kinetic`](JabinWang/JFA/Kinetic.lean), [`theorem3_ae`](JabinWang/JFA/Kernel.lean) | The absolute exponential integral with the paper's threshold and numerical bound, including the choice of representative for an essentially bounded force. |
+| Section 1.4 | [`exponential_iff_growth`](JabinWang/JFA/ScoreMoments.lean), [`exponential_iff_rate`](JabinWang/JFA/RealRate.lean) | Equivalence of (1.8), linear growth of integer moment roots and finiteness of the supremum over all real orders $p\ge 1$. |
 | Lemma 1 | [`lemma1`](JabinWang/JFA/Variance.lean) | The mean of the remainder is zero under the independent law. |
 | Lemma 2 | [`variance_identity` and `lemma2`](JabinWang/JFA/Variance.lean) | Orthogonality of distinct ordered pairs, then the bound by four times the squared force bound times the velocity Fisher information. |
 | Lemma 3 | [`lemma3`](JabinWang/JFA/Cancellation.lean) | A singleton score label suffices even when it appears in force arguments. A singleton force label outside the left support also suffices. |
@@ -165,6 +165,14 @@ almost every position. The base measures need not be finite.
 | Lemma 5 | [`right_count`](JabinWang/JFA/RightCount.lean), [`lemma5`](JabinWang/JFA/Counting.lean) | Exact count by positions of fresh labels. The upper bound omits the factor 2*k* and applies for 2*k* ≤ *N*. |
 | Lemma 6 | [`lemma6`](JabinWang/JFA/Counting.lean) | Ordered compositions into positive parts by the [existing equivalence](JabinWang/Compositions.lean). |
 | Propositions 3 and 4 | [`proposition3` and `proposition4`](JabinWang/JFA/Orders.lean) | Low-order sum and summable high-order tail, including the constant 5*e*² in the tail. |
+
+For an exponential integral at scale $\lambda$ bounded by $\theta$,
+`ExponentialBound.rate_le` bounds the real-order supremum by
+$4(1+\log\theta)/\lambda$. The proof rounds each order up to the
+next integer and uses monotonicity of the norms on a probability space.
+Conversely, for the actual supremum $A$, `exponential_of_rate`
+bounds the integral by $1/(1-e\lambda A)$ whenever $0<\lambda$
+and $e\lambda A<1$.
 
 The [all-orders proof](JabinWang/JFA/Theorem3.lean) also gives a
 shorter route to Theorem 3. Let *M* bound the force and *A* bound the
@@ -499,6 +507,40 @@ alone. They are independent of the choice of kinetic dynamics.
   probability one. Thus almost sure convergence of the whole sequence
   requires information beyond the stated entropy limit. Summability
   in `Chaos.empirical_ae` is one sufficient condition.
+
+### Kinetic examples at the initial trace
+
+The two phenomena also occur for solutions of the equations. Both
+constructions start with the [explicit initial density](#an-explicit-initial-density)
+on nontrivial Euclidean phase space. Write $\nu$ for its law and
+$A$ for the [closed unit ball](JabinWang/JFA/BallConditioning.lean),
+which has mass strictly between zero and one. The
+[change of density](JabinWang/JFA/RowDensity.lean) and
+[initial entropy and moment estimates](JabinWang/JFA/WeightedStart.lean)
+supply the hypotheses of `local_chaos_ae` for every essentially bounded
+kernel and every constant nonnegative diffusion coefficient. Both
+examples include a local Vlasov reference, global Liouville solutions
+and the uniform limit of the normalized relative entropy.
+
+* [`Examples.kinetic_label`](JabinWang/JFA/KineticLabels.lean) conditions
+  only the first particle on $A$. The other particles have independent
+  law $\nu$. The first marginal stays at a fixed positive $L^1$ distance
+  from the reference at time zero for every particle count.
+* [`Examples.kinetic_sampling`](JabinWang/JFA/KineticSampling.lean)
+  has exchangeable traces and uniform convergence of each fixed-order
+  marginal. At time zero, with probability $1/(N+1)$ all particles
+  are sampled independently from $\nu$ conditioned on $A$. Otherwise
+  all particles are sampled independently from $\nu$. The construction
+  makes the rows for different particle counts independent. Almost
+  surely, [infinitely many rows](JabinWang/JFA/RepeatedEvents.lean)
+  give the closed ball empirical mass one. The
+  [closed-set criterion for weak convergence](JabinWang/JFA/ConcentratedRows.lean)
+  then rules out convergence to $\nu$ along the full sequence.
+
+The second example specifies a coupling of the initial laws only.
+It makes no assertion about other couplings or individual trajectories.
+For independent initial particles within each row, see the
+[quantitative bounds and almost sure subsequence result](#independent-initial-particles).
 
 ## Periodic position variables
 

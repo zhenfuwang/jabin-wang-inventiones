@@ -43,3 +43,7 @@ import Checks.JFA
 #print axioms JabinWang.JFA.TorusCell.local_chaos_ae
 #print axioms JabinWang.JFA.independent_chaos_ae
 #print axioms JabinWang.JFA.TorusCell.independent_chaos_ae
+#print axioms JabinWang.JFA.Examples.kinetic_label
+#print axioms JabinWang.JFA.Examples.kinetic_sampling
+#print axioms JabinWang.JFA.theorem3_joint_ae
+#print axioms JabinWang.JFA.exponential_iff_rate

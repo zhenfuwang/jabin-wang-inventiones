@@ -47,7 +47,9 @@ and on the [torus](JabinWang/JFA/TorusProposition2.lean). The
 these constructions with Theorem 2, including an explicit rate for
 independent particles. The [proof map](JFA.md) covers the kinetic
 exponential moment, the three diffusion regimes and the precise
-hypotheses for marginal and empirical convergence.
+hypotheses for marginal and empirical convergence. Two
+[examples with kinetic solutions](JFA.md#kinetic-examples-at-the-initial-trace)
+show why the choice of labels and the coupling across particle counts matter.
 The release and test badges above refer to the original Inventiones release.
 
 ## Build

@@ -1,7 +1,5 @@
 import JabinWang.JFA.SpecifiedLabel
-import JabinWang.JFA.EmpiricalLimit
-import Mathlib.Probability.BorelCantelli
-import Mathlib.Probability.Independence.InfinitePi
+import JabinWang.JFA.ConcentratedRows
 
 /-!
 # Entropic chaos alone does not imply full almost sure convergence
@@ -35,29 +33,12 @@ theorem exceptional_measurable (n : ℕ) : MeasurableSet (exceptional n) :=
   measurableSet_singleton _
 
 theorem exceptional_lower (n : ℕ) : chance n ≤ (rowLaw n).real (exceptional n) := by
-  have hp := rare_density heads_density n
-  have hq := heads_density.tensor n
-  let s := exceptional n
-  have hs : MeasurableSet s := exceptional_measurable n
-  let g := s.indicator (fun _ => (1 : ℝ))
-  have hi : Integrable g (rowLaw n) := (integrable_const _).indicator hs
-  have he : (∫ z, g z ∂rowLaw n) = (rowLaw n).real (exceptional n) := by
-    rw [integral_indicator_const _ hs,smul_eq_mul,mul_one]
-  rw [← he,rowLaw,hp.integral]
-  have hm := hq.integrable.const_mul (chance n)
-  have he' : (∫ z, chance n * productDensity n heads z ∂iid coin n) = chance n := by
-    rw [integral_const_mul,hq.mass,mul_one]
-  refine he'.symm.le.trans (integral_mono hm ((hp.weighted g).mp hi) ?_)
-  intro z
-  dsimp only
-  by_cases hz : z ∈ s
-  · rw [show g z = 1 from indicator_of_mem hz _,mul_one]
-    exact le_add_of_nonneg_left (sub_nonneg.mpr (chance_mem n).2)
-  · obtain ⟨i,hi⟩ := Function.ne_iff.mp (show z ≠ fun _ => true from hz)
-    have h0 : productDensity n heads z = 0 := by
-      refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
-      simp [heads,hi]
-    rw [show g z = 0 from indicator_of_notMem hz _, h0, mul_zero, mul_zero]
+  have he : exceptional n = allIn {true} n := by
+    ext z
+    simp only [exceptional,allIn,mem_singleton_iff,mem_setOf_eq,funext_iff]
+  rw [he]
+  exact rare_lower heads_density (measurableSet_singleton _) (by
+    intro z hz; cases z <;> simp_all [heads]) _
 
 def occurs (n : ℕ) : Set Table := Function.eval n ⁻¹' exceptional n
 
@@ -68,29 +49,13 @@ theorem occurs_mass (n : ℕ) : tableLaw (occurs n) = rowLaw n (exceptional n) :
   (measurePreserving_eval_infinitePi rowLaw n).measure_preimage
     (exceptional_measurable n).nullMeasurableSet
 
-theorem occurs_independent : iIndepSet occurs tableLaw := by
-  rw [iIndepSet_iff_meas_biInter occurs_measurable]
-  intro s
-  have h := iIndepFun_infinitePi (μ := rowLaw) (X := fun _ => id) (fun _ => measurable_id)
-  exact h.meas_biInter (fun i _ => ⟨exceptional i,exceptional_measurable i,rfl⟩)
+theorem occurs_independent : iIndepSet occurs tableLaw :=
+  independent_rows rowLaw exceptional_measurable
 
-theorem occurs_frequently : ∀ᵐ ω ∂tableLaw, ∃ᶠ n in atTop, ω ∈ occurs n := by
-  have hd : (∑' n, tableLaw (occurs n)) = ∞ := by
-    by_contra h
-    have hi := ENNReal.summable_toReal h
-    have hs : Summable chance := Summable.of_nonneg_of_le (fun n => (chance_mem n).1)
-      (fun n => by rw [occurs_mass]; exact exceptional_lower n) hi
-    apply Real.not_summable_one_div_natCast
-    apply (summable_nat_add_iff 1).mp
-    simpa only [Nat.cast_add,Nat.cast_one] using
-      (show Summable (fun n : ℕ => 1 / (n + 1 : ℝ)) from hs)
-  have h1 := measure_limsup_eq_one occurs_measurable occurs_independent hd
-  have hh : ∀ᵐ ω ∂tableLaw, ω ∈ limsup occurs atTop := by
-    rw [ae_iff]
-    change tableLaw (limsup occurs atTop)ᶜ = 0
-    rw [measure_compl (MeasurableSet.measurableSet_limsup occurs_measurable)
-      (by finiteness), measure_univ,h1,tsub_self]
-  exact hh.mono fun _ hω => mem_limsup_iff_frequently_mem.mp hω
+theorem occurs_frequently : ∀ᵐ ω ∂tableLaw, ∃ᶠ n in atTop, ω ∈ occurs n :=
+  harmonic_events occurs_measurable occurs_independent fun n => by
+    rw [occurs_mass]
+    exact exceptional_lower n
 
 theorem rare_chaos :
     Chaos coin (fun n _ => rare heads n) (fun _ _ => 1) 1 := by
