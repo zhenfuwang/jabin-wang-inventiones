@@ -193,6 +193,34 @@ differentiate the two weak gradients and the full transport term in
 the sense of Lebesgue differentiation. This avoids any continuity
 assumption on the force.
 
+## Closing the comparison at every time
+
+[`theorem1_sobolev`, `uniqueness_sobolev`, `theorem2_sobolev_finite`
+and `theorem2_sobolev`](JabinWang/JFA/SobolevComparison.lean) use a
+weakly continuous choice of the reference law. They derive the
+continuous density and the smooth approximations. The comparison
+solution satisfies its equation with endpoint pairings and only
+needs the entropy inequality at almost every time. At this stage
+the preliminary tail estimate and the diffusion bounds are explicit
+inputs.
+
+1. [`WeakRule.testContinuity`](JabinWang/JFA/WeakContinuity.lean)
+   recovers weak continuity from the endpoint formulation of the
+   weak equation.
+2. [`smoothAt_phase_lipschitz`](JabinWang/JFA/SpatialLipschitz.lean)
+   bounds the spatial Lipschitz constants at almost every time.
+   [`StrongVlasov.traceLimit`](JabinWang/JFA/TraceLimit.lean) compares
+   different scales and extends the comparison to every time.
+   [`StrongVlasov.representative`](JabinWang/JFA/Representative.lean)
+   preserves the equation and the probability measure of every slice.
+3. [`kl_of_tests`](JabinWang/JFA/VacuumDual.lean) detects a possible
+   singular part with a test on the zero set of the reference. It
+   recovers finite relative entropy by duality on the support.
+4. [`kl_closed`](JabinWang/JFA/ClosedKL.lean) proves that compact smooth
+   tests suffice and extends continuous upper bounds to exceptional
+   times. [`particle_closed`](JabinWang/JFA/ProductTraces.lean)
+   applies the argument to the normalized product entropy.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
