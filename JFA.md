@@ -221,6 +221,31 @@ inputs.
    times. [`particle_closed`](JabinWang/JFA/ProductTraces.lean)
    applies the argument to the normalized product entropy.
 
+## Tail control and positive diffusion
+
+A single smooth weight for the initial reference suffices for the
+preliminary estimates above. [`WeightData`](JabinWang/JFA/InitialWeight.lean)
+requires that the negative exponential of the weight be integrable
+and that the positive part of the log density plus the weight have
+an exponential moment under the reference.
+
+* [`smooth_logWeight`](JabinWang/JFA/SmoothWeight.lean) smooths the
+  negative logarithm of an [exponential convolution](JabinWang/JFA/LogWeight.lean).
+  Its gradient is bounded independently of the reference.
+* [`initial_weight`](JabinWang/JFA/InitialWeight.lean) transfers the
+  estimate to the weak initial law by entropy duality, with an explicit
+  dependence on the number of particles.
+* [`WeakRule.propagate`](JabinWang/JFA/UnboundedTest.lean) justifies
+  unbounded positive tests by smooth truncation. Pulling the weight
+  back along [free transport](JabinWang/JFA/FreeWeight.lean) cancels the
+  velocity in the transport term. [`KineticLaw.moving_bound`](JabinWang/JFA/MovingTail.lean)
+  charges at most half the dissipation to the motion of the weight.
+* The [weighted entropy bound](JabinWang/JFA/WeightedEntropy.lean)
+  and [absorption estimate](JabinWang/JFA/MovingDissipation.lean) give
+  [`WeightData.tails` and `WeightData.boundedDissipation`](JabinWang/JFA/TailComparison.lean).
+  The second estimate is uniform per particle for convergent diffusivities
+  and initially vanishing normalized relative entropy.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
