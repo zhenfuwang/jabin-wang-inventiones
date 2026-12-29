@@ -533,6 +533,16 @@ bounded measurable spatial test. Given the discrete jump estimates,
 jointly measurable probability path on the half-line, including its
 initial representative.
 
+The [space-time limit](JabinWang/JFA/CylinderLimit.lean) is identified
+on measurable rectangles. A [positive approximation](JabinWang/JFA/PositiveApproximation.lean)
+allows the existing compactness argument to handle vacuum, with the
+added density going to zero. The [change of measure](JabinWang/JFA/WeightedAction.lean)
+preserves the quadratic action on each measurable set. The
+[limiting currents](JabinWang/JFA/GlobalCurrent.lean) agree on nested
+time cylinders and satisfy an entropy inequality on every prefix.
+Identifying the currents with weak derivatives requires the consistency
+of the velocity step.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
