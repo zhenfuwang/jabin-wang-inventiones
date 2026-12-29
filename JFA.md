@@ -555,6 +555,18 @@ identifies the current as the weak velocity gradient, and
 [`Split.score_entropy_path`](JabinWang/JFA/CurrentScore.lean)
 gives the entropy inequality with the original Fisher coefficient.
 
+The [quadratic expansion](JabinWang/JFA/JumpGenerator.lean)
+recovers the [velocity Laplacian](JabinWang/JFA/VelocityGenerator.lean)
+with diffusivity equal to half the variance per unit time.
+For [free streaming](JabinWang/JFA/FlightConsistency.lean), velocities
+above the support of the test make no contribution. On the torus,
+[adjacent cells](JabinWang/JFA/AdjacentCells.lean) give finitely many
+candidate shifts, including at corners and simultaneous crossings.
+[Compactness](JabinWang/JFA/StreamCharts.lean) turns agreement of
+germs into uniform agreement for small steps. The
+[four instances](JabinWang/JFA/KineticStreaming.lean) cover the
+single and joint equations on each domain.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
