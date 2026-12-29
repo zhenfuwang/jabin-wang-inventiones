@@ -31,6 +31,7 @@ import JabinWang.JFA.ProfileGrowth
 import JabinWang.JFA.EnergyPath
 import JabinWang.JFA.Proposition2
 import JabinWang.JFA.TorusProposition2
+import JabinWang.JFA.PhaseScore
 
 /-!
 # Mean field limit and propagation of chaos for Vlasov systems with bounded forces

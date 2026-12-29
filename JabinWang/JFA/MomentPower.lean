@@ -20,7 +20,7 @@ def phaseRadius (z : Phase V) := 1 + ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2
 
 def phasePower (k : ℝ) (z : Phase V) := phaseRadius z ^ k
 
-/-- The order 2k moment integrand in (1.5). -/
+/-- The order 2k moment integrand in (1.6). -/
 def phaseMoment (k : ℝ) (z : Phase V) := 1 + ‖z.1‖ ^ (2*k) + ‖z.2‖ ^ (2*k)
 
 theorem phaseRadius_one (z : Phase V) : 1 ≤ phaseRadius z := by unfold phaseRadius; simp [add_assoc]; positivity

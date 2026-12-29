@@ -29,8 +29,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {C : TorusCell V} {N d : ℕ} {τ r : ℝ} {k : V → V} {p : (Fin N → Phase V) → ℝ}
     (e : OrthonormalBasis (Fin d) ℝ V)
 
-/-- Global Liouville solution on Euclidean phase space, with (1.6)
-and arbitrary strictly positive moment order in (1.5). -/
+/-- Global Liouville solution on Euclidean phase space, with (1.7)
+and arbitrary strictly positive moment order in (1.6). -/
 theorem proposition1_ae (hk : MemLp k ∞ dx) (hn : 0 < N) (hτ : 0 ≤ τ) (hr : 0 < r)
     (hp : Density (iid (dx.prod dv) N) p)
     (hf : Integrable (fun y => p y * Real.log (p y)) (iid (dx.prod dv) N))
@@ -41,7 +41,7 @@ theorem proposition1_ae (hk : MemLp k ∞ dx) (hn : 0 < N) (hτ : 0 ≤ τ) (hr 
   obtain ⟨q,U,h⟩ := Split.liouville_exists e (Split.freePower dx) hb hn hτ hr hp hf hi
     le_rfl (free_interior _) (Split.flat_liouville dx dv e τ hb hn)
   exact ⟨q,U,h.initial,fun T hT => LiouvilleData.change_force hl (h.data T hT),
-    h.continuous,h.entropy,h.moment⟩
+    h.continuous,h.entropy,h.moment,h.symmetry⟩
 
 /-- Global Liouville solution for periodic positions and unrestricted
 velocities. All integrals are taken over one cell per position. -/
@@ -58,7 +58,7 @@ theorem TorusCell.proposition1_ae (hk : C.Kernel dx k) (hn : 0 < N) (hτ : 0 ≤
   obtain ⟨q,U,h⟩ := Split.liouville_exists e (Split.cellPower C dx) hb hn hτ hr hp hf hi
     hm (C.joint_inside dx dv N) (Split.cell_liouville C dx dv e τ hb hn)
   exact ⟨q,U,h.initial,fun T hT => TorusCell.LiouvilleData.change_force hl (h.data T hT),
-    h.continuous,h.entropy,h.moment⟩
+    h.continuous,h.entropy,h.moment,h.symmetry⟩
 
 end
 end JabinWang.JFA

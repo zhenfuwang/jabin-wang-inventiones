@@ -5,7 +5,7 @@ import JabinWang.JFA.PolynomialScore
 # Grid-independent bounds for the Liouville approximation
 
 We iterate a smooth power, then compare it with the sum of position
-and velocity moments in condition (1.5).
+and velocity moments in condition (1.6).
 -/
 
 namespace JabinWang.JFA.Split

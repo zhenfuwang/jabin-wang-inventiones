@@ -491,16 +491,24 @@ Both follow from the second-order equation at the entry points above.
 ## Global existence in Proposition 1
 
 The [two entry points](JabinWang/JFA/Proposition1.lean) assume a
-probability density, finite initial entropy, the moment (1.5) for
+probability density, finite initial entropy, the moment (1.6) for
 some real order *k* > 0, an essentially bounded convolution kernel
 and nonnegative diffusivity. The particle count is positive.
 The [solution](JabinWang/JFA/LiouvilleExistence.lean) has the exact
 initial trace. The same density and velocity score work on the whole
 half-line. At each nonnegative time the mass is one and the entropy
-inequality (1.6) holds. The moment is bounded on each finite interval.
+inequality (1.7) holds. The moment is bounded on each finite interval.
 Projection to `LiouvilleSolution.data` gives the hypotheses on the
 joint law in Theorem 2. The paper omits the proof. The construction
 here alternates random velocity increments and deterministic streaming.
+
+For exchangeable initial data, `LiouvilleSolution.symmetry` gives
+exchangeability at every nonnegative time. Relabeling particles
+[permutes the vertices of the noise cube](JabinWang/JFA/ExchangeStep.lean)
+and commutes with free streaming. The symmetry passes to the
+[weak limit](JabinWang/JFA/ExchangeLimit.lean) by applying the inverse
+permutation to each bounded test. This proves symmetry for the
+constructed family without assuming uniqueness of the particle equation.
 
 The [velocity step](JabinWang/JFA/CubeTransport.lean) averages
 volume-preserving shifts over the vertices of a cube. The
@@ -529,7 +537,7 @@ reflection symmetry of the random velocity increment. It holds for
 every real order *k* > 0. The [iteration](JabinWang/JFA/WalkLyapunov.lean)
 and [position comparison](JabinWang/JFA/PositionPower.lean) give
 [`Split.PositionPower.uniform`](JabinWang/JFA/WalkMoment.lean), a
-bound on the moment (1.5) uniform in the time step on bounded intervals.
+bound on the moment (1.6) uniform in the time step on bounded intervals.
 It applies to both intermediate densities on either position space.
 
 For [compactness at a time slice](JabinWang/JFA/SliceLimit.lean),
@@ -666,6 +674,13 @@ The sum of the two logarithmic gradient lengths is controlled at half
 the initial exponential scale by the initial exponential integral.
 At zero diffusion an initial polynomial bound of order $k>0$ propagates
 with coefficient $F e^{FT}$ for a suitable constant $F$.
+
+The ordinary [Euclidean phase gradient](JabinWang/JFA/PhaseScore.lean)
+in the initial hypothesis gives the sum bound with scale divided by
+$\sqrt{2}$. Thus an input Euclidean scale $\lambda_0$ gives the
+output scale $\lambda_0/(2\sqrt{2})$ with the same upper bound on
+the integral. `ReferenceEstimates.phase_exponential` and
+`ReferenceEstimates.phase_polynomial` return both estimates in that norm.
 
 The [periodic theorem](JabinWang/JFA/TorusProposition2.lean) starts
 from a periodic initial density with distributional gradients on the

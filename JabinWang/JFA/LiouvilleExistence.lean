@@ -2,13 +2,15 @@ import JabinWang.JFA.KineticLimit
 import JabinWang.JFA.KineticStreaming
 import JabinWang.JFA.LiouvilleSlices
 import JabinWang.JFA.WeakData
+import JabinWang.JFA.ExchangeStep
 
 /-!
 # Global existence for the Liouville equation with a bounded measurable force
 
 One choice of the density and weak score works on every time interval.
 The moment order is any strictly positive real number. The construction
-also gives the entropy bound at every time for the chosen traces.
+also gives the entropy bound at every time for the chosen traces
+and preserves exchangeability of the initial density.
 -/
 
 namespace JabinWang.JFA
@@ -32,6 +34,7 @@ structure LiouvilleSolution (μ : Measure (Phase V)) (K : V → V → V)
   moment : ∀ T, 0 ≤ T → ∃ D : ℝ, ∀ t ∈ Icc 0 T,
     Integrable (particleMoment k) (laws (iid μ N) q t) ∧
     (∫ y, particleMoment k y ∂laws (iid μ N) q t) ≤ D
+  symmetry : ExchangeableDensity μ p → ∀ t, 0 ≤ t → ExchangeableDensity μ (q t)
 
 namespace Split
 variable {dx dv : Measure V} [SigmaFinite dx] [dv.IsAddHaarMeasure]
@@ -60,7 +63,7 @@ theorem liouville_exists (P : PositionPower D) (hK : BoundedForce K M)
   have s : ∀ T, 0 ≤ T → ∃ L, SliceControl G A.rule hp L T := fun T _ => hu T
   obtain ⟨q,hq⟩ := compact_path hb s (fun _ hT => A.trace hp hs hτ hT)
   obtain ⟨w,hw⟩ := global_current s hτ hq
-  refine ⟨q,score e q w,(hq 0 le_rfl).initial,?_,fun T hT => (hq T hT).continuous,?_,?_⟩
+  refine ⟨q,score e q w,(hq 0 le_rfl).initial,?_,fun T hT => (hq T hT).continuous,?_,?_,?_⟩
   · intro T hT
     obtain ⟨L,hL⟩ := hu T
     refine ⟨(hq T hT).path,A.flux_score hL (hw T hT) (hq T hT),
@@ -81,6 +84,7 @@ theorem liouville_exists (P : PositionPower D) (hK : BoundedForce K M)
       (B := L) (fun n => (hL _ (mesh_pos n) (mesh_le n) t ht).1)
     rw [laws,hd.integral]
     exact ⟨(hd.weighted _).mpr hz.integrable,hz.bound⟩
+  · exact fun hx t ht => exchangeable_path (hq t ht) hx (right_mem_Icc.mpr ht)
 
 end Split
 end
