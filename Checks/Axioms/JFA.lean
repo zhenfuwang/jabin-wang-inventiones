@@ -35,3 +35,5 @@ import Checks.JFA
 #print axioms JabinWang.JFA.TorusCell.theorem1_ae
 #print axioms JabinWang.JFA.TorusCell.theorem2_ae
 #print axioms JabinWang.JFA.TorusCell.theorem3_ae
+#print axioms JabinWang.JFA.proposition1_ae
+#print axioms JabinWang.JFA.TorusCell.proposition1_ae

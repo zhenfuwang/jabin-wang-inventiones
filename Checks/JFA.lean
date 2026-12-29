@@ -48,4 +48,22 @@ example (u s : ℝ) :
 example {σ : ℝ} : mismatch σ σ = 0 := by
   simp [mismatch]
 
+-- The solution constructed in Proposition 1 supplies the data used in
+-- Theorem 2, including for deterministic dynamics and a single particle.
+section
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  {dx dv : Measure E} [dx.IsAddHaarMeasure] [dv.IsAddHaarMeasure] [NoAtoms dx]
+  {d : ℕ} {k : E → E} {p : (Fin 1 → Phase E) → ℝ}
+
+example (e : OrthonormalBasis (Fin d) ℝ E) (hk : MemLp k ⊤ dx)
+    (hp : Density (iid (dx.prod dv) 1) p)
+    (hf : Integrable (fun y => p y * Real.log (p y)) (iid (dx.prod dv) 1))
+    (hi : Integrable (particleMoment (1/4)) (lawOfDensity (iid (dx.prod dv) 1) p)) :
+    ∃ q U, q 0 = p ∧ ∀ T, 0 ≤ T → LiouvilleData (dx.prod dv) (convolutionForce k) e q U 0 T := by
+  obtain ⟨q,U,h⟩ := proposition1_ae e hk (by decide) le_rfl (by norm_num) hp hf hi
+  exact ⟨q,U,h.initial,h.data⟩
+
+end
+
 end JabinWang.Checks.JFA

@@ -38,7 +38,9 @@ and propagation of chaos for Vlasov systems with bounded forces.
 Import [`JabinWang.JFA`](JabinWang/JFA.lean) for the kinetic results.
 The comparison and chaos theorems on [Euclidean phase space](JabinWang/JFA/Euclidean.lean)
 and on a [flat position torus](JabinWang/JFA/Torus.lean) use the second-order
-distributional equations and an essentially bounded convolution kernel. The [exponential moment estimate](JabinWang/JFA/Kernel.lean)
+distributional equations and an essentially bounded convolution kernel.
+[Proposition 1](JabinWang/JFA/Proposition1.lean) constructs a global
+Liouville solution on each domain. The [exponential moment estimate](JabinWang/JFA/Kernel.lean)
 controls the kinetic fluctuation. See the [proof map and scope](JFA.md)
 for the role of exchangeability and the three diffusion regimes.
 The release and test badges above refer to the original Inventiones release.

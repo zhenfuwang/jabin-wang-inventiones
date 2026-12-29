@@ -19,12 +19,13 @@ velocity. The position volume is atomless.
 
 | Result | Lean declaration | Conclusion |
 | --- | --- | --- |
+| Proposition 1 | [`proposition1_ae`](JabinWang/JFA/Proposition1.lean) | Global weak solutions for all positive moment orders and all nonnegative diffusion coefficients. |
 | Theorem 1 | `theorem1_ae`, `uniqueness_ae` | Stability of the relative entropy at every time and weak-strong uniqueness. |
 | Theorem 2 | `theorem2_ae` | Uniform convergence of the normalized entropy and the [marginal estimates](JabinWang/JFA/UniformChaos.lean) in all three diffusion regimes. |
 | Equal diffusivities | `theorem2_finite_ae`, `theorem2_equal_ae` | A quantitative finite-particle bound and the limit, including zero diffusivity, without the extra polynomial score assumption. |
 | Theorem 3 | [`theorem3_ae`](JabinWang/JFA/Kernel.lean) | The absolute exponential moment for the kinetic remainder. |
 
-The solutions are given. The [reference](JabinWang/JFA/VlasovReference.lean)
+The comparison theorems take solutions as inputs. The [reference](JabinWang/JFA/VlasovReference.lean)
 and the [weak data](JabinWang/JFA/WeakData.lean) use the same
 [second-order equation](JabinWang/JFA/KineticPDE.lean) tested against
 compact smooth functions. Densities represent probability traces on
@@ -45,6 +46,7 @@ open fundamental cell. The boundary faces have Haar measure zero.
 
 | Result | Lean declaration |
 | --- | --- |
+| Proposition 1, including existence | [`TorusCell.proposition1_ae`](JabinWang/JFA/Proposition1.lean) |
 | Theorem 1, including uniqueness at every time | `TorusCell.theorem1_ae`, `TorusCell.uniqueness_ae` |
 | Theorem 2 for all diffusion regimes | `TorusCell.theorem2_ae` |
 | Matching diffusion coefficients and finite-particle error | `TorusCell.theorem2_equal_ae`, `TorusCell.theorem2_finite_ae` |
@@ -146,6 +148,7 @@ H_N(t)+\frac{2}{N}\le e^{Lt}\left(H_N(0)+\frac{D+2}{N}\right).
 | Nonlinear Vlasov interaction | [`vlasov_interaction`](JabinWang/JFA/InteractionEntropy.lean) | Apply the centered interaction estimate to tensor powers and take the sample size to infinity. This works for every finite entropy. |
 | Liouville interaction | [`particle_interaction`](JabinWang/JFA/InteractionEntropy.lean) | Change the probability law in the exponential estimate for the remainder. No symmetry is used. |
 | Entropy evolution | [`Balance.comparison`](JabinWang/JFA/EntropyTrace.lean), [`trace_gronwall`](JabinWang/JFA/TimeIntegral.lean) | Derive the inequality by subtracting the log test from the entropy inequality. Only almost every intermediate time and the selected endpoint need to be good traces. |
+| Proposition 1 | [`proposition1_ae`](JabinWang/JFA/Proposition1.lean) | Global weak solutions for all positive moment orders and all nonnegative diffusion coefficients. |
 | Theorem 1 | [`theorem1_balance`, `uniqueness_balance`](JabinWang/JFA/Stability.lean) | Quantitative stability and equality almost everywhere in phase space for equal initial data. |
 | Cases I–III | [`diffusion_equal_identity`, `diffusion_positive_identity`, `diffusion_vanishing_identity`](JabinWang/JFA/Diffusion.lean) | Complete the squares for the two scores and sum over labels. |
 | Theorem 2 | [`theorem2_finite`](JabinWang/JFA/ParticleBalance.lean), [`theorem2_regimes`](JabinWang/JFA/Regimes.lean) | Finite-particle bound and [uniform convergence](JabinWang/JFA/UniformChaos.lean) on the closed interval for entropy traces. |
@@ -356,8 +359,8 @@ e^{-Ct}\left(\frac{r}{1+\eta r}\right)^k.
 | Integrate in time and bound the squared reference score per particle | [`DensityPath.flow_bound`](JabinWang/JFA/FlowBound.lean), [`PolynomialScore.fisher`](JabinWang/JFA/PolynomialScore.lean) |
 | Apply the vanishing diffusion square completion and close the limit | [`VanishingData.bounded`, `theorem2_entropy`, `theorem2_marginals`](JabinWang/JFA/Theorem2.lean) |
 
-The moment estimate is proved for any given weak solution. It does
-not construct such a solution.
+The moment estimate applies to any weak solution in this class.
+[Proposition 1](#global-existence-in-proposition-1) also constructs one.
 
 ## Starting from the second-order equations
 
@@ -483,7 +486,19 @@ entropy inequality. At this intermediate step the strong reference uses the dist
 equation on the lift and weak continuity of compact test pairings.
 Both follow from the second-order equation at the entry points above.
 
-## Discrete approximation for Proposition 1
+## Global existence in Proposition 1
+
+The [two entry points](JabinWang/JFA/Proposition1.lean) assume a
+probability density, finite initial entropy, the moment (1.5) for
+some real order *k* > 0, an essentially bounded convolution kernel
+and nonnegative diffusivity. The particle count is positive.
+The [solution](JabinWang/JFA/LiouvilleExistence.lean) has the exact
+initial trace. The same density and velocity score work on the whole
+half-line. At each nonnegative time the mass is one and the entropy
+inequality (1.6) holds. The moment is bounded on each finite interval.
+Projection to `LiouvilleSolution.data` gives the hypotheses on the
+joint law in Theorem 2. The paper omits the proof. The construction
+here alternates random velocity increments and deterministic streaming.
 
 The [velocity step](JabinWang/JFA/CubeTransport.lean) averages
 volume-preserving shifts over the vertices of a cube. The
@@ -497,8 +512,7 @@ The [iteration](JabinWang/JFA/Walk.lean) retains the densities before
 and after each velocity step. Free streaming preserves entropy.
 [`Split.Rule.prefix_entropy`](JabinWang/JFA/WalkPath.lean) integrates
 the resulting inequality up to any real time, including the fractional
-last step. This is a discrete estimate. Passage to a solution of the
-differential equation is a separate step.
+last step.
 
 The [kinetic maps](JabinWang/JFA/KineticShear.lean) preserve the
 phase volume by a change of variables on each fiber. This works for
@@ -566,6 +580,16 @@ candidate shifts, including at corners and simultaneous crossings.
 germs into uniform agreement for small steps. The
 [four instances](JabinWang/JFA/KineticStreaming.lean) cover the
 single and joint equations on each domain.
+
+The [local error](JabinWang/JFA/SchemeRates.lean) is bounded by a
+constant times the step length to the power 3/2. Summing the
+[secant slopes](JabinWang/JFA/GridError.lean) up to the last grid
+node controls every time prefix. The [trace estimates](JabinWang/JFA/SchemeTrace.lean)
+supply the time compactness used above.
+[`Split.Scheme.equation`](JabinWang/JFA/KineticLimit.lean) passes
+the two generator terms to the same limit, with the prescribed
+endpoint pairings. The drift is evaluated before the velocity step,
+so the Liouville force needs no continuity.
 
 ## Verification
 
