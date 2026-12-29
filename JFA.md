@@ -393,6 +393,25 @@ measures on a separable metrizable phase space. They concern each
 fixed observation time. The exceptional null set may depend on time.
 They apply to any coupling of the one-time laws.
 
+### What the entropy limit alone implies
+
+Two finite-state probability examples clarify the hypotheses behind
+the deductions after Theorem 2. They concern the probability argument
+alone. They are independent of the choice of kinetic dynamics.
+
+* [`Examples.specified_label`](JabinWang/JFA/SpecifiedLabel.lean)
+  fixes the first coin at heads and samples all remaining coins fairly.
+  The normalized entropy tends to zero while the first marginal stays
+  at L¹ distance one from the fair law.
+* [`Examples.rare_example`](JabinWang/JFA/RareEvents.lean) uses
+  exchangeable laws. With probability 1/(*N* + 1) every coin is heads.
+  Otherwise the coins are independent and fair. This family satisfies
+  `Chaos`. For independent samples across sizes, the second
+  Borel–Cantelli lemma gives infinitely many all-heads rows with
+  probability one. Thus almost sure convergence of the whole sequence
+  requires information beyond the stated entropy limit. Summability
+  in `Chaos.empirical_ae` is one sufficient condition.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or

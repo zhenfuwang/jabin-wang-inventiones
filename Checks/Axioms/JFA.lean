@@ -30,3 +30,5 @@ import Checks.JFA
 #print axioms JabinWang.JFA.Chaos.empirical_probability
 #print axioms JabinWang.JFA.Chaos.empirical_subsequence
 #print axioms JabinWang.JFA.Chaos.empirical_ae
+#print axioms JabinWang.JFA.Examples.specified_label
+#print axioms JabinWang.JFA.Examples.rare_example

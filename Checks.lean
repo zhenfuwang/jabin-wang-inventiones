@@ -374,6 +374,8 @@ run_cmd do
     ``JabinWang.JFA.Chaos.empirical_probability,
     ``JabinWang.JFA.Chaos.empirical_subsequence,
     ``JabinWang.JFA.Chaos.empirical_ae,
+    ``JabinWang.JFA.Examples.specified_label,
+    ``JabinWang.JFA.Examples.rare_example,
     ``JabinWang.JFA.theorem1_balance,
     ``JabinWang.JFA.uniqueness_balance,
     ``JabinWang.JFA.particle_interaction,
