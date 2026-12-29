@@ -525,6 +525,14 @@ which gives lower semicontinuity of the original Boltzmann entropy.
 [`Split.liouville_slices`](JabinWang/JFA/LiouvilleSlices.lean) uses a
 single reference on all bounded time intervals.
 
+The [interior tests](JabinWang/JFA/SliceTests.lean) determine densities
+on either domain. The [moving-time argument](JabinWang/JFA/MovingTraces.lean)
+upgrades bounds for smooth pairings to uniform convergence for each
+bounded measurable spatial test. Given the discrete jump estimates,
+[`Split.compact_path`](JabinWang/JFA/CompactPath.lean) chooses a
+jointly measurable probability path on the half-line, including its
+initial representative.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or

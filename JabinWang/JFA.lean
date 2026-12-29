@@ -20,6 +20,7 @@ import JabinWang.JFA.Torus
 import JabinWang.JFA.WalkPath
 import JabinWang.JFA.WalkMoment
 import JabinWang.JFA.LiouvilleSlices
+import JabinWang.JFA.CompactPath
 
 /-!
 # Mean field limit and propagation of chaos for Vlasov systems with bounded forces
