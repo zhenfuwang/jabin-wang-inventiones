@@ -5,6 +5,7 @@ import JabinWang.JFA.Kinetic
 import JabinWang.JFA.Regimes
 import JabinWang.JFA.LogChaos
 import JabinWang.JFA.WeakComparison
+import JabinWang.JFA.StrongVlasov
 
 /-!
 # Mean field limit and propagation of chaos for Vlasov systems with bounded forces

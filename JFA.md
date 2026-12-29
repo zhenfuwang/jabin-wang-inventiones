@@ -168,6 +168,31 @@ distributions. The weak equation does not require bounded velocities.
   of the gradients and residuals. The estimates do not require uniform
   control of individual second derivatives.
 
+## Constructing the smooth reference
+
+[`StrongVlasov.regular`](JabinWang/JFA/StrongVlasov.lean) supplies the
+reference in both weak comparison theorems for a continuous version
+of the strong solution on Euclidean phase space. The force is bounded
+and measurable. The only uniform Sobolev bounds used here are those
+on the density and its first derivatives in position and velocity.
+The equation is tested in the interior of the time interval.
+
+| Step | Lean proof |
+| --- | --- |
+| Extend a Sobolev slice by zero in time and commute its spatial derivatives | [`timeZero_partial`](JabinWang/JFA/TimeExtension.lean), [`DistributionalData.extend`](JabinWang/JFA/DistributionalData.lean) |
+| Keep the averaging balls inside the open interval, including at the two traces | [`inward_ball`](JabinWang/JFA/InwardTime.lean) |
+| Differentiate the convolution using the distributional equation | [`KineticEquation.smooth`](JabinWang/JFA/KineticConvolution.lean) |
+| Control the time change by the oscillation on the averaging ball | [`bump_deriv_majorant`](JabinWang/JFA/KineticBump.lean), [`correction_limit`](JabinWang/JFA/TimeCorrection.lean) |
+| Prove convergence at Lebesgue points with moving centers | [`smoothAt_lebesgue`](JabinWang/JFA/ShiftedMollifier.lean) |
+| Control the transport error uniformly and prove it tends to zero almost everywhere | [`commutator_bound` and `commutator_limit`](JabinWang/JFA/Commutator.lean) |
+| Obtain the full approximation used in the logarithmic test | [`KineticData.approximation`](JabinWang/JFA/Regularization.lean), [`StrongVlasov.approximation`](JabinWang/JFA/StrongVlasov.lean) |
+
+The commutator estimate uses the velocity displacement inside the
+averaging ball and twice the force bound. For convergence we separately
+differentiate the two weak gradients and the full transport term in
+the sense of Lebesgue differentiation. This avoids any continuity
+assumption on the force.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
