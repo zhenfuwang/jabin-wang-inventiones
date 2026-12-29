@@ -364,6 +364,35 @@ off-diagonal interaction under a law with density. The finite-particle
 PDE omits the diagonal. In the separate exponential moment problem
 the sum includes the diagonal, so the representative there matters.
 
+## Consequences of Theorem 2
+
+[Equation (1.11)](JabinWang/JFA/MarginalEntropy.lean) is proved with
+constant one. For exchangeable laws, `marginal_entropy` bounds the
+relative entropy per observed particle for any ordered selection of
+distinct labels. `Chaos.marginal_entropy_limit` is uniform in time,
+the order and the labels. Without exchangeability, `cover_entropy`
+proves the bound after averaging over any collection of selections
+that covers each label equally often.
+
+The empirical law gives mass 1/*N* to each particle, counting
+multiplicities. No symmetry is used in the following results.
+
+| Result | Lean declaration |
+| --- | --- |
+| Mean square error at most 4($H_N$ + log(√2)/*N*) for every measurable test bounded in absolute value by one | [`empirical_bound`, `Chaos.empirical`](JabinWang/JFA/Empirical.lean) |
+| Exponential remainder in the estimate for a deviation event | [`empirical_tail`](JabinWang/JFA/EmpiricalTail.lean) |
+| Exceptional probability of order $H_N$ + 1/*N*² outside each weak neighborhood | [`empirical_weak`](JabinWang/JFA/EmpiricalWeak.lean) |
+| Weak convergence in probability at each fixed time | [`Chaos.empirical_probability`](JabinWang/JFA/EmpiricalLimit.lean) |
+| Almost sure weak convergence along a deterministic subsequence for any common realization | [`Chaos.empirical_subsequence`](JabinWang/JFA/EmpiricalLimit.lean) |
+| Almost sure weak convergence along the full sequence for summable uniform normalized entropies | [`Chaos.empirical_ae`](JabinWang/JFA/EmpiricalLimit.lean) |
+
+The mean square limit is uniform over the closed time interval and
+over deterministic tests, with both suprema outside the expectation.
+The probability-one statements use the weak topology on probability
+measures on a separable metrizable phase space. They concern each
+fixed observation time. The exceptional null set may depend on time.
+They apply to any coupling of the one-time laws.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or

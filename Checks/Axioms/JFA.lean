@@ -24,3 +24,9 @@ import Checks.JFA
 #print axioms JabinWang.JFA.theorem2_ae
 #print axioms JabinWang.JFA.theorem2_equal_ae
 #print axioms JabinWang.JFA.theorem2_finite_ae
+#print axioms JabinWang.JFA.marginal_entropy
+#print axioms JabinWang.JFA.mean_marginal_entropy
+#print axioms JabinWang.JFA.Chaos.empirical
+#print axioms JabinWang.JFA.Chaos.empirical_probability
+#print axioms JabinWang.JFA.Chaos.empirical_subsequence
+#print axioms JabinWang.JFA.Chaos.empirical_ae
