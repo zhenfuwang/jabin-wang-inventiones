@@ -543,6 +543,18 @@ time cylinders and satisfy an entropy inequality on every prefix.
 Identifying the currents with weak derivatives requires the consistency
 of the velocity step.
 
+The [Taylor bounds](JabinWang/JFA/UniformTaylor.lean) and the
+[exact moments of the displacement](JabinWang/JFA/JumpMoments.lean)
+control the signed differences. The error after division by the
+noise amplitude tends to zero uniformly in time for positive
+diffusivity. [Projection to time slices](JabinWang/JFA/SliceProjection.lean)
+and a [countable test argument](JabinWang/JFA/SimultaneousTests.lean)
+give a single exceptional set of times. Thus
+[`Split.Scheme.flux_score`](JabinWang/JFA/WeakCurrent.lean)
+identifies the current as the weak velocity gradient, and
+[`Split.score_entropy_path`](JabinWang/JFA/CurrentScore.lean)
+gives the entropy inequality with the original Fisher coefficient.
+
 ## Verification
 
 Run `lake build JabinWang.JFA` to build this part of the library, or
